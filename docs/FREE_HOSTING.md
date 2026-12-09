@@ -24,7 +24,7 @@ Google sign-in and the Gemini API key are separate configurations.
 5. Add the same `REACT_APP_FIREBASE_*` values to Vercel's project environment
    variables. Redeploy: Vite reads the four allowed values at build time. Restart the local
    development server after changing `.env.local`.
-6. Select **Sign in** in the shared header (including the homepage), then **Sign in with Google** in the account dialog. The same account controls are also available on `/learning`. Test a successful login,
+6. Select **Sign in** at the right end of the shared header to open Google directly. After login, select **Profile** to view the Google account photo, name, email and membership date, or sign out. The same account controls are also available on `/learning`. Test a successful login,
    cancelling the popup, sign-out and account deletion. Test on a phone too.
 
 These four Firebase web configuration values are public client configuration.

@@ -10,20 +10,12 @@ function renderMenu() {
   return { toggle, menu: screen.getByRole("dialog", { name: "Mobile navigation" }) };
 }
 
-test("sign-in is available directly from the header with a keyboard-accessible account dialog", () => {
+test("sign-in is the last header action and has no introductory dialog", () => {
   render(<ExperienceProvider><MemoryRouter><Navbar /></MemoryRouter></ExperienceProvider>);
   const signIn = screen.getByRole("button", { name: "Sign in", exact: true });
-  signIn.focus();
-  fireEvent.click(signIn);
-  const dialog = screen.getByRole("dialog", { name: "Your account" });
-  expect(dialog.parentElement.parentElement).toBe(document.body);
-  expect(within(dialog).getByRole("heading", { name: "Google sign-in" })).toBeInTheDocument();
-  expect(within(dialog).getByRole("button", { name: "Close account" })).toHaveFocus();
-  expect(document.body.style.overflow).toBe("hidden");
-  fireEvent.keyDown(document.activeElement, { key: "Escape" });
+  expect(signIn.parentElement.lastElementChild).toBe(signIn);
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  expect(signIn).toHaveFocus();
-  expect(document.body.style.overflow).toBe("");
+  expect(signIn).not.toHaveAttribute("aria-haspopup");
 });
 
 test("mobile navigation escapes the header, cycles focus and restores scrolling on Escape", () => {

@@ -180,7 +180,7 @@ export function Roadmap() {
       </section>
 
       <section className="arcade-section roadmap__reset">
-        <p className="arcade-section__sub">Progress lives only in this browser. Starting over wipes XP, streaks and every mastered problem.</p>
+        <p className="arcade-section__sub">Starting over resets your XP, streaks and mastered problems.</p>
         {confirming ? (
           <span className="roadmap__confirm">
             <button

@@ -120,7 +120,7 @@ export function Hub() {
     <div className="hub">
       {/* ---------- hero ---------- */}
       <header className="hub__hero">
-        <span className="arcade-eyebrow">Free · No sign-up · Progress saved in your browser</span>
+        <span className="arcade-eyebrow">DSA Arcade · Learn by doing</span>
         <h1 className="arcade-title">
           75 interview problems.
           <br />

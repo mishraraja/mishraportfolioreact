@@ -20,6 +20,7 @@ const instance = { currentUser: null };
 const setCustomParameters = jest.fn();
 const observers = new Set();
 function emitUser() { observers.forEach((callback) => callback(instance.currentUser)); }
+const visitor = { uid: "visitor", displayName: "Test visitor", email: "visitor@example.com", photoURL: "https://lh3.googleusercontent.com/test-photo", metadata: { creationTime: "Tue, 01 Dec 2026 00:00:00 GMT" } };
 
 beforeEach(() => {
   instance.currentUser = null;
@@ -29,7 +30,7 @@ beforeEach(() => {
   firebaseAuth.GoogleAuthProvider.mockImplementation(() => ({ setCustomParameters }));
   firebaseAuth.setPersistence.mockResolvedValue();
   firebaseAuth.signInWithPopup.mockImplementation(async () => {
-    instance.currentUser = { displayName: "Test visitor" };
+    instance.currentUser = visitor;
     emitUser();
   });
   firebaseAuth.signOut.mockImplementation(async () => { instance.currentUser = null; emitUser(); });
@@ -41,11 +42,13 @@ test("Google login uses session persistence and sign-out keeps learning data", a
   const button = screen.getByRole("button", { name: "Sign in with Google" });
   await waitFor(() => expect(button).toBeEnabled());
   fireEvent.click(button);
-  await screen.findByText("Signed in as Test visitor.");
+  await screen.findByRole("heading", { name: "Test visitor" });
+  expect(screen.getByText("visitor@example.com")).toBeInTheDocument();
+  expect(screen.queryByText(/Sign-in is optional|Google and Firebase|browser tab/)).not.toBeInTheDocument();
   expect(firebaseAuth.setPersistence).toHaveBeenCalledWith(instance, "session");
   expect(setCustomParameters).toHaveBeenCalledWith({ prompt: "select_account" });
   fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
-  await screen.findByText(/Signed out\./);
+  await screen.findByRole("button", { name: "Sign in with Google" });
   expect(localStorage.getItem("rm.dsa.progress.v1")).toBe("saved-progress");
 });
 
@@ -55,34 +58,65 @@ test("a cancelled popup leaves the visitor able to continue", async () => {
   const button = screen.getByRole("button", { name: "Sign in with Google" });
   await waitFor(() => expect(button).toBeEnabled());
   fireEvent.click(button);
-  await screen.findByText("Sign-in cancelled. You can continue without an account.");
-  expect(button).toBeEnabled();
+  await waitFor(() => expect(firebaseAuth.signInWithPopup).toHaveBeenCalled());
+  await waitFor(() => expect(button).toBeEnabled());
+  expect(screen.queryByRole("status")).not.toBeInTheDocument();
 });
 
 test("account deletion explains when fresh authentication is required", async () => {
-  instance.currentUser = { displayName: "Test visitor" };
+  instance.currentUser = visitor;
   firebaseAuth.deleteUser.mockRejectedValue({ code: "auth/requires-recent-login" });
   render(<GoogleAccount />);
-  await screen.findByText("Signed in as Test visitor.");
-  fireEvent.click(screen.getByText("Delete sign-in account"));
+  await screen.findByRole("heading", { name: "Test visitor" });
+  fireEvent.click(screen.getByText("Delete account"));
   fireEvent.click(screen.getByRole("button", { name: "Confirm account deletion" }));
-  await screen.findByText("Sign out, sign in again, then retry deleting your account.");
+  await screen.findByText("Sign in again before deleting your account.");
 });
 
 test("header and learning account stay in sync after login and logout", async () => {
   render(<><AccountEntry /><GoogleAccount /></>);
-  fireEvent.click(screen.getByRole("button", { name: "Sign in", exact: true }));
-  const dialog = screen.getByRole("dialog", { name: "Your account" });
-  const login = within(dialog).getByRole("button", { name: "Sign in with Google" });
+  const login = screen.getByRole("button", { name: "Sign in", exact: true });
   await waitFor(() => expect(login).toBeEnabled());
   fireEvent.click(login);
-  await screen.findByRole("button", { name: "Account", exact: true });
-  expect(await screen.findAllByText("Signed in as Test visitor.")).toHaveLength(2);
-  const close = within(dialog).getByRole("button", { name: "Close account" });
+  const profile = await screen.findByRole("button", { name: "Profile", exact: true });
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  fireEvent.click(profile);
+  const dialog = screen.getByRole("dialog", { name: "Profile" });
+  await waitFor(() => expect(screen.getAllByRole("heading", { name: "Test visitor" })).toHaveLength(2));
+  expect(document.querySelectorAll(`img[src="${visitor.photoURL}"]`)).toHaveLength(3);
+  expect(within(dialog).getByText("Member since")).toBeInTheDocument();
+  const close = within(dialog).getByRole("button", { name: "Close profile" });
   close.focus();
   fireEvent.keyDown(close, { key: "Tab", shiftKey: true });
-  expect(within(dialog).getByText("Delete sign-in account")).toHaveFocus();
-  fireEvent.click(within(dialog).getByRole("button", { name: "Sign out" }));
+  expect(within(dialog).getByText("Delete account")).toHaveFocus();
+  fireEvent.keyDown(document.activeElement, { key: "Escape" });
+  expect(profile).toHaveFocus();
+  fireEvent.click(profile);
+  fireEvent.click(within(screen.getByRole("dialog", { name: "Profile" })).getByRole("button", { name: "Sign out" }));
   await screen.findByRole("button", { name: "Sign in", exact: true });
-  await waitFor(() => expect(screen.queryByText("Signed in as Test visitor.")).not.toBeInTheDocument());
+  await waitFor(() => expect(screen.queryByRole("heading", { name: "Test visitor" })).not.toBeInTheDocument());
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});
+
+test("restored accounts display their Google photo, with an initial when it cannot load", async () => {
+  instance.currentUser = visitor;
+  render(<AccountEntry />);
+  const profile = await screen.findByRole("button", { name: "Profile", exact: true });
+  const photo = profile.querySelector("img");
+  expect(photo).toHaveAttribute("src", visitor.photoURL);
+  expect(photo).toHaveAttribute("referrerpolicy", "no-referrer");
+  fireEvent.error(photo);
+  expect(photo).not.toBeVisible();
+  expect(within(profile).getByText("T")).toBeVisible();
+});
+
+test("blocked sign-in reports a short actionable error without an introductory dialog", async () => {
+  firebaseAuth.signInWithPopup.mockRejectedValue({ code: "auth/popup-blocked" });
+  render(<AccountEntry />);
+  const button = screen.getByRole("button", { name: "Sign in", exact: true });
+  await waitFor(() => expect(button).toBeEnabled());
+  fireEvent.click(button);
+  expect(await screen.findByRole("status")).toHaveTextContent("Allow popups to sign in with Google.");
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(button).toBeEnabled();
 });

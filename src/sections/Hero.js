@@ -31,7 +31,7 @@ export function Hero() {
         <p className="welcome__availability"><span aria-hidden="true">●</span> {profile.openToWork ? "Open to new opportunities" : "Building with Java and Spring Boot"} · Java work since 2022</p>
       </div>
       <aside className="welcome__studio" aria-label="Start learning">
-        <span className="eyebrow">A clearer place to start</span><h2>Build your mental model.</h2><p>No account needed. Choose one starting point.</p>
+        <span className="eyebrow">A clearer place to start</span><h2>Build your mental model.</h2><p>Choose your next challenge.</p>
         <Link to="/java/simulator"><span>01</span><div><strong>Java & Spring simulator</strong><small>See what happens inside an application.</small></div><span aria-hidden="true">→</span></Link>
         <Link to="/java"><span>02</span><div><strong>Follow the learning path</strong><small>Understand the basics, then practise.</small></div><span aria-hidden="true">→</span></Link>
         <Link to="/dsa"><span>03</span><div><strong>Practise algorithms</strong><small>Walk through 75 problems visually.</small></div><span aria-hidden="true">→</span></Link>

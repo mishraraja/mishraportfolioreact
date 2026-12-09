@@ -107,7 +107,7 @@ export function TrophyCase() {
             </ul>
 
             <footer className="trophy__foot">
-              <span className="text-muted">Progress is saved in this browser only.</span>
+              <span className="text-muted">Keep exploring to unlock more achievements.</span>
               <button
                 type="button"
                 className="trophy__reset"

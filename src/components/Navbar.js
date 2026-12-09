@@ -121,7 +121,6 @@ export function Navbar() {
       </nav>
 
       <div className="nav__actions">
-        <AccountEntry />
         <ControlDock />
         <ChatLauncher />
         {profile.resumeRequestUrl ? (
@@ -141,6 +140,7 @@ export function Navbar() {
           <span />
           <span />
         </button>
+        <AccountEntry />
       </div>
 
       {mobileOpen && createPortal(

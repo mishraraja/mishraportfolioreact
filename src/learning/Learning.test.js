@@ -8,7 +8,7 @@ jest.mock("./offline", () => ({ hasOfflineCopy: jest.fn(async () => false), prep
 beforeEach(() => { localStorage.clear(); hasOfflineCopy.mockResolvedValue(false); });
 test("all tools are available without configured authentication", async () => {
   render(<MemoryRouter><Learning /></MemoryRouter>);
-  expect(screen.getByText(/Google sign-in is not available yet/)).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Sign in with Google" })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Download progress backup" })).toBeEnabled();
   await waitFor(() => expect(screen.getByRole("heading", { name: "What to review" })).toBeVisible());
 });

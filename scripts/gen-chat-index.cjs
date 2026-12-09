@@ -61,8 +61,8 @@ for (const lesson of LESSONS) {
     lesson.exercise,
   ]);
 }
-add("learning", "Progress, backups and offline learning", "/learning", ["Learning tools provide revision based on quiz answers, JSON progress backups and optional offline downloads. Learning progress stays in your browser. Google sign-in is optional and requires configuration; it does not sync progress between devices."]);
-add("engineering", "How this site works", "/engineering", ["This portfolio uses React, JavaScript and CSS on Vercel. Arcades load as separate chunks. Browser storage saves learning progress. The technical case study explains the architecture and its limitations."]);
+add("learning", "Progress, backups and offline learning", "/learning", ["Review missed questions, follow your revision schedule, download a progress backup and practise with downloaded lessons offline."]);
+add("engineering", "How this site works", "/engineering", ["Explore the design and engineering behind the Java simulators, algorithm playback, guided lessons and revision tools."]);
 if (new Set(entries.map((e) => e.id)).size !== entries.length) throw new Error("Duplicate chat source IDs");
 fs.mkdirSync("src/chat", { recursive: true });
 fs.writeFileSync("src/chat/site-index.json", JSON.stringify(entries, null, 2) + "\n");

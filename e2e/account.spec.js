@@ -1,37 +1,27 @@
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 
-test("homepage header opens a readable account dialog and restores focus on close", async ({ page }, testInfo) => {
-  await page.goto("/?skipIntro=1");
-  const signIn = page.locator("header.nav").getByRole("button", { name: "Sign in", exact: true });
-  await expect(signIn).toBeVisible();
-  const bounds = await signIn.boundingBox();
-  expect(bounds.x).toBeGreaterThanOrEqual(0);
-  expect(bounds.x + bounds.width).toBeLessThanOrEqual(page.viewportSize().width);
-  for (const control of await page.locator("header.nav button:visible").all()) {
-    const box = await control.boundingBox();
-    expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width);
+test("sign-in is the final header action and public pages avoid account setup boilerplate", async ({ page }, testInfo) => {
+  for (const path of ["/", "/java", "/dsa", "/learning", "/engineering"]) {
+    await page.goto(path + "?skipIntro=1");
+    const header = page.locator("header.nav");
+    const signIn = header.getByRole("button", { name: "Sign in", exact: true });
+    await expect(signIn).toBeVisible();
+    await expect(header.locator(".nav__actions > :last-child")).toHaveClass("nav__account");
+    await expect(signIn).not.toHaveAttribute("aria-haspopup");
+    const [nav, button] = await Promise.all([header.boundingBox(), signIn.boundingBox()]);
+    expect(nav.x + nav.width - button.x - button.width).toBeLessThan(22);
+    for (const control of await header.locator("button:visible").all()) {
+      const box = await control.boundingBox();
+      expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await expect(page.locator("body")).not.toContainText(/Sign-in is optional|Google and Firebase handle sign-in|No account needed|Progress saved in your browser|Progress stays in this browser/);
+    expect(await page.getByRole("dialog").count()).toBe(0);
+    if (path === "/") {
+      const report = await new AxeBuilder({ page }).include("header.nav").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+      expect(report.violations).toEqual([]);
+      await page.screenshot({ path: testInfo.outputPath("homepage-sign-in.png") });
+    }
   }
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-  await signIn.click();
-  const dialog = page.getByRole("dialog", { name: "Your account" });
-  await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("heading", { name: "Google sign-in" })).toBeVisible();
-  await expect(dialog.getByRole("button", { name: "Close account" })).toBeFocused();
-  await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("Tab");
-  await expect(dialog.getByRole("button", { name: "Close account" })).toBeFocused();
-  await expect(page.locator("body")).toHaveCSS("overflow", "hidden");
-  const report = await new AxeBuilder({ page }).include(".account-dialog").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
-  expect(report.violations).toEqual([]);
-  await page.screenshot({ path: testInfo.outputPath("homepage-account.png") });
-  await page.keyboard.press("Escape");
-  await expect(dialog).not.toBeVisible();
-  await expect(signIn).toBeFocused();
-  await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
-  await page.goto("/java/simulator?skipIntro=1");
-  await page.locator("header.nav").getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(dialog).toBeVisible();
-  await dialog.getByRole("button", { name: "Close account" }).click();
-  await expect(dialog).not.toBeVisible();
 });
