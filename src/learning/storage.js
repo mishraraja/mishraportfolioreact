@@ -2,7 +2,7 @@ export const KEYS = { dsa: "rm.dsa.progress.v1", java: "rm.java.progress.v1", re
 export const MAX_BACKUP_BYTES = 1024 * 1024;
 const DAY = 86400000;
 const ID = /^[a-z0-9][a-z0-9:-]{0,119}$/;
-const PATH = /^\/(dsa|java)\/[a-z0-9/-]+$/;
+const PATH = /^(?:\/(dsa|java)\/[a-z0-9/-]+|\/java\/simulator\?chapter=[a-z-]+)$/;
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 function requireValue(condition, message = "The backup contains invalid progress data.") {
   if (!condition) throw new Error(message);

@@ -1,6 +1,6 @@
 # Project review — 9 December 2026
 
-This review covers the local working tree, including the SEO work already in progress. Earlier October and November reports remain historical records. Changes have not been pushed or deployed by this review.
+This review records the maintenance baseline, including the SEO work already in progress. Earlier October and November reports remain historical records. Maintenance commit `3a9d991` was subsequently pushed to `main`; GitHub CI and browser checks passed, Vercel reported production ready, and live verification matched the commit and asset hashes on `rajamishra.me`. The later layout, themes and simulator changes are documented in [Learning studio](LEARNING_STUDIO.md).
 
 ## Reviewed areas
 
@@ -27,7 +27,7 @@ Automated coverage does not establish correctness of every educational explanati
 | Maintenance | Added `npm run check` and `npm run test:seo`; updated the README and SEO roadmap; removed the stale fixed chat-entry count from setup instructions. |
 | Browser reliability | WebKit's resize test previously compared bounding boxes before layout updated. It now waits for the expanded geometry and verifies the open animation has finished before taking its baseline. |
 
-The redirect and clean-URL behavior was checked against [Vercel configuration documentation](https://vercel.com/docs/project-configuration/vercel-json), [the published configuration schema](https://openapi.vercel.sh/vercel.json), and [redirect query-string behavior](https://vercel.com/docs/routing/redirects#redirect-the-production-vercelapp-hostname). Hosted behavior still requires verification after deployment.
+The redirect and clean-URL behavior was checked against [Vercel configuration documentation](https://vercel.com/docs/project-configuration/vercel-json), [the published configuration schema](https://openapi.vercel.sh/vercel.json), and [redirect query-string behavior](https://vercel.com/docs/routing/redirects#redirect-the-production-vercelapp-hostname). Hosted route documents and deployment assets were subsequently verified for maintenance commit `3a9d991`.
 
 ## Verification
 

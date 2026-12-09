@@ -66,7 +66,7 @@ export function About() {
             <p className="about__body text-muted">{profile.bio[1]}</p>
           </Reveal>
 
-          <EngineeringAtlas />
+          <details className="optional-exploration"><summary>Explore how my engineering skills connect</summary><EngineeringAtlas /></details>
 
           <Reveal delay={0.15} className="about__hobbies">
             <span className="about__hobbies-label text-muted">Outside of engineering</span>

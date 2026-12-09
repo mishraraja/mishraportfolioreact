@@ -6,13 +6,14 @@ test("the first paint is light and old automatic dark preferences migrate", asyn
   await page.route("**/assets/index-*.js", (route) => route.abort());
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "observatory");
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#f7f6f3");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#fafbff");
 });
 
 test("the systems lab animates a complete request and supports manual exploration", async ({ page }, testInfo) => {
   test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
+  await page.getByText("Explore the interactive stack and request flow", { exact: true }).click();
   await page.getByRole("group", { name: "System visualisation" }).getByRole("button", { name: "Request flow" }).click();
   await expect(page.getByRole("heading", { name: "A request arrives." })).toBeVisible();
   await page.locator(".hero__visual").scrollIntoViewIfNeeded();
@@ -38,7 +39,7 @@ test("terminal follows every theme, stays readable and returns keyboard focus", 
   await expect(dialog.getByRole("heading", { name: "Raja Mishra", exact: true })).toBeVisible();
   await expect(dialog).toHaveCSS("opacity", "1");
   const input = dialog.getByLabel("Terminal input");
-  for (const theme of ["observatory", "nebula", "supernova", "deepfield", "solar", "cyberpunk"]) {
+  for (const theme of ["observatory", "nebula", "supernova", "deepfield", "solar", "cyberpunk", "ocean", "forest"]) {
     await input.fill("theme " + theme); await input.press("Enter");
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     const colours = await page.evaluate(() => {
@@ -121,6 +122,7 @@ test("window controls close, minimize, restore and expand without losing the ses
 
 test("the engineering atlas connects each discipline with keyboard controls", async ({ page }, testInfo) => {
   await page.goto("/");
+  await page.getByText("Explore how my engineering skills connect", { exact: true }).click();
   const layers = page.getByRole("group", { name: "Engineering disciplines" });
   await layers.getByRole("button", { name: /Data & Messaging/ }).click();
   await expect(layers.getByRole("button", { name: /Data & Messaging/ })).toHaveAttribute("aria-pressed", "true");
@@ -144,7 +146,7 @@ test("atmosphere and motion preferences persist without delaying the portfolio",
   expect(brand.y).toBeGreaterThan(navigation.y + navigation.height);
   await page.screenshot({ path: testInfo.outputPath("hero-observatory.png") });
   await page.getByRole("button", { name: "Change colour theme" }).click();
-  await page.getByRole("button", { name: "Theme: Cyberpunk", exact: true }).click();
+  await page.getByRole("button", { name: "Theme: Neon", exact: true }).click();
   await page.getByRole("button", { name: "Change colour theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "cyberpunk");
   await page.getByRole("button", { name: "Pause ambient motion", exact: true }).click();
@@ -193,7 +195,8 @@ test("learning surfaces retain their new interface at every viewport", async ({ 
   for (const path of ["/dsa", "/java", "/learning", "/engineering"]) {
     await page.goto(path);
     await expect(page.locator("main h1").first()).toBeVisible();
-    if (path === "/dsa" || path === "/java") await expect(page.locator(".arcade-signal")).toBeVisible();
+    if (path === "/dsa") await expect(page.locator(".arcade-signal")).toBeVisible();
+    if (path === "/java") await expect(page.getByRole("link", { name: "Start the guided simulator" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(path.slice(1) + ".png") });
   }

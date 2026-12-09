@@ -1,0 +1,10 @@
+[
+  { "id": "observatory", "label": "Light", "swatch": "#4f46e5", "background": "#fafbff", "mode": "light", "description": "Clean white with indigo" },
+  { "id": "solar", "label": "Normal", "swatch": "#98620f", "background": "#f4f0e8", "mode": "light", "description": "Warm paper, gentle contrast" },
+  { "id": "nebula", "label": "Dark", "swatch": "#b4a8ff", "background": "#242733", "mode": "dark", "description": "Comfortable charcoal" },
+  { "id": "deepfield", "label": "Extra dark", "swatch": "#7dd3fc", "background": "#05070c", "mode": "dark", "description": "Near black, quiet blue" },
+  { "id": "cyberpunk", "label": "Neon", "swatch": "#41f4df", "background": "#080b18", "mode": "dark", "description": "Mint, pink and electric violet" },
+  { "id": "supernova", "label": "Rose", "swatch": "#a63364", "background": "#fff5f7", "mode": "light", "description": "Soft pink and plum" },
+  { "id": "ocean", "label": "Ocean", "swatch": "#006d89", "background": "#eff9fc", "mode": "light", "description": "Pale blue and deep teal" },
+  { "id": "forest", "label": "Forest", "swatch": "#276541", "background": "#f0f7ee", "mode": "light", "description": "Sage green and natural tones" }
+]

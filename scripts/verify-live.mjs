@@ -70,9 +70,10 @@ if (remoteOfflineInfo.files !== filesFrom(localOfflineScript)?.length) {
   throw new Error("Live offline file count does not match its asset list.");
 }
 console.log(`Verified offline release ${remoteOfflineRelease} (${remoteOfflineInfo.files} files)`);
-for (const path of ["/dsa/two-sum", "/java/core-java", "/learning", "/engineering"]) {
+for (const path of ["/dsa/two-sum", "/java/core-java", "/java/simulator", "/learning", "/engineering"]) {
   const content = await (await get(path)).text();
   if (!local.entrypoints.some((asset) => asset.endsWith(".js") && content.includes(asset))) throw new Error(`Unexpected route document: ${path}`);
+  if (!content.includes(`<link rel="canonical" href="${CANONICAL_SITE_URL}${path}"`)) throw new Error(`Unexpected route canonical: ${path}`);
   console.log(`Verified route document: ${path}`);
 }
 const deployment = await (await get("/deployment.json")).json();

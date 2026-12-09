@@ -1,5 +1,7 @@
 # Design and delivery notes — 5 November 2026
 
+This is a historical design record. The [9 December learning studio redesign](LEARNING_STUDIO.md) supersedes the default hero, skills chart, appearance labels and Java-hub layout described below.
+
 ## Baseline verification
 
 The starting working tree was clean at `81d6912`. GitHub `main` was one scheduled

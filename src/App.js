@@ -31,6 +31,7 @@ import "./styles/tokens.css";
 import "./styles/themes.css";
 import "./styles/base.css";
 import "./styles/interface.css";
+import "./styles/reading.css";
 
 const TrophyCase = lazy(() => import("./components/TrophyCase").then((m) => ({ default: m.TrophyCase })));
 const ChessPuzzle = lazy(() => import("./components/easter/ChessPuzzle").then((m) => ({ default: m.ChessPuzzle })));
@@ -58,7 +59,10 @@ function Home() {
     const target = location.hash.slice(1) || location.state?.scrollTo;
     if (!target) return undefined;
     const timer = setTimeout(() => {
-      document.getElementById(target)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      const element = document.getElementById(target);
+      const disclosure = element?.closest("details");
+      if (disclosure) disclosure.open = true;
+      element?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }, 80);
     return () => clearTimeout(timer);
   }, [location.state, location.hash]);
@@ -66,12 +70,12 @@ function Home() {
   return (
     <>
       <Hero />
-      <MissionControl />
       <About />
       <Experience />
       <Projects />
       <ArcadeTeaser />
       <Skills />
+      <details className="optional-exploration container"><summary>More practice: backend demo and coding questions</summary><MissionControl /></details>
       <DeferredSection id="api" label="API console"><ApiConsole /></DeferredSection>
       <DeferredSection id="github" label="GitHub activity">
         <GithubActivity />

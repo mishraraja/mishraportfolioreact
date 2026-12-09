@@ -110,14 +110,14 @@ export function ControlDock() {
                   key={t.id}
                   type="button"
                   className={"dock__swatch " + (theme === t.id ? "dock__swatch--on" : "")}
-                  style={{ "--swatch": t.swatch }}
+                  style={{ "--swatch": t.swatch, "--swatch-bg": t.background }}
                   onClick={() => setTheme(t.id)}
                   onPointerEnter={sfx.hover}
                   aria-label={"Theme: " + t.label}
                   aria-pressed={theme === t.id}
                 >
                   <span className="dock__swatch-dot" aria-hidden="true" />
-                  <span className="dock__swatch-label">{t.label}</span>
+                  <span className="dock__swatch-label">{t.label}<small>{t.description}</small></span>
                 </button>
               ))}
               <p className="dock__palette-hint">Press T to cycle</p>

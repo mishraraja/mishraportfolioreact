@@ -6,9 +6,10 @@
 A React portfolio and interview-learning site with separate DSA and Java
 Backend Arcades.
 
-The design uses a solar-system view for the stack and a star chart for skills.
-The site also has a REST API simulator, an interactive terminal, hidden
-interactions, and scheduled GitHub activity updates with a saved fallback.
+A calm, light-by-default layout separates the portfolio from the learning studio.
+Eight appearance choices cover light, warm normal, dark, extra dark, neon,
+rose, ocean and forest. A guided Java/Spring Boot simulator connects the concepts;
+optional stack demos, the terminal and games remain available without crowding the introduction.
 
 ## Project Overview
 
@@ -19,7 +20,8 @@ history and the live site separately for deployment and external-service status.
 | --- | --- |
 | Portfolio (`/`) | Profile, experience, selected projects, skills, API simulator, GitHub activity and contact links |
 | DSA Arcade (`/dsa`) | Animated interview problems, Java/Python solutions, quizzes, pattern practice, a study roadmap and browser-saved progress |
-| Backend Arcade (`/java`) | Java and backend topic worlds, concept cards, interactive labs, quizzes, games, a revision sheet and a Java project guide |
+| Backend Arcade (`/java`) | Beginner learning path, ten topic worlds, sixteen labs, quizzes, games, revision and a Java project guide |
+| Guided simulator (`/java/simulator`) | Nine chapters: Java runtime, Spring startup, requests/transactions, collections, concurrency, JPA queries, service failures, testing and Git |
 | Learning tools (`/learning`) | Revision based on quiz answers, validated progress export/import, optional offline downloads and Google sign-in integration |
 | Technical case study (`/engineering`) | Architecture, implementation choices and limitations of this repository |
 | Site chat | Lazy-loaded local search of public content; optional Gemini replies through a Vercel function, with source links and local fallback |
@@ -92,68 +94,49 @@ No environment variables are required to start the app. Optional script settings
 
 ## What Makes It Different
 
-### An orbital identity with an optional cyberpunk atmosphere
+### A calmer layout and a clear starting point
 
-Observatory is the light default, including the first paint. Themes are chosen
-through one dedicated appearance button; deliberate choices are remembered.
-Older automatically saved Nebula defaults migrate to Observatory. Cyberpunk
-remains an optional mint, magenta and ultraviolet atmosphere.
+Light is the default on first paint. The appearance picker offers Light, Normal
+(warm paper), Dark (charcoal), Extra dark, Neon, Rose, Ocean and Forest. Explicit
+choices persist, and malformed or old automatically saved defaults fall back to
+Light. The public web manifest also uses a light background.
 
-The hero pairs a large typographic masthead with an integrated, open systems scene:
-explore the stack as an orbit or trace a simulated request through four stages.
-The request animation plays only when requested, supports direct stage selection,
-and advances manually under reduced motion. A vector contour field connects
-the composition, and the About section contains an interactive engineering atlas.
-Selected work uses alternating editorial stories with architecture diagrams,
-sliding filters and animated expandable details. Learning headers and chapters
-follow the same open layout rather than repeating framed cards.
-The terminal has correctly spelled ASCII branding, suggested commands, keyboard
-focus containment and colours inherited from every theme. Its red close,
-yellow minimize and green expand buttons work; minimizing preserves the session.
-Restore it from the small shell bar. Other overlays share the same red close
-control, without displaying inactive minimize or expand buttons. Desktop window
-dots use compact Mac-style spacing and reveal symbols on hover or keyboard focus.
+The homepage presents one introduction and three learning entry points. Navigation
+uses fewer top-level links. Skills are grouped into readable lists; animated stack
+exploration, the engineering atlas and extra questions are optional disclosures.
+The Java landing page follows a numbered learning path instead of opening with
+progress counters, games and ten competing choices.
 
-The interface draws on [Watermelon UI](https://ui.watermelon.sh/animated-components/category/tabs)
-for component patterns, the existing [Motion](https://motion.dev/) dependency
-for transitions, and [Haikei](https://haikei.app/) for layered SVG inspiration.
-The continuous composition and exploration-led direction also draw on
-[Lusion](https://lusion.co/) and [Bruno Simon](https://bruno-simon.com/), adapted
-to this backend portfolio's content and lightweight SVG implementation.
-The components and artwork are implemented locally in plain CSS and React;
-there is no added UI runtime, Tailwind migration, animation package or media download.
-See [design and delivery notes](docs/DESIGN_UPGRADE.md) for the implementation map.
+### A guided Java and Spring Boot simulator
 
-The portfolio now opens immediately. Use `?intro=1` for the original boot-log
-Easter egg. API and GitHub sections load near the viewport, and chess and
-trophies load when opened. A persistent motion control pauses ambient effects;
-the orbital loop also stops offscreen and in hidden tabs and caps ambient updates
-at 30fps. Operating-system reduced-motion preferences take precedence. The
-starfield has no continuous drawing loop or scroll-velocity effects.
+Open `/java/simulator`. The first three chapters explain the JVM execution model,
+Spring startup, and an order request through security, controller, service,
+repository, SQL and response boundaries. Change credentials, quantity, a duplicate
+reference or the outer service transaction. Replay to compare validation failures,
+successful commits, rollbacks and partial writes.
 
-After `npm run build`, use `npm run verify:live` to compare the deployed manifest
-and initial asset bytes with your local build. `/deployment.json` records the
-source commit when supplied by Vercel or GitHub Actions. The canonical domain,
-robots file and generated sitemap use `https://rajamishra.me`.
+Each step has plain-language narration, a term definition, state values and
+optional illustrative code. Playback is explicit; reduced-motion and paused-motion
+visitors advance manually. Later chapters integrate the existing HashMap, thread
+race, N+1, circuit-breaker, mock/spy and Git labs. Their missions update existing
+Java progress. Simulator answers enter the revision list, and backups preserve
+the correct chapter link.
 
-### Homepage shortcuts, demo and coding questions
+These are browser teaching models, not a Java compiler or a running Spring
+server. Assumptions and primary references are available inside the simulator.
+See [learning studio notes](docs/LEARNING_STUDIO.md) for scope and verification.
 
-The hero offers selected work and the API console, alongside the interactive
-systems panel. The main navigation provides direct section and arcade links.
-Below the hero, an interactive lab follows a simulated request through API,
-service, database and response stages. A rotating set of three Java/DSA questions
-offers explanations and links into the existing arcades. The opening question
-changes with the day of the month; visitors can cycle through all three.
+### Optional exploration and established tools
 
-The lab loads as a separate chunk when its section approaches the viewport, with
-an explicit load button as a fallback. Request playback pauses offscreen or in
-hidden tabs; reduced-motion visitors advance manually. Sounds use the existing
-opt-in sound setting. No new packages, external APIs or media downloads are
-needed for these additions.
+The stack orbit and request-flow demonstration open from the homepage disclosure.
+The About section has an optional engineering atlas. The terminal, chess, project
+details, API console and GitHub activity remain available. API and GitHub sections
+load near the viewport; chess and trophies load when opened. The main background
+uses a plain reading surface; Neon can show a restrained grid.
 
-Project cards retain their existing destinations and add a native expandable
-"Project details" section using the existing problem, contribution and delivered
-functionality descriptions. No performance or business metrics are invented.
+After `npm run build`, use `npm run verify:live` to compare the deployed manifest,
+asset bytes, sitemap and representative routes with the local build.
+`/deployment.json` records the source commit when supplied by the host.
 
 ### An API simulator you can interact with
 
@@ -184,26 +167,21 @@ A tracked hunt with ranks from Visitor to Completionist. Progress lives in
 `localStorage`, the trophy case shows a hint for anything still locked, and the
 footer tells every visitor the hunt exists so nobody leaves without knowing.
 
-### The stack as a solar system
+### Optional stack exploration
 
-The hero is an orrery. A star labelled JVM sits at the centre and five bodies
+The expandable stack view is an orrery. A star labelled JVM sits at the centre and five bodies
 orbit it on tilted ellipses — Java closest, AWS furthest out, each with a period
 that follows its distance the way a real system does. Bodies scale with depth so
 they pass visibly in front of and behind the star. Hover or focus one for detail,
 drag the background to spin the whole system, scrub the slider to change time.
 
-### Skills as a star chart
+### Readable skills and appearance
 
-Nineteen technologies in five constellations, each star hand-placed by its
-group and jittered by a seed of its own name, so the chart is identical on every
-visit. Hover a star to read what that technology is actually used for.
-
-### Themes and retro mode
-
-Nebula, Supernova, Deep Field, Solar, Observatory and Cyberpunk each swap one set of tokens,
-so every component — including the starfield canvas and the orrery — repaints
-automatically. The Konami code boots **retro mode**: a 1983 CRT with phosphor
-green, scanlines, flicker and a vignette.
+Technology skills are grouped by responsibility: backend, frontend, data/cloud,
+architecture and tools. No hovering over a chart is required to read them.
+Appearance uses the shared registry in `src/data/themes.json`; palettes and the
+simplified layout are defined in `src/styles/reading.css`. Existing saved theme
+IDs remain compatible. The Konami-code retro mode remains an optional Easter egg.
 
 ### Sound with no sound files
 
@@ -298,6 +276,7 @@ storage removes saved progress, and progress does not sync across devices.
 | `/dsa/radar` | Pattern recognition game |
 | `/java/:worldId` | Topic cards and boss quiz |
 | `/java/guide` | Interactive guide to how Java projects work |
+| `/java/simulator` | Guided simulator; optional `?chapter=request` (or another chapter ID) deep link |
 | `/java/labs` | All labs |
 | `/java/lab/:labId` | Individual lab |
 | `/java/play/this-or-that` | Trade-off game |

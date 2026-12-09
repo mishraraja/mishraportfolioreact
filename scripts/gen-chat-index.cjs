@@ -39,6 +39,9 @@ for (const file of fs.readdirSync("src/java/data/topics").filter((f) => f.endsWi
 }
 add("dsa", "DSA Arcade", "/dsa", ["DSA Arcade contains animated interview problems, Java and Python solutions, quizzes, a pattern playbook, an eight-week roadmap and browser-saved progress."]);
 add("java", "Java Backend Arcade", "/java", ["Java Backend Arcade includes topic worlds, concept cards, interactive labs, topic quizzes, games and a revision sheet. Labs are browser simulations, not a Java runtime."]);
+const simulatorLessons = data("src/java/simulator/lessons.js").LESSONS;
+add("java-simulator", "Java and Spring Boot Simulator", "/java/simulator", ["A guided, beginner-friendly simulator covering Java runtime, Spring startup, request flow, database transactions, collections, concurrency, JPA queries, service failures, testing and Git. Change authentication, quantity, duplicate references and transaction boundaries to compare outcomes. Runs in the browser without executing Java."]);
+for (const lesson of simulatorLessons) add("simulator:" + lesson.id, lesson.title + " simulator", "/java/simulator?chapter=" + lesson.id, [lesson.goal, lesson.question, lesson.explanation]);
 const { LESSONS, MEMORY_AREAS, GLOSSARY, START_STEPS } = data("src/java-guide/content.js");
 add("java-project-guide", "How Java projects work", "/java/guide", [
   "A version-neutral Java systems guide from source code to JVM startup, memory, Spring, HTTP requests, database operations, deployment and production diagnostics.",

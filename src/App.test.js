@@ -53,7 +53,7 @@ describe("theme switching", () => {
   test("pressing T moves to the next theme", () => {
     render(<App />);
     fireEvent.keyDown(window, { key: "t" });
-    expect(document.documentElement.getAttribute("data-theme")).toBe("nebula");
+    expect(document.documentElement.getAttribute("data-theme")).toBe("solar");
   });
 
   test.each(["input", "textarea", "select"])("typing in a %s does not trigger the theme shortcut", (tag) => {
@@ -72,12 +72,12 @@ describe("terminal", () => {
     fireEvent.keyDown(window, { key: "`" });
     const dialog = await screen.findByRole("dialog", { name: /interactive terminal/i });
     expect(within(dialog).getByRole("heading", { name: "Raja Mishra" })).toBeInTheDocument();
-    expect(within(dialog).getByText("Observatory")).toBeInTheDocument();
+    expect(within(dialog).getByText("Light")).toBeInTheDocument();
     const input = within(dialog).getByLabelText("Terminal input");
     fireEvent.change(input, { target: { value: "theme cyberpunk" } });
     fireEvent.keyDown(input, { key: "Enter" });
     expect(document.documentElement).toHaveAttribute("data-theme", "cyberpunk");
-    expect(within(dialog).getByText("Cyberpunk")).toBeInTheDocument();
+    expect(within(dialog).getByText("Neon")).toBeInTheDocument();
     expect(within(dialog).getByText("Theme set to cyberpunk.")).toBeInTheDocument();
   });
 
@@ -192,7 +192,7 @@ describe("routing", () => {
   test("the Backend Arcade loads on its own route", async () => {
     window.history.pushState({}, "", "/java");
     render(<App />);
-    expect(await screen.findByText(/hard backend topics/i, {}, { timeout: 8000 })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /java backend,.*one step at a time/i }, { timeout: 8000 })).toBeInTheDocument();
     window.history.pushState({}, "", "/");
   }, 15000);
 

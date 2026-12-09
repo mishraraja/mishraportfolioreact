@@ -2,15 +2,9 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { ACHIEVEMENTS, TOTAL_ACHIEVEMENTS, getAchievement, rankFor } from "../lib/achievements";
 import { setSoundEnabled, sfx } from "../lib/sound";
 import { MotionPreferenceContext } from "./MotionPreferenceContext";
+import themeOptions from "../data/themes.json";
 
-export const THEMES = [
-  { id: "observatory", label: "Observatory", swatch: "#5b46e5" },
-  { id: "nebula", label: "Nebula", swatch: "#8b7bff" },
-  { id: "supernova", label: "Supernova", swatch: "#ff5fa2" },
-  { id: "deepfield", label: "Deep Field", swatch: "#38bdf8" },
-  { id: "solar", label: "Solar", swatch: "#ff9f45" },
-  { id: "cyberpunk", label: "Cyberpunk", swatch: "#41f4df" },
-];
+export const THEMES = themeOptions;
 
 const STORAGE_KEY = "rm.portfolio.state.v1";
 export const DEFAULT_THEME = "observatory";
@@ -92,7 +86,7 @@ export function ExperienceProvider({ children }) {
     const swatch = THEMES.find((t) => t.id === theme);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta && swatch) {
-      meta.setAttribute("content", theme === "observatory" ? "#f7f6f3" : "#04060f");
+      meta.setAttribute("content", swatch.background);
     }
   }, [theme]);
 

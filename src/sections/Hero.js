@@ -1,184 +1,45 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { profile } from "../data/profile";
-import { Button } from "../components/ui/Button";
 import { OrbitalSystem } from "../components/orbital/OrbitalSystem";
-import { useReducedMotion } from "../hooks/useReducedMotion";
-import { useExperience } from "../context/ExperienceContext";
-import { sfx } from "../lib/sound";
 import { RequestFlow } from "../components/orbital/RequestFlow";
 import { SegmentedControl } from "../components/ui/SegmentedControl";
-import { ObservatoryField } from "../components/orbital/ObservatoryField";
+import { useExperience } from "../context/ExperienceContext";
 import "./Hero.css";
 
-const containerVariants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.08, delayChildren: 0.12 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] } },
-};
-
-/** Live clock in his timezone. The page always knows what time it is for him. */
-function LiveStatus() {
-  const [now, setNow] = useState(() => new Date());
-
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 60000);
-    return () => clearInterval(id);
-  }, []);
-
-  const time = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Kolkata",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(now);
-
-  return (
-    <div className="hero__status">
-      <span className="hero__status-dot is-awake" aria-hidden="true" />
-      <span className="hero__status-text">
-        {time} IST
-        <span className="hero__status-sep">/</span>
-        Local time
-      </span>
-    </div>
-  );
-}
-
 export function Hero() {
-  const reduced = useReducedMotion();
   const { unlock } = useExperience();
-  const [scene, setScene] = useState("orbit");
-  const MotionDiv = reduced ? "div" : motion.div;
-  const pageHeadline = `${profile.name} | ${profile.roles[0]}`;
-
-
+  const [scene, setScene] = useState("flow");
+  const [exploring, setExploring] = useState(false);
   useEffect(() => {
-    function onScroll() {
-      if (window.scrollY > window.innerHeight * 0.5) {
-        unlock("first-contact");
-        window.removeEventListener("scroll", onScroll);
-      }
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const discover = () => {
+      if (window.scrollY <= window.innerHeight / 2) return;
+      unlock("first-contact");
+      window.removeEventListener("scroll", discover);
+    };
+    window.addEventListener("scroll", discover, { passive: true });
+    discover();
+    return () => window.removeEventListener("scroll", discover);
   }, [unlock]);
-
-  function jump(id) {
-    document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
-    sfx.click();
-  }
-
-  return (
-    <section id="home" className="hero section">
-      <ObservatoryField />
-      <div className="container hero__masthead">
-        <div className="hero__edition"><span>JAVA BACKEND DEVELOPER</span><span>JAVA / SPRING / DATA</span></div>
-        <motion.div className="hero__name" initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, ease: [.16, 1, .3, 1] }}>Raja <span>Mishra</span><sup>PORTFOLIO</sup></motion.div>
+  return <section id="home" className="welcome section"><div className="container">
+    <div className="welcome__intro">
+      <div className="welcome__copy">
+        <p className="eyebrow">Portfolio & learning studio</p>
+        <h1 className="hero__name welcome__title" aria-label={profile.name + " | " + profile.roles[0]}>Raja Mishra<span>Java backend developer.</span></h1>
+        <p className="welcome__description">{profile.headline} Explore my work, or learn how Java and Spring Boot fit together, one step at a time.</p>
+        <div className="welcome__actions"><a className="hub__btn hub__btn--primary" href="#projects">Explore the work</a><Link className="hub__btn" to="/java/simulator">Open the simulator →</Link></div>
+        <p className="welcome__availability"><span aria-hidden="true">●</span> {profile.openToWork ? "Open to new opportunities" : "Building with Java and Spring Boot"} · Java work since 2022</p>
       </div>
-      <div className="container hero__grid">
-        <MotionDiv
-          className="hero__copy"
-          variants={reduced ? undefined : containerVariants}
-          initial={reduced ? undefined : "hidden"}
-          animate={reduced ? undefined : "show"}
-        >
-          <motion.div variants={reduced ? undefined : itemVariants} className="hero__badge">
-            <span className="hero__badge-pulse" aria-hidden="true" />
-            {profile.openToWork ? "Open to new opportunities" : "Building with Java & Spring Boot"}
-          </motion.div>
-
-          <motion.h1
-            variants={reduced ? undefined : itemVariants}
-            className="hero__headline"
-            aria-label={pageHeadline}
-          >
-            {pageHeadline.split(" ").map((word, index) => (
-              <motion.span key={index} className={word === "Developer" ? "hero__word hero__word--accent" : "hero__word"}
-                initial={reduced ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: .4, delay: reduced ? 0 : .06 + index * .025 }} aria-hidden="true">{word}{" "}</motion.span>
-            ))}
-          </motion.h1>
-
-          <motion.p variants={reduced ? undefined : itemVariants} className="hero__sub">
-            {profile.headline}{" "}
-            Most of my work uses <strong>Spring Boot, Spring Security, and SQL databases</strong>.
-          </motion.p>
-
-          <motion.div variants={reduced ? undefined : itemVariants} className="hero__cta">
-            <span className="hero__magnet">
-              <Button
-                as="a"
-                href="#projects"
-                variant="primary"
-                onClick={(e) => {
-                  e.preventDefault();
-                  jump("projects");
-                }}
-              >
-                Explore the work
-              </Button>
-            </span>
-            <span className="hero__magnet">
-              <Button
-                as="a"
-                href="#api"
-                variant="secondary"
-                onClick={(e) => {
-                  e.preventDefault();
-                  jump("api");
-                }}
-              >
-                Try the API <span aria-hidden="true">↗</span>
-              </Button>
-            </span>
-          </motion.div>
-
-          <motion.dl variants={reduced ? undefined : itemVariants} className="hero__stats">
-            <div>
-              <dt>Professional Java work</dt>
-              <dd>Since 2022</dd>
-            </div>
-            <div>
-              <dt>Core stack</dt>
-              <dd>Java + Spring</dd>
-            </div>
-            <div>
-              <dt>Also work with</dt>
-              <dd>Kafka + AWS</dd>
-            </div>
-          </motion.dl>
-
-          <LiveStatus />
-        </MotionDiv>
-
-        <motion.div
-          className="hero__visual"
-          initial={reduced ? undefined : { opacity: 0, y: 18 }}
-          animate={reduced ? undefined : { opacity: 1, y: 0 }}
-          transition={{ duration: .6, delay: .12, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="hero__visual-head"><span><i />A LIVING STACK</span><span>01 / INTERACTIVE STUDY</span></div>
-          <SegmentedControl label="System visualisation" value={scene} onChange={setScene}
-            options={[{ id: "orbit", label: "Stack orbit" }, { id: "flow", label: "Request flow" }]} />
-          <div className="hero__scene">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={scene} initial={{ opacity: 0, y: reduced ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : -8 }} transition={{ duration: .18 }}>
-                {scene === "orbit" ? <OrbitalSystem /> : <RequestFlow />}
-              </motion.div>
-            </AnimatePresence>
-          </div>
-          <div className="hero__visual-foot"><span>EVERY PART CONNECTS.</span><span>SO DOES THE EXPERIENCE. ↗</span></div>
-        </motion.div>
-      </div>
-
-      <nav className="container hero__index" aria-label="Explore the portfolio">
-        {[["01", "Selected work", "Systems with a purpose", "projects"], ["02", "Enter the lab", "Explore. Test. Understand.", "mission-lab"], ["03", "Start a conversation", "Build something worthwhile", "contact"]].map(([number, title, detail, id]) => <a key={id} href={"#" + id}><span>{number}</span><div><strong>{title}</strong><small>{detail}</small></div><span aria-hidden="true">↗</span></a>)}
-      </nav>
-    </section>
-  );
+      <aside className="welcome__studio" aria-label="Start learning">
+        <span className="eyebrow">A clearer place to start</span><h2>Build your mental model.</h2><p>No account needed. Choose one starting point.</p>
+        <Link to="/java/simulator"><span>01</span><div><strong>Java & Spring simulator</strong><small>See what happens inside an application.</small></div><span aria-hidden="true">→</span></Link>
+        <Link to="/java"><span>02</span><div><strong>Follow the learning path</strong><small>Understand the basics, then practise.</small></div><span aria-hidden="true">→</span></Link>
+        <Link to="/dsa"><span>03</span><div><strong>Practise algorithms</strong><small>Walk through 75 problems visually.</small></div><span aria-hidden="true">→</span></Link>
+      </aside>
+    </div>
+    <details className="optional-exploration welcome__explore" onToggle={(event) => setExploring(event.currentTarget.open)}>
+      <summary>Explore the interactive stack and request flow</summary>
+      {exploring && <div className="hero__visual"><SegmentedControl label="System visualisation" value={scene} onChange={setScene} options={[{ id: "flow", label: "Request flow" }, { id: "orbit", label: "Stack orbit" }]} /><div className="hero__scene">{scene === "orbit" ? <OrbitalSystem /> : <RequestFlow />}</div></div>}
+    </details>
+  </div></section>;
 }

@@ -90,7 +90,7 @@
 }
 
 /* The light theme needs dark text on a light ground, not the reverse. */
-[data-theme="observatory"] .btn--primary {
+:is([data-theme="observatory"], [data-theme="solar"], [data-theme="supernova"], [data-theme="ocean"], [data-theme="forest"]) .btn--primary {
   color: #ffffff;
   box-shadow: 0 6px 26px -10px var(--color-accent);
 }

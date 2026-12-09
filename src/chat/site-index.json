@@ -1014,6 +1014,66 @@
     "text": "Java Backend Arcade includes topic worlds, concept cards, interactive labs, topic quizzes, games and a revision sheet. Labs are browser simulations, not a Java runtime."
   },
   {
+    "id": "java-simulator",
+    "title": "Java and Spring Boot Simulator",
+    "href": "/java/simulator",
+    "text": "A guided, beginner-friendly simulator covering Java runtime, Spring startup, request flow, database transactions, collections, concurrency, JPA queries, service failures, testing and Git. Change authentication, quantity, duplicate references and transaction boundaries to compare outcomes. Runs in the browser without executing Java."
+  },
+  {
+    "id": "simulator:runtime",
+    "title": "Java runtime simulator",
+    "href": "/java/simulator?chapter=runtime",
+    "text": "Separate source, bytecode, the JVM, stack frames and heap objects. Two references point to the same Order. Does changing it through one reference create a copy? Assignment copies a reference. It does not clone the referenced object."
+  },
+  {
+    "id": "simulator:startup",
+    "title": "Spring startup simulator",
+    "href": "/java/simulator?chapter=startup",
+    "text": "Watch configuration, bean creation and constructor injection make an application ready. Can the controller accept requests if a required service dependency prevents startup? Required dependency resolution is startup work; an unresolved bean can prevent readiness."
+  },
+  {
+    "id": "simulator:request",
+    "title": "Requests & transactions simulator",
+    "href": "/java/simulator?chapter=request",
+    "text": "Follow an order from HTTP to SQL. Change authentication, validation and transaction boundaries. A duplicate order fails after stock was updated. Which boundary can roll both operations back together? A status code describes a response. Atomicity comes from the database transaction spanning the related changes."
+  },
+  {
+    "id": "simulator:collections",
+    "title": "Collections & identity simulator",
+    "href": "/java/simulator?chapter=collections",
+    "text": "Insert keys, cause a collision and see why hashCode and equals must agree. Does a hash collision always mean two keys are equal? Hash-based collections still compare keys for equality after locating a bucket."
+  },
+  {
+    "id": "simulator:concurrency",
+    "title": "Threads & shared state simulator",
+    "href": "/java/simulator?chapter=concurrency",
+    "text": "Schedule two threads yourself, then compare an unsafe update, locking and atomic operations. Does volatile make count++ an atomic operation? Volatile provides visibility and ordering guarantees; compound updates need suitable synchronization or an atomic operation."
+  },
+  {
+    "id": "simulator:database",
+    "title": "JPA & database queries simulator",
+    "href": "/java/simulator?chapter=database",
+    "text": "Count database trips, reproduce N+1 queries and compare query strategies. Will switching every relationship to EAGER reliably fix N+1 queries? Fetch timing and query shape are different concerns; eager loading can still produce multiple queries."
+  },
+  {
+    "id": "simulator:resilience",
+    "title": "Service failures simulator",
+    "href": "/java/simulator?chapter=resilience",
+    "text": "Fail a downstream service, open a circuit breaker and recover through a probe. What should an open circuit breaker do to ordinary calls? An open breaker avoids more failing calls; a later probe can decide whether recovery is safe."
+  },
+  {
+    "id": "simulator:testing",
+    "title": "Testing behavior simulator",
+    "href": "/java/simulator?chapter=testing",
+    "text": "Compare a mock with a spy and see when real code runs. Can a spy call real implementation code? A spy wraps a real instance. Stubbing syntax matters when real execution has side effects."
+  },
+  {
+    "id": "simulator:delivery",
+    "title": "Git & safe delivery simulator",
+    "href": "/java/simulator?chapter=delivery",
+    "text": "Edit, stage, commit, merge and undo changes on a visual commit graph. Which operation creates a new commit that reverses a published change? Revert records the inverse change in new history, which is useful when a branch is shared."
+  },
+  {
     "id": "java-project-guide",
     "title": "How Java projects work",
     "href": "/java/guide",

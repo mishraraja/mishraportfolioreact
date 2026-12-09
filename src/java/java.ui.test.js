@@ -44,7 +44,7 @@ describe("hub", () => {
 
   test("shows all ten worlds", () => {
     const { container } = renderAt("/java");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/made playable/i);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/one step at a time/i);
     expect(container.querySelectorAll("a.jworld")).toHaveLength(WORLDS.length);
   });
 

@@ -6,6 +6,14 @@ const java = { xp: 10, concepts: { "jvm:stack": true }, labs: { "hello-java": { 
 beforeEach(() => localStorage.clear());
 afterEach(() => jest.restoreAllMocks());
 
+test("simulator reviews retain the chapter through backups without allowing arbitrary query URLs", () => {
+  expect(recordAnswer("java-simulator:request", "Requests", "/java/simulator?chapter=request", false, DAY)).toBe(true);
+  const backup = parseBackup(JSON.stringify(createBackup()));
+  expect(backup.data.reviews["java-simulator:request"].href).toBe("/java/simulator?chapter=request");
+  expect(recordAnswer("bad", "Bad", "/java/simulator?chapter=request&redirect=https://example.com", false, DAY)).toBe(false);
+  expect(recordAnswer("bad", "Bad", "//example.com/java/simulator?chapter=request", false, DAY)).toBe(false);
+});
+
 test("round trips all learning records without exporting unrelated storage or tokens", () => {
   localStorage.setItem(KEYS.dsa, JSON.stringify(dsa));
   localStorage.setItem(KEYS.java, JSON.stringify(java));

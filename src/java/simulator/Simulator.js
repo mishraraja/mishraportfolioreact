@@ -1,0 +1,92 @@
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { useTitle } from "../../dsa/useTitle";
+import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { recordAnswer } from "../../learning/storage";
+import { getLab } from "../labs";
+import { useJavaProgress } from "../progress";
+import { LESSONS } from "./lessons";
+import { requestTrace, runtimeTrace, startupTrace } from "./model.mjs";
+import "./Simulator.css";
+
+const DEFAULTS = { authenticated: true, quantity: 2, duplicate: false, transactional: true, dependencyPresent: true };
+const LABELS = { stock: "Durable stock", orders: "Durable orders", pendingStock: "Uncommitted stock", transaction: "Transaction", sql: "Illustrative SQL statements", status: "HTTP response", artifact: "Artifact", process: "Process", stack: "Thread stack", heap: "Heap model", application: "Application", beans: "Example beans created", dependencies: "Dependencies", listener: "Readiness" };
+
+export default function Simulator() {
+  useTitle("Java & Spring Boot Simulator", "Understand Java runtime, Spring startup, HTTP requests, transactions and backend behavior through guided simulations and practical labs.");
+  const [search, setSearch] = useSearchParams();
+  const lesson = LESSONS.find((item) => item.id === search.get("chapter")) || LESSONS[0];
+  const { visit, mission } = useJavaProgress();
+  const reduced = useReducedMotion();
+  const [settings, setSettings] = useState(DEFAULTS);
+  const [position, setPosition] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [choice, setChoice] = useState(null);
+  const [feedback, setFeedback] = useState("");
+  const [missions, setMissions] = useState([]);
+  const lab = lesson.lab ? getLab(lesson.lab) : null;
+  const trace = useMemo(() => lesson.id === "runtime" ? runtimeTrace() : lesson.id === "startup" ? startupTrace(settings) : lesson.id === "request" ? requestTrace(settings) : null, [lesson.id, settings]);
+  const last = trace ? trace.frames.length - 1 : 0;
+  const index = Math.min(position, last);
+  const frame = trace?.frames[index];
+  const finished = !trace || index === last;
+
+  useEffect(() => { visit("/java/simulator"); }, [visit]);
+  useEffect(() => {
+    setPosition(0); setPlaying(false); setChoice(null); setFeedback(""); setMissions([]);
+  }, [lesson.id]);
+  useEffect(() => {
+    if (!playing || reduced || !trace || index === last) return undefined;
+    const timer = setTimeout(() => setPosition((value) => Math.min(value + 1, last)), 2300);
+    return () => clearTimeout(timer);
+  }, [playing, reduced, trace, index, last]);
+
+  const complete = useCallback((id) => {
+    if (!lab?.missions.some((item) => item.id === id)) return;
+    mission(lab.id, id, lab.missions.length);
+    setMissions((previous) => previous.includes(id) ? previous : [...previous, id]);
+  }, [lab, mission]);
+
+  function configure(patch) { setSettings((value) => ({ ...value, ...patch })); setPosition(0); setPlaying(false); }
+  function chooseChapter(id) { setSearch({ chapter: id }); }
+  function move(next) { setPlaying(false); setPosition(Math.max(0, Math.min(last, next))); }
+  function check() {
+    if (choice === null) return;
+    const correct = choice === lesson.answer;
+    recordAnswer("java-simulator:" + lesson.id, lesson.title + " — simulator", "/java/simulator?chapter=" + lesson.id, correct);
+    setFeedback((correct ? "Correct. " : "Try the explanation again. ") + lesson.explanation);
+  }
+
+  return <article className="simulator">
+    <header className="simulator__header"><span className="eyebrow">Guided learning · No setup needed</span><h1>Java & Spring Boot Simulator</h1><p>See the moving parts. Change one thing. Understand why the outcome changes.</p><p className="simulator__scope">A browser-based teaching model for Java and a servlet-based Spring MVC/JPA application. It does not execute Java or connect to a real database. The focused labs illustrate individual behaviors and their stated assumptions.</p></header>
+    <div className="simulator__layout">
+      <nav className="simulator__chapters" aria-label="Simulator chapters"><span className="eyebrow">Your learning path</span>{LESSONS.map((item, number) => <button key={item.id} type="button" onClick={() => chooseChapter(item.id)} aria-current={lesson.id === item.id ? "step" : undefined}><span>{String(number + 1).padStart(2, "0")}</span><span>{item.title}</span></button>)}</nav>
+      <div className="simulator__workspace" key={lesson.id}>
+        <div className="simulator__lesson"><span className="eyebrow">Chapter {LESSONS.indexOf(lesson) + 1} of {LESSONS.length}</span><h2>{lesson.title}</h2><p>{lesson.goal}</p></div>
+        {lesson.id === "startup" && <div className="simulator__settings"><label><input type="checkbox" checked={settings.dependencyPresent} onChange={(event) => configure({ dependencyPresent: event.target.checked })} /> Provide the required repository bean</label><p>Turn it off to see why a missing dependency prevents readiness.</p></div>}
+        {lesson.id === "request" && <div className="simulator__settings">
+          <div className="simulator__presets" role="group" aria-label="Request scenarios"><button onClick={() => configure(DEFAULTS)}>Successful order</button><button onClick={() => configure({ ...DEFAULTS, duplicate: true })}>Duplicate + transaction</button><button onClick={() => configure({ ...DEFAULTS, duplicate: true, transactional: false })}>Duplicate without transaction</button></div>
+          <div className="simulator__inputs"><label><input type="checkbox" checked={settings.authenticated} onChange={(event) => configure({ authenticated: event.target.checked })} /> Authenticated</label><label><input type="checkbox" checked={settings.transactional} onChange={(event) => configure({ transactional: event.target.checked })} /> Service transaction</label><label><input type="checkbox" checked={settings.duplicate} onChange={(event) => configure({ duplicate: event.target.checked })} /> Duplicate reference</label><label>Quantity<input type="number" min="0" max="20" value={settings.quantity} onChange={(event) => configure({ quantity: event.target.value === "" ? "" : Number(event.target.value) })} /></label></div>
+          <p>Changing a setting restarts this request. Each run starts with 10 stock units.</p>
+        </div>}
+        {trace && <>
+          <ol className="simulator__path" aria-label="Application flow">{trace.nodes.map((node) => {
+            const first = trace.frames.findIndex((item) => item.node === node);
+            const reached = trace.frames.slice(0, index + 1).some((item) => item.node === node);
+            return <li key={node}><button type="button" className={(frame.node === node ? "is-current" : reached ? "is-reached" : "")} aria-pressed={frame.node === node} aria-label={"Explore " + node} disabled={first < 0} onClick={() => move(first)}>{node}</button></li>;
+          })}</ol>
+          <div className="simulator__controls"><button disabled={index === 0} onClick={() => move(index - 1)}>← Previous step</button><button className="simulator__primary" disabled={index === last} onClick={() => move(index + 1)}>Next step →</button><button disabled={reduced || index === last} onClick={() => setPlaying((value) => !value)}>{playing && index < last && !reduced ? "Pause walkthrough" : "Play walkthrough"}</button><button onClick={() => move(0)}>Restart walkthrough</button><span>Step {index + 1} / {trace.frames.length}</span></div>
+          {reduced && <p className="simulator__note">Motion is paused. Use Next step to explore at your own pace.</p>}
+          <div className="simulator__readout" aria-live="polite" aria-atomic="true"><span className="eyebrow">What happens now · {frame.node}</span><h3>{frame.title}</h3><p>{frame.explanation}</p><div className="simulator__term"><strong>{frame.term}</strong><span>{frame.meaning}</span></div></div>
+          <section className="simulator__state" aria-label="Current application state"><h3>State at this step</h3><dl>{Object.entries(frame.snapshot).map(([key, value]) => <div key={key}><dt>{LABELS[key] || key}</dt><dd>{String(value)}</dd></div>)}</dl></section>
+          <details className="simulator__code"><summary>Show the illustrative code for this step</summary><pre><code>{frame.code}</code></pre></details>
+          <details className="simulator__log"><summary>Review the trace so far ({index + 1} events)</summary><ol>{trace.frames.slice(0, index + 1).map((item, number) => <li key={number}><strong>{item.node}</strong> · {item.title}</li>)}</ol></details>
+        </>}
+        {lab && <section className="simulator__lab" aria-label="Hands-on simulator"><div className="simulator__lab-intro"><h3>Try it yourself</h3><p>{lab.blurb}</p><p>Use the controls below. Lab missions also count toward your existing Java progress.</p></div><lab.Component complete={complete} /><details className="simulator__missions"><summary>Lab goals ({missions.length} completed in this visit)</summary><ul>{lab.missions.map((item) => <li key={item.id}>{missions.includes(item.id) ? "✓ " : "○ "}{item.text}</li>)}</ul></details></section>}
+        {finished && <section className="simulator__quiz" aria-labelledby="sim-quiz"><h3 id="sim-quiz">Check your understanding</h3><fieldset><legend>{lesson.question}</legend>{lesson.choices.map((text, number) => <label key={text}><input type="radio" name="sim-answer" checked={choice === number} onChange={() => { setChoice(number); setFeedback(""); }} />{text}</label>)}</fieldset><button className="simulator__primary" disabled={choice === null || Boolean(feedback)} onClick={check}>Check answer</button>{feedback && <p role="status">{feedback}</p>}</section>}
+        <nav className="simulator__related" aria-label="Continue this topic"><h3>Go a little deeper</h3>{lesson.links.map(([to, label]) => <Link key={to} to={to}>{label} →</Link>)}{LESSONS.indexOf(lesson) < LESSONS.length - 1 && <button className="simulator__primary" onClick={() => chooseChapter(LESSONS[LESSONS.indexOf(lesson) + 1].id)}>Next chapter →</button>}</nav>
+      </div>
+    </div>
+    <details className="simulator__sources"><summary>Model assumptions and source references</summary><p>The Java runtime chapter shows logical execution areas, not an exact physical allocation map. The startup sequence is illustrative. Request simulations use configured validation, security and exception handling, explicit repository flushes, and a transactional proxy boundary. Repository writes use separate transactions when the outer service transaction is disabled. SQL counts describe this example only; mappings, concurrency, database isolation and framework configuration can change real behavior.</p><ul><li><a href="https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html">JVM runtime areas</a></li><li><a href="https://docs.spring.io/spring-framework/reference/core/beans/basics.html">Spring container and beans</a></li><li><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html">Spring transaction rollback rules</a></li><li><a href="https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responseentity.html">Spring MVC responses</a></li></ul></details>
+  </article>;
+}

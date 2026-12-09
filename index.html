@@ -4,16 +4,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f7f6f3" />
+  <meta name="theme-color" content="#fafbff" />
   <script>
     // Apply an explicit visitor preference before paint. Old automatic dark
     // defaults migrate to Observatory; malformed/blocked storage stays light.
     try {
       const saved = JSON.parse(localStorage.getItem("rm.portfolio.state.v1") || "{}");
-      const themes = ["observatory", "nebula", "supernova", "deepfield", "solar", "cyberpunk"];
-      if (saved && saved.themePreferenceVersion === 2 && saved.themeChosen === true && themes.includes(saved.theme)) {
+      const themes = { observatory: "#fafbff", solar: "#f4f0e8", nebula: "#242733", deepfield: "#05070c", cyberpunk: "#080b18", supernova: "#fff5f7", ocean: "#eff9fc", forest: "#f0f7ee" };
+      if (saved && saved.themePreferenceVersion === 2 && saved.themeChosen === true && Object.hasOwn(themes, saved.theme)) {
         document.documentElement.dataset.theme = saved.theme;
-        document.querySelector('meta[name="theme-color"]').content = saved.theme === "observatory" ? "#f7f6f3" : "#04060f";
+        document.querySelector('meta[name="theme-color"]').content = themes[saved.theme];
       }
       if (saved && saved.motionPaused === true) document.documentElement.dataset.motion = "paused";
     } catch { /* Light is the safe default when storage is unavailable. */ }

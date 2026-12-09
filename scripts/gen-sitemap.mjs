@@ -46,6 +46,7 @@ const ROUTES = [
   { path: "/learning", priority: "0.7", changefreq: "monthly" },
   { path: "/engineering", priority: "0.7", changefreq: "monthly" },
   { path: "/java/guide", priority: "0.8", changefreq: "monthly" },
+  { path: "/java/simulator", priority: "0.8", changefreq: "monthly", label: "Java & Spring Boot Simulator", description: "Understand Java runtime, Spring startup, HTTP requests and transactions with step-by-step simulations and focused backend labs." },
   { path: "/", priority: "1.0", changefreq: "weekly" },
   { path: "/dsa", priority: "0.9", changefreq: "weekly" },
   { path: "/dsa/learn/patterns", priority: "0.8", changefreq: "monthly" },
@@ -227,6 +228,7 @@ function pageLabel(path) {
   if (path === "/dsa") return "Data Structures & Algorithms";
   if (path === "/java") return "Java Backend Arcade";
   if (path === "/java/guide") return "How Java Projects Work";
+  if (path === "/java/simulator") return "Java & Spring Boot Simulator";
 
   const parts = path.split("/").filter(Boolean);
   const words = (value) => value
@@ -355,6 +357,9 @@ async function main() {
   const problemPages = await problemRoutes();
   const javaPages = await javaRoutes();
   const routes = [...ROUTES, ...problemPages, ...javaPages];
+  const simulator = routes.find((route) => route.path === "/java/simulator");
+  const simulatorData = await exportedData(resolve(JAVA, "simulator/lessons.js"));
+  simulator.fallbackHtml = `<main><h1>Java &amp; Spring Boot Simulator</h1><p>Follow a guided learning path with interactive, browser-based teaching models and focused Java labs. These simulations do not execute Java or connect to a real database.</p>${simulatorData.LESSONS.map((lesson) => `<section><h2>${escapeHtml(lesson.title)}</h2><p>${escapeHtml(lesson.goal)}</p></section>`).join("")}</main>`;
   const dsaHub = routes.find((route) => route.path === "/dsa");
   const javaHub = routes.find((route) => route.path === "/java");
   dsaHub.fallbackHtml = linkListFallback(

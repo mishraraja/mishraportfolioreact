@@ -8,17 +8,16 @@ import { GuessOutput } from "./pages/GuessOutput";
 import { Revise } from "./pages/Revise";
 import JavaProjectGuide from "../java-guide/JavaProjectGuide";
 import { NotFound } from "../sections/NotFound";
+import Simulator from "./simulator/Simulator";
 import "../dsa/sharedStyles";
 import "./JavaArcade.css";
 
 const LINKS = [
-  { to: "/learning", label: "Progress & backup", icon: "+" },
-  { to: "/java", label: "Worlds", icon: "🧭", end: true },
-  { to: "/java/guide", label: "How Java works", icon: "↗" },
+  { to: "/java", label: "Start here", icon: "01", end: true },
+  { to: "/java/simulator", label: "Simulator", icon: "02" },
   { to: "/java/labs", label: "Labs", icon: "🧪" },
-  { to: "/java/play/this-or-that", label: "This or That", icon: "⚖️" },
-  { to: "/java/play/guess-output", label: "Guess the Output", icon: "🖨️" },
-  { to: "/java/revise", label: "Revision Sheet", icon: "📜" },
+  { to: "/java/revise", label: "Revision", icon: "↗" },
+  { to: "/learning", label: "Progress", icon: "+" },
 ];
 
 function XpPill() {
@@ -64,6 +63,7 @@ export default function JavaArcade() {
             <Route path="play/guess-output" element={<GuessOutput />} />
             <Route path="revise" element={<Revise />} />
             <Route path="guide" element={<JavaProjectGuide />} />
+            <Route path="simulator" element={<Simulator />} />
             <Route path=":worldId" element={<WorldPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

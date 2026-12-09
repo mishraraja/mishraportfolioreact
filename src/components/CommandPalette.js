@@ -20,6 +20,7 @@ const LEARN = [
   { id: "dsa-bigo", label: "DSA: the Big-O lab", icon: "⚡", path: "/dsa/learn/big-o" },
   { id: "dsa-interview", label: "DSA: the interview playbook", icon: "🎤", path: "/dsa/learn/interview" },
   { id: "java", label: "Open the Backend Arcade — Java, Spring, SQL and Git, playable", icon: "☕", path: "/java" },
+  { id: "java-simulator", label: "Java and Spring Boot: guided simulator", icon: "→", path: "/java/simulator" },
   { id: "java-labs", label: "Backend Arcade: hands-on labs", icon: "🧪", path: "/java/labs" },
   { id: "java-this-or-that", label: "Play This or That — Java trade-offs against the clock", icon: "⚖", path: "/java/play/this-or-that" },
   { id: "java-guess-output", label: "Play Guess the Output — tricky Java snippets", icon: "🖨", path: "/java/play/guess-output" },

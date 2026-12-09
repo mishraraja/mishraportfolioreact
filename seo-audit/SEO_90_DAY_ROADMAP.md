@@ -5,12 +5,14 @@ This schedule builds on existing routes and content. It does not promise a ranki
 ## Current implementation status — 9 December 2026
 
 - Local browser checks support an isolated port through `PORT`; the preview now serves generated route HTML and clean-URL redirects.
-- Every production build runs `npm run test:seo` for all 116 sitemap documents, including canonical URLs, social metadata, fallback links, referenced assets and structured data.
+- Every production build runs `npm run test:seo` for all 117 sitemap documents, including canonical URLs, social metadata, fallback links, referenced assets and structured data. The new Java simulator has its own canonical route and static learning summary.
 - Fixed malformed Java/DSA hub titles, repeat sitemap generation, missing nested-route recovery, and noindex handling on missing pages.
 - Generated `404.html` and removed the catch-all rewrite; local HTTP tests confirm real 404 responses for missing routes.
 - Fixed offline navigation under clean URLs by caching `/` instead of the redirected `/index.html` response.
 - Updated vulnerable dependencies with compatible fixes. Search Console, field Core Web Vitals and owner-approved project facts remain external work.
-- Completed the browser suite: 57 passed, 9 intentional skips, zero failures; the desktop crawl covered all 116 pages and 446 links without recorded errors.
+- Maintenance baseline: 57 browser checks passed, 9 intentional skips, zero failures; that crawl covered 116 pages and 446 links. Commit `3a9d991` was subsequently pushed to `main`, passed GitHub CI/browser checks and was verified live on `rajamishra.me` by commit and asset hashes.
+- The follow-up simplifies the homepage and Java learning path, adds nine simulator chapters, and offers eight brightness/color palettes with Light as the default. See [learning studio verification](../docs/LEARNING_STUDIO.md) for the current build, browser results and model boundaries.
+- Final follow-up browser suite: 72 passed, 9 intentional skips, zero failures; the crawl covered all 117 pages and 445 distinct links. Unit tests: 401 passed. Chat, offline, lint, production SEO and bundle budgets also passed.
 - See [the current project review](../docs/PROJECT_REVIEW_2026_12_09.md) for final verification evidence and remaining setup.
 
 The weekly items below are an editorial and measurement plan; they are not all coding tasks or completed work.

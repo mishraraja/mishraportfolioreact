@@ -39,7 +39,7 @@
   box-shadow: 0 10px 30px -14px var(--color-accent);
 }
 
-[data-theme="observatory"] .hub__btn--primary {
+:is([data-theme="observatory"], [data-theme="solar"], [data-theme="supernova"], [data-theme="ocean"], [data-theme="forest"]) .hub__btn--primary {
   color: #fff;
 }
 
