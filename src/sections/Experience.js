@@ -1,6 +1,6 @@
 import { experience } from "../data/experience";
 import { SectionHeading } from "../components/ui/SectionHeading";
-import { Reveal, RevealGroup, revealItemVariants } from "../components/ui/Reveal";
+import { RevealGroup, revealItemVariants } from "../components/ui/Reveal";
 import { motion } from "framer-motion";
 import "./Experience.css";
 

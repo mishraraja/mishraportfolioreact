@@ -26,6 +26,7 @@ import { Contact } from "./sections/Contact";
 import { NotFound } from "./sections/NotFound";
 import { useKonami, useTypedWord } from "./hooks/useKonami";
 import { installConsoleEgg } from "./lib/consoleEgg";
+import { CANONICAL_SITE_URL } from "../scripts/site-config.mjs";
 import "./styles/tokens.css";
 import "./styles/themes.css";
 import "./styles/base.css";
@@ -85,12 +86,15 @@ function ScrollOnRouteChange() {
   const { pathname, state } = useLocation();
 
   useEffect(() => {
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      const url = new URL(pathname, canonical.href).href;
-      canonical.href = url;
-      document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
     }
+    const url = new URL(pathname, CANONICAL_SITE_URL).href;
+    canonical.href = url;
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
     if (state && state.scrollTo) return;
     // Instant, not smooth: the new page shouldn't visibly scroll up through itself.
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });

@@ -6,11 +6,11 @@ const fs = require("node:fs");
 function setup({ fail = false } = {}) {
   const events = {};
   const deleted = [];
-  const saved = new Map([["/index.html", "saved app"], ["/static/app.js", "saved js"]]);
+  const saved = new Map([["/", "saved app"], ["/static/app.js", "saved js"]]);
   const cache = { match: async (key) => saved.get(key), addAll: async () => { if (fail) throw new Error("download failed"); } };
   let claimed = false;
   const context = {
-    OFFLINE_RELEASE: "new", OFFLINE_ASSETS: ["/index.html", "/static/app.js"],
+    OFFLINE_RELEASE: "new", OFFLINE_ASSETS: ["/", "/static/app.js"],
     importScripts() {}, URL, Request: class { constructor(url) { this.url = url; } },
     fetch: async () => { throw new Error("offline"); },
     caches: { open: async () => cache, keys: async () => ["other-app", "rm-learning-old", "rm-learning-new"], delete: async (name) => deleted.push(name) },
@@ -28,6 +28,7 @@ function setup({ fail = false } = {}) {
 
 test("offline deep links receive the cached app and JS receives its cached asset", async () => {
   const app = setup();
+  assert.equal(await app.fetchEvent("/"), "saved app");
   assert.equal(await app.fetchEvent("/java/core-java"), "saved app");
   assert.equal(await app.fetchEvent("/dsa/two-sum?skipIntro=1"), "saved app");
   assert.equal(await app.fetchEvent("/static/app.js", "cors"), "saved js");

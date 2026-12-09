@@ -5,6 +5,7 @@ const AxeBuilder = require("@axe-core/playwright").default;
 test("every sitemap page renders with valid internal links and assets", async ({ page, request }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium-desktop", "Full crawl runs once; interaction tests cover all browsers.");
   test.setTimeout(240000);
+  const localOrigin = new URL(testInfo.project.use.baseURL).origin;
   const paths = [...readFileSync("build/sitemap.xml", "utf8").matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
   const known = new Set(paths);
   const links = new Set();
@@ -12,7 +13,7 @@ test("every sitemap page renders with valid internal links and assets", async ({
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("response", (response) => {
-    if (response.url().startsWith("http://127.0.0.1:4173/") && response.status() >= 400 && !response.url().endsWith("/api/chat")) errors.push(`${response.status()} ${response.url()}`);
+    if (response.url().startsWith(`${localOrigin}/`) && response.status() >= 400 && !response.url().endsWith("/api/chat")) errors.push(`${response.status()} ${response.url()}`);
   });
   for (const path of paths) {
     await page.goto(path + "?skipIntro=1");
@@ -40,7 +41,7 @@ test("every sitemap page renders with valid internal links and assets", async ({
   const files = new Set();
   for (const link of links) {
     const url = new URL(link);
-    if (url.origin !== "http://127.0.0.1:4173") continue;
+    if (url.origin !== localOrigin) continue;
     if (/\.[a-z0-9]+$/i.test(url.pathname)) { files.add(url.pathname); continue; }
     if (!known.has(url.pathname)) errors.push(`Unknown internal link: ${link}`);
     if (url.hash && !ids.get(url.pathname)?.has(decodeURIComponent(url.hash.slice(1)))) errors.push(`Missing anchor: ${link}`);

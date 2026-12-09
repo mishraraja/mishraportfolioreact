@@ -69,11 +69,12 @@ test("window controls close, minimize, restore and expand without losing the ses
   const terminal = page.getByRole("dialog", { name: "Interactive terminal" });
   const input = terminal.getByLabel("Terminal input");
   await input.fill("echo retained-session"); await input.press("Enter");
+  await expect(terminal).toHaveCSS("opacity", "1");
   const normal = await terminal.boundingBox();
   await terminal.getByRole("button", { name: "Maximize terminal", exact: true }).click();
   await expect(terminal.getByRole("button", { name: "Restore terminal", exact: true })).toHaveAttribute("aria-pressed", "true");
-  const expanded = await terminal.boundingBox();
-  expect(expanded.height).toBeGreaterThan(normal.height);
+  // WebKit can commit the accessible state before painting the resized box.
+  await expect.poll(async () => (await terminal.boundingBox()).height).toBeGreaterThan(normal.height);
   await terminal.getByRole("button", { name: "Restore terminal", exact: true }).click();
   await terminal.getByRole("button", { name: "Minimize terminal", exact: true }).click();
   await expect(terminal).not.toBeVisible();

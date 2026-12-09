@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Button } from "../components/ui/Button";
 import { useExperience } from "../context/ExperienceContext";
 import { sfx } from "../lib/sound";
+import { useTitle } from "../dsa/useTitle";
 import "./NotFound.css";
 
 /**
@@ -15,13 +16,10 @@ export function NotFound() {
   const { setTerminalOpen } = useExperience();
   const [stamp] = useState(() => new Date().toISOString());
   const path = typeof window !== "undefined" ? window.location.pathname : "/unknown";
+  useTitle("404 — Not Found", "This page could not be found. Explore the portfolio, Java labs, or DSA Arcade.", false);
 
   useEffect(() => {
     sfx.error();
-    document.title = "404 — Not Found | Raja Mishra";
-    return () => {
-      document.title = "Raja Mishra — Java Backend Developer";
-    };
   }, []);
 
   const trace = [

@@ -33,6 +33,9 @@ test("saved learning routes open offline, and removal preserves progress", async
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller) await new Promise((resolve) => navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true }));
+    const cache = await caches.open((await caches.keys()).find((key) => key.startsWith("rm-learning-")));
+    const app = await cache.match("/");
+    if (!app || app.redirected) throw new Error("Offline app must be cached without an HTTP redirect.");
     localStorage.setItem("offline-test-marker", "keep");
   });
   await context.setOffline(true);

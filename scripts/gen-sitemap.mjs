@@ -224,6 +224,8 @@ function javaWorldFallback(world, concepts) {
 
 function pageLabel(path) {
   if (path === "/") return "Raja Mishra | Java Backend Developer";
+  if (path === "/dsa") return "Data Structures & Algorithms";
+  if (path === "/java") return "Java Backend Arcade";
   if (path === "/java/guide") return "How Java Projects Work";
 
   const parts = path.split("/").filter(Boolean);
@@ -284,7 +286,12 @@ function replaceMeta(html, attribute, key, content) {
 }
 
 async function writeRouteDocuments(routes) {
-  const template = await readFile(resolve(BUILD, "index.html"), "utf8");
+  // Remove our prior fallback when `npm run sitemap` is used on an existing
+  // build. Otherwise every regenerated route would inherit homepage content.
+  const template = (await readFile(resolve(BUILD, "index.html"), "utf8"))
+    .replace(/<!--route-fallback:start-->[\s\S]*?<!--route-fallback:end-->/, "");
+  if (!template.includes('<div id="root"></div>')) throw new Error("Missing empty app root. Run a fresh production build before regenerating the sitemap.");
+  const withFallback = (html, fallback) => html.replace('<div id="root"></div>', `<div id="root"><!--route-fallback:start-->${fallback}<!--route-fallback:end--></div>`);
   const homeDescription =
     "Raja Mishra is a Java backend developer working with Spring Boot, PostgreSQL, and AWS. Explore selected projects, experience, and Java learning tools.";
   const homeFallback =
@@ -292,9 +299,20 @@ async function writeRouteDocuments(routes) {
     `<p>${escapeHtml(homeDescription)}</p></main>`;
   await writeFile(
     resolve(BUILD, "index.html"),
-    template.replace('<div id="root"></div>', `<div id="root">${fallbackWithLinks("/", homeFallback, routes)}</div>`),
+    withFallback(template, fallbackWithLinks("/", homeFallback, routes)),
     "utf8"
   );
+
+  // Every public route has its own HTML document. Unknown URLs can therefore
+  // use the host's real 404 response instead of rewriting to a 200 app shell.
+  let missing = template
+    .replace(/<title>[\s\S]*?<\/title>/, "<title>404 — Not Found | Raja Mishra</title>")
+    .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, "")
+    .replace(/\s*<link rel="canonical"[^>]*>/, "");
+  missing = replaceMeta(missing, "name", "robots", "noindex, follow");
+  missing = replaceMeta(missing, "name", "description", "This page could not be found. Explore the portfolio, Java labs, or DSA Arcade.");
+  missing = withFallback(missing, '<main><h1>Page not found</h1><p>This page does not exist.</p><a href="/">Explore the portfolio</a></main>');
+  await writeFile(resolve(BUILD, "404.html"), missing, "utf8");
 
   for (const route of routes) {
     if (route.path === "/") continue;
@@ -318,7 +336,7 @@ async function writeRouteDocuments(routes) {
     html = replaceMeta(html, "property", "og:description", description);
     html = replaceMeta(html, "name", "twitter:title", title);
     html = replaceMeta(html, "name", "twitter:description", description);
-    html = html.replace('<div id="root"></div>', `<div id="root">${fallback}</div>`);
+    html = withFallback(html, fallback);
 
     const output = resolve(BUILD, route.path.slice(1) + ".html");
     await mkdir(dirname(output), { recursive: true });

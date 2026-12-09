@@ -3,6 +3,7 @@ import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 
 const root = path.resolve("build");
+const port = Number(process.env.PORT || 4173);
 const deployment = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
 const securityHeaders = Object.fromEntries(deployment.headers.find((rule) => rule.source === "/(.*)").headers.map(({ key, value }) => [key, value]));
 const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".pdf": "application/pdf" };
@@ -10,17 +11,41 @@ http.createServer(async (req, res) => {
   for (const [key, value] of Object.entries(securityHeaders)) res.setHeader(key, value);
   try {
     if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405).end(); return; }
-    const pathname = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
+    let url;
+    let pathname;
+    try {
+      url = new URL(req.url, "http://localhost");
+      pathname = decodeURIComponent(url.pathname);
+      if (pathname.includes("\0")) throw new Error("Invalid path");
+    } catch { res.writeHead(400).end(); return; }
+    const redirect = deployment.redirects?.find((rule) => rule.source === pathname);
+    if (redirect) {
+      // Vercel's standard redirects forward query parameters automatically.
+      res.writeHead(redirect.permanent ? 308 : 307, { Location: redirect.destination + url.search }).end();
+      return;
+    }
     let file = path.resolve(root, "." + pathname);
     const relative = path.relative(root, file);
     if (relative.startsWith("..") || path.isAbsolute(relative)) { res.writeHead(403).end(); return; }
-    const found = await stat(file).catch(() => null);
+    let found = await stat(file).catch(() => null);
+    if (deployment.cleanUrls && pathname.endsWith(".html") && found?.isFile()) {
+      res.writeHead(308, { Location: pathname.slice(0, -5) + url.search }).end();
+      return;
+    }
+    if (!found?.isFile() && deployment.cleanUrls && !path.extname(pathname)) {
+      const document = file.replace(/[\\/]+$/, "") + ".html";
+      found = await stat(document).catch(() => null);
+      if (found?.isFile()) file = document;
+    }
+    let status = 200;
     if (pathname === "/") file = path.join(root, "index.html");
     else if (!found?.isFile()) {
-      if (!req.headers.accept?.includes("text/html")) { res.writeHead(404).end(); return; }
-      file = path.join(root, "index.html");
+      if (pathname.startsWith("/api/") || pathname === "/api" || path.extname(pathname) || !req.headers.accept?.includes("text/html")) { res.writeHead(404).end(); return; }
+      file = path.join(root, "404.html");
+      status = 404;
     }
-    res.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store" });
-    res.end(req.method === "HEAD" ? undefined : await readFile(file));
+    const body = await readFile(file);
+    res.writeHead(status, { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store", "Content-Length": body.length });
+    res.end(req.method === "HEAD" ? undefined : body);
   } catch { res.writeHead(500).end(); }
-}).listen(4173, "127.0.0.1", () => console.log("Production preview: http://127.0.0.1:4173"));
+}).listen(port, "127.0.0.1", () => console.log(`Production preview: http://127.0.0.1:${port}`));

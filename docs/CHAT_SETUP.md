@@ -1,8 +1,8 @@
 # Site chat
 
-The chat launcher opens a separate bundle. By default it searches 171 public
+The chat launcher opens a separate bundle. By default it searches generated public
 content entries locally and shows matching excerpts with page links. It works
-without an account, database or API key. The count changes as content is added.
+without an account, database or API key. `npm run chat:index` reports the current count as content is added.
 This is keyword search, not a language model running in the browser.
 
 The chat shares the site's theme colors and space-themed controls. Press Enter

@@ -11,7 +11,7 @@ import { sfx } from "../../lib/sound";
 export function LabPage() {
   const { labId } = useParams();
   const lab = getLab(labId);
-  useTitle(lab ? lab.title + " — Backend Arcade lab" : "Lab not found — Backend Arcade", lab ? `${lab.title}: an interactive Java backend lab with a practical coding exercise.` : "Explore practical Java backend labs in the Backend Arcade.");
+  useTitle(lab ? lab.title + " — Backend Arcade lab" : "Lab not found — Backend Arcade", lab ? `${lab.title}: an interactive Java backend lab with a practical coding exercise.` : "Explore practical Java backend labs in the Backend Arcade.", Boolean(lab));
   const { labRecord, mission, visit } = useJavaProgress();
 
   useEffect(() => {

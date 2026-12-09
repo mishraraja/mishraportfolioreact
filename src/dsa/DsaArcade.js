@@ -7,6 +7,7 @@ import { PatternRadar } from "./pages/PatternRadar";
 import { Roadmap } from "./pages/Roadmap";
 import { BigO } from "./pages/BigO";
 import { Playbook } from "./pages/Playbook";
+import { NotFound } from "../sections/NotFound";
 import "./sharedStyles";
 
 const LINKS = [
@@ -62,6 +63,7 @@ export default function DsaArcade() {
             <Route path="learn/interview" element={<Playbook />} />
             <Route path="radar" element={<PatternRadar />} />
             <Route path=":slug" element={<ProblemPage />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
       </div>

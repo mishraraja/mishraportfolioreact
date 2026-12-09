@@ -19,7 +19,8 @@ export function ProblemPage() {
 
   useTitle(
     problem ? `${problem.title} — DSA Arcade` : "Problem not found — DSA Arcade",
-    problem ? `${problem.statement} Practice the pattern with an interactive walkthrough and Java/Python solutions.` : "Browse the DSA Arcade problem map for interactive interview practice by Raja Mishra."
+    problem ? `${problem.statement} Practice the pattern with an interactive walkthrough and Java/Python solutions.` : "Browse the DSA Arcade problem map for interactive interview practice by Raja Mishra.",
+    Boolean(problem)
   );
 
   useEffect(() => {

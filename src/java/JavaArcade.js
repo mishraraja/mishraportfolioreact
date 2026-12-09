@@ -7,6 +7,7 @@ import { ThisOrThat } from "./pages/ThisOrThat";
 import { GuessOutput } from "./pages/GuessOutput";
 import { Revise } from "./pages/Revise";
 import JavaProjectGuide from "../java-guide/JavaProjectGuide";
+import { NotFound } from "../sections/NotFound";
 import "../dsa/sharedStyles";
 import "./JavaArcade.css";
 
@@ -64,6 +65,7 @@ export default function JavaArcade() {
             <Route path="revise" element={<Revise />} />
             <Route path="guide" element={<JavaProjectGuide />} />
             <Route path=":worldId" element={<WorldPage />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
       </div>

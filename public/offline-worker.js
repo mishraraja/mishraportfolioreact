@@ -28,9 +28,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin || event.request.method !== "GET") return;
   // Do not intercept auth, API, GitHub snapshots or unrelated files.
-  if (allowed.has(url.pathname) && url.pathname !== "/index.html") {
+  if (allowed.has(url.pathname) && url.pathname !== "/") {
     event.respondWith(caches.open(CACHE).then(async (cache) => (await cache.match(url.pathname)) || fetch(event.request)));
   } else if (event.request.mode === "navigate" && /^(\/|\/learning\/?|\/engineering\/?|\/dsa(?:\/.*)?|\/java(?:\/.*)?)$/.test(url.pathname)) {
-    event.respondWith(fetch(event.request).catch(async () => (await caches.open(CACHE)).match("/index.html")));
+    event.respondWith(fetch(event.request).catch(async () => (await caches.open(CACHE)).match("/")));
   }
 });

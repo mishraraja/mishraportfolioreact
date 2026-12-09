@@ -75,6 +75,9 @@ Append `?skipIntro=1` to skip the startup animation during development.
 | `npm test` | Test suite (watch mode) |
 | `npm run test:ci` | Single run, for CI |
 | `npm run lint` | Check application, tests and build scripts |
+| `npm run check` | Run lint, unit, chat and offline tests, then the production build and SEO/bundle checks |
+| `npm run test:seo` | Validate sitemap HTML, metadata, fallback links and referenced assets in an existing build |
+| `npm run test:browser -- --workers=1` | Run the production browser suite (build and installed Playwright browsers required) |
 | `npm run data:refresh` | Pull fresh GitHub stats into `public/data/github.json` |
 | `npm run sitemap` | Regenerate sitemap and robots files in an existing `build/` directory |
 
@@ -325,6 +328,7 @@ and gzip budgets are printed by `npm run build`; GitHub Actions shows the latest
 CI and browser-check results.
 
 Browser verification and remaining security/deployment work are recorded in
+[the 9 December project review](docs/PROJECT_REVIEW_2026_12_09.md),
 [the end-to-end audit](docs/END_TO_END_AUDIT.md) and [the project review](docs/PROJECT_REVIEW.md). The old Create React App toolchain
 was replaced with Vite and standalone Jest. Run `npm audit` for the current
 dependency advisory status; package versions and advisories change over time.
@@ -343,8 +347,8 @@ configuration of those checks alone does not establish they have passed.
 offline asset manifest, and enforces gzip bundle budgets. CI runs lint, dependency
 auditing and tests separately; failed build steps or exceeded budgets fail CI.
 
-Vercel configuration is in `vercel.json`. When hosting elsewhere, configure SPA
-fallback to `index.html` so direct visits to nested routes work. The configured
+Vercel configuration is in `vercel.json`. When hosting elsewhere, serve the generated
+route HTML at extensionless URLs and use `404.html` with HTTP 404 for unknown paths. The configured
 site address is linked above; local implementation does not establish which
 features are deployed there.
 

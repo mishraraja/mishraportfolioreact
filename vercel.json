@@ -1,4 +1,5 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "build",
@@ -14,8 +15,12 @@
       ]
     }
   ],
-  "rewrites": [
-    { "source": "/((?!api(?:/|$)).*)", "destination": "/index.html" }
+  "redirects": [
+    {
+      "source": "/java-project-guide",
+      "destination": "/java/guide",
+      "permanent": true
+    }
   ],
   "functions": {
     "api/chat.js": { "maxDuration": 20 }
