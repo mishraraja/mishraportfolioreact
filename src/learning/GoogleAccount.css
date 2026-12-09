@@ -1,0 +1,8 @@
+.google-account h2 { font-size: var(--fs-h3); line-height: 1.3; }
+.google-account p { margin-top: .8rem; color: var(--color-fg-muted); line-height: 1.7; overflow-wrap: anywhere; }
+.google-account button { min-height: 44px; margin-top: 1rem; padding: .6rem .9rem; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-fg); font-size: .875rem; text-align: left; }
+.google-account button:hover:not(:disabled) { border-color: var(--color-accent); }
+.google-account button:disabled { cursor: not-allowed; }
+.google-account details { margin-top: 1rem; }
+.google-account summary { padding: .6rem 0; cursor: pointer; }
+.google-account .learning-note { font-size: .85rem; }

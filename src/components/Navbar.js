@@ -9,6 +9,7 @@ import "./Navbar.css";
 import { WindowControls } from "./ui/WindowControls";
 import { ControlDock } from "./ControlDock";
 import ChatLauncher from "../chat/ChatLauncher";
+import AccountEntry from "./AccountEntry";
 const SECTION_IDS = ["home", ...navItems.map((item) => item.id)];
 
 export function Navbar() {
@@ -120,6 +121,7 @@ export function Navbar() {
       </nav>
 
       <div className="nav__actions">
+        <AccountEntry />
         <ControlDock />
         <ChatLauncher />
         {profile.resumeRequestUrl ? (

@@ -1,0 +1,11 @@
+.nav__account { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 38px; padding: .4rem .7rem; flex-shrink: 0; border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill); background: var(--color-accent-soft); color: var(--color-fg); font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.nav__account:hover { border-color: var(--color-accent); }
+.account-overlay { position: fixed; inset: 0; z-index: var(--z-overlay); display: grid; place-items: center; padding: max(1rem,env(safe-area-inset-top)) 1rem max(1rem,env(safe-area-inset-bottom)); background: rgb(0 0 0 / .45); }
+.account-dialog { width: min(100%,560px); max-height: calc(100dvh - 3rem); overflow-y: auto; overscroll-behavior: contain; padding: clamp(1rem,4vw,1.75rem); border: 1px solid var(--color-border-strong); border-radius: var(--radius-lg); background: var(--color-surface); color: var(--color-fg); box-shadow: var(--shadow-md); }
+.account-dialog__header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border); }
+.account-dialog__header h2 { font-size: 1.2rem; }
+.account-dialog__header button { min-height: 44px; padding: .5rem; color: var(--color-fg); font-size: .85rem; }
+.account-dialog .google-account { margin: 0; padding: 1.25rem 0 0; border: 0; border-radius: 0; background: none; }
+@media(max-width:480px) { .nav__account { padding: .4rem .5rem; gap: .25rem; } .nav__account svg { display: none; } }
+@media(max-width:360px) { .nav .dock .dock__btn { width: 24px; } .nav .nav__actions .dock { gap: 0; } }
+@media(min-width:961px) and (max-width:1160px) { .nav__resume { display: none; } }

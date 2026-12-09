@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
 import * as firebaseAuth from "firebase/auth";
 
 jest.mock("firebase/app", () => ({ getApps: () => [], initializeApp: jest.fn(() => ({})) }));
@@ -15,21 +15,24 @@ process.env.REACT_APP_FIREBASE_AUTH_DOMAIN = "test.firebaseapp.com";
 process.env.REACT_APP_FIREBASE_PROJECT_ID = "test";
 process.env.REACT_APP_FIREBASE_APP_ID = "test-app";
 const GoogleAccount = require("./GoogleAccount").default;
+const AccountEntry = require("../components/AccountEntry").default;
 const instance = { currentUser: null };
 const setCustomParameters = jest.fn();
-let observer;
+const observers = new Set();
+function emitUser() { observers.forEach((callback) => callback(instance.currentUser)); }
 
 beforeEach(() => {
   instance.currentUser = null;
+  observers.clear();
   firebaseAuth.getAuth.mockReturnValue(instance);
-  firebaseAuth.onAuthStateChanged.mockImplementation((auth, callback) => { observer = callback; callback(instance.currentUser); return jest.fn(); });
+  firebaseAuth.onAuthStateChanged.mockImplementation((auth, callback) => { observers.add(callback); callback(instance.currentUser); return () => observers.delete(callback); });
   firebaseAuth.GoogleAuthProvider.mockImplementation(() => ({ setCustomParameters }));
   firebaseAuth.setPersistence.mockResolvedValue();
   firebaseAuth.signInWithPopup.mockImplementation(async () => {
     instance.currentUser = { displayName: "Test visitor" };
-    observer(instance.currentUser);
+    emitUser();
   });
-  firebaseAuth.signOut.mockImplementation(async () => { instance.currentUser = null; observer(null); });
+  firebaseAuth.signOut.mockImplementation(async () => { instance.currentUser = null; emitUser(); });
 });
 
 test("Google login uses session persistence and sign-out keeps learning data", async () => {
@@ -64,4 +67,22 @@ test("account deletion explains when fresh authentication is required", async ()
   fireEvent.click(screen.getByText("Delete sign-in account"));
   fireEvent.click(screen.getByRole("button", { name: "Confirm account deletion" }));
   await screen.findByText("Sign out, sign in again, then retry deleting your account.");
+});
+
+test("header and learning account stay in sync after login and logout", async () => {
+  render(<><AccountEntry /><GoogleAccount /></>);
+  fireEvent.click(screen.getByRole("button", { name: "Sign in", exact: true }));
+  const dialog = screen.getByRole("dialog", { name: "Your account" });
+  const login = within(dialog).getByRole("button", { name: "Sign in with Google" });
+  await waitFor(() => expect(login).toBeEnabled());
+  fireEvent.click(login);
+  await screen.findByRole("button", { name: "Account", exact: true });
+  expect(await screen.findAllByText("Signed in as Test visitor.")).toHaveLength(2);
+  const close = within(dialog).getByRole("button", { name: "Close account" });
+  close.focus();
+  fireEvent.keyDown(close, { key: "Tab", shiftKey: true });
+  expect(within(dialog).getByText("Delete sign-in account")).toHaveFocus();
+  fireEvent.click(within(dialog).getByRole("button", { name: "Sign out" }));
+  await screen.findByRole("button", { name: "Sign in", exact: true });
+  await waitFor(() => expect(screen.queryByText("Signed in as Test visitor.")).not.toBeInTheDocument());
 });

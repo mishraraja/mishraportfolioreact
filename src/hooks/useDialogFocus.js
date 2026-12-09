@@ -7,8 +7,11 @@ export function useDialogFocus(open, dialogRef, onClose) {
     if (!open || !dialogRef.current) return undefined;
     const dialog = dialogRef.current;
     const opener = document.activeElement;
-    const selector = 'button:not(:disabled), a[href], input, textarea, [tabindex="0"]';
-    if (!dialog.contains(document.activeElement)) dialog.querySelector(selector)?.focus({ preventScroll: true });
+    const selector = 'button:not(:disabled), a[href], input, textarea, summary, [tabindex="0"]';
+    const controls = () => [...dialog.querySelectorAll(selector)].filter((element) =>
+      !element.closest('details:not([open])') || element.tagName === "SUMMARY"
+    );
+    if (!dialog.contains(document.activeElement)) controls()[0]?.focus({ preventScroll: true });
     function keys(event) {
       if (!dialog.contains(event.target)) return;
       // React delegates descendant key handlers to its root. Handle containment
@@ -16,8 +19,8 @@ export function useDialogFocus(open, dialogRef, onClose) {
       event.stopPropagation();
       if (event.key === "Escape") { event.preventDefault(); closeRef.current(); }
       if (event.key !== "Tab") return;
-      const controls = [...dialog.querySelectorAll(selector)];
-      const first = controls[0], last = controls[controls.length - 1];
+      const available = controls();
+      const first = available[0], last = available[available.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
     }

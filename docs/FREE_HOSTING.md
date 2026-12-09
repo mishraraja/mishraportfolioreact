@@ -14,8 +14,8 @@ Google sign-in and the Gemini API key are separate configurations.
    using the no-cost **Spark** plan. Register a Web app in Project settings.
    Analytics is not required for this integration.
 2. Under Authentication, enable the Google provider and select a support email.
-3. Under Authentication settings, add `rajamishra.vercel.app` to Authorized
-   domains. Add your custom domain if you use one. For development, explicitly
+3. Under Authentication settings, add `rajamishra.me` to Authorized
+   domains. Add `www.rajamishra.me` and `rajamishra.vercel.app` if signing in from those hosts. For development, explicitly
    add `localhost`; do not assume new projects include it. Authorize only preview
    domains you actually use.
 4. Copy `.env.example` to `.env.local` and fill in the four values from the Web
@@ -24,7 +24,7 @@ Google sign-in and the Gemini API key are separate configurations.
 5. Add the same `REACT_APP_FIREBASE_*` values to Vercel's project environment
    variables. Redeploy: Vite reads the four allowed values at build time. Restart the local
    development server after changing `.env.local`.
-6. Open `/learning`, select **Sign in with Google**, and test a successful login,
+6. Select **Sign in** in the shared header (including the homepage), then **Sign in with Google** in the account dialog. The same account controls are also available on `/learning`. Test a successful login,
    cancelling the popup, sign-out and account deletion. Test on a phone too.
 
 These four Firebase web configuration values are public client configuration.
@@ -33,7 +33,7 @@ credential in a `REACT_APP_*` variable. This integration does not require one.
 Firebase handles the Google OAuth provider setup; there is no custom password
 form. First Google sign-in creates the Firebase authentication account.
 
-The SDK loads only from the learning page when configured. Authentication uses
+The SDK loads asynchronously when configured, allowing the header to restore the account label and stay in sync with the learning page. Authentication uses
 session persistence and requests no Gmail, Drive or Calendar access. The app
 supports sign-out and deleting its Firebase account; neither action deletes a
 Google account or local learning progress. Progress is shared within the browser
