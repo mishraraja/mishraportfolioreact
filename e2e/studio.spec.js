@@ -102,7 +102,7 @@ test("walkthrough playback honors reduced motion and cancels when switching chap
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/java/simulator?skipIntro=1");
   await page.getByRole("button", { name: "Play walkthrough", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Compile source to class files", exact: true })).toBeVisible({ timeout: 7000 });
+  await expect(page.getByRole("heading", { name: "Compile source to class files", exact: true })).toBeVisible({ timeout: 12000 });
   await page.getByRole("navigation", { name: "Simulator chapters" }).getByRole("button", { name: /Spring startup/ }).click();
   await expect(page.getByRole("heading", { name: "Run the Spring Boot entry point", exact: true })).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });

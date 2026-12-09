@@ -17,7 +17,7 @@ export default function ChatLauncher() {
     finally { setLoading(false); }
   }
   return <>
-    <button ref={button} className="site-chat-launch" onClick={launch} disabled={loading} aria-label={loading ? "Loading chat" : "Ask about this site"} aria-haspopup="dialog" aria-expanded={open}><span className="site-chat-launch-orbit"><OrbitMark /></span><span><span className="site-chat-launch-label">MISSION COMMS</span><span>{loading ? "Opening channel…" : "Ask about this site"}</span></span><span className="site-chat-signal" aria-hidden="true" /></button>
+    <button ref={button} className="site-chat-launch" onClick={launch} disabled={loading} aria-label={loading ? "Loading chat" : "Ask about this site"} aria-haspopup="dialog" aria-expanded={open} aria-describedby="site-chat-hint"><span className="site-chat-launch-orbit" aria-hidden="true"><OrbitMark /></span><span id="site-chat-hint" className="site-chat-launch-hint" role="tooltip">{loading ? "Opening chat…" : "Ask about this site"}</span></button>
     {error && <p className="site-chat-load-error" role="status">{error}</p>}
     {open && Panel && <Panel onClose={() => { setOpen(false); button.current?.focus(); }} />}
   </>;

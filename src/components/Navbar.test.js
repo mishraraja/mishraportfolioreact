@@ -1,9 +1,10 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { Navbar } from "./Navbar";
+import { ExperienceProvider } from "../context/ExperienceContext";
 
 function renderMenu() {
-  render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Navbar /></MemoryRouter>);
+  render(<ExperienceProvider><MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Navbar /></MemoryRouter></ExperienceProvider>);
   const toggle = screen.getByRole("button", { name: "Open menu" });
   fireEvent.click(toggle);
   return { toggle, menu: screen.getByRole("dialog", { name: "Mobile navigation" }) };

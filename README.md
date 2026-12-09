@@ -11,6 +11,11 @@ Eight appearance choices cover light, warm normal, dark, extra dark, neon,
 rose, ocean and forest. A guided Java/Spring Boot simulator connects the concepts;
 optional stack demos, the terminal and games remain available without crowding the introduction.
 
+Chat is a compact logo in the header, with its label on hover or keyboard focus.
+Utilities share the header so floating controls do not cover the reading area.
+Every simulator chapter includes an interactive ray diagram, forward and return
+connections, motion controls, a memory cue and a clear route to the next chapter.
+
 ## Project Overview
 
 This README describes the source in this repository. Check the GitHub Actions

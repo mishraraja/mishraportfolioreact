@@ -1,0 +1,72 @@
+const { test, expect } = require("@playwright/test");
+const AxeBuilder = require("@axe-core/playwright").default;
+
+test("header utilities remain compact and leave the reading area clear while scrolling", async ({ page }, testInfo) => {
+  await page.goto("/java/simulator?chapter=request&skipIntro=1");
+  const launcher = page.getByRole("button", { name: "Ask about this site", exact: true });
+  const header = page.locator("header.nav");
+  const hint = page.getByRole("tooltip", { name: "Ask about this site" });
+  await expect(launcher).toBeVisible();
+  const bounds = await launcher.boundingBox();
+  expect(bounds.width).toBeLessThanOrEqual(40);
+  expect(bounds.height).toBeLessThanOrEqual(40);
+  await launcher.focus();
+  await expect(hint).toBeVisible();
+  await page.keyboard.press("Tab");
+  await page.mouse.move(0,200);
+  await expect(hint).not.toBeVisible();
+  for (const target of [".simulator__settings", ".ray-diagram", ".simulator__readout", ".simulator__memory", ".footer"]) {
+    await page.locator(target).scrollIntoViewIfNeeded();
+    const [nav,button,dock] = await Promise.all([header.boundingBox(),launcher.boundingBox(),page.locator(".dock").boundingBox()]);
+    expect(button.y).toBeGreaterThanOrEqual(nav.y);
+    expect(button.y + button.height).toBeLessThanOrEqual(nav.y + nav.height + 1);
+    expect(dock.y + dock.height).toBeLessThanOrEqual(nav.y + nav.height + 1);
+    expect(nav.y).toBeGreaterThanOrEqual(-1);
+    expect(button.x + button.width).toBeLessThanOrEqual(page.viewportSize().width);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1)).toBe(true);
+  }
+  await launcher.click();
+  await expect(page.getByRole("dialog", { name: "Ask about this site" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(launcher).toBeFocused();
+  await page.locator(".simulator__memory").scrollIntoViewIfNeeded();
+  await page.screenshot({ path: testInfo.outputPath("unobstructed-reading.png") });
+});
+
+test("ray diagrams explain connections, support keyboard exploration and pause motion", async ({ page }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/java/simulator?skipIntro=1");
+  const diagram = page.locator(".ray-diagram");
+  await diagram.scrollIntoViewIfNeeded();
+  await expect(diagram).toHaveAttribute("data-flowing","true");
+  await expect(diagram.locator(".ray-diagram__edge.is-return")).not.toHaveCount(0);
+  await page.getByRole("button", { name: "Pause rays", exact: true }).click();
+  await expect(diagram).toHaveAttribute("data-flowing","false");
+  await page.getByRole("button", { name: "Animate rays", exact: true }).click();
+  await expect(diagram).toHaveAttribute("data-flowing","true");
+  await page.getByRole("button", { name: "Pause ambient motion", exact: true }).click();
+  await expect(diagram).toHaveAttribute("data-flowing","false");
+  await page.getByRole("button", { name: "Resume ambient motion", exact: true }).click();
+  await diagram.scrollIntoViewIfNeeded();
+  await expect(diagram).toHaveAttribute("data-flowing","true");
+  await page.getByRole("button", { name: "Explore Source", exact: true }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("button", { name: "Explore Bytecode", exact: true })).toBeFocused();
+  await expect(page.getByRole("heading", { name: "Compile source to class files", exact: true })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Selected component connections" })).toContainText("compile");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(diagram).toHaveAttribute("data-flowing","false");
+  await expect(page.getByRole("button", { name: "Motion off", exact: true })).toBeDisabled();
+  await page.getByRole("button", { name: "Explore Heap", exact: true }).click();
+  await page.getByRole("button", { name: "Next step", exact: false }).click();
+  await expect(page.getByRole("heading", { name: "A second reference reaches the same object", exact: true })).toBeVisible();
+  const report = await new AxeBuilder({ page }).include(".simulator").withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
+  expect(report.violations).toEqual([]);
+  await diagram.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: testInfo.outputPath("ray-diagram-runtime.png") });
+  const chapters = page.getByRole("navigation", { name: "Simulator chapters" });
+  await chapters.getByRole("button", { name: /Collections & identity/ }).click();
+  await page.getByRole("button", { name: "Explain Equality", exact: true }).click();
+  await expect(diagram.locator("figcaption")).toContainText("The map checks whether a key matches.");
+  await expect(page.getByRole("complementary", { name: "Remember this" })).toContainText("Hash locates a bucket");
+});

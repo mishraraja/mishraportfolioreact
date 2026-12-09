@@ -83,7 +83,7 @@ test("window controls close, minimize, restore and expand without losing the ses
   if (page.viewportSize().width <= 880) {
     const minimized = await page.locator(".term-minimized").boundingBox();
     const dock = await page.locator(".dock").boundingBox();
-    expect(minimized.y + minimized.height).toBeLessThan(dock.y);
+    expect(minimized.y).toBeGreaterThan(dock.y + dock.height);
   }
   await page.getByRole("button", { name: "Restore terminal", exact: true }).click();
   await expect(terminal.locator(".term__line--out")).toHaveText("retained-session");

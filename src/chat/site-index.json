@@ -1017,7 +1017,7 @@
     "id": "java-simulator",
     "title": "Java and Spring Boot Simulator",
     "href": "/java/simulator",
-    "text": "A guided, beginner-friendly simulator covering Java runtime, Spring startup, request flow, database transactions, collections, concurrency, JPA queries, service failures, testing and Git. Change authentication, quantity, duplicate references and transaction boundaries to compare outcomes. Runs in the browser without executing Java."
+    "text": "A guided, beginner-friendly simulator covering Java runtime, Spring startup, request flow, database transactions, collections, concurrency, JPA queries, service failures, testing and Git. Each chapter has an interactive ray diagram with forward and return connections, selectable components, motion controls and memory cues. Change authentication, quantity, duplicate references and transaction boundaries to compare outcomes. Check your understanding and save questions for spaced review. Runs in the browser without executing Java."
   },
   {
     "id": "simulator:runtime",

@@ -12,7 +12,8 @@ This schedule builds on existing routes and content. It does not promise a ranki
 - Updated vulnerable dependencies with compatible fixes. Search Console, field Core Web Vitals and owner-approved project facts remain external work.
 - Maintenance baseline: 57 browser checks passed, 9 intentional skips, zero failures; that crawl covered 116 pages and 446 links. Commit `3a9d991` was subsequently pushed to `main`, passed GitHub CI/browser checks and was verified live on `rajamishra.me` by commit and asset hashes.
 - The follow-up simplifies the homepage and Java learning path, adds nine simulator chapters, and offers eight brightness/color palettes with Light as the default. See [learning studio verification](../docs/LEARNING_STUDIO.md) for the current build, browser results and model boundaries.
-- Final follow-up browser suite: 72 passed, 9 intentional skips, zero failures; the crawl covered all 117 pages and 445 distinct links. Unit tests: 401 passed. Chat, offline, lint, production SEO and bundle budgets also passed.
+- Initial simulator release: 72 browser checks passed, 9 intentional skips; the crawl covered all 117 pages and 445 distinct links. Unit tests: 401 passed. Chat, offline, lint, production SEO and bundle budgets also passed.
+- Reading and ray-diagram follow-up: header-contained utilities, a compact chat logo, nine interactive architecture diagrams, memory cues and easier chapter navigation. Browser coverage expands to 78 applicable cases; see the learning-studio notes for full-run and corrected terminal-flow evidence.
 - See [the current project review](../docs/PROJECT_REVIEW_2026_12_09.md) for final verification evidence and remaining setup.
 
 The weekly items below are an editorial and measurement plan; they are not all coding tasks or completed work.

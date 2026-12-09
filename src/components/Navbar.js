@@ -7,6 +7,8 @@ import { useScrollSpy } from "../hooks/useScrollSpy";
 import { useLockBodyScroll } from "../hooks/useLockBodyScroll";
 import "./Navbar.css";
 import { WindowControls } from "./ui/WindowControls";
+import { ControlDock } from "./ControlDock";
+import ChatLauncher from "../chat/ChatLauncher";
 const SECTION_IDS = ["home", ...navItems.map((item) => item.id)];
 
 export function Navbar() {
@@ -51,7 +53,7 @@ export function Navbar() {
       }
     }
     function onResize() {
-      if (window.innerWidth >= 768) setMobileOpen(false);
+      if (window.innerWidth > 960) setMobileOpen(false);
     }
     menu.addEventListener("keydown", onKeyDown);
     window.addEventListener("resize", onResize);
@@ -118,6 +120,8 @@ export function Navbar() {
       </nav>
 
       <div className="nav__actions">
+        <ControlDock />
+        <ChatLauncher />
         {profile.resumeRequestUrl ? (
           <a className="nav__resume" href={profile.resumeRequestUrl}>
             🔒 Resume access

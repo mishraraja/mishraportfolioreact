@@ -2,12 +2,10 @@ import { useEffect, useState, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { ExperienceProvider, useExperience } from "./context/ExperienceContext";
-import ChatLauncher from "./chat/ChatLauncher";
 import { Loader } from "./components/Loader";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { CommandPalette } from "./components/CommandPalette";
-import { ControlDock } from "./components/ControlDock";
 import { CosmicBackground } from "./components/background/CosmicBackground";
 import { Confetti } from "./components/fx/Confetti";
 import { AchievementToast } from "./components/fx/AchievementToast";
@@ -180,7 +178,6 @@ function Shell() {
 
       {/* Chrome */}
       <Navbar />
-      <ControlDock />
 
       {/* Overlays */}
       <CommandPalette />
@@ -222,7 +219,6 @@ function Shell() {
       </main>
 
       <Footer />
-      <ChatLauncher />
     </MotionConfig>
   );
 }

@@ -2,6 +2,12 @@
 
 ## What changed
 
+The reading follow-up moves all utility controls into the sticky header. Chat uses a 34–38px logo; its label appears on hover or keyboard focus. The page no longer has a floating chat card or bottom settings dock over lesson text. Anchor navigation accounts for the header.
+
+All nine simulator chapters now have selectable architecture diagrams. Labeled relationships distinguish forward/dependency connections from dashed return/outcome connections. Ray packets animate without advancing the explanation; a separate control pauses them. System reduced motion, the site motion control, offscreen diagrams and hidden tabs pause the effects. Unreachable trace components are disabled, and their connections do not animate. The diagrams show conceptual relationships rather than measured network packets or JVM internals.
+
+The desktop chapter list becomes a horizontal chapter strip on small screens. Previous/next chapter controls move focus and scroll to the new lesson. Each chapter includes an Observe → Change → Recall guide, a memory cue and an analogy. Manual stepping remains the default; optional walkthrough playback now waits eight seconds per step for reading. Answered questions continue to use the existing spaced-review store, with a Practised indicator in chapter navigation.
+
 The homepage now leads with one introduction, selected work and clear learning choices. The primary navigation has fewer items. Skills use grouped text lists. The orbital view, engineering atlas and extra demo/questions open on request. The Java hub follows a four-stage learning path; its games, progress and revision tools are available without competing with the starting action.
 
 The eight appearance choices are Light (default), Normal (warm paper), Dark (charcoal), Extra dark, Neon, Rose, Ocean and Forest. Five palettes have light surfaces. Theme choices persist; first paint and the public manifest use a light default. The background is a plain reading surface, with a restrained grid available in Neon. The appearance panel previews each palette's foreground/accent and surface.
@@ -47,8 +53,8 @@ Primary references are linked in the simulator: the [JVM specification](https://
 
 - Maintenance commit `3a9d991` was pushed to `main`; Vercel reported production ready for that exact revision. `npm run verify:live` confirmed `rajamishra.me` matched its asset bytes and commit before this redesign began.
 - Current unit checks: 401 tests across 16 suites, including rollback/partial-write, authentication, validation, bean-readiness, reference and backup-link regressions.
-- Chat and offline-worker suites passed (9 and 4 checks). Strict lint, production build, SEO and gzip budgets passed. Initial JS is approximately 170.8 KiB; initial CSS 19.1 KiB; total JS 562.5 KiB.
-- Final production browser suite: 72 passed, 9 intentional skips, zero failures, across desktop Chromium, 320px mobile Chromium and mobile WebKit. The desktop crawl covered 117 pages and 445 distinct links without errors. All eight palettes, theme persistence, the retro Easter egg, simulator scenarios, chapter labs, review storage and motion preferences passed.
+- Chat and offline-worker suites passed (9 and 4 checks). Strict lint, production build, SEO and gzip budgets passed. Initial JS is approximately 170.8 KiB; initial CSS 19.5 KiB; total JS 567.2 KiB.
+- Browser coverage now includes 78 applicable cases across desktop Chromium, 320px mobile Chromium and mobile WebKit, with 9 intentional skips. The full run passed 76 cases; two obsolete assertions assumed the settings dock was still at the bottom. After correcting them for the header layout, the entire affected terminal flow passed on all three profiles. The desktop crawl covered 117 pages without errors. All eight palettes, theme persistence, simulator scenarios, chapter labs, review storage, unobstructed scrolling, keyboard diagram exploration and motion controls passed.
 - Publication uses `main` and its connected Vercel production deployment. `/deployment.json` identifies the deployed source revision; `npm run verify:live` checks it against local HEAD along with asset hashes and the simulator route. GitHub workflow results and deployment state are recorded against the published commit.
 
 For a local production run, build and run `npm run test:browser -- --workers=1`. `PORT` selects a free preview port. To run the simulator smoke checks against the deployed site, set `PLAYWRIGHT_BASE_URL=https://rajamishra.me` and run `npm run test:browser -- e2e/studio.spec.js --project=chromium-desktop --workers=1`. That mode uses the supplied host and does not start a local server.
