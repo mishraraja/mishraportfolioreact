@@ -22,7 +22,7 @@
 .simulator input[type="number"] { width: 70px; border: 1px solid var(--color-border-strong); border-radius: 6px; padding: .4rem; background: var(--color-bg); color: var(--color-fg); }
 .simulator__controls > button, .simulator__presets > button, .simulator__quiz > button, .simulator__related > button { min-height: 42px; padding: .6rem .85rem; border: 1px solid var(--color-border-strong); border-radius: 8px; color: var(--color-fg); background: var(--color-surface); font-size: .8rem; line-height: 1.5; }
 .simulator button.simulator__primary { background: var(--color-accent-soft); color: var(--color-accent-strong); border-color: var(--color-accent-border); font-weight: 600; }
-.simulator button:disabled { opacity: .5; cursor: default; }
+.simulator button:disabled { opacity: 1; cursor: not-allowed; color: var(--color-fg-muted); background: var(--color-bg-secondary); border-style: dashed; }
 .simulator__controls > span { font: .75rem var(--font-mono); color: var(--color-fg-muted); margin-left: auto; }
 .simulator__path { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0; }
 .simulator__path li { display: flex; align-items: center; gap: .4rem; }

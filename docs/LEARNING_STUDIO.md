@@ -8,6 +8,8 @@ All nine simulator chapters now have selectable architecture diagrams. Labeled r
 
 The desktop chapter list becomes a horizontal chapter strip on small screens. Previous/next chapter controls move focus and scroll to the new lesson. Each chapter includes an Observe → Change → Recall guide, a memory cue and an analogy. Manual stepping remains the default; optional walkthrough playback now waits eight seconds per step for reading. Answered questions continue to use the existing spaced-review store, with a Practised indicator in chapter navigation.
 
+Simulator buttons retain full text opacity in their disabled state, using muted readable text and a dashed border instead. This also avoids a contrast failure observed when Linux WebKit evaluated a recently enabled step button. The affected request scenario, enabled-button opacity and accessibility audit passed on all three local browser profiles after this correction.
+
 The homepage now leads with one introduction, selected work and clear learning choices. The primary navigation has fewer items. Skills use grouped text lists. The orbital view, engineering atlas and extra demo/questions open on request. The Java hub follows a four-stage learning path; its games, progress and revision tools are available without competing with the starting action.
 
 The eight appearance choices are Light (default), Normal (warm paper), Dark (charcoal), Extra dark, Neon, Rose, Ocean and Forest. Five palettes have light surfaces. Theme choices persist; first paint and the public manifest use a light default. The background is a plain reading surface, with a restrained grid available in Neon. The appearance panel previews each palette's foreground/accent and surface.

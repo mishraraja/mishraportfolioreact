@@ -72,6 +72,8 @@ test("request changes show rollback, partial writes and authentication failures"
   await page.getByRole("button", { name: "Explore Response", exact: true }).click();
   await expect(value(page, "HTTP response")).toHaveText("201");
   await expect(value(page, "Durable orders")).toHaveText("1");
+  await expect(page.getByRole("button", { name: "Previous step", exact: false })).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Previous step", exact: false })).toHaveCSS("opacity", "1");
   const report = await new AxeBuilder({ page }).include(".simulator").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
   expect(report.violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
