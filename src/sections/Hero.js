@@ -1,22 +1,19 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { profile } from "../data/profile";
-import { planets } from "../data/solar";
+import { technologyBodies } from "../data/solar";
 import { useSolarScene } from "../context/SolarSceneContext";
 import { useExperience } from "../context/ExperienceContext";
-import { SegmentedControl } from "../components/ui/SegmentedControl";
 import "./Hero.css";
 
-const OrbitalSystem = lazy(() => import("../components/orbital/OrbitalSystem").then(m => ({ default: m.OrbitalSystem })));
 const RequestFlow = lazy(() => import("../components/orbital/RequestFlow").then(m => ({ default: m.RequestFlow })));
 
 export function Hero() {
   const { unlock } = useExperience();
   const { selected, select } = useSolarScene();
   const [exploring, setExploring] = useState(false);
-  const [scene, setScene] = useState("flow");
   const sky = useRef(null);
-  const planet = planets.find(item => item.name === selected) || planets[2];
+  const technology = technologyBodies.find(item => item.id === selected) || technologyBodies[1];
   useEffect(() => {
     let frame;
     const sync = () => {
@@ -26,10 +23,10 @@ export function Hero() {
         if (!rect) return;
         const root = document.documentElement;
         const visible = rect.bottom > 0;
-        root.style.setProperty("--sky-top", `${visible ? rect.top - 30 : 80}px`);
-        root.style.setProperty("--sky-left", `${rect.left - rect.width * .12}px`);
-        root.style.setProperty("--sky-width", `${rect.width * 1.24}px`);
-        root.style.setProperty("--sky-height", `${visible ? rect.height + 60 : 450}px`);
+        root.style.setProperty("--sky-top", `${visible ? rect.top : 60}px`);
+        root.style.setProperty("--sky-left", `${rect.left}px`);
+        root.style.setProperty("--sky-width", `${rect.width}px`);
+        root.style.setProperty("--sky-height", `${visible ? rect.height : 600}px`);
         root.dataset.solarStage = visible ? "opening" : "reading";
       });
     };
@@ -51,36 +48,37 @@ export function Hero() {
       window.removeEventListener("scroll", discover);
     };
     window.addEventListener("scroll", discover, { passive: true });
-    discover();
     return () => window.removeEventListener("scroll", discover);
   }, [unlock]);
 
   return <section id="home" className="welcome section arrival">
     <div className="container arrival__inner">
-      <div className="arrival__edition"><span>Raja Mishra / Portfolio</span><span className="arrival__status"><i />{profile.openToWork ? "Open to opportunities" : "Java & Spring Boot"}</span></div>
+      <div className="arrival__edition"><span>Independent portfolio / Backend engineering</span><span className="arrival__status"><i />{profile.openToWork ? "Open to opportunities" : "Java & Spring Boot"}</span></div>
       <div className="arrival__stage">
         <div className="arrival__copy">
-          <p className="arrival__eyebrow">Java backend developer</p>
-          <h1 className="hero__name arrival__name" aria-label="Raja Mishra | Java Backend Developer">Raja<span>Mishra<span className="arrival__period">.</span></span></h1>
-          <p className="arrival__statement">Solid systems.<br /><span>Endless curiosity.</span></p>
-          <p className="arrival__description">I build backend services with Java and Spring Boot. Explore the work, then see how it works.</p>
-          <div className="arrival__actions"><a href="#projects" className="arrival__primary">Explore my work <span aria-hidden="true">↗</span></a><Link to="/java/simulator" className="arrival__secondary">Enter the simulator <span aria-hidden="true">↗</span></Link></div>
+          <p className="arrival__byline">Raja Mishra <span>Java backend developer</span></p>
+          <h1 className="hero__name arrival__headline">Built on Java.<br /><span>Connected<br className="arrival__desktop-break" /> by design.</span></h1>
+          <p className="arrival__description">Spring Boot services, event-driven systems, and the APIs that connect them.</p>
+          <div className="arrival__actions"><a href="#projects" className="arrival__primary">View selected work <span aria-hidden="true">↗</span></a><Link to="/java/simulator" className="arrival__secondary">Explore the simulator <span aria-hidden="true">↗</span></Link></div>
+          <a className="arrival__about-link" href="#about">A little about me <span aria-hidden="true">↓</span></a>
         </div>
-        <aside className="arrival__universe" aria-label="Explore our solar system">
-          <div className="arrival__coordinates"><span>01 — Our solar system</span><span>Sun + 8 planets</span></div>
-          <div className="arrival__space" ref={sky} aria-hidden="true" />
-          <div className="arrival__planet-info" aria-live="polite" aria-atomic="true"><span className="arrival__planet-index">{String(planets.indexOf(planet) + 1).padStart(2, "0")} / 08</span><div><h2>{planet.name}</h2><span>{planet.kind}</span><p>{planet.detail}</p></div></div>
-          <div className="arrival__planet-picker" role="group" aria-label="Explore the planets">{planets.map(item => <button key={item.name} aria-label={`Explore ${item.name}`} aria-pressed={selected === item.name} onClick={() => select(item.name)}>{item.name}</button>)}</div>
-          <p className="arrival__scale">Orbital illustration · sizes & distances adapted</p>
-        </aside>
+        <div className="arrival__space" ref={sky} aria-hidden="true" />
+        <div className="arrival__orbit-caption"><span className="arrival__crosshair" aria-hidden="true">+</span><span>A connected backend.<br /><strong>One technology at a time.</strong></span></div>
+        <div className="arrival__scene-index"><span>01 / The technology universe</span><span>Explore the stack below ↓</span></div>
       </div>
-      <div className="arrival__horizon"><a href="#about"><span aria-hidden="true">↓</span> Scroll to discover</a><span>Java · Spring Boot · Distributed systems</span></div>
+      <div className="arrival__stack">
+        <div className="arrival__stack-heading"><span>In my orbit</span><p>Different tools.<br />One connected system.</p></div>
+        <div className="arrival__stack-main">
+          <div className="arrival__technology-picker" role="group" aria-label="Explore the technology stack">{technologyBodies.map(item => <button key={item.id} aria-label={`Explore ${item.name}`} aria-pressed={selected === item.id} onClick={() => select(item.id)}><span className="arrival__tech-dot" style={{ "--body-color": item.color }} />{item.name}</button>)}</div>
+          <div className="arrival__technology-info" aria-live="polite" aria-atomic="true"><h2>{technology.name} <span>{technology.role}</span></h2><p>{technology.detail}</p></div>
+        </div>
+      </div>
       <nav className="welcome__studio arrival__paths" aria-label="Start learning">
-        <Link to="/java/simulator"><span>01 / Visualise</span><strong>Inside the backend <span aria-hidden="true">↗</span></strong><small>Explore the Java & Spring simulator.</small></Link>
-        <Link to="/java"><span>02 / Understand</span><strong>Build your foundations <span aria-hidden="true">↗</span></strong><small>Follow a guided Java learning path.</small></Link>
-        <Link to="/dsa"><span>03 / Practise</span><strong>Think in algorithms <span aria-hidden="true">↗</span></strong><small>Work through 75 problems visually.</small></Link>
+        <Link to="/java/simulator"><span>Explore / 01</span><strong>See the backend work <span aria-hidden="true">↗</span></strong><small>Follow Java & Spring Boot in the simulator.</small></Link>
+        <Link to="/java"><span>Understand / 02</span><strong>Build your foundations <span aria-hidden="true">↗</span></strong><small>A guided path through Java.</small></Link>
+        <Link to="/dsa"><span>Practise / 03</span><strong>Think in algorithms <span aria-hidden="true">↗</span></strong><small>Work through 75 problems visually.</small></Link>
       </nav>
-      <details className="arrival__lab" onToggle={event => setExploring(event.currentTarget.open)}><summary>Explore my technology stack & request flow <span aria-hidden="true">+</span></summary>{exploring && <div className="hero__visual"><SegmentedControl label="System visualisation" value={scene} onChange={setScene} options={[{ id: "flow", label: "Request flow" }, { id: "orbit", label: "Stack orbit" }]} /><Suspense fallback={<p role="status">Loading the explorer…</p>}>{scene === "orbit" ? <OrbitalSystem /> : <RequestFlow />}</Suspense></div>}</details>
+      <details className="arrival__lab" onToggle={event => setExploring(event.currentTarget.open)}><summary>Follow a request through the system <span aria-hidden="true">+</span></summary>{exploring && <div className="hero__visual"><Suspense fallback={<p role="status">Loading the request explorer…</p>}><RequestFlow /></Suspense></div>}</details>
     </div>
   </section>;
 }

@@ -6,8 +6,10 @@
 A React portfolio and interview-learning site with separate DSA and Java
 Backend Arcades.
 
-A cosmic portfolio with a persistent, labeled Sun and eight-planet background.
-The opening uses an open editorial composition. Cosmos is the default; eight additional
+A cosmic portfolio with a persistent technology universe and falling comets.
+JVM is the core; Java, Spring Boot, PostgreSQL, Kafka, AWS and React/Angular orbit it.
+The opening uses a modest name, an open orbital landscape and a clear path to the work.
+Cosmos is the default; eight additional
 palettes include light, warm normal, dark, extra dark, neon, rose, ocean and forest.
 A guided Java/Spring Boot simulator connects the concepts, with clear reading
 surfaces and controls that pause movement without hiding the planetary scenery.
@@ -105,14 +107,18 @@ No environment variables are required to start the app. Optional script settings
 Cosmos is the default on first paint. The appearance picker also offers Light,
 Normal (warm paper), Dark (charcoal), Extra dark, Neon, Rose, Ocean and Forest.
 Explicit choices persist, including Light. Unchosen defaults fall back to Cosmos.
-The Sun, eight planets and orbit paths remain visible in every palette and when
-motion is paused. See [design priorities](AGENTS.md) before changing the layout.
+The JVM core, technology bodies and orbit paths remain visible in every palette
+and when motion is paused. Comet trails stop for paused/reduced motion and hidden
+tabs. See [design priorities](AGENTS.md) before changing the layout.
 
-The homepage presents large typography alongside a single solar-system background,
-an accessible planet selector and three learning entry points. The technology orbit
-and request trace are available in a separate explorer below the opening.
-Planet order and descriptions follow [NASA](https://science.nasa.gov/solar-system/planets/);
-sizes, distances and motion are adapted for the illustration.
+The homepage places the technology universe in the background without a card.
+An accessible technology selector highlights a body, its orbit and its connection
+to JVM, then explains its role. The request trace opens separately below the
+learning links. This is a conceptual stack map, not an astronomy lesson.
+The visual research reviewed [Shane Mielke's portfolio](https://www.shanemielke.com/)
+and [Tobias van Schneider's redesign rationale](https://vanschneider.com/blog/introducing-the-new-hovs-website/):
+one strong visual identity, an intentional hierarchy and a personal point of view.
+Their layouts and assets are not copied.
 Navigation uses fewer top-level links.
 Skills are grouped into readable lists; the engineering atlas and extra questions
 remain available in disclosures.
@@ -140,7 +146,8 @@ See [learning studio notes](docs/LEARNING_STUDIO.md) for scope and verification.
 
 ### Optional exploration and established tools
 
-The stack orbit and request-flow demonstration open from the homepage disclosure.
+The technology universe stays visible in the opening; the request-flow
+demonstration opens from the homepage disclosure.
 The About section has an optional engineering atlas. The terminal, chess, project
 details, API console and GitHub activity remain available. API and GitHub sections
 load near the viewport; chess and trophies load when opened. The main background
@@ -179,13 +186,14 @@ A tracked hunt with ranks from Visitor to Completionist. Progress lives in
 `localStorage`, the trophy case shows a hint for anything still locked, and the
 footer tells every visitor the hunt exists so nobody leaves without knowing.
 
-### Optional stack exploration
+### Technology universe
 
-The expandable stack view is an orrery. A star labelled JVM sits at the centre and five bodies
-orbit it on tilted ellipses — Java closest, AWS furthest out, each with a period
-that follows its distance the way a real system does. Bodies scale with depth so
-they pass visibly in front of and behind the star. Hover or focus one for detail,
-drag the background to spin the whole system, scrub the slider to change time.
+The opening background is an orrery with JVM at its core and six technology
+bodies on tilted ellipses. Labels remain visible. Select a technology below the
+scene to highlight its orbit and connection, and read about its role. One body
+has prominent rings. Four staggered comet trails cross the sky; reduced motion,
+the site pause control and hidden tabs stop them. The scene is a visual metaphor
+for the stack, not a measurement of runtime dependencies or astronomical motion.
 
 ### Readable skills and appearance
 

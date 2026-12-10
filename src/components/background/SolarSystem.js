@@ -1,19 +1,29 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
-import { planets as PLANETS } from "../../data/solar";
+import { technologyBodies, technologyCore } from "../../data/solar";
 import { useSolarScene } from "../../context/SolarSceneContext";
 
-const position = (planet, time) => {
-  const angle = planet.phase + time / planet.period * Math.PI * 2;
-  return `translate(${720 + Math.cos(angle) * planet.orbit} ${450 + Math.sin(angle) * planet.orbit * .48})`;
+// Tilt the orbital plane, while keeping labels upright in screen space.
+function coordinates(body, time) {
+  const angle = body.phase + time / body.period * Math.PI * 2;
+  const x = Math.cos(angle) * body.orbit, y = Math.sin(angle) * body.orbit * .48;
+  const tilt = -.32;
+  return { x: 720 + x * Math.cos(tilt) - y * Math.sin(tilt), y: 470 + x * Math.sin(tilt) + y * Math.cos(tilt) };
+}
+const transform = (body, time) => {
+  const { x, y } = coordinates(body, time);
+  return `translate(${x} ${y})`;
+};
+const ray = (body, time) => {
+  const { x, y } = coordinates(body, time);
+  return `M720 470Q${(720 + x) / 2 + 20} ${(470 + y) / 2 - 35} ${x} ${y}`;
 };
 
 export function SolarSystem() {
   const { selected } = useSolarScene();
   const reduced = useReducedMotion();
   const id = useId().replaceAll(":", "");
-  const nodes = useRef([]);
-  const time = useRef(0);
+  const nodes = useRef([]), rays = useRef([]), time = useRef(0);
   const [hidden, setHidden] = useState(() => document.hidden);
   useEffect(() => {
     const sync = () => setHidden(document.hidden);
@@ -22,36 +32,45 @@ export function SolarSystem() {
   }, []);
   useEffect(() => {
     if (reduced || hidden) return undefined;
-    let frame;
-    let last = performance.now();
+    let frame, last = performance.now();
     function draw(now) {
       if (now - last >= 1000 / 24) {
-        time.current += Math.min((now - last) / 1000, .1);
-        last = now;
-        PLANETS.forEach((planet, index) => nodes.current[index]?.setAttribute("transform", position(planet, time.current)));
+        time.current += Math.min((now - last) / 1000, .1); last = now;
+        technologyBodies.forEach((body, index) => {
+          nodes.current[index]?.setAttribute("transform", transform(body, time.current));
+          rays.current[index]?.setAttribute("d", ray(body, time.current));
+        });
       }
       frame = requestAnimationFrame(draw);
     }
     frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
   }, [reduced, hidden]);
-  return <svg className="cosmos-solar" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid meet" focusable="false" data-animated={!reduced && !hidden}>
+
+  return <svg className="cosmos-solar" viewBox="0 0 1440 940" preserveAspectRatio="xMidYMid meet" focusable="false" data-animated={!reduced && !hidden}>
     <defs>
-      <radialGradient id={`${id}-sun`}><stop stopColor="#fff5d6" /><stop offset=".4" stopColor="#ffd07a" /><stop offset="1" stopColor="#e98739" /></radialGradient>
-      <radialGradient id={`${id}-glow`}><stop stopColor="#f9b55e" stopOpacity=".5" /><stop offset=".3" stopColor="#e99450" stopOpacity=".13" /><stop offset="1" stopColor="#e99450" stopOpacity="0" /></radialGradient>
-      {PLANETS.map((planet, index) => <radialGradient key={planet.name} id={`${id}-${index}`} cx="30%" cy="25%"><stop stopColor="#fff" stopOpacity=".8" /><stop offset=".4" stopColor={planet.color} /><stop offset="1" stopColor="#1a2440" /></radialGradient>)}
+      <radialGradient id={`${id}-core`} cx="35%" cy="25%"><stop stopColor="#fff6dc" /><stop offset=".5" stopColor="#ffc36c" /><stop offset="1" stopColor="#a64b21" /></radialGradient>
+      <radialGradient id={`${id}-halo`}><stop stopColor="#f2a54a" stopOpacity=".32" /><stop offset=".4" stopColor="#f2a54a" stopOpacity=".08" /><stop offset="1" stopColor="#f2a54a" stopOpacity="0" /></radialGradient>
+      {technologyBodies.map(body => <radialGradient key={body.id} id={`${id}-${body.id}`} cx="25%" cy="20%"><stop stopColor="#ffffff" stopOpacity=".9" /><stop offset=".4" stopColor={body.color} /><stop offset="1" stopColor="#152039" /></radialGradient>)}
+      <linearGradient id={`${id}-sweep`}><stop stopColor="var(--color-accent-3)" stopOpacity="0" /><stop offset=".55" stopColor="var(--color-accent-3)" stopOpacity=".6" /><stop offset="1" stopColor="var(--color-accent)" stopOpacity="0" /></linearGradient>
     </defs>
-    <g className="cosmos-solar__paths">{PLANETS.map(planet => <ellipse key={planet.name} className={selected === planet.name ? "is-selected" : ""} cx="720" cy="450" rx={planet.orbit} ry={planet.orbit * .48} />)}</g>
-    <circle className="cosmos-solar__halo" cx="720" cy="450" r="185" fill={`url(#${id}-glow)`} />
-    <circle className="cosmos-solar__sun" cx="720" cy="450" r="48" fill={`url(#${id}-sun)`} />
-    <text className="cosmos-solar__label" x="720" y="525">Sun</text>
-    {PLANETS.map((planet, index) => <g key={planet.name} data-planet={planet.name} data-selected={selected === planet.name} ref={node => { nodes.current[index] = node; }} transform={position(planet, time.current)}>
-      {planet.name === "Saturn" && <ellipse className="cosmos-solar__saturn-rings" rx="53" ry="16" fill="none" stroke="#e3c894" strokeWidth="9" opacity=".7" transform="rotate(-22)" />}
-      <circle r={planet.radius} fill={`url(#${id}-${index})`} />
-      {planet.name === "Earth" && <path d="M-10 -8L-4 -12 2 -9 0 -3 6 0 3 5 0 10 -4 6 -4 0 -9 -2Z" fill="#9ec89b" opacity=".8" />}
-      {planet.name === "Jupiter" && <><path d="M-29 -15Q0 -7 29 -15M-33 -2Q0 5 33 -2M-30 13Q0 20 30 13" fill="none" stroke="#99745d" strokeWidth="5" opacity=".65" /><ellipse cx="12" cy="10" rx="8" ry="4" fill="#b77555" /></>}
-      <circle className="cosmos-solar__selection" r={planet.radius + 10} />
-      <text className="cosmos-solar__label" y={-(planet.radius + 20)}>{planet.name}</text>
+    <g className="cosmos-solar__paths" transform="rotate(-18.335 720 470)">{technologyBodies.map(body => <ellipse key={body.id} className={selected === body.id ? "is-selected" : ""} cx="720" cy="470" rx={body.orbit} ry={body.orbit * .48} />)}</g>
+    <ellipse cx="720" cy="470" rx="680" ry="336" transform="rotate(-18.335 720 470)" fill="none" stroke={`url(#${id}-sweep)`} strokeWidth="2" strokeDasharray="1 13" />
+    <g className="cosmos-solar__rays">{technologyBodies.map((body,index) => <path key={body.id} ref={node => { rays.current[index] = node; }} d={ray(body,time.current)} data-active={selected === body.id} />)}</g>
+    <circle cx="720" cy="470" r="230" fill={`url(#${id}-halo)`} />
+    <g className="cosmos-solar__core">
+      <circle className="cosmos-solar__core-rim" cx="720" cy="470" r="73" />
+      <circle className="cosmos-solar__sun" cx="720" cy="470" r="61" fill={`url(#${id}-core)`} />
+      <text className="cosmos-solar__core-name" x="720" y="479">{technologyCore.name}</text>
+      <text className="cosmos-solar__label cosmos-solar__core-caption" x="720" y="575">JAVA VIRTUAL MACHINE</text>
+    </g>
+    {technologyBodies.map((body,index) => <g key={body.id} data-technology={body.id} data-selected={selected === body.id} ref={node => { nodes.current[index] = node; }} transform={transform(body,time.current)}>
+      {body.ring && <ellipse className="cosmos-solar__ring" rx="54" ry="15" fill="none" stroke={body.color} strokeWidth="5" opacity=".7" transform="rotate(-24)" />}
+      <circle className="cosmos-solar__selection" r={body.radius + 10} />
+      <circle r={body.radius} fill={`url(#${id}-${body.id})`} />
+      <text className="cosmos-solar__symbol" y="6">{body.symbol}</text>
+      <path className="cosmos-solar__leader" d={`M0 ${-body.radius-8}v-17h28`} />
+      <text className="cosmos-solar__label" x="34" y={-body.radius-20} textAnchor="start">{body.name}</text>
     </g>)}
   </svg>;
 }

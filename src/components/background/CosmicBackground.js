@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import "./CosmicBackground.css";
 import { SolarSystem } from "./SolarSystem";
+import { Comets } from "./Comets";
 import { useLocation } from "react-router-dom";
 
 /** The sky is painted on resize/theme change, never in a scrolling frame loop. */
@@ -44,6 +45,7 @@ export function CosmicBackground() {
     <div className="cosmos__nebula" /><div className="cosmos__grid" />
     <canvas className="cosmos__stars" ref={canvasRef} />
     <SolarSystem />
+    <Comets />
     <div className="cosmos__vignette" />
   </div>;
 }
