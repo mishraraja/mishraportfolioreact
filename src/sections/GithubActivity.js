@@ -6,8 +6,9 @@ import { useGithubData } from "../hooks/useGithubData";
 import { sfx } from "../lib/sound";
 import "./GithubActivity.css";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { profile } from "../data/profile";
 
-const activityRequest = "mailto:rajamishra131297@gmail.com?subject=Request%20GitHub%20activity%20access&body=Hi%20Raja%2C%0A%0AI%27d%20like%20to%20request%20access%20to%20your%20GitHub%20activity%20details.%0A%0AThank%20you.";
+const activityRequest = `mailto:${profile.social.email}?subject=Request%20GitHub%20activity%20access&body=Hi%20Raja%2C%0A%0AI%27d%20like%20to%20request%20access%20to%20your%20GitHub%20activity%20details.%0A%0AThank%20you.`;
 
 /** Counts up to a value when it scrolls into view. Numbers deserve a moment. */
 function CountUp({ value, duration = 1100 }) {

@@ -20,7 +20,8 @@ Google sign-in and the Gemini API key are separate configurations.
    domains you actually use.
 4. Copy `.env.example` to `.env.local` and fill in the four values from the Web
    app's Firebase configuration: `apiKey`, `authDomain`, `projectId`, `appId`.
-   Keep the supplied Firebase auth domain (normally `PROJECT.firebaseapp.com`).
+   Keep the supplied Firebase auth domain (normally `PROJECT.firebaseapp.com`)
+   until completing the branded-domain setup below.
 5. Add the same `REACT_APP_FIREBASE_*` values to Vercel's project environment
    variables. Redeploy: Vite reads the four allowed values at build time. Restart the local
    development server after changing `.env.local`.
@@ -44,6 +45,44 @@ See [Firebase's Google sign-in guide](https://firebase.google.com/docs/auth/web/
 and [pricing plans](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans).
 Keep Spark selected and check the console's current limits before enabling other
 services. No paid Firebase service is needed for the features in this release.
+
+## Branded sign-in domain on Vercel
+
+The production project is `rajamishraportfolio`. `vercel.json` proxies only
+`/__/auth/*` to that project's Firebase helper endpoints, preserving query
+parameters and POST requests. The auth iframe permits framing by this site's
+own origin; the rest of the portfolio continues to prohibit framing. Auth
+responses are not cached or indexed. The offline worker does not intercept them.
+
+Activate the branded domain in this order:
+
+1. Deploy the rewrite and confirm `/__/auth/iframe.js` and
+   `/__/auth/handler.js` serve JavaScript through `https://rajamishra.me`.
+2. In Google Cloud Console, select `rajamishraportfolio`, then Google Auth
+   Platform → Clients. Open the Web client used by the Firebase Google provider.
+   Add `https://rajamishra.me/__/auth/handler` to **Authorized redirect URIs**.
+   Keep the existing Firebase URI. Do not create an unrelated OAuth client.
+3. Confirm `rajamishra.me` is in Firebase Authentication → Settings → Authorized
+   domains. Add any other portfolio host that will actually initiate sign-in.
+4. Change the production Vercel variable `REACT_APP_FIREBASE_AUTH_DOMAIN` to
+   `rajamishra.me` (hostname only) and redeploy. Leave the project ID, app ID and
+   API key unchanged. Preview/development can retain the default Firebase domain.
+5. Test the Google popup, successful sign-in, restored profile and sign-out. If
+   Google reports `redirect_uri_mismatch`, correct the URI on the same OAuth
+   client before retrying. To roll back, restore the old auth-domain variable and
+   redeploy.
+
+For the Google consent screen, use Google Auth Platform → Branding: app name
+`Raja Mishra Portfolio`, the portfolio logo, homepage `https://rajamishra.me`,
+and authorized domain `rajamishra.me`. Use an available account address for the
+support-email selector. Only enter privacy/terms URLs after publishing those
+pages. External production branding may require Google's verification before
+the name/logo appear to everyone. This changes the visible sign-in branding;
+Firebase remains the authentication provider and is still identifiable in
+browser developer tools. No client secret is needed for this change.
+
+See [Firebase's reverse-proxy setup](https://firebase.google.com/docs/auth/web/redirect-best-practices#option_3_proxy_auth_requests_to_firebaseappcom)
+and [Google's branding settings](https://support.google.com/cloud/answer/15549049).
 
 ## Backend options for a later phase
 

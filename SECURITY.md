@@ -4,7 +4,7 @@ Security fixes target the current `main` branch. Older snapshots are not maintai
 
 ## Reporting a vulnerability
 
-Email [rajamishra131297@gmail.com](mailto:rajamishra131297@gmail.com) with the
+Email [contact@rajamishra.me](mailto:contact@rajamishra.me) with the
 affected route or file, reproduction steps, and potential impact. Do not include
 credentials or other people's personal data. Please report sensitive issues
 privately before opening a public issue. Response times are not guaranteed.

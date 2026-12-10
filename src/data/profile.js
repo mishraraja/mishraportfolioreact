@@ -39,9 +39,9 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/rajakrmishra/",
     twitter: "https://twitter.com/mishraja_",
     instagram: "https://www.instagram.com/mishra_rajakr/",
-    email: "rajamishra131297@gmail.com",
+    email: "contact@rajamishra.me",
   },
-  resumeRequestUrl: "mailto:rajamishra131297@gmail.com?subject=Request%20resume%20access&body=Hi%20Raja%2C%0A%0AI%27d%20like%20to%20request%20access%20to%20your%20resume.%0A%0AThank%20you.",
+  resumeRequestUrl: "mailto:contact@rajamishra.me?subject=Request%20resume%20access&body=Hi%20Raja%2C%0A%0AI%27d%20like%20to%20request%20access%20to%20your%20resume.%0A%0AThank%20you.",
   experienceStart,
   yearsExperience: completedYearsSince(careerStart),
 };
