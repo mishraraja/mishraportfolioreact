@@ -1,19 +1,18 @@
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 
-test("the first paint is light and old automatic dark preferences migrate", async ({ page }) => {
+test("the first paint is Cosmos and unchosen preferences migrate", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("rm.portfolio.state.v1", JSON.stringify({ theme: "nebula" })));
   await page.route("**/assets/index-*.js", (route) => route.abort());
   await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "observatory");
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#fafbff");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "cosmos");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#0b1023");
 });
 
 test("the systems lab animates a complete request and supports manual exploration", async ({ page }, testInfo) => {
   test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await page.getByText("Explore the interactive stack and request flow", { exact: true }).click();
   await page.getByRole("group", { name: "System visualisation" }).getByRole("button", { name: "Request flow" }).click();
   await expect(page.getByRole("heading", { name: "A request arrives." })).toBeVisible();
   await page.locator(".hero__visual").scrollIntoViewIfNeeded();
@@ -39,7 +38,7 @@ test("terminal follows every theme, stays readable and returns keyboard focus", 
   await expect(dialog.getByRole("heading", { name: "Raja Mishra", exact: true })).toBeVisible();
   await expect(dialog).toHaveCSS("opacity", "1");
   const input = dialog.getByLabel("Terminal input");
-  for (const theme of ["observatory", "nebula", "supernova", "deepfield", "solar", "cyberpunk", "ocean", "forest"]) {
+  for (const theme of ["cosmos", "observatory", "nebula", "supernova", "deepfield", "solar", "cyberpunk", "ocean", "forest"]) {
     await input.fill("theme " + theme); await input.press("Enter");
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     const colours = await page.evaluate(() => {
@@ -137,7 +136,7 @@ test("atmosphere and motion preferences persist without delaying the portfolio",
   await page.goto("/");
   await expect(page.locator("main h1")).toBeVisible();
   await expect(page.getByText("Inspector", { exact: true })).toHaveCount(0);
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "observatory");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "cosmos");
   await expect(page.getByText("Choose your atmosphere")).toHaveCount(0);
   await expect(page.getByRole("group", { name: "Hero colour theme" })).toHaveCount(0);
   await expect(page.locator(".loader")).toHaveCount(0);
@@ -150,17 +149,17 @@ test("atmosphere and motion preferences persist without delaying the portfolio",
   await page.getByRole("button", { name: "Change colour theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "cyberpunk");
   await page.getByRole("button", { name: "Pause ambient motion", exact: true }).click();
-  await expect(page.locator(".cosmos__stars")).toHaveCount(0);
+  await expect(page.locator(".cosmos__stars")).toHaveCount(1);
   await expect(page.locator("html")).toHaveAttribute("data-motion", "paused");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "cyberpunk");
   await expect(page.getByRole("button", { name: "Resume ambient motion" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".cosmos__stars")).toHaveCount(0);
+  await expect(page.locator(".cosmos__stars")).toHaveCount(1);
   await page.screenshot({ path: testInfo.outputPath("hero-cyberpunk.png") });
   await page.getByRole("button", { name: "Resume ambient motion" }).click();
   await expect(page.locator(".cosmos__stars")).toHaveCount(1);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator(".cosmos__stars")).toHaveCount(0);
+  await expect(page.locator(".cosmos__stars")).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
 

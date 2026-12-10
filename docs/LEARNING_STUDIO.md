@@ -12,7 +12,7 @@ Simulator buttons retain full text opacity in their disabled state, using muted 
 
 The homepage now leads with one introduction, selected work and clear learning choices. The primary navigation has fewer items. Skills use grouped text lists. The orbital view, engineering atlas and extra demo/questions open on request. The Java hub follows a four-stage learning path; its games, progress and revision tools are available without competing with the starting action.
 
-The eight appearance choices are Light (default), Normal (warm paper), Dark (charcoal), Extra dark, Neon, Rose, Ocean and Forest. Five palettes have light surfaces. Theme choices persist; first paint and the public manifest use a light default. The background is a plain reading surface, with a restrained grid available in Neon. The appearance panel previews each palette's foreground/accent and surface.
+Cosmos is now the default appearance, with Light, Normal (warm paper), Dark (charcoal), Extra dark, Neon, Rose, Ocean and Forest also available. Explicit choices persist, including the light palettes. The background contains the Sun, eight planets and elliptical orbit paths; it stays visible when paused or reduced motion is enabled. Planet animation pauses while the document is hidden. The interactive technology orbit is visible in the homepage's opening view. These are core design priorities recorded in [AGENTS.md](../AGENTS.md).
 
 ## Simulator
 

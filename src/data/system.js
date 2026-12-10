@@ -10,7 +10,7 @@
 export const star = {
   name: "JVM",
   label: "Java Virtual Machine",
-  detail: "The main language I use for backend services and applications.",
+  detail: "The runtime behind Java services: classes, memory and threads working together.",
 };
 
 export const bodies = [

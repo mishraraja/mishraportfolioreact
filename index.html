@@ -1,22 +1,21 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="observatory">
+<html lang="en" data-theme="cosmos">
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#fafbff" />
+  <meta name="theme-color" content="#0b1023" />
   <script>
-    // Apply an explicit visitor preference before paint. Old automatic dark
-    // defaults migrate to Observatory; malformed/blocked storage stays light.
+    // Preserve explicit palette choices before paint; Cosmos is the default.
     try {
       const saved = JSON.parse(localStorage.getItem("rm.portfolio.state.v1") || "{}");
-      const themes = { observatory: "#fafbff", solar: "#f4f0e8", nebula: "#242733", deepfield: "#05070c", cyberpunk: "#080b18", supernova: "#fff5f7", ocean: "#eff9fc", forest: "#f0f7ee" };
+      const themes = { cosmos: "#0b1023", observatory: "#fafbff", solar: "#f4f0e8", nebula: "#242733", deepfield: "#05070c", cyberpunk: "#080b18", supernova: "#fff5f7", ocean: "#eff9fc", forest: "#f0f7ee" };
       if (saved && saved.themePreferenceVersion === 2 && saved.themeChosen === true && Object.hasOwn(themes, saved.theme)) {
         document.documentElement.dataset.theme = saved.theme;
         document.querySelector('meta[name="theme-color"]').content = themes[saved.theme];
       }
       if (saved && saved.motionPaused === true) document.documentElement.dataset.motion = "paused";
-    } catch { /* Light is the safe default when storage is unavailable. */ }
+    } catch { /* Keep the default palette when preferences are unavailable. */ }
   </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
   <link rel="mask-icon" href="/favicon.svg" color="#111827" />

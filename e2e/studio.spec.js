@@ -19,7 +19,7 @@ test("the theme choices have distinct brightness, remain readable and persist", 
     expect(rect.x).toBeGreaterThanOrEqual(0);
     expect(rect.x + rect.width).toBeLessThanOrEqual(page.viewportSize().width + 1);
   }
-  expect(new Set(backgrounds).size).toBe(8);
+  expect(new Set(backgrounds).size).toBe(themes.length);
   await page.getByRole("button", { name: "Theme: Ocean", exact: true }).click();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "ocean");

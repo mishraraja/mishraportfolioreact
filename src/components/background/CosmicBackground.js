@@ -1,13 +1,11 @@
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "../../hooks/useReducedMotion";
 import "./CosmicBackground.css";
+import { SolarSystem } from "./SolarSystem";
 
 /** The sky is painted on resize/theme change, never in a scrolling frame loop. */
 export function CosmicBackground() {
   const canvasRef = useRef(null);
-  const reduced = useReducedMotion();
   useEffect(() => {
-    if (reduced) return undefined;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext?.("2d");
     if (!ctx) return undefined;
@@ -39,10 +37,11 @@ export function CosmicBackground() {
     draw();
     window.addEventListener("resize", schedule, { passive: true });
     return () => { if (frame !== null) cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("resize", schedule); };
-  }, [reduced]);
+  }, []);
   return <div className="cosmos" aria-hidden="true">
     <div className="cosmos__nebula" /><div className="cosmos__grid" />
-    {!reduced && <canvas className="cosmos__stars" ref={canvasRef} />}
+    <canvas className="cosmos__stars" ref={canvasRef} />
+    <SolarSystem />
     <div className="cosmos__vignette" />
   </div>;
 }

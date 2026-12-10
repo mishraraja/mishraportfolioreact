@@ -6,10 +6,11 @@
 A React portfolio and interview-learning site with separate DSA and Java
 Backend Arcades.
 
-A calm, light-by-default layout separates the portfolio from the learning studio.
-Eight appearance choices cover light, warm normal, dark, extra dark, neon,
-rose, ocean and forest. A guided Java/Spring Boot simulator connects the concepts;
-optional stack demos, the terminal and games remain available without crowding the introduction.
+A cosmic portfolio with a persistent solar-system background and an interactive
+technology orbit in the opening view. Cosmos is the default; eight additional
+palettes include light, warm normal, dark, extra dark, neon, rose, ocean and forest.
+A guided Java/Spring Boot simulator connects the concepts, with clear reading
+surfaces and controls that pause movement without hiding the planetary scenery.
 
 Chat is a compact logo in the header, with its label on hover or keyboard focus.
 Utilities share the header so floating controls do not cover the reading area.
@@ -101,14 +102,16 @@ No environment variables are required to start the app. Optional script settings
 
 ### A calmer layout and a clear starting point
 
-Light is the default on first paint. The appearance picker offers Light, Normal
-(warm paper), Dark (charcoal), Extra dark, Neon, Rose, Ocean and Forest. Explicit
-choices persist, and malformed or old automatically saved defaults fall back to
-Light. The public web manifest also uses a light background.
+Cosmos is the default on first paint. The appearance picker also offers Light,
+Normal (warm paper), Dark (charcoal), Extra dark, Neon, Rose, Ocean and Forest.
+Explicit choices persist, including Light. Unchosen defaults fall back to Cosmos.
+The Sun, eight planets and orbit paths remain visible in every palette and when
+motion is paused. See [design priorities](AGENTS.md) before changing the layout.
 
-The homepage presents one introduction and three learning entry points. Navigation
-uses fewer top-level links. Skills are grouped into readable lists; animated stack
-exploration, the engineering atlas and extra questions are optional disclosures.
+The homepage presents an introduction beside the interactive technology orbit,
+followed by three learning entry points. Navigation uses fewer top-level links.
+Skills are grouped into readable lists; the engineering atlas and extra questions
+remain available in disclosures.
 The Java landing page follows a numbered learning path instead of opening with
 progress counters, games and ten competing choices.
 

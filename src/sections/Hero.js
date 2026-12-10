@@ -9,8 +9,7 @@ import "./Hero.css";
 
 export function Hero() {
   const { unlock } = useExperience();
-  const [scene, setScene] = useState("flow");
-  const [exploring, setExploring] = useState(false);
+  const [scene, setScene] = useState("orbit");
   useEffect(() => {
     const discover = () => {
       if (window.scrollY <= window.innerHeight / 2) return;
@@ -30,16 +29,14 @@ export function Hero() {
         <div className="welcome__actions"><a className="hub__btn hub__btn--primary" href="#projects">Explore the work</a><Link className="hub__btn" to="/java/simulator">Open the simulator →</Link></div>
         <p className="welcome__availability"><span aria-hidden="true">●</span> {profile.openToWork ? "Open to new opportunities" : "Building with Java and Spring Boot"} · Java work since 2022</p>
       </div>
-      <aside className="welcome__studio" aria-label="Start learning">
-        <span className="eyebrow">A clearer place to start</span><h2>Build your mental model.</h2><p>Choose your next challenge.</p>
+      <aside className="welcome__universe" aria-label="Interactive technology solar system">
+        <div className="hero__visual"><SegmentedControl label="System visualisation" value={scene} onChange={setScene} options={[{ id: "orbit", label: "Stack orbit" }, { id: "flow", label: "Request flow" }]} /><div className="hero__scene">{scene === "orbit" ? <OrbitalSystem /> : <RequestFlow />}</div></div>
+      </aside>
+    </div>
+      <nav className="welcome__studio welcome__paths" aria-label="Start learning">
         <Link to="/java/simulator"><span>01</span><div><strong>Java & Spring simulator</strong><small>See what happens inside an application.</small></div><span aria-hidden="true">→</span></Link>
         <Link to="/java"><span>02</span><div><strong>Follow the learning path</strong><small>Understand the basics, then practise.</small></div><span aria-hidden="true">→</span></Link>
         <Link to="/dsa"><span>03</span><div><strong>Practise algorithms</strong><small>Walk through 75 problems visually.</small></div><span aria-hidden="true">→</span></Link>
-      </aside>
-    </div>
-    <details className="optional-exploration welcome__explore" onToggle={(event) => setExploring(event.currentTarget.open)}>
-      <summary>Explore the interactive stack and request flow</summary>
-      {exploring && <div className="hero__visual"><SegmentedControl label="System visualisation" value={scene} onChange={setScene} options={[{ id: "flow", label: "Request flow" }, { id: "orbit", label: "Stack orbit" }]} /><div className="hero__scene">{scene === "orbit" ? <OrbitalSystem /> : <RequestFlow />}</div></div>}
-    </details>
+      </nav>
   </div></section>;
 }

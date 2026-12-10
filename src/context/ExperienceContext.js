@@ -7,7 +7,7 @@ import themeOptions from "../data/themes.json";
 export const THEMES = themeOptions;
 
 const STORAGE_KEY = "rm.portfolio.state.v1";
-export const DEFAULT_THEME = "observatory";
+export const DEFAULT_THEME = "cosmos";
 
 const ExperienceContext = createContext(null);
 
@@ -16,8 +16,8 @@ function readStored() {
   try {
     const saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "{}");
     if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
-    // Older versions saved Nebula automatically, without a visitor choosing it.
-    // Migrate those defaults to light; remember deliberate choices from now on.
+    // Unchosen defaults follow the current art direction; deliberate palette
+    // choices remain unchanged, including the light theme.
     const themeChosen = saved.themePreferenceVersion === 2 && saved.themeChosen === true;
     const theme = themeChosen && THEMES.some((item) => item.id === saved.theme) ? saved.theme : DEFAULT_THEME;
     return {

@@ -1,4 +1,5 @@
 [
+  { "id": "cosmos", "label": "Cosmos", "swatch": "#b8a2ff", "background": "#0b1023", "mode": "dark", "description": "Solar orbits, violet nebula and starlight" },
   { "id": "observatory", "label": "Light", "swatch": "#4f46e5", "background": "#fafbff", "mode": "light", "description": "Clean white with indigo" },
   { "id": "solar", "label": "Normal", "swatch": "#98620f", "background": "#f4f0e8", "mode": "light", "description": "Warm paper, gentle contrast" },
   { "id": "nebula", "label": "Dark", "swatch": "#b4a8ff", "background": "#242733", "mode": "dark", "description": "Comfortable charcoal" },

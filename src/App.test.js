@@ -13,7 +13,7 @@ describe("page shell", () => {
     localStorage.setItem("rm.portfolio.state.v1", JSON.stringify({ theme: "missing", unlocked: {}, seenThemes: 123, soundOn: "false" }));
     render(<App />);
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
-    expect(document.documentElement.getAttribute("data-theme")).toBe("observatory");
+    expect(document.documentElement.getAttribute("data-theme")).toBe("cosmos");
   });
 
   test("renders the hero headline", () => {
@@ -28,7 +28,7 @@ describe("page shell", () => {
 
   test("applies a theme to the document root", () => {
     render(<App />);
-    expect(document.documentElement.getAttribute("data-theme")).toBe("observatory");
+    expect(document.documentElement.getAttribute("data-theme")).toBe("cosmos");
   });
 
   test("exposes the site controls toolbar", () => {
@@ -38,22 +38,22 @@ describe("page shell", () => {
 });
 
 describe("theme switching", () => {
-  test("the old automatic dark preference migrates to Observatory", () => {
+  test("unchosen defaults migrate to Cosmos", () => {
     localStorage.setItem("rm.portfolio.state.v1", JSON.stringify({ theme: "nebula" }));
     render(<App />);
-    expect(document.documentElement).toHaveAttribute("data-theme", "observatory");
+    expect(document.documentElement).toHaveAttribute("data-theme", "cosmos");
   });
 
-  test("a deliberate theme choice is preserved", () => {
-    localStorage.setItem("rm.portfolio.state.v1", JSON.stringify({ theme: "cyberpunk", themeChosen: true, themePreferenceVersion: 2 }));
+  test.each(["cyberpunk", "observatory"])("a deliberate %s theme choice is preserved", (theme) => {
+    localStorage.setItem("rm.portfolio.state.v1", JSON.stringify({ theme, themeChosen: true, themePreferenceVersion: 2 }));
     render(<App />);
-    expect(document.documentElement).toHaveAttribute("data-theme", "cyberpunk");
+    expect(document.documentElement).toHaveAttribute("data-theme", theme);
   });
 
   test("pressing T moves to the next theme", () => {
     render(<App />);
     fireEvent.keyDown(window, { key: "t" });
-    expect(document.documentElement.getAttribute("data-theme")).toBe("solar");
+    expect(document.documentElement.getAttribute("data-theme")).toBe("observatory");
   });
 
   test.each(["input", "textarea", "select"])("typing in a %s does not trigger the theme shortcut", (tag) => {
@@ -61,7 +61,7 @@ describe("theme switching", () => {
     const input = document.createElement(tag);
     document.body.appendChild(input);
     fireEvent.keyDown(input, { key: "t" });
-    expect(document.documentElement.getAttribute("data-theme")).toBe("observatory");
+    expect(document.documentElement.getAttribute("data-theme")).toBe("cosmos");
     document.body.removeChild(input);
   });
 });
@@ -72,7 +72,7 @@ describe("terminal", () => {
     fireEvent.keyDown(window, { key: "`" });
     const dialog = await screen.findByRole("dialog", { name: /interactive terminal/i });
     expect(within(dialog).getByRole("heading", { name: "Raja Mishra" })).toBeInTheDocument();
-    expect(within(dialog).getByText("Light")).toBeInTheDocument();
+    expect(within(dialog).getByText("Cosmos")).toBeInTheDocument();
     const input = within(dialog).getByLabelText("Terminal input");
     fireEvent.change(input, { target: { value: "theme cyberpunk" } });
     fireEvent.keyDown(input, { key: "Enter" });
