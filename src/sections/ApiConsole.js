@@ -268,10 +268,6 @@ export function ApiConsole() {
           </div>
         </div>
 
-        <p className="api__footnote text-muted">
-          No server involved. The whole service is client-side JavaScript modelled on the Spring Boot
-          conventions used in production work.
-        </p>
       </div>
     </section>
   );

@@ -32,7 +32,7 @@ export function RequestFlow() {
 
   return (
     <div className="request-flow">
-      <div className="request-flow__meta"><span>GET /api/v1/profile</span><span>IN-BROWSER SIMULATION</span></div>
+      <div className="request-flow__meta"><span>GET /api/v1/profile</span><span>REQUEST WALKTHROUGH</span></div>
       <div className="request-flow__track">
         <svg viewBox="0 0 440 70" preserveAspectRatio="none" aria-hidden="true">
           <path d="M55 35H385" stroke="var(--color-border-strong)" strokeWidth="2" />

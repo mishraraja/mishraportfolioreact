@@ -1,11 +1,15 @@
 /* An open technology landscape. The artwork is the centrepiece, not a card. */
 body .arrival.section { padding: 0 0 2rem; }
 .arrival__inner.container { max-width: 1400px; }
-.arrival__edition { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.8rem; color: var(--color-fg-muted); font: .6rem/1.5 var(--font-mono); letter-spacing: .09em; text-transform: uppercase; }
+.arrival__edition { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; padding-top: 1.8rem; color: var(--color-fg-muted); font: .6rem/1.5 var(--font-mono); letter-spacing: .09em; text-transform: uppercase; }
 .arrival__status { display: inline-flex; align-items: center; gap: .65rem; }
 .arrival__status i { width: 5px; height: 5px; background: var(--color-success); border-radius: 50%; box-shadow: 0 0 0 4px color-mix(in srgb,var(--color-success) 10%,transparent); }
 .arrival__stage { position: relative; display: flex; align-items: center; min-height: clamp(590px,77svh,760px); }
 .arrival__space { position: absolute; left: 27%; top: -7%; width: 80%; height: 112%; pointer-events: none; }
+.arrival__sky-boundary { position: absolute; top: 64px; left: 0; width: 1px; height: 1px; }
+/* One quiet reading surface, with no card edge or expensive backdrop filter.
+   It protects text even during a fast scroll or before the fade completes. */
+.arrival__reading { position: relative; z-index: 1; background: color-mix(in srgb,var(--color-bg) 96%,transparent); box-shadow: 0 0 32px 16px color-mix(in srgb,var(--color-bg) 90%,transparent); }
 .arrival__copy { position: relative; z-index: 1; width: 43%; padding: 2rem 0 4rem; }
 .arrival__byline { display: flex; flex-direction: column; gap: .35rem; margin: 0 0 1.6rem; color: var(--color-fg); font: 500 1.2rem/1.4 var(--font-display); letter-spacing: -.025em; }
 .arrival__byline > span { color: var(--color-fg-muted); font: .63rem/1.6 var(--font-mono); letter-spacing: .045em; }
@@ -53,7 +57,6 @@ body .arrival.section { padding: 0 0 2rem; }
 @media(max-width:1000px) and (min-width:701px) { .arrival__actions { flex-direction: column; align-items: start; gap: .5rem; } .arrival__stack { grid-template-columns: 180px 1fr; } .arrival__orbit-caption { right: 0; bottom: 12%; } }
 @media(max-width:700px) {
   .arrival__edition { padding-top: 1.5rem; font-size: .5rem; letter-spacing: .03em; }
-  .arrival__edition > span:first-child { max-width: 20ch; }
   .arrival__status { gap: .45rem; font-size: .48rem; }
   .arrival__stage { display: block; padding-top: 2.1rem; min-height: 0; }
   .arrival__copy { width: 100%; padding: 0; }
@@ -65,6 +68,7 @@ body .arrival.section { padding: 0 0 2rem; }
   .arrival__actions a { font-size: .7rem; gap: .4rem; }
   .arrival__about-link { display: none; }
   .arrival__space { position: relative; inset: auto; width: calc(100% + 40px); margin: 0 0 2.5rem -20px; height: 340px; }
+  .arrival__sky-boundary { top: 0; }
   .arrival__orbit-caption { display: none; }
   .arrival__scene-index { bottom: 1.1rem; font-size: .5rem; }
   .arrival__scene-index > span:last-child { display: none; }

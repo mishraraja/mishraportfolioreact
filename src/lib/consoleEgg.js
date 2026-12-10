@@ -27,10 +27,7 @@ export function installConsoleEgg(unlock) {
 
   console.log(
     "%cYou opened the console. Of course you did.%c\n\n" +
-      "This site uses React and Framer Motion, with no UI kit or chart library.\n" +
-      "no confetti package. The audio is synthesised with WebAudio at runtime,\n" +
-      "the particles are hand-rolled canvas, and the API console is a\n" +
-      "Spring-Boot-shaped service running entirely in this tab.\n",
+      "Welcome. Explore my work or get in touch using the commands below.\n",
     "color:#f4f3ee;font-size:13px;font-weight:600",
     muted
   );

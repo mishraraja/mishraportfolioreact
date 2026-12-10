@@ -111,9 +111,6 @@ export function Footer() {
           <span>
             © {year} {profile.name}. All rights reserved.
           </span>
-          <span className="footer__built">
-            Hand-built with React. No UI kit, no confetti library, no audio files.
-          </span>
         </div>
       </div>
     </footer>

@@ -2,7 +2,7 @@ const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 
 test("sign-in is the final header action and public pages avoid account setup boilerplate", async ({ page }, testInfo) => {
-  for (const path of ["/", "/java", "/dsa", "/learning", "/engineering"]) {
+  for (const path of ["/", "/java", "/java/guide", "/java/simulator", "/dsa", "/learning", "/engineering"]) {
     await page.goto(path + "?skipIntro=1");
     const header = page.locator("header.nav");
     const signIn = header.getByRole("button", { name: "Sign in", exact: true });
@@ -16,7 +16,7 @@ test("sign-in is the final header action and public pages avoid account setup bo
       expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize().width);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-    await expect(page.locator("body")).not.toContainText(/Sign-in is optional|Google and Firebase handle sign-in|No account needed|Progress saved in your browser|Progress stays in this browser/);
+    await expect(page.locator("body")).not.toContainText(/Sign-in is optional|Google and Firebase handle sign-in|No account needed|Progress saved in your browser|Progress stays in this browser|Hand-built with React|No UI kit|no confetti library|no audio files|Independent portfolio|Saved only in this browser|does not claim mastery|No server involved/);
     expect(await page.getByRole("dialog").count()).toBe(0);
     if (path === "/") {
       const menuToggle = header.getByRole("button", { name: "Open menu", exact: true });

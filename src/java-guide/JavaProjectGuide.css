@@ -144,8 +144,7 @@
   font-size: var(--fs-small);
 }
 
-.jguide-progress__copy span,
-.jguide-progress > p {
+.jguide-progress__copy span {
   color: var(--color-fg-muted);
 }
 
@@ -162,11 +161,6 @@
   border-radius: inherit;
   background: linear-gradient(90deg, var(--color-accent), var(--color-accent-3));
   transition: width var(--dur-base) var(--ease-out);
-}
-
-.jguide-progress > p {
-  margin: 0.65rem 0 0;
-  font-size: 0.8rem;
 }
 
 .jguide-callout h2 {

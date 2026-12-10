@@ -27,7 +27,7 @@ html .cosmos--home .cosmos-solar { left: 0; top: 0; width: 100%; height: 100%; o
 .cosmos--home .cosmos-solar__label, .cosmos--home .cosmos-solar__leader { opacity: 1; }
 .cosmos--home [data-selected="true"] .cosmos-solar__selection { opacity: .9; }
 .cosmos--home .cosmos__vignette { background: linear-gradient(90deg,var(--color-bg) 5%,color-mix(in srgb,var(--color-bg) 65%,transparent) 28%,transparent 55%); }
-[data-solar-stage="reading"] .cosmos--home .cosmos-solar { opacity: .25; }
+[data-solar-stage="reading"] .cosmos--home .cosmos-solar { opacity: .18; }
 [data-solar-stage="reading"] .cosmos--home .cosmos-solar__label, [data-solar-stage="reading"] .cosmos--home .cosmos-solar__leader { opacity: 0; }
 [data-theme="observatory"] .cosmos-solar, [data-theme="solar"] .cosmos-solar, [data-theme="supernova"] .cosmos-solar, [data-theme="ocean"] .cosmos-solar, [data-theme="forest"] .cosmos-solar { opacity: .24; }
 

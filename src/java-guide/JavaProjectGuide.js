@@ -31,7 +31,6 @@ function ProgressBar({ reviewed }) {
       <div className="jguide-progress__track" role="progressbar" aria-valuenow={reviewed.length} aria-valuemin={0} aria-valuemax={LESSONS.length} aria-label="Lessons reviewed">
         <span style={{ width: `${percent}%` }} />
       </div>
-      <p>Saved only in this browser. “Reviewed” means you worked through a lesson; it does not claim mastery.</p>
     </div>
   );
 }

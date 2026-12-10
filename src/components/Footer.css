@@ -129,11 +129,6 @@
   color: var(--color-bg);
 }
 
-.footer__built {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-}
-
 @media (max-width: 600px) {
   .footer__hunt {
     flex-direction: column;

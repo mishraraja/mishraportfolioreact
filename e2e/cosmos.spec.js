@@ -1,6 +1,33 @@
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 
+test("orbit labels fade before reading content overlaps and return when scrolling back", async ({ page }, testInfo) => {
+  await page.goto("/?skipIntro=1");
+  await expect(page.locator('.arrival__sky-boundary')).toBeAttached();
+  await page.evaluate(() => document.fonts.ready);
+  await expect(page.locator('html')).toHaveAttribute('data-solar-stage', 'opening');
+  await expect(page.locator('.cosmos-solar__label').first()).toHaveCSS('opacity', '1');
+  // Just beyond the sticky boundary, while the original sky is still visible:
+  // the previous implementation did not fade until its bottom left the screen.
+  await page.evaluate(() => {
+    const marker = document.querySelector('.arrival__sky-boundary').getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + marker.top - 80, behavior: 'instant' });
+  });
+  await expect(page.locator('html')).toHaveAttribute('data-solar-stage', 'reading');
+  await expect(page.locator('.cosmos-solar__label').first()).toHaveCSS('opacity', '0');
+  await expect(page.locator('.cosmos-solar')).toHaveCSS('opacity', '0.18');
+  expect(await page.locator('.arrival__space').evaluate(node => node.getBoundingClientRect().bottom)).toBeGreaterThan(96);
+  // Stop at the reported problem area, rather than checking only far down-page.
+  await page.evaluate(() => window.scrollTo({ top: window.scrollY + document.querySelector('.arrival__stack').getBoundingClientRect().top - 240, behavior: 'instant' }));
+  await expect(page.locator('.arrival__technology-info')).toBeVisible();
+  await expect(page.locator('.cosmos-solar__label').first()).toHaveCSS('opacity', '0');
+  expect(await page.locator('.arrival__reading').evaluate(node => getComputedStyle(node).backgroundColor)).toMatch(/0\.96\)/);
+  await page.screenshot({ path: testInfo.outputPath('readable-stack.png') });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(page.locator('html')).toHaveAttribute('data-solar-stage', 'opening');
+  await expect(page.locator('.cosmos-solar__label').first()).toHaveCSS('opacity', '1');
+});
+
 test("the solar background scrolls continuously without layout rewrites or size jumps", async ({ page }, testInfo) => {
   await page.goto("/?skipIntro=1");
   await expect(page.locator('.arrival__space')).toBeVisible();

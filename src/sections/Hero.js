@@ -13,13 +13,19 @@ export function Hero() {
   const { selected, select } = useSolarScene();
   const [exploring, setExploring] = useState(false);
   const sky = useRef(null);
+  const skyBoundary = useRef(null);
   const technology = technologyBodies.find(item => item.id === selected) || technologyBodies[1];
   useLayoutEffect(() => {
     let frame;
     let lastBounds = "";
+    const updateStage = top => {
+      const stage = top < 96 ? "reading" : "opening";
+      if (document.documentElement.dataset.solarStage !== stage) document.documentElement.dataset.solarStage = stage;
+    };
     const measure = () => {
       const rect = sky.current?.getBoundingClientRect();
       if (!rect) return;
+      if (skyBoundary.current) updateStage(skyBoundary.current.getBoundingClientRect().top);
       const root = document.documentElement;
       // Measure document geometry only on layout changes. Native sticky
       // positioning follows scrolling without JS writes or a size reset.
@@ -35,11 +41,13 @@ export function Hero() {
     };
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(sync) : null;
     if (sky.current) observer?.observe(sky.current);
+    // Fade at the start of the sticky scene, before reading content reaches it.
+    // A tiny sentinel gives one transition in either direction, without a
+    // scroll handler, continuous layout reads or per-frame style writes.
     const visibility = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(([entry]) => {
-      const stage = entry.boundingClientRect.bottom <= 0 ? "reading" : "opening";
-      if (document.documentElement.dataset.solarStage !== stage) document.documentElement.dataset.solarStage = stage;
-    }) : null;
-    if (sky.current) visibility?.observe(sky.current);
+      updateStage(entry.boundingClientRect.top);
+    }, { rootMargin: "-96px 0px 0px 0px" }) : null;
+    if (skyBoundary.current) visibility?.observe(skyBoundary.current);
     window.addEventListener("resize", sync, { passive: true });
     // Place the scene before the first paint, including in mobile WebKit.
     measure();
@@ -61,7 +69,7 @@ export function Hero() {
 
   return <section id="home" className="welcome section arrival">
     <div className="container arrival__inner">
-      <div className="arrival__edition"><span>Independent portfolio / Backend engineering</span><span className="arrival__status"><i />{profile.openToWork ? "Open to opportunities" : "Java & Spring Boot"}</span></div>
+      <div className="arrival__edition"><span className="arrival__status"><i />{profile.openToWork ? "Open to opportunities" : "Java & Spring Boot"}</span></div>
       <div className="arrival__stage">
         <div className="arrival__copy">
           <p className="arrival__byline">Raja Mishra <span>Java backend developer</span></p>
@@ -70,23 +78,25 @@ export function Hero() {
           <div className="arrival__actions"><a href="#projects" className="arrival__primary">View selected work <span aria-hidden="true">↗</span></a><Link to="/java/simulator" className="arrival__secondary">Explore the simulator <span aria-hidden="true">↗</span></Link></div>
           <a className="arrival__about-link" href="#about">A little about me <span aria-hidden="true">↓</span></a>
         </div>
-        <div className="arrival__space" ref={sky} aria-hidden="true" />
+        <div className="arrival__space" ref={sky} aria-hidden="true"><span className="arrival__sky-boundary" ref={skyBoundary} /></div>
         <div className="arrival__orbit-caption"><span className="arrival__crosshair" aria-hidden="true">+</span><span>A connected backend.<br /><strong>One technology at a time.</strong></span></div>
         <div className="arrival__scene-index"><span>01 / The technology universe</span><span>Explore the stack below ↓</span></div>
       </div>
-      <div className="arrival__stack">
-        <div className="arrival__stack-heading"><span>In my orbit</span><p>Different tools.<br />One connected system.</p></div>
-        <div className="arrival__stack-main">
-          <div className="arrival__technology-picker" role="group" aria-label="Explore the technology stack">{technologyBodies.map(item => <button key={item.id} aria-label={`Explore ${item.name}`} aria-pressed={selected === item.id} onClick={() => select(item.id)}><span className="arrival__tech-dot" style={{ "--body-color": item.color }} />{item.name}</button>)}</div>
-          <div className="arrival__technology-info" aria-live="polite" aria-atomic="true"><h2>{technology.name} <span>{technology.role}</span></h2><p>{technology.detail}</p></div>
+      <div className="arrival__reading">
+        <div className="arrival__stack">
+          <div className="arrival__stack-heading"><span>In my orbit</span><p>Different tools.<br />One connected system.</p></div>
+          <div className="arrival__stack-main">
+            <div className="arrival__technology-picker" role="group" aria-label="Explore the technology stack">{technologyBodies.map(item => <button key={item.id} aria-label={`Explore ${item.name}`} aria-pressed={selected === item.id} onClick={() => select(item.id)}><span className="arrival__tech-dot" style={{ "--body-color": item.color }} />{item.name}</button>)}</div>
+            <div className="arrival__technology-info" aria-live="polite" aria-atomic="true"><h2>{technology.name} <span>{technology.role}</span></h2><p>{technology.detail}</p></div>
+          </div>
         </div>
+        <nav className="welcome__studio arrival__paths" aria-label="Start learning">
+          <Link to="/java/simulator"><span>Explore / 01</span><strong>See the backend work <span aria-hidden="true">↗</span></strong><small>Follow Java & Spring Boot in the simulator.</small></Link>
+          <Link to="/java"><span>Understand / 02</span><strong>Build your foundations <span aria-hidden="true">↗</span></strong><small>A guided path through Java.</small></Link>
+          <Link to="/dsa"><span>Practise / 03</span><strong>Think in algorithms <span aria-hidden="true">↗</span></strong><small>Work through 75 problems visually.</small></Link>
+        </nav>
+        <details className="arrival__lab" onToggle={event => setExploring(event.currentTarget.open)}><summary>Follow a request through the system <span aria-hidden="true">+</span></summary>{exploring && <div className="hero__visual"><Suspense fallback={<p role="status">Loading the request explorer…</p>}><RequestFlow /></Suspense></div>}</details>
       </div>
-      <nav className="welcome__studio arrival__paths" aria-label="Start learning">
-        <Link to="/java/simulator"><span>Explore / 01</span><strong>See the backend work <span aria-hidden="true">↗</span></strong><small>Follow Java & Spring Boot in the simulator.</small></Link>
-        <Link to="/java"><span>Understand / 02</span><strong>Build your foundations <span aria-hidden="true">↗</span></strong><small>A guided path through Java.</small></Link>
-        <Link to="/dsa"><span>Practise / 03</span><strong>Think in algorithms <span aria-hidden="true">↗</span></strong><small>Work through 75 problems visually.</small></Link>
-      </nav>
-      <details className="arrival__lab" onToggle={event => setExploring(event.currentTarget.open)}><summary>Follow a request through the system <span aria-hidden="true">+</span></summary>{exploring && <div className="hero__visual"><Suspense fallback={<p role="status">Loading the request explorer…</p>}><RequestFlow /></Suspense></div>}</details>
     </div>
   </section>;
 }
