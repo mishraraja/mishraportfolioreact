@@ -6,8 +6,8 @@
 A React portfolio and interview-learning site with separate DSA and Java
 Backend Arcades.
 
-A cosmic portfolio with a persistent solar-system background and an interactive
-technology orbit in the opening view. Cosmos is the default; eight additional
+A cosmic portfolio with a persistent, labeled Sun and eight-planet background.
+The opening uses an open editorial composition. Cosmos is the default; eight additional
 palettes include light, warm normal, dark, extra dark, neon, rose, ocean and forest.
 A guided Java/Spring Boot simulator connects the concepts, with clear reading
 surfaces and controls that pause movement without hiding the planetary scenery.
@@ -108,8 +108,12 @@ Explicit choices persist, including Light. Unchosen defaults fall back to Cosmos
 The Sun, eight planets and orbit paths remain visible in every palette and when
 motion is paused. See [design priorities](AGENTS.md) before changing the layout.
 
-The homepage presents an introduction beside the interactive technology orbit,
-followed by three learning entry points. Navigation uses fewer top-level links.
+The homepage presents large typography alongside a single solar-system background,
+an accessible planet selector and three learning entry points. The technology orbit
+and request trace are available in a separate explorer below the opening.
+Planet order and descriptions follow [NASA](https://science.nasa.gov/solar-system/planets/);
+sizes, distances and motion are adapted for the illustration.
+Navigation uses fewer top-level links.
 Skills are grouped into readable lists; the engineering atlas and extra questions
 remain available in disclosures.
 The Java landing page follows a numbered learning path instead of opening with

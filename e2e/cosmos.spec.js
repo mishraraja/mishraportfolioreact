@@ -8,8 +8,15 @@ test("the solar system stays visible across palettes, motion settings and learni
   const earth = solar.locator('[data-planet="Earth"]');
   await expect(solar).toBeVisible();
   await expect(solar.locator("[data-planet]")).toHaveCount(8);
-  await expect(page.getByRole("group", { name: "The technology stack shown as a solar system" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Stack orbit", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(solar.locator('[data-planet="Saturn"]')).toHaveCount(1);
+  await expect(solar.locator('.cosmos-solar__saturn-rings')).toHaveCount(1);
+  await expect(solar.locator('.cosmos-solar__sun')).toHaveCount(1);
+  expect(await solar.locator('[data-planet]').evaluateAll(nodes => nodes.map(node => node.dataset.planet))).toEqual(["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"]);
+  await expect(page.locator('.welcome__universe')).toHaveCount(0);
+  await page.getByRole("button", { name: "Explore Saturn", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator('.arrival__planet-info h2')).toHaveText("Saturn");
+  await expect(solar.locator('[data-planet="Saturn"]')).toHaveAttribute("data-selected", "true");
   const before = await earth.getAttribute("transform");
   await expect.poll(() => earth.getAttribute("transform")).not.toBe(before);
   await page.getByRole("button", { name: "Pause ambient motion" }).click();
@@ -26,6 +33,8 @@ test("the solar system stays visible across palettes, motion settings and learni
   await page.getByRole("button", { name: "Change colour theme" }).click();
   await expect(solar).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("solar-light.png") });
+  const lightReport = await new AxeBuilder({ page }).include("#home").withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
+  expect(lightReport.violations).toEqual([]);
   for (const route of ["/java/simulator", "/dsa", "/learning"]) {
     await page.goto(route + "?skipIntro=1");
     await expect(solar).toBeVisible();

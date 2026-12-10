@@ -81,7 +81,10 @@ test("laptop hero fits naturally and window glyphs reveal on hover", async ({ pa
   await page.goto("/");
   await expect(page.locator("main h1")).toBeVisible();
   await expect(page.locator(".scroll-progress")).toHaveCount(0);
-  expect(await page.locator(".hero__name").evaluate((node) => parseFloat(getComputedStyle(node).fontSize))).toBeLessThanOrEqual(72);
+  const title = await page.locator(".hero__name").boundingBox();
+  const actions = await page.locator(".arrival__actions").boundingBox();
+  expect(title.y).toBeGreaterThan(80);
+  expect(actions.y + actions.height).toBeLessThan(768);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const backgroundPaints = await page.evaluate(async () => {
     let mutations = 0;

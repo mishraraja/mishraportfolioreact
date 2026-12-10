@@ -85,3 +85,16 @@
     transition: none;
   }
 }
+
+/* A single, named solar system shares the opening composition with the copy. */
+.cosmos-solar__label { fill: var(--color-fg); font: 20px var(--font-mono); text-anchor: middle; letter-spacing: 1px; paint-order: stroke; stroke: var(--color-bg); stroke-width: 6px; stroke-linejoin: round; opacity: 0; }
+.cosmos-solar__selection { fill: none; stroke: var(--color-accent-3); stroke-width: 1.5; opacity: 0; }
+html .cosmos--home .cosmos-solar { left: var(--sky-left,40%); top: var(--sky-top,130px); width: var(--sky-width,60%); height: var(--sky-height,460px); opacity: .95; }
+.cosmos--home .cosmos-solar__label { opacity: 1; }
+.cosmos--home .cosmos-solar__paths ellipse { stroke: var(--color-border-strong); opacity: .5; stroke-width: 1; }
+.cosmos--home .cosmos-solar__paths .is-selected { stroke: var(--color-accent-3); opacity: .8; }
+.cosmos--home [data-selected="true"] .cosmos-solar__selection { opacity: .9; }
+.cosmos--home .cosmos__vignette { background: linear-gradient(90deg,var(--color-bg),color-mix(in srgb,var(--color-bg) 20%,transparent) 43%,transparent 70%); }
+[data-solar-stage="reading"] .cosmos--home .cosmos-solar { opacity: .3; }
+[data-solar-stage="reading"] .cosmos--home .cosmos-solar__label { opacity: 0; }
+@media(max-width:700px) { .cosmos--home .cosmos-solar__label { font-size: 32px; stroke-width: 8px; } .cosmos--home .cosmos__vignette { background: linear-gradient(180deg,color-mix(in srgb,var(--color-bg) 45%,transparent),transparent 65%); } }

@@ -13,7 +13,7 @@ test("the systems lab animates a complete request and supports manual exploratio
   test.setTimeout(90000);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await page.getByRole("group", { name: "System visualisation" }).getByRole("button", { name: "Request flow" }).click();
+  await page.locator(".arrival__lab > summary").click();
   await expect(page.getByRole("heading", { name: "A request arrives." })).toBeVisible();
   await page.locator(".hero__visual").scrollIntoViewIfNeeded();
   await page.screenshot({ path: testInfo.outputPath("request-flow.png") });

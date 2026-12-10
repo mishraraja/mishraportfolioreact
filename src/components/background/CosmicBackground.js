@@ -1,9 +1,11 @@
 import { useEffect, useRef } from "react";
 import "./CosmicBackground.css";
 import { SolarSystem } from "./SolarSystem";
+import { useLocation } from "react-router-dom";
 
 /** The sky is painted on resize/theme change, never in a scrolling frame loop. */
 export function CosmicBackground() {
+  const { pathname } = useLocation();
   const canvasRef = useRef(null);
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -38,7 +40,7 @@ export function CosmicBackground() {
     window.addEventListener("resize", schedule, { passive: true });
     return () => { if (frame !== null) cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("resize", schedule); };
   }, []);
-  return <div className="cosmos" aria-hidden="true">
+  return <div className={"cosmos" + (pathname === "/" ? " cosmos--home" : "")} aria-hidden="true">
     <div className="cosmos__nebula" /><div className="cosmos__grid" />
     <canvas className="cosmos__stars" ref={canvasRef} />
     <SolarSystem />

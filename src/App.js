@@ -7,6 +7,7 @@ import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { CommandPalette } from "./components/CommandPalette";
 import { CosmicBackground } from "./components/background/CosmicBackground";
+import { SolarSceneProvider } from "./context/SolarSceneContext";
 import { Confetti } from "./components/fx/Confetti";
 import { AchievementToast } from "./components/fx/AchievementToast";
 import { Terminal } from "./components/easter/Terminal";
@@ -227,7 +228,7 @@ function App() {
   return (
     <ExperienceProvider>
       <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <Shell />
+        <SolarSceneProvider><Shell /></SolarSceneProvider>
       </Router>
     </ExperienceProvider>
   );
