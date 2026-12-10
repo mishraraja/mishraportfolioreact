@@ -23,7 +23,7 @@ test("mobile navigation escapes the header, cycles focus and restores scrolling 
   expect(menu.parentElement).toBe(document.body);
   expect(document.body.style.overflow).toBe("hidden");
   const close = within(menu).getByRole("button", { name: "Close menu" });
-  const last = within(menu).getByRole("link", { name: /Java Arcade/ });
+  const last = within(menu).getByRole("link", { name: /Resume access/ });
   expect(close).toHaveFocus();
   fireEvent.keyDown(close, { key: "Tab", shiftKey: true });
   expect(last).toHaveFocus();

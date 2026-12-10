@@ -86,9 +86,22 @@ export function Navbar() {
 
   return (
     <header className={`nav ${scrolled ? "nav--scrolled" : ""}`}>
-      <a href="/" className="nav__brand" onClick={(e) => { e.preventDefault(); go("home"); }}>
-        {profile.initials}
-      </a>
+      <div className="nav__identity">
+        <button
+          ref={toggleRef}
+          type="button"
+          className={`nav__toggle ${mobileOpen ? "nav__toggle--open" : ""}`}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls={mobileOpen ? "mobile-navigation" : undefined}
+          onClick={() => setMobileOpen((v) => !v)}
+        >
+          <span /><span /><span />
+        </button>
+        <a href="/" className="nav__brand" onClick={(e) => { e.preventDefault(); go("home"); }}>
+          {profile.initials}
+        </a>
+      </div>
 
       <nav className="nav__links" aria-label="Primary">
         {navItems.map((item) => (
@@ -128,18 +141,6 @@ export function Navbar() {
             🔒 Resume access
           </a>
         ) : null}
-        <button
-          ref={toggleRef}
-          type="button"
-          className={`nav__toggle ${mobileOpen ? "nav__toggle--open" : ""}`}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-          aria-controls={mobileOpen ? "mobile-navigation" : undefined}
-          onClick={() => setMobileOpen((v) => !v)}
-        >
-          <span />
-          <span />
-        </button>
         <AccountEntry />
       </div>
 
@@ -173,6 +174,7 @@ export function Navbar() {
           >
             ☕ Java Arcade
           </Link>
+          {profile.resumeRequestUrl ? <a className="nav__mobile-link nav__mobile-resume" href={profile.resumeRequestUrl} onClick={() => setMobileOpen(false)}>Resume access <span aria-hidden="true">↗</span></a> : null}
         </div>,
         document.body
       )}

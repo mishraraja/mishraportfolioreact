@@ -19,6 +19,17 @@ test("sign-in is the final header action and public pages avoid account setup bo
     await expect(page.locator("body")).not.toContainText(/Sign-in is optional|Google and Firebase handle sign-in|No account needed|Progress saved in your browser|Progress stays in this browser/);
     expect(await page.getByRole("dialog").count()).toBe(0);
     if (path === "/") {
+      const menuToggle = header.getByRole("button", { name: "Open menu", exact: true });
+      if (await menuToggle.isVisible()) {
+        const [menuBox, brandBox] = await Promise.all([menuToggle.boundingBox(), header.locator('.nav__brand').boundingBox()]);
+        expect(menuBox.x + menuBox.width).toBeLessThanOrEqual(brandBox.x);
+        await menuToggle.click();
+        const mobileMenu = page.getByRole('dialog', { name: 'Mobile navigation' });
+        await expect(mobileMenu.getByRole('link', { name: /Resume access/ })).toHaveAttribute('href', /^mailto:contact@rajamishra.me/);
+        await page.keyboard.press('Escape');
+        await expect(mobileMenu).not.toBeVisible();
+        await expect(menuToggle).toBeFocused();
+      }
       const report = await new AxeBuilder({ page }).include("header.nav").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
       expect(report.violations).toEqual([]);
       await page.screenshot({ path: testInfo.outputPath("homepage-sign-in.png") });
