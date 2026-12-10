@@ -187,6 +187,7 @@ ol {
 
 /* Never allow horizontal overflow */
 #root {
+  position: relative;
   overflow-x: clip;
 }
 

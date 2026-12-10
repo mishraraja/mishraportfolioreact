@@ -1,6 +1,46 @@
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 
+test("the solar background scrolls continuously without layout rewrites or size jumps", async ({ page }, testInfo) => {
+  await page.goto("/?skipIntro=1");
+  await expect(page.locator('.arrival__space')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.documentElement.style.getPropertyValue('--sky-height'))).not.toBe('');
+  await page.evaluate(() => document.fonts.ready);
+  await expect.poll(() => page.evaluate(() => {
+    const scene = document.querySelector('.cosmos-solar').getBoundingClientRect();
+    const space = document.querySelector('.arrival__space').getBoundingClientRect();
+    return Math.max(Math.abs(scene.top-Math.max(72,space.top)),Math.abs(scene.height-space.height));
+  })).toBeLessThan(.1);
+  const metrics = await page.evaluate(async () => {
+    const solar = document.querySelector('.cosmos-solar');
+    let rootWrites = 0, maxJump = 0, maxSizeChange = 0, pinnedTop;
+    let last = solar.getBoundingClientRect();
+    const observer = new MutationObserver(records => { rootWrites += records.length; });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+    const positions = [...Array.from({length:71},(_,i) => i*20), ...Array.from({length:70},(_,i) => 1380-i*20)];
+    for (const y of positions) {
+      window.scrollTo({top:y,behavior:'instant'});
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
+      const box = solar.getBoundingClientRect();
+      maxJump = Math.max(maxJump, Math.abs(box.top-last.top));
+      maxSizeChange = Math.max(maxSizeChange, Math.abs(box.height-last.height));
+      if (y === 1400) pinnedTop = box.top;
+      last = box;
+    }
+    observer.disconnect();
+    return { rootWrites, maxJump, maxSizeChange, pinnedTop };
+  });
+  await testInfo.attach('solar-scroll-metrics', { body: JSON.stringify(metrics), contentType: 'application/json' });
+  expect(metrics.rootWrites).toBe(0);
+  expect(metrics.maxJump).toBeLessThanOrEqual(21);
+  expect(metrics.maxSizeChange).toBeLessThan(.1);
+  expect(metrics.pinnedTop).toBeCloseTo(72,0);
+  await expect(page.locator('.cosmos-solar')).toHaveCount(1);
+  await expect(page.locator('.cosmos-solar')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1)).toBe(true);
+});
+
 test("the technology universe and falling comets respect palettes, motion settings and routes", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/?skipIntro=1");

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { profile } from "../data/profile";
 import { technologyBodies } from "../data/solar";
@@ -14,30 +14,38 @@ export function Hero() {
   const [exploring, setExploring] = useState(false);
   const sky = useRef(null);
   const technology = technologyBodies.find(item => item.id === selected) || technologyBodies[1];
-  useEffect(() => {
+  useLayoutEffect(() => {
     let frame;
+    let lastBounds = "";
+    const measure = () => {
+      const rect = sky.current?.getBoundingClientRect();
+      if (!rect) return;
+      const root = document.documentElement;
+      // Measure document geometry only on layout changes. Native sticky
+      // positioning follows scrolling without JS writes or a size reset.
+      const bounds = [rect.top + window.scrollY, rect.left, rect.width, rect.height].map(value => Math.round(value * 100) / 100);
+      const nextBounds = bounds.join(",");
+      if (nextBounds === lastBounds) return;
+      lastBounds = nextBounds;
+      ["top", "left", "width", "height"].forEach((name,index) => root.style.setProperty(`--sky-${name}`, `${bounds[index]}px`));
+    };
     const sync = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const rect = sky.current?.getBoundingClientRect();
-        if (!rect) return;
-        const root = document.documentElement;
-        const visible = rect.bottom > 0;
-        root.style.setProperty("--sky-top", `${visible ? rect.top : 60}px`);
-        root.style.setProperty("--sky-left", `${rect.left}px`);
-        root.style.setProperty("--sky-width", `${rect.width}px`);
-        root.style.setProperty("--sky-height", `${visible ? rect.height : 600}px`);
-        root.dataset.solarStage = visible ? "opening" : "reading";
-      });
+      frame = requestAnimationFrame(measure);
     };
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(sync) : null;
     if (sky.current) observer?.observe(sky.current);
+    const visibility = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(([entry]) => {
+      const stage = entry.boundingClientRect.bottom <= 0 ? "reading" : "opening";
+      if (document.documentElement.dataset.solarStage !== stage) document.documentElement.dataset.solarStage = stage;
+    }) : null;
+    if (sky.current) visibility?.observe(sky.current);
     window.addEventListener("resize", sync, { passive: true });
-    window.addEventListener("scroll", sync, { passive: true });
-    sync();
+    // Place the scene before the first paint, including in mobile WebKit.
+    measure();
     return () => {
-      cancelAnimationFrame(frame); observer?.disconnect();
-      window.removeEventListener("resize", sync); window.removeEventListener("scroll", sync);
+      cancelAnimationFrame(frame); observer?.disconnect(); visibility?.disconnect();
+      window.removeEventListener("resize", sync);
       delete document.documentElement.dataset.solarStage;
     };
   }, []);

@@ -14,6 +14,16 @@ The homepage now leads with one introduction, selected work and clear learning c
 
 Cosmos is the default appearance, with Light, Normal (warm paper), Dark (charcoal), Extra dark, Neon, Rose, Ocean and Forest also available. Explicit choices persist. The opening integrates a technology solar system into the background, without a surrounding card: JVM at the core, with Java, Spring Boot, PostgreSQL, Kafka, AWS and React/Angular around it. There is one prominent ringed body. An accessible selector highlights each technology and explains its role. The name is modest; the scene, hierarchy and paths into the work establish the opening. Falling comets use transform/opacity animation. Comets, orbits and rays stop for hidden tabs, reduced motion and the site pause control; the static technology map remains. The request trace opens separately. These priorities are recorded in [AGENTS.md](../AGENTS.md).
 
+## Scroll performance
+
+The technology background now uses native sticky positioning on a separate
+decorative layer. Its document geometry is measured on layout changes only,
+instead of rewriting position and size on every scroll frame. Crossing the hero
+boundary no longer changes the scene's height or teleports it back into view.
+Intersection observation handles the reading fade, and the orbit loop updates
+only the selected visible connection. A browser regression checks scrolling in
+both directions for size jumps and root-style writes.
+
 ## Simulator
 
 Open `/java/simulator`, or link to `/java/simulator?chapter=request`.

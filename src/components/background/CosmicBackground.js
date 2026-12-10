@@ -41,11 +41,11 @@ export function CosmicBackground() {
     window.addEventListener("resize", schedule, { passive: true });
     return () => { if (frame !== null) cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("resize", schedule); };
   }, []);
-  return <div className={"cosmos" + (pathname === "/" ? " cosmos--home" : "")} aria-hidden="true">
+  const homeClass = pathname === "/" ? " cosmos--home" : "";
+  return <><div className={"cosmos" + homeClass} aria-hidden="true">
     <div className="cosmos__nebula" /><div className="cosmos__grid" />
     <canvas className="cosmos__stars" ref={canvasRef} />
-    <SolarSystem />
     <Comets />
     <div className="cosmos__vignette" />
-  </div>;
+  </div><div className={"cosmos-orbits" + homeClass} aria-hidden="true"><div className="cosmos-orbits__anchor"><SolarSystem /></div></div></>;
 }

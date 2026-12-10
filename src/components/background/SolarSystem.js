@@ -24,6 +24,8 @@ export function SolarSystem() {
   const reduced = useReducedMotion();
   const id = useId().replaceAll(":", "");
   const nodes = useRef([]), rays = useRef([]), time = useRef(0);
+  const active = useRef(selected);
+  useEffect(() => { active.current = selected; }, [selected]);
   const [hidden, setHidden] = useState(() => document.hidden);
   useEffect(() => {
     const sync = () => setHidden(document.hidden);
@@ -38,7 +40,9 @@ export function SolarSystem() {
         time.current += Math.min((now - last) / 1000, .1); last = now;
         technologyBodies.forEach((body, index) => {
           nodes.current[index]?.setAttribute("transform", transform(body, time.current));
-          rays.current[index]?.setAttribute("d", ray(body, time.current));
+          // Only the selected connection is visible; skip five hidden path
+          // recalculations on every animation tick, especially on phones.
+          if (body.id === active.current) rays.current[index]?.setAttribute("d", ray(body, time.current));
         });
       }
       frame = requestAnimationFrame(draw);
