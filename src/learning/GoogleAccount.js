@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { authConfigured, useGoogleAuth } from "./useGoogleAuth";
 import { useAccountActions } from "./useAccountActions";
+import { AccountProgress } from "./ProgressSummary";
 import "./GoogleAccount.css";
 
 function memberSince(value) {
@@ -31,6 +32,7 @@ export default function GoogleAccount({ embedded = false, initialUser = null }) 
         {joined && <div><dt>Member since</dt><dd>{joined}</dd></div>}
         <div><dt>Sign-in method</dt><dd>Google</dd></div>
       </dl>
+      <AccountProgress />
       <button type="button" className="account-signout" disabled={busy} onClick={signOut}>Sign out</button>
       <details className="account-delete"><summary>Delete account</summary><p>Permanently delete your portfolio account?</p><button type="button" disabled={busy} onClick={deleteAccount}>Confirm account deletion</button></details>
     </> : <button type="button" disabled={busy || (authConfigured && !ready && !error)} onClick={signIn}>{busy ? "Signing in…" : "Sign in with Google"}</button>}

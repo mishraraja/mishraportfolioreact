@@ -14,6 +14,9 @@ export default defineConfig(({ command, mode }) => {
     const name = "REACT_APP_FIREBASE_" + key;
     return ["process.env." + name, JSON.stringify(env[name] || "")];
   }));
+  // Emulator wiring is available only to the local development server. It is
+  // folded out of every production build, even if an env var was left set.
+  define["process.env.REACT_APP_FIREBASE_EMULATORS"] = JSON.stringify(command === "serve" && env.REACT_APP_FIREBASE_EMULATORS === "true" ? "true" : "false");
   return {
     define,
     plugins: [

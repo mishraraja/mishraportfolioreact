@@ -1,16 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useExperience } from "../context/ExperienceContext";
-import { dayKey, streakOf } from "../dsa/progress";
+import { dayKey } from "../dsa/progress";
 import { sfx } from "../lib/sound";
-import { validateProgress } from "../learning/storage";
+import { getProgress, progressOwner, recordPractice, useProgressState } from "../learning/progressStore";
+import { activityStats } from "../learning/activity";
 
 /**
  * Progress for the Backend Arcade: concepts understood, lab missions cleared,
- * boss fights won and game scores. Lives in localStorage, like the DSA Arcade.
+ * boss fights won and game scores, using the shared account progress store.
  */
 
-const STORAGE_KEY = "rm.java.progress.v1";
 
 export const XP = { concept: 5, mission: 5, lab: 20, boss: 30, perfect: 10, gamePerHit: 2, gameCap: 20 };
 
@@ -40,23 +40,6 @@ const EMPTY = {
   last: null,
 };
 
-function read() {
-  try {
-    const parsed = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "null");
-    return parsed && typeof parsed === "object" ? validateProgress("java", { ...EMPTY, ...parsed }) : EMPTY;
-  } catch {
-    return EMPTY;
-  }
-}
-
-function write(state) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    /* storage blocked — progress lasts for this visit only */
-  }
-}
-
 function withToday(state) {
   const today = dayKey(new Date());
   if (state.days[state.days.length - 1] === today) return state;
@@ -75,15 +58,11 @@ const ProgressContext = createContext(null);
 
 export function JavaProgressProvider({ children }) {
   const { fireConfetti } = useExperience();
-  const [state, setState] = useState(read);
+  const [state, setState, uid] = useProgressState("java", EMPTY);
   const [toast, setToast] = useState(null);
   const toastTimer = useRef(null);
   const stateRef = useRef(state);
   stateRef.current = state;
-
-  useEffect(() => {
-    write(state);
-  }, [state]);
 
   const notify = useCallback((message, icon = "✨") => {
     setToast({ message, icon, key: Date.now() });
@@ -106,12 +85,13 @@ export function JavaProgressProvider({ children }) {
   }, [state.xp, notify, fireConfetti]);
 
   const visit = useCallback((where) => {
-    setState((prev) => (prev.last === where ? withToday(prev) : withToday({ ...prev, last: where })));
-  }, []);
+    setState((prev) => (prev.last === where ? prev : { ...prev, last: where }));
+  }, [setState]);
 
   /** Marks a concept understood, or takes the mark (and its XP) back. */
   const toggleConcept = useCallback((id) => {
     const learned = Boolean(stateRef.current.concepts[id]);
+    if (!learned) recordPractice(Date.now(), uid);
     setState((prev) => {
       const concepts = { ...prev.concepts };
       if (learned) delete concepts[id];
@@ -120,13 +100,15 @@ export function JavaProgressProvider({ children }) {
     });
     if (!learned) sfx.success();
     return !learned;
-  }, []);
+  }, [setState, uid]);
 
   /** Records one lab mission; clearing the last one clears the lab. */
   const mission = useCallback(
     (labId, missionId, total) => {
+      if (progressOwner() !== uid) return false;
       const record = stateRef.current.labs[labId] || { missions: [], done: false };
       if (record.missions.includes(missionId)) return false;
+      recordPractice(Date.now(), uid);
       const missions = [...record.missions, missionId];
       const clears = !record.done && missions.length >= total;
       // Keep the ref current so two missions reached in one click both count.
@@ -149,12 +131,13 @@ export function JavaProgressProvider({ children }) {
       }
       return true;
     },
-    [notify, fireConfetti]
+    [notify, fireConfetti, setState, uid]
   );
 
   /** Returns { won, firstWin, gained } for the boss fight that just ended. */
   const boss = useCallback(
     (worldId, score, total) => {
+      recordPractice(Date.now(), uid);
       const record = stateRef.current.bosses[worldId] || { best: 0, won: false, perfect: false };
       const won = score >= passMark(total);
       const firstWin = won && !record.won;
@@ -173,10 +156,11 @@ export function JavaProgressProvider({ children }) {
       if (firstWin) fireConfetti();
       return { won, firstWin, gained };
     },
-    [fireConfetti]
+    [fireConfetti, setState, uid]
   );
 
   const game = useCallback((gameId, score, hits) => {
+    if (hits > 0) recordPractice(Date.now(), uid);
     const gained = Math.min(hits * XP.gamePerHit, XP.gameCap);
     setState((prev) =>
       withToday({
@@ -186,9 +170,9 @@ export function JavaProgressProvider({ children }) {
       })
     );
     return gained;
-  }, []);
+  }, [setState, uid]);
 
-  const reset = useCallback(() => setState(EMPTY), []);
+  const reset = useCallback(() => setState(EMPTY), [setState]);
 
   const value = useMemo(() => {
     const index = levelIndex(state.xp);
@@ -201,7 +185,7 @@ export function JavaProgressProvider({ children }) {
       level,
       next,
       levelProgress,
-      streak: streakOf(state.days),
+      streak: activityStats(getProgress("activity")).current,
       learned: (id) => Boolean(state.concepts[id]),
       labRecord: (id) => state.labs[id] || { missions: [], done: false },
       bossRecord: (id) => state.bosses[id] || null,

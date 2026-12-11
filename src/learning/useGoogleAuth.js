@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { setProgressOwner } from "./progressStore";
 
 const config = {
   apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
@@ -9,9 +10,15 @@ const config = {
 export const authConfigured = Object.values(config).every(Boolean);
 let service;
 export async function authService() {
-  if (!service) service = Promise.all([import("firebase/app"), import("firebase/auth")]).then(([app, auth]) => {
+  if (!service) service = Promise.all([import("firebase/app"), import("firebase/auth")]).then(async ([app, auth]) => {
     const instance = app.getApps().length ? app.getApp() : app.initializeApp(config);
-    return { ...auth, instance: auth.getAuth(instance) };
+    const account = auth.getAuth(instance);
+    if (process.env.REACT_APP_FIREBASE_EMULATORS === "true") {
+      if (!["127.0.0.1", "localhost"].includes(window.location.hostname)) throw new Error("Emulators require localhost");
+      auth.connectAuthEmulator(account, "http://127.0.0.1:9199", { disableWarnings: true });
+    }
+    await auth.setPersistence(account, auth.browserLocalPersistence);
+    return { ...auth, instance: account };
   }).catch((error) => { service = null; throw error; });
   return service;
 }
@@ -29,6 +36,7 @@ export function useGoogleAuth() {
     authService().then((auth) => {
       if (!alive) return;
       unsubscribe = auth.onAuthStateChanged(auth.instance, (next) => {
+        setProgressOwner(next?.uid || null);
         setUser(next); setReady(true);
       }, () => {
         setError("Sign-in could not load. Check your connection and reload this page.");

@@ -4,9 +4,11 @@ import * as firebaseAuth from "firebase/auth";
 jest.mock("firebase/app", () => ({ getApps: () => [], initializeApp: jest.fn(() => ({})) }));
 jest.mock("firebase/auth", () => ({
   getAuth: jest.fn(), onAuthStateChanged: jest.fn(), setPersistence: jest.fn(),
-  browserSessionPersistence: "session", GoogleAuthProvider: jest.fn(),
+  browserLocalPersistence: "local", GoogleAuthProvider: jest.fn(),
   signInWithPopup: jest.fn(), signOut: jest.fn(), deleteUser: jest.fn(),
+  reauthenticateWithPopup: jest.fn(),
 }));
+jest.mock("./cloudProgress", () => ({ cloudProgressService: jest.fn(async () => ({ remove: jest.fn(async () => {}) })) }));
 
 // Load the component after injecting public test configuration. No network or
 // real Firebase account is used by this test.
@@ -36,7 +38,7 @@ beforeEach(() => {
   firebaseAuth.signOut.mockImplementation(async () => { instance.currentUser = null; emitUser(); });
 });
 
-test("Google login uses session persistence and sign-out keeps learning data", async () => {
+test("Google login survives reopening the browser and sign-out keeps guest progress separate", async () => {
   localStorage.setItem("rm.dsa.progress.v1", "saved-progress");
   render(<GoogleAccount />);
   const button = screen.getByRole("button", { name: "Sign in with Google" });
@@ -45,7 +47,7 @@ test("Google login uses session persistence and sign-out keeps learning data", a
   await screen.findByRole("heading", { name: "Test visitor" });
   expect(screen.getByText("visitor@example.com")).toBeInTheDocument();
   expect(screen.queryByText(/Sign-in is optional|Google and Firebase|browser tab/)).not.toBeInTheDocument();
-  expect(firebaseAuth.setPersistence).toHaveBeenCalledWith(instance, "session");
+  expect(firebaseAuth.setPersistence).toHaveBeenCalledWith(instance, "local");
   expect(setCustomParameters).toHaveBeenCalledWith({ prompt: "select_account" });
   fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
   await screen.findByRole("button", { name: "Sign in with Google" });
@@ -65,7 +67,7 @@ test("a cancelled popup leaves the visitor able to continue", async () => {
 
 test("account deletion explains when fresh authentication is required", async () => {
   instance.currentUser = visitor;
-  firebaseAuth.deleteUser.mockRejectedValue({ code: "auth/requires-recent-login" });
+  firebaseAuth.reauthenticateWithPopup.mockRejectedValue({ code: "auth/requires-recent-login" });
   render(<GoogleAccount />);
   await screen.findByRole("heading", { name: "Test visitor" });
   fireEvent.click(screen.getByText("Delete account"));

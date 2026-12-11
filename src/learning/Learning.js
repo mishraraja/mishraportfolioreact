@@ -4,6 +4,8 @@ import { useTitle } from "../dsa/useTitle";
 import { createBackup, parseBackup, restoreBackup, readProgress, recommendations, MAX_BACKUP_BYTES } from "./storage";
 import { prepareOffline, removeOffline, hasOfflineCopy } from "./offline";
 import GoogleAccount from "./GoogleAccount";
+import ProgressOverview from "./ProgressOverview";
+import { useLearningRevision } from "./progressStore";
 import "./Learning.css";
 
 const titleOf = (slug) => slug.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
@@ -17,6 +19,7 @@ function downloadBackup() {
 }
 
 export default function Learning() {
+  useLearningRevision();
   useTitle("Learning progress and revision", "Review missed DSA and Java topics, back up your progress and save learning pages for offline use.");
   const [revision, setRevision] = useState(0);
   const [backup, setBackup] = useState(null);
@@ -58,6 +61,7 @@ export default function Learning() {
     <div className="learning-page container" data-revision={revision}>
       <header><span className="eyebrow">Learning tools</span><h1>Progress and revision</h1><p>Pick up where you left off, revisit tricky topics, and plan your next practice session.</p></header>
       <nav className="learning-actions" aria-label="Learning shortcuts"><Link to="/dsa">DSA problems</Link><Link to="/java">Java topics</Link><Link to="/java/guide">How Java projects work</Link><Link to="/engineering">How this site is built</Link></nav>
+      <ProgressOverview />
       <section className="learning-card" aria-labelledby="review-title">
         <h2 id="review-title">What to review</h2>
         <p>Incorrect answers come first, followed by scheduled reviews. A correct answer schedules another review after 1, 3, 7, 14 or 30 days. Repeating a question early does not increase the interval.</p>

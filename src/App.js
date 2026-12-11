@@ -13,6 +13,7 @@ import { AchievementToast } from "./components/fx/AchievementToast";
 import { Terminal } from "./components/easter/Terminal";
 import { IdleNudge } from "./components/easter/IdleNudge";
 import { Hero } from "./sections/Hero";
+import LearningSync from "./learning/LearningSync";
 import { MissionControl } from "./sections/MissionControl";
 import { About } from "./sections/About";
 import { Experience } from "./sections/Experience";
@@ -228,7 +229,7 @@ function App() {
   return (
     <ExperienceProvider>
       <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <SolarSceneProvider><Shell /></SolarSceneProvider>
+        <LearningSync /><SolarSceneProvider><Shell /></SolarSceneProvider>
       </Router>
     </ExperienceProvider>
   );

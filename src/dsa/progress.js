@@ -2,14 +2,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { AnimatePresence, motion } from "framer-motion";
 import { useExperience } from "../context/ExperienceContext";
 import { sfx } from "../lib/sound";
-import { validateProgress } from "../learning/storage";
+import { getProgress, recordPractice, useProgressState } from "../learning/progressStore";
+import { activityStats } from "../learning/activity";
 
 /**
  * Progress for the arcade: XP, levels, a daily streak and spaced review.
- * Everything lives in localStorage — no account, no server, nothing to sign up for.
+ * Account-scoped progress is shared with the learning dashboard and sync queue.
  */
 
-const STORAGE_KEY = "rm.dsa.progress.v1";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export const XP = { watch: 10, master: 25, review: 10, predict: 3, radarPerHit: 2, radarCap: 20 };
@@ -36,23 +36,6 @@ const EMPTY = {
   radarBest: 0,
   last: null,
 };
-
-function read() {
-  try {
-    const parsed = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "null");
-    return parsed && typeof parsed === "object" ? validateProgress("dsa", { ...EMPTY, ...parsed }) : EMPTY;
-  } catch {
-    return EMPTY;
-  }
-}
-
-function write(state) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    /* storage blocked — progress lasts for this visit only */
-  }
-}
 
 export function dayKey(date) {
   const y = date.getFullYear();
@@ -102,15 +85,11 @@ const ProgressContext = createContext(null);
 
 export function DsaProgressProvider({ children }) {
   const { fireConfetti } = useExperience();
-  const [state, setState] = useState(read);
+  const [state, setState, uid] = useProgressState("dsa", EMPTY);
   const [toast, setToast] = useState(null);
   const toastTimer = useRef(null);
   const stateRef = useRef(state);
   stateRef.current = state;
-
-  useEffect(() => {
-    write(state);
-  }, [state]);
 
   const notify = useCallback((message, icon = "✨") => {
     setToast({ message, icon, key: Date.now() });
@@ -135,6 +114,7 @@ export function DsaProgressProvider({ children }) {
   }, [state.xp, notify, fireConfetti]);
 
   const patchProblem = useCallback((slug, patch, xp = 0) => {
+    recordPractice(Date.now(), uid);
     setState((prev) => {
       const current = prev.problems[slug] || {};
       return withToday({
@@ -143,21 +123,21 @@ export function DsaProgressProvider({ children }) {
         problems: { ...prev.problems, [slug]: { ...current, ...patch } },
       });
     });
-  }, []);
+  }, [setState, uid]);
 
   const visit = useCallback(
     (slug) => {
       setState((prev) => {
         const current = prev.problems[slug] || {};
-        if (current.seen && prev.last === slug) return withToday(prev);
-        return withToday({
+        if (current.seen && prev.last === slug) return prev;
+        return {
           ...prev,
           last: slug,
           problems: { ...prev.problems, [slug]: { ...current, seen: true } },
-        });
+        };
       });
     },
-    []
+    [setState]
   );
 
   const watched = useCallback(
@@ -171,6 +151,7 @@ export function DsaProgressProvider({ children }) {
   );
 
   const predicted = useCallback((correct) => {
+    recordPractice(Date.now(), uid);
     setState((prev) =>
       withToday({
         ...prev,
@@ -178,7 +159,7 @@ export function DsaProgressProvider({ children }) {
         predict: { right: prev.predict.right + (correct ? 1 : 0), total: prev.predict.total + 1 },
       })
     );
-  }, []);
+  }, [setState, uid]);
 
   /** Returns what happened: "mastered" | "reviewed" | "early" */
   const mastered = useCallback(
@@ -208,14 +189,15 @@ export function DsaProgressProvider({ children }) {
 
   const radar = useCallback(
     (score, hits) => {
+      if (hits > 0) recordPractice(Date.now(), uid);
       const gained = Math.min(hits * XP.radarPerHit, XP.radarCap);
       setState((prev) => withToday({ ...prev, xp: prev.xp + gained, radarBest: Math.max(prev.radarBest, score) }));
       return gained;
     },
-    []
+    [setState, uid]
   );
 
-  const reset = useCallback(() => setState(EMPTY), []);
+  const reset = useCallback(() => setState(EMPTY), [setState]);
 
   const value = useMemo(() => {
     const index = levelIndex(state.xp);
@@ -238,7 +220,7 @@ export function DsaProgressProvider({ children }) {
       level,
       next,
       levelProgress,
-      streak: streakOf(state.days),
+      streak: activityStats(getProgress("activity")).current,
       statusOf,
       record: (slug) => state.problems[slug],
       visit,

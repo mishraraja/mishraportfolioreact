@@ -46,7 +46,7 @@ test.each([
 test("rejects unsupported, oversized and broken backups", () => {
   expect(() => parseBackup("{" )).toThrow("not valid JSON");
   expect(() => parseBackup("x".repeat(1024 * 1024 + 1))).toThrow("1 MB");
-  expect(() => parseBackup(JSON.stringify({ ...createBackup(), version: 2 }))).toThrow("not a supported");
+  expect(() => parseBackup(JSON.stringify({ ...createBackup(), version: 3 }))).toThrow("not a supported");
 });
 
 test("rolls back earlier writes when a later section cannot be saved", () => {

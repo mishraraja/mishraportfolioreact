@@ -1,6 +1,29 @@
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 
+test("learning progress resumes the simulator step after reopening and counts real practice once", async ({ page }) => {
+  await page.goto("/java/simulator?chapter=runtime&skipIntro=1");
+  await page.getByRole("button", { name: "Next step", exact: false }).click();
+  await page.getByRole("button", { name: "Next step", exact: false }).click();
+  await page.reload();
+  await expect(page.getByRole("progressbar", { name: "Walkthrough progress" })).toHaveAttribute("value", "3");
+  await page.goto("/learning?skipIntro=1");
+  await expect(page.locator('.learning-stats > div').first().locator('dd')).toContainText('0');
+  await expect(page.locator('.learning-resume')).toContainText('Java runtime');
+  await page.goto("/java/guide?skipIntro=1");
+  const lesson = page.locator('.jguide-lesson').first();
+  await lesson.locator('summary').click();
+  await lesson.getByRole('button', { name: 'Mark lesson reviewed', exact: true }).click();
+  await page.reload();
+  await lesson.locator('summary').click();
+  await expect(lesson.getByRole('button', { name: 'Mark as not reviewed' })).toBeVisible();
+  await page.goto("/learning?skipIntro=1");
+  await expect(page.locator('.learning-stats > div').first().locator('dd')).toContainText('1');
+  await expect(page.locator('.learning-track').filter({ hasText: 'Guide lessons reviewed' })).toContainText('1 /');
+  await page.goto('/?skipIntro=1');
+  await expect(page.getByRole('complementary', { name: 'Resume learning' })).toBeVisible();
+});
+
 for (const [route, title] of [["/learning", "Progress and revision"], ["/engineering", "Building a portfolio with interactive learning tools"]]) {
   test(`${route}: mobile layout and accessible content`, async ({ page }) => {
     await page.goto(route + "?skipIntro=1");

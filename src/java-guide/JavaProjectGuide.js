@@ -2,19 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTitle } from "../dsa/useTitle";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { recordPractice, rememberLearning, useProgressState } from "../learning/progressStore";
+import { recordAnswer } from "../learning/storage";
 import { CHECK_QUESTIONS, DEPLOYMENT_MODES, GLOSSARY, LESSONS, MEMORY_AREAS, START_STEPS } from "./content";
 import "./JavaProjectGuide.css";
 
-const PROGRESS_KEY = "rm.java-project-guide.reviewed.v1";
-
-function readReviewed() {
-  try {
-    const value = JSON.parse(window.localStorage.getItem(PROGRESS_KEY) || "[]");
-    return Array.isArray(value) ? value.filter((id) => LESSONS.some((lesson) => lesson.id === id)) : [];
-  } catch {
-    return [];
-  }
-}
+const EMPTY = { reviewed: [] };
 
 function InlineCode({ children }) {
   return <code>{children}</code>;
@@ -40,7 +33,8 @@ export default function JavaProjectGuide() {
     "How Java projects work: JVM, Spring, memory and requests",
     "A practical, interactive guide to Java builds, JVM memory, Spring, HTTP requests, databases, deployment, and production troubleshooting."
   );
-  const [reviewed, setReviewed] = useState(readReviewed);
+  const [progress, setProgress, uid] = useProgressState("guide", EMPTY);
+  const reviewed = progress.reviewed;
   const [stepIndex, setStepIndex] = useState(0);
   const [deployment, setDeployment] = useState("external");
   const [memoryId, setMemoryId] = useState("heap");
@@ -49,14 +43,6 @@ export default function JavaProjectGuide() {
   const [answer, setAnswer] = useState(null);
   const [playing, setPlaying] = useState(false);
   const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(PROGRESS_KEY, JSON.stringify(reviewed));
-    } catch {
-      // The guide remains usable when storage is blocked or full.
-    }
-  }, [reviewed]);
 
   useEffect(() => {
     if (!playing || reducedMotion) return undefined;
@@ -78,7 +64,9 @@ export default function JavaProjectGuide() {
   }, [glossaryQuery]);
 
   function toggleReviewed(id) {
-    setReviewed((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+    if (!reviewed.includes(id)) recordPractice(Date.now(), uid);
+    setProgress(current => ({ reviewed: current.reviewed.includes(id) ? current.reviewed.filter(item => item !== id) : [...current.reviewed, id] }));
+    rememberLearning("/java/guide#" + id, LESSONS.find(item => item.id === id)?.title || "Java project guide");
   }
 
   function changeQuestion(index) {
@@ -315,7 +303,7 @@ export default function JavaProjectGuide() {
               const selected = answer === index;
               const correct = answer !== null && index === question.answer;
               return (
-                <button key={option} type="button" className={`${selected ? "is-selected" : ""} ${correct ? "is-correct" : ""} ${selected && !correct ? "is-incorrect" : ""}`} aria-pressed={selected} onClick={() => setAnswer(index)}>
+                <button key={option} type="button" className={`${selected ? "is-selected" : ""} ${correct ? "is-correct" : ""} ${selected && !correct ? "is-incorrect" : ""}`} aria-pressed={selected} onClick={() => { if (answer === index) return; setAnswer(index); recordAnswer("guide:" + questionIndex, question.question, "/java/guide", index === question.answer); }}>
                   <span>{String.fromCharCode(65 + index)}</span>{option}
                 </button>
               );

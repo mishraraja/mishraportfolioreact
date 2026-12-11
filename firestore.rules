@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) { return request.auth != null && request.auth.uid == uid; }
+    function count(value) { return value is int && value >= 0 && value <= 9007199254740991; }
+    function days(value) { return value is list && value.size() <= 3660; }
+    function smallMap(value) { return value is map && value.size() <= 2000; }
+    function last(value) { return value == null || (value is string && value.size() <= 240); }
+    function valid(kind, v) {
+      return v == null
+        || (kind == 'dsa' && v is map
+          && v.keys().hasAll(['xp', 'problems', 'days', 'predict', 'radarBest', 'last'])
+          && v.keys().hasOnly(['xp', 'problems', 'days', 'predict', 'radarBest', 'last'])
+          && count(v.xp) && smallMap(v.problems) && days(v.days) && count(v.radarBest) && last(v.last)
+          && v.predict is map && v.predict.keys().hasAll(['right', 'total']) && v.predict.keys().hasOnly(['right', 'total'])
+          && count(v.predict.right) && count(v.predict.total) && v.predict.right <= v.predict.total)
+        || (kind == 'java' && v is map
+          && v.keys().hasAll(['xp', 'concepts', 'labs', 'bosses', 'games', 'days', 'last'])
+          && v.keys().hasOnly(['xp', 'concepts', 'labs', 'bosses', 'games', 'days', 'last'])
+          && count(v.xp) && smallMap(v.concepts) && smallMap(v.labs) && smallMap(v.bosses) && smallMap(v.games) && days(v.days) && last(v.last))
+        || (kind == 'reviews' && smallMap(v))
+        || (kind == 'guide' && v is map && v.keys().hasAll(['reviewed']) && v.keys().hasOnly(['reviewed']) && v.reviewed is list && v.reviewed.size() <= 100)
+        || (kind == 'simulator' && v is map && v.size() <= 20)
+        || (kind == 'activity' && v is map
+          && v.keys().hasAll(['timeZone', 'days', 'recent']) && v.keys().hasOnly(['timeZone', 'days', 'recent'])
+          && v.timeZone is string && v.timeZone.size() <= 80 && days(v.days) && v.recent is list && v.recent.size() <= 12);
+    }
+    match /users/{uid}/learning/{kind} {
+      allow read: if owns(uid);
+      allow delete: if owns(uid) && kind in ['dsa', 'java', 'reviews', 'guide', 'simulator', 'activity'];
+      allow create, update: if owns(uid) && kind in ['dsa', 'java', 'reviews', 'guide', 'simulator', 'activity']
+        && request.resource.data.keys().hasAll(['version', 'value', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['version', 'value', 'updatedAt'])
+        && request.resource.data.version == 1
+        && request.resource.data.updatedAt == request.time
+        && valid(kind, request.resource.data.value);
+    }
+  }
+}

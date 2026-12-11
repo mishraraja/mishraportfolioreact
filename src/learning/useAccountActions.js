@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { authConfigured, authService } from "./useGoogleAuth";
+import { clearAccountCache } from "./progressStore";
 
 export function useAccountActions() {
   const [busy, setBusy] = useState(false);
@@ -12,12 +13,18 @@ export function useAccountActions() {
       if (!authConfigured) throw new Error("unavailable");
       const auth = await authService();
       if (action === "signIn") {
-        await auth.setPersistence(auth.instance, auth.browserSessionPersistence);
+        await auth.setPersistence(auth.instance, auth.browserLocalPersistence);
         const provider = new auth.GoogleAuthProvider();
         provider.setCustomParameters({ prompt: "select_account" });
         await auth.signInWithPopup(auth.instance, provider);
       } else if (action === "delete") {
-        await auth.deleteUser(auth.instance.currentUser);
+        const user = auth.instance.currentUser;
+        await auth.reauthenticateWithPopup(user, new auth.GoogleAuthProvider());
+        const { cloudProgressService } = await import("./cloudProgress");
+        const cloud = await cloudProgressService();
+        await cloud.remove(user.uid);
+        await auth.deleteUser(user);
+        clearAccountCache(user.uid);
       } else {
         await auth.signOut(auth.instance);
       }

@@ -1,6 +1,10 @@
 /* An open technology landscape. The artwork is the centrepiece, not a card. */
 body .arrival.section { padding: 0 0 2rem; }
 .arrival__inner.container { max-width: 1400px; }
+.arrival__return { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-top: 1rem; padding: .65rem 1rem; border: 1px solid var(--color-border); border-radius: 4px; background: var(--color-surface); }
+.arrival__return > a { display: inline-flex; align-items: center; min-height: 40px; gap: .7rem; color: var(--color-accent-strong); font-size: .75rem; }
+.arrival__return strong { font-weight: 500; color: var(--color-fg); max-width: 42ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media(max-width:700px) { .arrival__return > a:first-child { flex-wrap: wrap; gap: .3rem .6rem; } .arrival__return strong { max-width: 24ch; } }
 .arrival__edition { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; padding-top: 1.8rem; color: var(--color-fg-muted); font: .6rem/1.5 var(--font-mono); letter-spacing: .09em; text-transform: uppercase; }
 .arrival__status { display: inline-flex; align-items: center; gap: .65rem; }
 .arrival__status i { width: 5px; height: 5px; background: var(--color-success); border-radius: 50%; box-shadow: 0 0 0 4px color-mix(in srgb,var(--color-success) 10%,transparent); }

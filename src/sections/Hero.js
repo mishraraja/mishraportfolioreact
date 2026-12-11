@@ -4,6 +4,7 @@ import { profile } from "../data/profile";
 import { technologyBodies } from "../data/solar";
 import { useSolarScene } from "../context/SolarSceneContext";
 import { useExperience } from "../context/ExperienceContext";
+import { LearningReturn } from "../learning/ProgressSummary";
 import "./Hero.css";
 
 const RequestFlow = lazy(() => import("../components/orbital/RequestFlow").then(m => ({ default: m.RequestFlow })));
@@ -69,6 +70,7 @@ export function Hero() {
 
   return <section id="home" className="welcome section arrival">
     <div className="container arrival__inner">
+      <LearningReturn />
       <div className="arrival__edition"><span className="arrival__status"><i />{profile.openToWork ? "Open to opportunities" : "Java & Spring Boot"}</span></div>
       <div className="arrival__stage">
         <div className="arrival__copy">

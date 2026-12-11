@@ -34,7 +34,7 @@ history and the live site separately for deployment and external-service status.
 | Technical case study (`/engineering`) | Architecture, implementation choices and limitations of this repository |
 | Site chat | Lazy-loaded local search of public content; optional Gemini replies through a Vercel function, with source links and local fallback |
 | Runtime | React frontend; learning API demo and Java labs are simulations; optional site-chat endpoint calls Gemini from a Vercel function |
-| Persistence | Browser storage and manual JSON backups; optional Firebase Google authentication, no account-linked progress or cloud sync |
+| Persistence | Account-scoped Cloud Firestore progress, offline retry queue, Google sign-in, and versioned JSON backups; separate guest progress |
 | Delivery | Production build, sitemap, versioned offline assets, gzip budgets, Vercel configuration and GitHub Actions checks |
 
 The frontend works without a paid backend. Google sign-in stays unavailable
@@ -47,10 +47,6 @@ contains the same version.
 The chat works without an API key. To enable optional AI replies, follow
 [the chatbot setup guide](docs/CHAT_SETUP.md). The Gemini key belongs only in
 Vercel's server environment, never in React variables. AI is off by default.
-
-No UI kit, no chart library, no confetti package, no 3D engine, and not a single
-audio file. The starfield is hand-rolled canvas, the solar system is SVG driven
-by an orbit loop, and every sound is synthesised at runtime.
 
 ## Built With
 
@@ -248,8 +244,9 @@ keep asking (the "Blind 75"), built so learning them feels like playing.
 - **More practice:** a pattern playbook with templates, a Pattern Radar
   recognition game, a study roadmap with spaced reviews, a Big-O lab and an
   interview playbook.
-- **Progress** (XP, levels, streaks, reviews) lives in `localStorage` — no
-  account, no server.
+- **Progress** includes account-based saves, unfinished work, daily practice
+  streaks, simulator checkpoints, XP and revision. Open `/learning` or choose
+  **Profile → View learning progress**.
 
 The arcade is lazy-loaded, so the portfolio's first load doesn't pay for it.
 Problem content lives in `src/dsa/data/problems/`; the test suite runs every
@@ -280,9 +277,40 @@ verify the HashMap lab's hashing matches Java's `String.hashCode`, render every
 lab, and play through the key missions.
 
 The labs simulate backend concepts in React; they do not start a JVM, database,
-Spring service or Git process. Progress is stored separately from DSA progress
-under `rm.java.progress.v1`; DSA uses `rm.dsa.progress.v1`. Clearing browser
-storage removes saved progress, and progress does not sync across devices.
+Spring service or Git process. Signed-in progress is scoped by the verified
+account UID and synchronized with Cloud Firestore. Guest progress remains
+separate. The learning dashboard can import previous guest progress into an
+account and export/import both the original backup format and the expanded
+version containing guide lessons, simulator checkpoints and activity.
+
+### Account progress setup and verification
+
+Create the `(default)` Cloud Firestore database in Standard edition, production
+mode, in the existing Firebase project. Publish [`firestore.rules`](firestore.rules)
+in that database's Rules tab. The existing four public Firebase environment
+variables are sufficient; no service-account key belongs in the frontend.
+
+Each account has six private documents at `users/{uid}/learning/{kind}`:
+`dsa`, `java`, `reviews`, `guide`, `simulator`, and `activity`. Writes are debounced,
+merged in transactions, and retried after reconnecting. Sign-out restores the
+separate guest view. Google sessions persist until explicit sign-out.
+
+A daily streak counts completing a guide lesson or lab goal, finishing a DSA
+walkthrough, or answering a practice question. Navigation and login do not count.
+Days use the account's initial IANA timezone; multiple activities count once.
+These are personal study statistics, not trusted leaderboard or reward scores.
+
+The following commands use a demo project and never access production accounts:
+
+```powershell
+npx --yes --package firebase-tools@15.39.0 firebase emulators:exec --only firestore --project demo-learning-progress "node --test scripts/progress-rules.test.mjs"
+npx --yes --package firebase-tools@15.39.0 firebase emulators:exec --only firestore,auth --project demo-learning-progress "node scripts/progress-integration.mjs"
+```
+
+The first verifies ownership and schema rules. The second runs the real Firebase
+SDK through browser actions, database writes, a new-browser restore, daily streak
+rendering, and account switching. Emulator wiring is development-only and removed
+from production builds. Java 21 or later is required by the pinned emulator CLI.
 
 ### Main routes
 

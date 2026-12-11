@@ -35,11 +35,18 @@ Firebase handles the Google OAuth provider setup; there is no custom password
 form. First Google sign-in creates the Firebase authentication account.
 
 The SDK loads asynchronously when configured, allowing the header to restore the account label and stay in sync with the learning page. Authentication uses
-session persistence and requests no Gmail, Drive or Calendar access. The app
-supports sign-out and deleting its Firebase account; neither action deletes a
-Google account or local learning progress. Progress is shared within the browser
-profile, is not owned by the signed-in account, and does not sync automatically.
-Use JSON export/import to transfer it. Do not describe this release as cloud sync.
+local persistence and requests no Gmail, Drive or Calendar access. Signed-in
+learning progress now belongs to the account and syncs through Cloud Firestore.
+Guest progress is separate. Deleting the portfolio account requires fresh Google
+authentication, removes its six progress documents and clears its device cache;
+it does not delete the Google account. JSON backups support both old and new
+progress formats.
+
+Create the project's `(default)` Cloud Firestore database in Standard edition,
+production mode, then publish the repository's `firestore.rules`. These rules
+restrict learning documents to their authenticated owner. The existing public
+Firebase configuration is reused; no server credential is needed. See the
+[account-progress setup and emulator tests](../README.md#account-progress-setup-and-verification).
 
 See [Firebase's Google sign-in guide](https://firebase.google.com/docs/auth/web/google-signin)
 and [pricing plans](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans).
@@ -101,9 +108,11 @@ database choice for user progress. A Spring Boot deployment also needs memory
 testing against the selected instance's limits. No Render service was created
 as part of this change.
 
-Before adding sync, choose durable storage, validate Firebase ID tokens on the
-server, scope records by verified user ID, define access rules, and decide how
-offline edits are merged. Do not trust a client-supplied email or score.
+The current progress sync uses Cloud Firestore rules to scope reads and writes
+by `request.auth.uid`, not a supplied email. Device caches and pending changes
+are also separated by UID. Transactions merge unrelated edits made on other
+devices; queued changes retry on reconnect. Streaks and XP are personal study
+statistics and must not be used for trusted rewards or competitive rankings.
 
 ## Offline behavior
 
