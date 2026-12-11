@@ -1,3 +1,4 @@
+import { useReadingFocus } from "../hooks/useReadingFocus";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTitle } from "../dsa/useTitle";
@@ -36,6 +37,8 @@ export default function JavaProjectGuide() {
   const [progress, setProgress, uid] = useProgressState("guide", EMPTY);
   const reviewed = progress.reviewed;
   const [stepIndex, setStepIndex] = useState(0);
+  const [stageRef, revealStage] = useReadingFocus();
+  const [questionRef, revealQuestion] = useReadingFocus();
   const [deployment, setDeployment] = useState("external");
   const [memoryId, setMemoryId] = useState("heap");
   const [glossaryQuery, setGlossaryQuery] = useState("");
@@ -70,16 +73,19 @@ export default function JavaProjectGuide() {
   }
 
   function changeQuestion(index) {
+    revealQuestion();
     setQuestionIndex(index);
     setAnswer(null);
   }
 
   function selectStep(index) {
+    revealStage();
     setPlaying(false);
     setStepIndex(index);
   }
 
   function advanceTrace() {
+    revealStage();
     setPlaying(false);
     setStepIndex((current) => Math.min(current + 1, START_STEPS.length - 1));
   }
@@ -193,14 +199,15 @@ export default function JavaProjectGuide() {
           <ol className="jguide-stage-list" aria-label="Application execution stages">
             {START_STEPS.map((item, index) => (
               <li key={item.label}>
-                <button type="button" className={stepIndex === index ? "is-active" : ""} aria-current={stepIndex === index ? "step" : undefined} onClick={() => setStepIndex(index)}>
+                <button type="button" className={stepIndex === index ? "is-active" : ""} aria-current={stepIndex === index ? "step" : undefined} onClick={() => selectStep(index)}>
                   <span className="jguide-stage-list__number">{String(index + 1).padStart(2, "0")}</span>
                   <span><strong>{item.label}</strong><small>{item.lane}</small></span>
                 </button>
               </li>
             ))}
           </ol>
-          <div className="jguide-stage-detail" aria-live="polite" aria-atomic="true">
+          <div className="jguide-stage-detail" ref={stageRef} tabIndex={0} aria-live="polite" aria-atomic="true">
+            <div className="jguide-stage-detail__body" data-reading-content>
             <span className="jguide-label">Stage {String(stepIndex + 1).padStart(2, "0")} · {step.lane}</span>
             <h3>{step.title}</h3>
             <p>{step.happens}</p>
@@ -208,10 +215,11 @@ export default function JavaProjectGuide() {
               <div><strong>What memory/resources are involved?</strong><p>{step.memory}</p></div>
               <div><strong>What would I inspect?</strong><p>{step.inspect}</p></div>
             </div>
+            </div>
             <div className="jguide-pager">
-              <button type="button" onClick={() => setStepIndex((index) => Math.max(0, index - 1))} disabled={stepIndex === 0}>← Previous</button>
+              <button type="button" onClick={() => selectStep(Math.max(0, stepIndex - 1))} disabled={stepIndex === 0}>← Previous</button>
               <span>{stepIndex + 1} of {START_STEPS.length}</span>
-              <button type="button" onClick={() => setStepIndex((index) => Math.min(START_STEPS.length - 1, index + 1))} disabled={stepIndex === START_STEPS.length - 1}>Next →</button>
+              <button type="button" onClick={advanceTrace} disabled={stepIndex === START_STEPS.length - 1}>Next →</button>
             </div>
           </div>
         </div>
@@ -283,7 +291,7 @@ export default function JavaProjectGuide() {
         </div>
       </section>
 
-      <section className="jguide-section" id="knowledge-check" aria-labelledby="check-title">
+      <section className="jguide-section" id="knowledge-check" ref={questionRef} tabIndex={-1} aria-labelledby="check-title">
         <div className="jguide-section__heading">
           <span className="jguide-label">Quick knowledge check</span>
           <h2 id="check-title">Can you explain the system?</h2>

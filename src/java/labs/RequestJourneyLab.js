@@ -1,3 +1,4 @@
+import { useReadingFocus } from "../../hooks/useReadingFocus";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Btn, Say, Segmented } from "./kit";
@@ -115,6 +116,7 @@ const SCENARIOS = {
 };
 
 export function RequestJourneyLab({ complete }) {
+  const [readingRef, revealStep] = useReadingFocus({focus:false,always:false});
   const [scenario, setScenario] = useState("ok");
   const [frame, setFrame] = useState(0);
 
@@ -125,6 +127,7 @@ export function RequestJourneyLab({ complete }) {
   const route = new Set(s.frames.map((x) => x.at));
 
   function go(n) {
+    revealStep();
     const next = Math.max(0, Math.min(s.frames.length - 1, n));
     setFrame(next);
     if (next === s.frames.length - 1) {
@@ -137,16 +140,20 @@ export function RequestJourneyLab({ complete }) {
   }
 
   function choose(id) {
+    revealStep();
     setScenario(id);
     setFrame(0);
   }
 
   return (
-    <div className="lab journey">
+    <div className="lab journey lab-workspace" data-reading-workspace>
+      <div ref={readingRef} className="lab-workspace__scene" tabIndex={0} role="region" aria-label="Request journey">
       <Segmented label="Scenario" options={Object.entries(SCENARIOS).map(([id, v]) => ({ id, label: v.label }))} value={scenario} onChange={choose} />
       <pre className="lab-code">
         <span className="lab-code__line">{s.request}</span>
       </pre>
+
+      <Say tone={f.tone}>{f.say}</Say>
 
       <ol className="journey__track" aria-label="Where the request is">
         {STATIONS.map((st) => {
@@ -167,7 +174,7 @@ export function RequestJourneyLab({ complete }) {
         })}
       </ol>
 
-      <Say tone={f.tone}>{f.say}</Say>
+
 
       {f.status ? (
         <motion.div
@@ -183,7 +190,8 @@ export function RequestJourneyLab({ complete }) {
         </motion.div>
       ) : null}
 
-      <div className="lab-row">
+      </div>
+      <div className="lab-row lab-workspace__controls">
         <Btn onClick={() => go(frame - 1)} disabled={frame === 0}>
           ◂ Back
         </Btn>

@@ -54,7 +54,7 @@ function IconPalette() {
  * The always-there control rail. Small on purpose: it hints that the site has
  * hidden depth without spelling any of it out.
  */
-export function ControlDock() {
+export function ControlDock({ onAction }) {
   const {
     themes, theme, setTheme, soundOn, toggleSound,
     setTerminalOpen, setTrophyOpen, unlockedCount, total, motionPaused, toggleMotion,
@@ -152,6 +152,7 @@ export function ControlDock() {
         className="dock__btn"
         onClick={(event) => {
           event.currentTarget.focus({ preventScroll: true });
+          onAction?.();
           setTerminalOpen(true);
           sfx.open();
         }}
@@ -166,6 +167,7 @@ export function ControlDock() {
         type="button"
         className="dock__btn dock__btn--trophy"
         onClick={() => {
+          onAction?.();
           setTrophyOpen(true);
           sfx.open();
         }}

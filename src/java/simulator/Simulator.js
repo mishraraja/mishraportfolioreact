@@ -9,6 +9,7 @@ import { useJavaProgress } from "../progress";
 import { LESSONS } from "./lessons";
 import { requestTrace, runtimeTrace, startupTrace } from "./model.mjs";
 import { FlowDiagram } from "./FlowDiagram";
+import { useReadingFocus } from "../../hooks/useReadingFocus";
 import { VISUALS } from "./visuals";
 import "./Simulator.css";
 
@@ -32,6 +33,9 @@ export default function Simulator() {
   const [playing, setPlaying] = useState(false);
   const [choice, setChoice] = useState(null);
   const [feedback, setFeedback] = useState("");
+  const [studioRef, revealStudio] = useReadingFocus({ focus: false, always: false });
+  const [studioView, setStudioView] = useState("explanation");
+  const [readoutRef, revealReadout] = useReadingFocus({ always: false });
   const reviews = readProgress("reviews") || {};
   const lessonHeading = useRef(null);
   const changingChapter = useRef(false);
@@ -65,7 +69,8 @@ export default function Simulator() {
 
   function configure(patch) { setCheckpoints(previous => ({ ...previous, [lesson.id]: { position: 0, settings: { ...(previous[lesson.id]?.settings || DEFAULTS), ...patch }, updatedAt: Date.now() } })); setPlaying(false); }
   function chooseChapter(id) { if (id === lesson.id) return; changingChapter.current = true; setSearch({ chapter: id }); }
-  function move(next) { setPlaying(false); setPosition(Math.max(0, Math.min(last, next))); }
+  function toggleWalkthrough() { revealStudio(); setPlaying(value => !value); }
+  function move(next) { revealStudio(); if (readoutRef.current) readoutRef.current.scrollTop = 0; setPlaying(false); setPosition(Math.max(0, Math.min(last, next))); }
   function check() {
     if (choice === null) return;
     const correct = choice === lesson.answer;
@@ -85,12 +90,17 @@ export default function Simulator() {
           <div className="simulator__inputs"><label><input type="checkbox" checked={settings.authenticated} onChange={(event) => configure({ authenticated: event.target.checked })} /> Authenticated</label><label><input type="checkbox" checked={settings.transactional} onChange={(event) => configure({ transactional: event.target.checked })} /> Service transaction</label><label><input type="checkbox" checked={settings.duplicate} onChange={(event) => configure({ duplicate: event.target.checked })} /> Duplicate reference</label><label>Quantity<input type="number" min="0" max="20" value={settings.quantity} onChange={(event) => configure({ quantity: event.target.value === "" ? "" : Number(event.target.value) })} /></label></div>
           <p>Changing a setting restarts this request. Each run starts with 10 stock units.</p>
         </div>}
-        <FlowDiagram key={lesson.id} lessonId={lesson.id} trace={trace} index={index} onExplore={move} />
+        <section ref={studioRef} data-reading-workspace className={"simulator__studio" + (trace ? " simulator__studio--trace" : "")} data-view={studioView} aria-label="Interactive learning workspace">
+        {trace && <div className="simulator__views" role="group" aria-label="Workspace view"><button aria-pressed={studioView === "explanation"} onClick={() => setStudioView("explanation")}>Explanation</button><button aria-pressed={studioView === "diagram"} onClick={() => setStudioView("diagram")}>Diagram</button></div>}
+        <FlowDiagram key={lesson.id} lessonId={lesson.id} trace={trace} index={index} onExplore={(next, { keyboard }) => { if (!keyboard) { setStudioView("explanation"); if (window.matchMedia("(max-width:700px)").matches) revealReadout(); } move(next); }} />
         {trace && <>
+          <div ref={readoutRef} tabIndex={0} role="region" aria-label="Current step explanation" className="simulator__readout" aria-live="polite" aria-atomic="true"><span className="eyebrow">What happens now · {frame.node}</span><h3>{frame.title}</h3><p>{frame.explanation}</p><div className="simulator__term"><strong>{frame.term}</strong><span>{frame.meaning}</span></div></div>
           <progress className="simulator__progress" aria-label="Walkthrough progress" value={index+1} max={trace.frames.length} />
-          <div className="simulator__controls"><button disabled={index === 0} onClick={() => move(index - 1)}>← Previous step</button><button className="simulator__primary" disabled={index === last} onClick={() => move(index + 1)}>Next step →</button><button disabled={reduced || index === last} onClick={() => setPlaying((value) => !value)}>{playing && index < last && !reduced ? "Pause walkthrough" : "Play walkthrough"}</button><button onClick={() => move(0)}>Restart walkthrough</button><span>Step {index + 1} / {trace.frames.length}</span></div>
+          <div className="simulator__controls"><button disabled={index === 0} onClick={() => move(index - 1)}>← Previous step</button><button className="simulator__primary" disabled={index === last} onClick={() => move(index + 1)}>Next step →</button><button disabled={reduced || index === last} onClick={toggleWalkthrough}>{playing && index < last && !reduced ? "Pause walkthrough" : "Play walkthrough"}</button><button onClick={() => move(0)}>Restart walkthrough</button><span>Step {index + 1} / {trace.frames.length}</span></div>
+        </>}
+        </section>
+        {trace && <>
           {reduced && <p className="simulator__note">Motion is paused. Use Next step to explore at your own pace.</p>}
-          <div className="simulator__readout" aria-live="polite" aria-atomic="true"><span className="eyebrow">What happens now · {frame.node}</span><h3>{frame.title}</h3><p>{frame.explanation}</p><div className="simulator__term"><strong>{frame.term}</strong><span>{frame.meaning}</span></div></div>
           <section className="simulator__state" aria-label="Current application state"><h3>State at this step</h3><dl>{Object.entries(frame.snapshot).map(([key, value]) => <div key={key}><dt>{LABELS[key] || key}</dt><dd>{String(value)}</dd></div>)}</dl></section>
           <details className="simulator__code"><summary>Show the illustrative code for this step</summary><pre><code>{frame.code}</code></pre></details>
           <details className="simulator__log"><summary>Review the trace so far ({index + 1} events)</summary><ol>{trace.frames.slice(0, index + 1).map((item, number) => <li key={number}><strong>{item.node}</strong> · {item.title}</li>)}</ol></details>

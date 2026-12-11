@@ -1,3 +1,4 @@
+import { useReadingFocus } from "../../hooks/useReadingFocus";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { runTrace, parseInputs, formatField, formatValue } from "./trace";
@@ -64,6 +65,7 @@ function Icon({ name }) {
  * a decision and ask what the algorithm will do next.
  */
 export function Player({ problem, onFinish, onPredict }) {
+  const [sceneRef, revealScene] = useReadingFocus({ focus: false, always: false });
   const first = problem.examples[0].input;
   const [input, setInput] = useState(first);
   const [raw, setRaw] = useState(() => rawFrom(problem, first));
@@ -109,13 +111,16 @@ export function Player({ problem, onFinish, onPredict }) {
 
   const goTo = useCallback(
     (i) => {
+      revealScene();
+      setPlaying(false);
       setQuestion(null);
       setIdx(Math.max(0, Math.min(last, i)));
     },
-    [last]
+    [last, revealScene]
   );
 
-  const advance = useCallback(() => {
+  const advance = useCallback((manual = false) => {
+    if (manual) revealScene();
     if (idx >= last) {
       setPlaying(false);
       return;
@@ -128,7 +133,7 @@ export function Player({ problem, onFinish, onPredict }) {
       return;
     }
     setIdx(idx + 1);
-  }, [idx, last, predict, frames, answered, playing]);
+  }, [idx, last, predict, frames, answered, playing, revealScene]);
 
   useEffect(() => {
     if (!playing || question || !frame) return undefined;
@@ -137,11 +142,12 @@ export function Player({ problem, onFinish, onPredict }) {
       return undefined;
     }
     const wait = (900 + Math.min(2600, frame.say.length * 22)) / speed;
-    const timer = setTimeout(advance, wait);
+    const timer = setTimeout(() => advance(false), wait);
     return () => clearTimeout(timer);
   }, [playing, question, frame, idx, last, speed, advance]);
 
   function togglePlay() {
+    revealScene();
     sfx.click();
     if (question) return;
     if (idx >= last) {
@@ -163,6 +169,7 @@ export function Player({ problem, onFinish, onPredict }) {
   }
 
   function resume() {
+    revealScene();
     if (!question) return;
     const at = question.at;
     setQuestion(null);
@@ -184,7 +191,7 @@ export function Player({ problem, onFinish, onPredict }) {
       if (question) {
         if (question.choice !== null) resume();
       } else {
-        advance();
+        advance(true);
       }
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
@@ -196,6 +203,7 @@ export function Player({ problem, onFinish, onPredict }) {
   }
 
   function applyPreset(i) {
+    revealScene();
     const example = problem.examples[i];
     setPreset(i);
     setRaw(rawFrom(problem, example.input));
@@ -212,6 +220,7 @@ export function Player({ problem, onFinish, onPredict }) {
       sfx.error();
       return;
     }
+    revealScene();
     setErrors({});
     setPreset(-1);
     setInput(parsed.input);
@@ -288,6 +297,8 @@ export function Player({ problem, onFinish, onPredict }) {
 
       {frame ? (
         <>
+          <div className="player__workspace" data-reading-workspace>
+          <div ref={sceneRef} className="player__scene" tabIndex={0} role="region" aria-label="Algorithm explanation and visualization">
           {/* ---------- narration ---------- */}
           <div className="player__narration" aria-live="polite">
             <span className="player__guide" aria-hidden="true">
@@ -364,6 +375,7 @@ export function Player({ problem, onFinish, onPredict }) {
             </div>
           ) : null}
 
+          </div>
           {/* ---------- controls ---------- */}
           <div className="player__controls">
             <div className="player__buttons">
@@ -376,7 +388,7 @@ export function Player({ problem, onFinish, onPredict }) {
               <button type="button" className="pbtn pbtn--play" onClick={togglePlay} aria-label={playing ? "Pause" : idx >= last ? "Replay" : "Play"} disabled={Boolean(ask)}>
                 <Icon name={playing ? "pause" : idx >= last ? "replay" : "play"} />
               </button>
-              <button type="button" className="pbtn" onClick={advance} aria-label="Next step" disabled={idx >= last || Boolean(ask)}>
+              <button type="button" className="pbtn" onClick={() => advance(true)} aria-label="Next step" disabled={idx >= last || Boolean(ask)}>
                 <Icon name="next" />
               </button>
               <button type="button" className="pbtn" onClick={() => goTo(last)} aria-label="Jump to the end" disabled={idx >= last}>
@@ -427,6 +439,7 @@ export function Player({ problem, onFinish, onPredict }) {
             </label>
           </div>
 
+          </div>
           {predict && !results.length && askCount ? (
             <p className="player__hint">
               The animation will pause at {askCount} key moment{askCount === 1 ? "" : "s"} and ask what happens next. Each correct guess earns XP.

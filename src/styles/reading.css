@@ -147,6 +147,11 @@ html[data-retro="on"] :is(.btn--primary, .hub__btn--primary, .lab-btn--primary, 
 @media (max-width: 600px) { .welcome__studio { padding: 1.25rem; } .learning-doors { grid-template-columns: 1fr; } .welcome__actions > a { width: 100%; text-align: center; justify-content: center; } .welcome__title.hero__name { font-size: 2.6rem; } .welcome__title > span { font-size: .7em; } .nav__resume { display: none; } .section-heading__title { font-size: 2rem; } .arcade-nav__brand { width: 100%; } }
 
 /* Utilities share the header; the reading area has no floating widgets. */
+.nav__mobile-tools .dock { position: static; transform: none; justify-content: center; flex-direction: row; width: fit-content; margin: 0 auto; }
+.nav__mobile-tools .dock__palette { top: 100%; bottom: auto; left: 50%; right: auto; translate: -50% 0; }
+@media(max-width:600px) { .nav .dock > button { display: none; } }
+@media(max-width:600px) { .nav .dock > button[aria-label$="ambient motion"] { display: grid; } }
+@media(min-width:601px) { .nav__mobile-tools { display: none; } }
 .nav { position: sticky; top: 0; left: auto; transform: none; margin: 0 auto; width: min(1160px,100%); border-radius: 0 0 14px 14px; background: var(--color-surface); }
 .nav__actions { gap: .45rem; }
 .nav .dock { position: static; flex-direction: row; gap: 2px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; transform: none; }

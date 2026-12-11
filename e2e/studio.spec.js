@@ -1,3 +1,4 @@
+const { explore } = require("./learning-views.cjs");
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 const themes = require("../src/data/themes.json");
@@ -38,7 +39,7 @@ test("the beginner path opens a simulator, explains runtime and saves a review",
   await page.goto("/java?skipIntro=1");
   await page.getByRole("link", { name: "Start the guided simulator" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Java & Spring Boot Simulator" })).toBeVisible();
-  await page.getByRole("button", { name: "Explore GC", exact: true }).click();
+  await explore(page, "Explore GC");
   await expect(page.getByRole("heading", { name: "Return from the method" })).toBeVisible();
   await page.getByLabel("No. Both references still reach the same object.", { exact: true }).check();
   await page.getByRole("button", { name: "Check answer", exact: true }).click();
@@ -52,24 +53,24 @@ test("the beginner path opens a simulator, explains runtime and saves a review",
 test("request changes show rollback, partial writes and authentication failures", async ({ page }, testInfo) => {
   await page.goto("/java/simulator?chapter=request&skipIntro=1");
   await page.getByRole("button", { name: "Duplicate + transaction", exact: true }).click();
-  await page.getByRole("button", { name: "Explore Response", exact: true }).click();
+  await explore(page, "Explore Response");
   await expect(value(page, "HTTP response")).toHaveText("409");
   await expect(value(page, "Durable stock")).toHaveText("10");
   await expect(value(page, "Transaction")).toHaveText("Rolled back");
   await page.getByRole("button", { name: "Duplicate without transaction", exact: true }).click();
-  await page.getByRole("button", { name: "Explore Response", exact: true }).click();
+  await explore(page, "Explore Response");
   await expect(value(page, "Durable stock")).toHaveText("8");
   await page.getByLabel("Authenticated", { exact: true }).uncheck();
-  await page.getByRole("button", { name: "Explore Response", exact: true }).click();
+  await explore(page, "Explore Response");
   await expect(value(page, "HTTP response")).toHaveText("401");
   await expect(value(page, "Illustrative SQL statements")).toHaveText("0");
-  await expect(page.getByRole("button", { name: "Explore Service", exact: true })).toBeDisabled();
+  await expect(page.locator('button[aria-label="Explore Service"]')).toBeDisabled();
   await page.getByRole("button", { name: "Successful order", exact: true }).click();
   await page.getByLabel("Quantity", { exact: true }).fill("0");
-  await page.getByRole("button", { name: "Explore Response", exact: true }).click();
+  await explore(page, "Explore Response");
   await expect(value(page, "HTTP response")).toHaveText("400");
   await page.getByRole("button", { name: "Successful order", exact: true }).click();
-  await page.getByRole("button", { name: "Explore Response", exact: true }).click();
+  await explore(page, "Explore Response");
   await expect(value(page, "HTTP response")).toHaveText("201");
   await expect(value(page, "Durable orders")).toHaveText("1");
   await expect(page.getByRole("button", { name: "Previous step", exact: false })).toBeEnabled();
@@ -85,11 +86,11 @@ test("missing beans stop startup and every focused chapter opens without errors"
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/java/simulator?chapter=startup&skipIntro=1");
   await page.getByLabel("Provide the required repository bean").uncheck();
-  await page.getByRole("button", { name: "Explore Repository", exact: true }).click();
+  await explore(page, "Explore Repository");
   await expect(value(page, "Application")).toHaveText("Startup failed");
-  await expect(page.getByRole("button", { name: "Explore Ready", exact: true })).toBeDisabled();
+  await expect(page.locator('button[aria-label="Explore Ready"]')).toBeDisabled();
   await page.getByLabel("Provide the required repository bean").check();
-  await page.getByRole("button", { name: "Explore Ready", exact: true }).click();
+  await explore(page, "Explore Ready");
   await expect(value(page, "Application")).toHaveText("Ready");
   for (const chapter of ["Collections & identity", "Threads & shared state", "JPA & database queries", "Service failures", "Testing behavior", "Git & safe delivery"]) {
     await page.getByRole("navigation", { name: "Simulator chapters" }).getByRole("button", { name: new RegExp(chapter.replaceAll("&", "&")) }).click();
@@ -101,10 +102,15 @@ test("missing beans stop startup and every focused chapter opens without errors"
 });
 
 test("walkthrough playback honors reduced motion and cancels when switching chapters", async ({ page }) => {
+  await page.clock.install();
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/java/simulator?skipIntro=1");
   await page.getByRole("button", { name: "Play walkthrough", exact: true }).click();
+  await expect(page.getByRole("button", {name:"Pause walkthrough",exact:true})).toBeVisible();
+  const scrollBefore = await page.evaluate(() => scrollY);
+  await page.clock.fastForward(8100);
   await expect(page.getByRole("heading", { name: "Compile source to class files", exact: true })).toBeVisible({ timeout: 12000 });
+  expect(await page.evaluate(() => scrollY)).toBe(scrollBefore);
   await page.getByRole("navigation", { name: "Simulator chapters" }).getByRole("button", { name: /Spring startup/ }).click();
   await expect(page.getByRole("heading", { name: "Run the Spring Boot entry point", exact: true })).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });

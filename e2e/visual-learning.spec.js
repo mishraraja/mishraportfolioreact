@@ -1,3 +1,4 @@
+const { diagramView, explanationView, explore } = require("./learning-views.cjs");
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 
@@ -16,6 +17,8 @@ test("header utilities remain compact and leave the reading area clear while scr
   await page.mouse.move(0,200);
   await expect(hint).not.toBeVisible();
   for (const target of [".simulator__settings", ".ray-diagram", ".simulator__readout", ".simulator__memory", ".footer"]) {
+    if (target === ".ray-diagram") await diagramView(page);
+    if (target === ".simulator__readout") await explanationView(page);
     await page.locator(target).scrollIntoViewIfNeeded();
     const [nav,button,dock] = await Promise.all([header.boundingBox(),launcher.boundingBox(),page.locator(".dock").boundingBox()]);
     expect(button.y).toBeGreaterThanOrEqual(nav.y);
@@ -36,6 +39,7 @@ test("header utilities remain compact and leave the reading area clear while scr
 test("ray diagrams explain connections, support keyboard exploration and pause motion", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/java/simulator?skipIntro=1");
+  await diagramView(page);
   const diagram = page.locator(".ray-diagram");
   await diagram.scrollIntoViewIfNeeded();
   await expect(diagram).toHaveAttribute("data-flowing","true");
@@ -44,24 +48,29 @@ test("ray diagrams explain connections, support keyboard exploration and pause m
   await expect(diagram).toHaveAttribute("data-flowing","false");
   await page.getByRole("button", { name: "Animate rays", exact: true }).click();
   await expect(diagram).toHaveAttribute("data-flowing","true");
+  const menu = page.getByRole("button", {name:"Open menu",exact:true});
+  const pause = page.getByRole("button", {name:"Pause ambient motion",exact:true});
+  if (!(await pause.isVisible())) await menu.click();
   await page.getByRole("button", { name: "Pause ambient motion", exact: true }).click();
   await expect(diagram).toHaveAttribute("data-flowing","false");
   await page.getByRole("button", { name: "Resume ambient motion", exact: true }).click();
+  if (await page.getByRole("button",{name:"Close menu",exact:true}).isVisible()) await page.keyboard.press("Escape");
   await diagram.scrollIntoViewIfNeeded();
   await expect(diagram).toHaveAttribute("data-flowing","true");
   await page.getByRole("button", { name: "Explore Source", exact: true }).focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.getByRole("button", { name: "Explore Bytecode", exact: true })).toBeFocused();
-  await expect(page.getByRole("heading", { name: "Compile source to class files", exact: true })).toBeVisible();
+  await expect(page.locator(".simulator__readout")).toContainText("Compile source to class files");
   await expect(page.getByRole("list", { name: "Selected component connections" })).toContainText("compile");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(diagram).toHaveAttribute("data-flowing","false");
   await expect(page.getByRole("button", { name: "Motion off", exact: true })).toBeDisabled();
-  await page.getByRole("button", { name: "Explore Heap", exact: true }).click();
+  await explore(page,"Explore Heap");
   await page.getByRole("button", { name: "Next step", exact: false }).click();
   await expect(page.getByRole("heading", { name: "A second reference reaches the same object", exact: true })).toBeVisible();
   const report = await new AxeBuilder({ page }).include(".simulator").withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
   expect(report.violations).toEqual([]);
+  await diagramView(page);
   await diagram.scrollIntoViewIfNeeded();
   await page.screenshot({ path: testInfo.outputPath("ray-diagram-runtime.png") });
   const chapters = page.getByRole("navigation", { name: "Simulator chapters" });

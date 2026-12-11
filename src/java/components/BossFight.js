@@ -1,3 +1,4 @@
+import { useReadingFocus } from "../../hooks/useReadingFocus";
 import { useMemo, useState } from "react";
 import { passMark } from "../progress";
 import { seededOrder } from "../shuffle";
@@ -6,6 +7,7 @@ import { recordAnswer } from "../../learning/storage";
 
 /** Five interview questions, one mistake allowed. The end-of-world check. */
 export function BossFight({ world, questions, record, onFinish }) {
+  const [readingRef, revealQuestion] = useReadingFocus();
   const [phase, setPhase] = useState("intro");
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState(null);
@@ -21,6 +23,7 @@ export function BossFight({ world, questions, record, onFinish }) {
   const mistakes = answered - score;
 
   function start() {
+    revealQuestion();
     setPhase("playing");
     setIndex(0);
     setPicked(null);
@@ -42,6 +45,7 @@ export function BossFight({ world, questions, record, onFinish }) {
   }
 
   function next() {
+    revealQuestion();
     if (index + 1 < total) {
       setIndex(index + 1);
       setPicked(null);
@@ -81,7 +85,7 @@ export function BossFight({ world, questions, record, onFinish }) {
 
   if (phase === "done") {
     return (
-      <div className={"boss acard boss--done" + (result.won ? " is-won" : " is-lost")} role="status">
+      <div className={"boss acard boss--done" + (result.won ? " is-won" : " is-lost")} role="status" ref={readingRef} tabIndex={-1}>
         <span className="boss__monster" aria-hidden="true">
           {result.won ? "🏆" : "💥"}
         </span>
@@ -108,7 +112,7 @@ export function BossFight({ world, questions, record, onFinish }) {
   const correct = picked === current.answer;
 
   return (
-    <div className="boss acard boss--playing">
+    <div className="boss acard boss--playing" ref={readingRef} tabIndex={-1}>
       <div className="boss__hud">
         <span>
           Question {index + 1} / {total}

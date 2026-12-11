@@ -1,3 +1,4 @@
+import { useReadingFocus } from "../../hooks/useReadingFocus";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { VERSUS } from "../data/versus";
 import { getWorld } from "../data/worlds";
@@ -29,6 +30,7 @@ function sidesOf(clue) {
 export function ThisOrThat() {
   useTitle("This or That — Backend Arcade", "Test your Java and backend engineering judgment with quick interactive interview choices.");
   const { game, state } = useJavaProgress();
+  const [readingRef, revealQuestion] = useReadingFocus();
   const [phase, setPhase] = useState("intro");
   const [rounds, setRounds] = useState(newGame);
   const [round, setRound] = useState(0);
@@ -76,6 +78,7 @@ export function ThisOrThat() {
   }, [phase, picked, round]);
 
   function start() {
+    revealQuestion();
     setRounds(newGame());
     setRound(0);
     setScore(0);
@@ -90,6 +93,7 @@ export function ThisOrThat() {
   }
 
   function next() {
+    revealQuestion();
     if (round + 1 >= ROUNDS) {
       const hits = history.filter((h) => h.correct).length;
       setGained(game(GAME_ID, score, hits));
@@ -131,7 +135,7 @@ export function ThisOrThat() {
   if (phase === "intro") {
     const best = state.games[GAME_ID] || 0;
     return (
-      <div className="jgame">
+      <div className="jgame" ref={readingRef} tabIndex={-1}>
         <header className="learn__head">
           <span className="arcade-eyebrow">⚖️ This or That</span>
           <h1 className="arcade-title">Two choices. Ten seconds.</h1>
@@ -160,7 +164,7 @@ export function ThisOrThat() {
     const hits = history.filter((h) => h.correct).length;
     const misses = history.filter((h) => !h.correct);
     return (
-      <div className="jgame">
+      <div className="jgame" ref={readingRef} tabIndex={-1}>
         <header className="learn__head">
           <span className="arcade-eyebrow">⚖️ Round over</span>
           <h1 className="arcade-title">{score.toLocaleString("en-US")} points</h1>
@@ -204,7 +208,7 @@ export function ThisOrThat() {
   const rightLabel = current.answer === "a" ? current.a : current.b;
 
   return (
-    <div className="jgame">
+    <div className="jgame" ref={readingRef} tabIndex={-1}>
       <div className="jgame__hud">
         <span>
           Clue {round + 1} / {ROUNDS}

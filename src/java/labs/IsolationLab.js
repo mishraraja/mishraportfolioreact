@@ -1,3 +1,4 @@
+import { useReadingFocus } from "../../hooks/useReadingFocus";
 import { useState } from "react";
 import { Btn, Panel, Say, Segmented } from "./kit";
 import { sfx } from "../../lib/sound";
@@ -78,6 +79,7 @@ const COLUMNS = [
 const INTRO = "Two browser tabs, one database. Pick an anomaly and an isolation level, then step through the two transactions and see what T1 reads.";
 
 export function IsolationLab({ complete }) {
+  const [readingRef, revealStep] = useReadingFocus({ focus: false, always: false, startAt: ".lab-say" });
   const [scenario, setScenario] = useState("dirty");
   const [level, setLevel] = useState("RU");
   const [step, setStep] = useState(0);
@@ -91,6 +93,7 @@ export function IsolationLab({ complete }) {
   const data = s.steps.slice(0, step).reduce((acc, st) => (st.after ? { ...acc, ...st.after } : acc), s.start);
 
   function next() {
+    revealStep();
     if (finished) return;
     const st = s.steps[step];
     const done = step + 1;
@@ -121,6 +124,7 @@ export function IsolationLab({ complete }) {
   }
 
   function restart(nextScenario = scenario, nextLevel = level) {
+    revealStep();
     setScenario(nextScenario);
     setLevel(nextLevel);
     setStep(0);
@@ -128,7 +132,8 @@ export function IsolationLab({ complete }) {
   }
 
   return (
-    <div className="lab iso">
+    <div className="lab iso lab-workspace" data-reading-workspace>
+      <div ref={readingRef} className="lab-workspace__scene" tabIndex={0} role="region" aria-label="Transaction isolation experiment">
       <div className="lab-grid">
         <Panel title="1 · Pick the anomaly">
           <Segmented
@@ -142,6 +147,8 @@ export function IsolationLab({ complete }) {
           <Segmented label="Isolation level" options={LEVELS} value={level} onChange={(id) => restart(scenario, id)} />
         </Panel>
       </div>
+
+      <Say tone={say.tone}>{say.text}</Say>
 
       <div className="iso__stage">
         <Panel title="Two transactions" className="iso__txs">
@@ -169,14 +176,7 @@ export function IsolationLab({ complete }) {
               );
             })}
           </div>
-          <div className="lab-row">
-            <Btn variant="primary" onClick={next} disabled={finished}>
-              Next statement ▸
-            </Btn>
-            <Btn variant="ghost" onClick={() => restart()}>
-              ↺ Replay
-            </Btn>
-          </div>
+
         </Panel>
 
         <Panel title="The data" className="iso__data">
@@ -194,7 +194,7 @@ export function IsolationLab({ complete }) {
         </Panel>
       </div>
 
-      <Say tone={say.tone}>{say.text}</Say>
+
       {finished && s.footnote ? <p className="lab-note">{s.footnote}</p> : null}
 
       <Panel title="What each level allows (SQL standard)">
@@ -228,6 +228,15 @@ export function IsolationLab({ complete }) {
           </table>
         </div>
       </Panel>
+      </div>
+          <div className="lab-row lab-workspace__controls">
+            <Btn variant="primary" onClick={next} disabled={finished}>
+              Next statement ▸
+            </Btn>
+            <Btn variant="ghost" onClick={() => restart()}>
+              ↺ Replay
+            </Btn>
+          </div>
     </div>
   );
 }

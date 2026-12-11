@@ -1,3 +1,4 @@
+import { useReadingFocus } from "../../hooks/useReadingFocus";
 import { useState } from "react";
 import { useTitle } from "../useTitle";
 import { rich } from "../engine/views/format";
@@ -134,7 +135,9 @@ const SAY_THIS = [
 
 export function Playbook() {
   useTitle("Interview Playbook — DSA Arcade", "Prepare for coding interviews with a practical guide to explaining, testing and improving algorithm solutions.");
-  const [phase, setPhase] = useState(0);
+  const [phase, updatePhase] = useState(0);
+  const [readingRef, revealPhase] = useReadingFocus();
+  function setPhase(value) { revealPhase(); updatePhase(value); }
   const current = PHASES[phase];
 
   return (
@@ -174,7 +177,8 @@ export function Playbook() {
             </button>
           ))}
         </div>
-        <div className="acard phase-detail" role="tabpanel">
+        <div className="acard phase-detail" role="tabpanel" ref={readingRef} tabIndex={0}>
+          <div className="phase-detail__body" data-reading-content>
           <div>
             <h3>
               {current.icon} {current.title} <span className="phase__time">{current.time}</span>
@@ -189,6 +193,7 @@ export function Playbook() {
             <span className="arcade-eyebrow">Say something like</span>
             <p>{current.say}</p>
           </blockquote>
+          </div>
           <div className="phase-detail__nav">
             <button type="button" className="achip" onClick={() => setPhase((p) => Math.max(0, p - 1))} disabled={phase === 0}>
               ← Previous phase

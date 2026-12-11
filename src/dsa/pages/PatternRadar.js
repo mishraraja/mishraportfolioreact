@@ -1,3 +1,4 @@
+import { useReadingFocus } from "../../hooks/useReadingFocus";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { PROBLEMS } from "../data";
@@ -49,6 +50,7 @@ function newGame() {
 export function PatternRadar() {
   useTitle("Pattern Radar — DSA Arcade", "Practice recognizing data structures and algorithms patterns from interview problem clues.");
   const { radar, state } = useProgress();
+  const [readingRef, revealQuestion] = useReadingFocus();
   const [phase, setPhase] = useState("intro");
   const [rounds, setRounds] = useState(newGame);
   const [round, setRound] = useState(0);
@@ -96,6 +98,7 @@ export function PatternRadar() {
   }, [phase, picked, round]);
 
   function start() {
+    revealQuestion();
     setRounds(newGame());
     setRound(0);
     setScore(0);
@@ -110,6 +113,7 @@ export function PatternRadar() {
   }
 
   function next() {
+    revealQuestion();
     if (round + 1 >= ROUNDS) {
       const hits = history.filter((h) => h.correct).length;
       setGained(radar(score, hits));
@@ -147,7 +151,7 @@ export function PatternRadar() {
   /* ---------- intro ---------- */
   if (phase === "intro") {
     return (
-      <div className="learn radar">
+      <div className="learn radar" ref={readingRef} tabIndex={-1}>
         <header className="learn__head">
           <span className="arcade-eyebrow">📡 Pattern Radar</span>
           <h1 className="arcade-title">Name the pattern before the clock does.</h1>
@@ -177,7 +181,7 @@ export function PatternRadar() {
     const misses = history.filter((h) => !h.correct);
     const newBest = score > bestBefore.current;
     return (
-      <div className="learn radar">
+      <div className="learn radar" ref={readingRef} tabIndex={-1}>
         <header className="learn__head">
           <span className="arcade-eyebrow">📡 Scan complete</span>
           <h1 className="arcade-title">{score.toLocaleString("en-US")} points</h1>
@@ -230,7 +234,7 @@ export function PatternRadar() {
   const correctId = current.problem.pattern;
   const fraction = left / (SECONDS * 1000);
   return (
-    <div className="learn radar">
+    <div className="learn radar" ref={readingRef} tabIndex={-1}>
       <div className="radar__hud">
         <span>
           Problem {round + 1} / {ROUNDS}

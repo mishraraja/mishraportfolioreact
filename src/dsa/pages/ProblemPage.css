@@ -1,7 +1,9 @@
 .pp {
   display: grid;
+  grid-template-columns: minmax(0,1fr);
   gap: var(--space-6);
 }
+.pp__play { min-width: 0; }
 
 .pp__crumbs {
   display: flex;

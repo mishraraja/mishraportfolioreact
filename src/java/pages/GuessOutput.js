@@ -1,3 +1,4 @@
+import { useReadingFocus } from "../../hooks/useReadingFocus";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PUZZLES } from "../data/outputs";
 import { getWorld } from "../data/worlds";
@@ -21,6 +22,7 @@ export function GuessOutput() {
   useTitle("Guess the Output — Backend Arcade", "Practice tracing Java code and predicting program output with short interactive challenges.");
   const { game, state } = useJavaProgress();
   const [level, setLevel] = useState("Mixed");
+  const [readingRef, revealQuestion] = useReadingFocus();
   const [phase, setPhase] = useState("intro");
   const [rounds, setRounds] = useState([]);
   const [round, setRound] = useState(0);
@@ -34,6 +36,7 @@ export function GuessOutput() {
   const score = history.reduce((sum, h) => sum + (h.correct ? POINTS[h.puzzle.level] : 0), 0);
 
   function start() {
+    revealQuestion();
     setRounds(newGame(level));
     setRound(0);
     setPicked(null);
@@ -53,6 +56,7 @@ export function GuessOutput() {
   }
 
   function next() {
+    revealQuestion();
     if (round + 1 >= rounds.length) {
       const hits = history.filter((h) => h.correct).length;
       setGained(game(GAME_ID, score, hits));
@@ -93,7 +97,7 @@ export function GuessOutput() {
   if (phase === "intro") {
     const best = state.games[GAME_ID] || 0;
     return (
-      <div className="jgame">
+      <div className="jgame" ref={readingRef} tabIndex={-1}>
         <header className="learn__head">
           <span className="arcade-eyebrow">🖨️ Guess the Output</span>
           <h1 className="arcade-title">What does this really print?</h1>
@@ -127,7 +131,7 @@ export function GuessOutput() {
     const hits = history.filter((h) => h.correct).length;
     const misses = history.filter((h) => !h.correct);
     return (
-      <div className="jgame">
+      <div className="jgame" ref={readingRef} tabIndex={-1}>
         <header className="learn__head">
           <span className="arcade-eyebrow">🖨️ Compiled and run</span>
           <h1 className="arcade-title">
@@ -170,7 +174,7 @@ export function GuessOutput() {
   const correct = picked === current.answer;
 
   return (
-    <div className="jgame">
+    <div className="jgame" ref={readingRef} tabIndex={-1}>
       <div className="jgame__hud">
         <span>
           Snippet {round + 1} / {rounds.length}

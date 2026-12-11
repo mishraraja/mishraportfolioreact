@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { CodeBlock } from "../../dsa/components/CodeBlock";
 import { rich } from "../../dsa/engine/views/format";
 import { sfx } from "../../lib/sound";
+import { useReadingFocus, revealReading } from "../../hooks/useReadingFocus";
 
 const TABS = [
   { id: "simple", label: "🧸 In plain words" },
@@ -20,6 +21,8 @@ export function ConceptCard({ concept, learned, onToggle, defaultOpen = false })
   const [open, setOpen] = useState(defaultOpen);
   const [tab, setTab] = useState("simple");
   const bodyId = "concept-body-" + concept.id;
+  const [panelRef, revealPanel] = useReadingFocus();
+  function selectTab(id) { revealPanel(); setTab(id); sfx.click(); }
 
   function toggleOpen() {
     if (open) sfx.close();
@@ -47,18 +50,28 @@ export function ConceptCard({ concept, learned, onToggle, defaultOpen = false })
       </button>
 
       {open ? (
-        <div id={bodyId} className="concept__body">
+        <div id={bodyId} className="concept__body" data-reading-workspace>
           <div className="concept__tabs" role="tablist" aria-label={concept.title}>
             {TABS.map((t) => (
               <button
                 key={t.id}
                 type="button"
                 role="tab"
+                id={bodyId + "-" + t.id}
+                aria-controls={bodyId + "-panel"}
+                tabIndex={tab === t.id ? 0 : -1}
                 aria-selected={tab === t.id}
                 className={"concept__tab" + (tab === t.id ? " is-on" : "")}
-                onClick={() => {
-                  setTab(t.id);
-                  sfx.click();
+                onClick={() => selectTab(t.id)}
+                onKeyDown={(event) => {
+                  const at = TABS.findIndex(item => item.id === t.id);
+                  const next = event.key === "Home" ? 0 : event.key === "End" ? TABS.length - 1 : event.key === "ArrowRight" ? (at + 1) % TABS.length : event.key === "ArrowLeft" ? (at + TABS.length - 1) % TABS.length : null;
+                  if (next === null) return;
+                  event.preventDefault();
+                  setTab(TABS[next].id);
+                  const button = document.getElementById(bodyId + "-" + TABS[next].id);
+                  revealReading(button, { always: false });
+                  if (panelRef.current) panelRef.current.scrollTop = 0;
                 }}
               >
                 {t.label}
@@ -66,7 +79,7 @@ export function ConceptCard({ concept, learned, onToggle, defaultOpen = false })
             ))}
           </div>
 
-          <div className="concept__panel" role="tabpanel">
+          <div ref={panelRef} id={bodyId + "-panel"} className="concept__panel" role="tabpanel" tabIndex={0} aria-labelledby={bodyId + "-" + tab}>
             {tab === "simple" ? (
               <>
                 <p className="concept__simple">{rich(concept.simple)}</p>
@@ -108,7 +121,7 @@ export function ConceptCard({ concept, learned, onToggle, defaultOpen = false })
               {learned ? "✓ Understood" : "💡 I get it now"}
             </button>
             {NEXT[tab] ? (
-              <button type="button" className="concept__next" onClick={() => setTab(NEXT[tab][0])}>
+              <button type="button" className="concept__next" onClick={() => selectTab(NEXT[tab][0])}>
                 Next: {NEXT[tab][1]} →
               </button>
             ) : null}

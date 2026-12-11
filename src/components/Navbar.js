@@ -10,6 +10,7 @@ import { WindowControls } from "./ui/WindowControls";
 import { ControlDock } from "./ControlDock";
 import ChatLauncher from "../chat/ChatLauncher";
 import AccountEntry from "./AccountEntry";
+import StreakIndicator from "../learning/StreakIndicator";
 const SECTION_IDS = ["home", ...navItems.map((item) => item.id)];
 
 export function Navbar() {
@@ -136,6 +137,7 @@ export function Navbar() {
       <div className="nav__actions">
         <ControlDock />
         <ChatLauncher />
+        <StreakIndicator />
         {profile.resumeRequestUrl ? (
           <a className="nav__resume" href={profile.resumeRequestUrl}>
             🔒 Resume access
@@ -147,6 +149,7 @@ export function Navbar() {
       {mobileOpen && createPortal(
         <div ref={menuRef} id="mobile-navigation" className="nav__mobile" role="dialog" aria-modal="true" aria-label="Mobile navigation">
           <div className="nav__mobile-window"><WindowControls title="menu" onClose={() => setMobileOpen(false)} /><span>NAVIGATION / RM</span></div>
+          <div className="nav__mobile-tools" aria-label="Site controls"><ControlDock onAction={() => { setMobileOpen(false); toggleRef.current?.focus({ preventScroll: true }); }} /></div>
           {navItems.map((item) => (
             <a
               key={item.id}

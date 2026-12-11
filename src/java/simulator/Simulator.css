@@ -79,3 +79,47 @@
 @media(max-width:900px) { .simulator__layout { grid-template-columns: 1fr; gap: 1.5rem; } .simulator__chapters { position: static; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .3rem; border-bottom: 1px solid var(--color-border); padding-bottom: 1rem; } .simulator__chapters > .eyebrow { grid-column: 1/-1; } .simulator__chapters button { font-size: .75rem; padding: .6rem; gap: .4rem; } }
 @media(max-width:480px) { .simulator__chapters { grid-template-columns: repeat(2,minmax(0,1fr)); } .simulator__controls > button { flex: 1 1 40%; } .simulator__controls > span { width: 100%; } .simulator__path li:not(:last-child)::after { display: none; } .simulator__path button { font-size: .7rem; padding-inline: .5rem; } }
 @media(max-width:900px) { .simulator__chapters { display: flex; overflow-x: auto; padding-bottom: .8rem; scroll-snap-type: x proximity; } .simulator__chapters > .eyebrow { display: none; } .simulator__chapters button { flex: 0 0 160px; scroll-snap-align: center; border: 1px solid var(--color-border); } }
+.simulator__studio { min-width: 0; }
+.simulator__studio--trace {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr) auto auto;
+  height: min(650px,calc(100dvh - 96px));
+  min-height: 260px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 16px;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.simulator__studio--trace .ray-diagram { display: flex; flex-direction: column; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
+.simulator__studio--trace .ray-diagram__heading { padding: .8rem; gap: .5rem; }
+.simulator__studio--trace .ray-diagram__heading .eyebrow { display: none; }
+.simulator__studio--trace .ray-diagram__heading h3 { font-size: .95rem; margin: 0; }
+.simulator__studio--trace .ray-diagram__canvas { flex: 1; min-height: 190px; height: auto; }
+.simulator__studio--trace .ray-node { min-height: 54px; padding: .4rem .25rem; gap: .15rem; }
+.simulator__studio--trace .ray-node__badge { height: 20px; width: 25px; }
+.simulator__studio--trace .ray-node small { display: none; }
+.simulator__studio--trace .ray-diagram figcaption { padding: .5rem .8rem; max-height: 110px; overflow-y: auto; font-size: .7rem; }
+.simulator__studio--trace .ray-diagram figcaption > p { margin-top: .3rem; font-size: .7rem; }
+.simulator__studio--trace .ray-diagram__connections { margin-top: .4rem; }
+.simulator__studio--trace .simulator__readout { border: 0; border-left: 1px solid var(--color-border); border-radius: 0; padding: 1.1rem; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable; }
+.simulator__studio--trace .simulator__readout h3 { font-size: 1.2rem; margin-top: .8rem; }
+.simulator__studio--trace .simulator__readout p { font-size: .9rem; line-height: 1.7; margin-top: .75rem; }
+.simulator__studio--trace .simulator__term { margin-top: 1rem; padding-top: .8rem; }
+.simulator__studio--trace .simulator__controls { grid-column: 1 / -1; margin: 0; padding: .65rem .8rem; gap: .45rem; border-top: 1px solid var(--color-border); background: var(--color-surface); }
+.simulator__studio--trace .simulator__controls button { font-size: .75rem; padding: .5rem .65rem; }
+.simulator__studio--trace .simulator__progress { grid-column: 1 / -1; margin: 0; border-radius: 0; }
+.simulator__views { display: none; }
+@media(max-width:700px) {
+  .simulator__studio--trace { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto auto; height: min(620px,calc(100dvh - 90px)); }
+  .simulator__views { display: flex; gap: .5rem; padding: .6rem; border-bottom: 1px solid var(--color-border); }
+  .simulator__views button { flex: 1; min-height: 38px; padding: .4rem .65rem; border-radius: 8px; color: var(--color-fg-muted); }
+  .simulator__views button[aria-pressed="true"] { background: var(--color-accent-soft); color: var(--color-accent-strong); font-weight: 600; }
+  .simulator__studio--trace[data-view="explanation"] .ray-diagram,
+  .simulator__studio--trace[data-view="diagram"] .simulator__readout { display: none; }
+  .simulator__studio--trace .simulator__readout { border-left: 0; }
+  .simulator__studio--trace .ray-diagram__heading { padding: .5rem .8rem; }
+  .simulator__studio--trace .ray-diagram figcaption { max-height: 85px; }
+  .simulator__studio--trace .simulator__controls { display: grid; grid-template-columns: 1fr 1fr; padding: .5rem; }
+  .simulator__studio--trace .simulator__controls span { grid-column: 1 / -1; text-align: center; }
+}

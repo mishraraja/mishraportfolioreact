@@ -887,3 +887,8 @@
   .jguide *::before,
   .jguide *::after { scroll-behavior: auto !important; transition-duration: 0.001s !important; }
 }
+.jguide-stage-detail { max-height: min(650px,calc(100dvh - 100px)); min-height: 200px; overflow: hidden; }
+.jguide-stage-detail__body { min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-gutter: stable; padding-right: .4rem; }
+.jguide-stage-detail__body > p { margin-bottom: 1rem; }
+.jguide-stage-detail .jguide-pager { flex-shrink: 0; display: grid; grid-template-columns: 1fr auto 1fr; gap: .4rem; align-items: center; }
+.jguide-stage-detail .jguide-pager button { padding: .5rem; font-size: .78rem; min-height: 40px; }

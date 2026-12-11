@@ -29,6 +29,14 @@ test("sign-in is the final header action and public pages avoid account setup bo
         await page.keyboard.press('Escape');
         await expect(mobileMenu).not.toBeVisible();
         await expect(menuToggle).toBeFocused();
+        if (page.viewportSize().width <= 600) {
+          await menuToggle.click();
+          await mobileMenu.getByRole('button', { name: 'Open terminal', exact: true }).click();
+          await expect(mobileMenu).not.toBeVisible();
+          await expect(page.getByRole('dialog', { name: 'Interactive terminal' })).toBeVisible();
+          await page.keyboard.press('Escape');
+          await expect(menuToggle).toBeFocused();
+        }
       }
       const report = await new AxeBuilder({ page }).include("header.nav").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
       expect(report.violations).toEqual([]);

@@ -430,3 +430,7 @@
     animation: none;
   }
 }
+.lab-workspace { display: flex; flex-direction: column; height: min(680px,calc(100dvh - 100px)); min-height: 260px; overflow: hidden; border: 1px solid var(--color-border-strong); border-radius: 14px; background: var(--color-surface); gap: 0; }
+.lab-workspace__scene { display: grid; align-content: start; gap: 1rem; min-height: 0; flex: 1; overflow: auto; overscroll-behavior-y: contain; padding: 1rem; scrollbar-gutter: stable; }
+.lab-workspace__controls { padding: .75rem 1rem; border-top: 1px solid var(--color-border); flex-shrink: 0; }
+@media(max-width:480px) { .lab-workspace__scene { padding: .65rem; } }

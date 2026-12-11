@@ -33,8 +33,8 @@ export function FlowDiagram({ lessonId, trace, index = 0, onExplore }) {
     return () => { resize?.disconnect(); observe.disconnect(); document.removeEventListener("visibilitychange", visibility); };
   }, []);
 
-  function choose(id) {
-    if (trace) onExplore(trace.frames.findIndex((frame) => frame.node === id));
+  function choose(id, keyboard = false) {
+    if (trace) onExplore(trace.frames.findIndex((frame) => frame.node === id), { keyboard });
     else setSelected(id);
   }
   function navigate(event, position) {
@@ -43,7 +43,7 @@ export function FlowDiagram({ lessonId, trace, index = 0, onExplore }) {
     event.preventDefault(); event.stopPropagation();
     for (let offset=1; offset<=visual.nodes.length; offset++) {
       const next = (position + direction*offset + visual.nodes.length) % visual.nodes.length;
-      if (available(visual.nodes[next].id)) { choose(visual.nodes[next].id); buttons.current[next]?.focus(); break; }
+      if (available(visual.nodes[next].id)) { choose(visual.nodes[next].id, true); buttons.current[next]?.focus(); break; }
     }
   }
 
