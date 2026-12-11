@@ -180,3 +180,13 @@
     max-height: 56vh;
   }
 }
+.cmdk { display: flex; flex-direction: column; max-width: 700px; max-height: calc(100dvh - 5rem); }
+.cmdk-overlay { padding-top: min(8vh,3rem); padding-bottom: 1rem; }
+.cmdk__list { flex: 1; min-height: 0; max-height: min(420px,calc(100dvh - 220px)); overscroll-behavior-y: contain; }
+.cmdk__scopes { display: flex; gap: .3rem; padding: .5rem .8rem; border-bottom: 1px solid var(--color-border); }
+.cmdk__scopes button { padding: .4rem .65rem; min-height: 36px; border-radius: 8px; font-size: .75rem; color: var(--color-fg-muted); }
+.cmdk__scopes [aria-pressed="true"] { background: var(--color-accent-soft); color: var(--color-accent-strong); }
+.cmdk__label { white-space: normal; line-height: 1.5; }
+.cmdk__label small { display: block; font-size: .65rem; color: var(--color-fg-muted); margin-top: .15rem; }
+.cmdk__status { padding: .5rem 1rem; font-size: .78rem; color: var(--color-fg-muted); }
+@media(max-height:500px) { .cmdk-overlay { padding-top: .5rem; } .cmdk__input-wrap .cmdk__input { padding-block: .6rem; } .cmdk__hint { display: none; } .cmdk__list { max-height: calc(100dvh - 170px); } }

@@ -11,10 +11,12 @@ import { NotFound } from "../sections/NotFound";
 import Simulator from "./simulator/Simulator";
 import "../dsa/sharedStyles";
 import "./JavaArcade.css";
+const InterviewBank = lazy(() => import("./pages/InterviewBank"));
 
 const LINKS = [
   { to: "/java", label: "Start here", icon: "01", end: true },
   { to: "/java/simulator", label: "Simulator", icon: "02" },
+  { to: "/java/interview", label: "Interview questions", icon: "03" },
   { to: "/java/labs", label: "Labs", icon: "🧪" },
   { to: "/java/revise", label: "Revision", icon: "↗" },
   { to: "/learning", label: "Progress", icon: "+" },
@@ -64,6 +66,7 @@ export default function JavaArcade() {
             <Route path="revise" element={<Revise />} />
             <Route path="guide" element={<JavaProjectGuide />} />
             <Route path="simulator" element={<Simulator />} />
+            <Route path="interview" element={<Suspense fallback={<p role="status">Opening interview questions…</p>}><InterviewBank /></Suspense>} />
             <Route path=":worldId" element={<WorldPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
@@ -72,3 +75,4 @@ export default function JavaArcade() {
     </JavaProgressProvider>
   );
 }
+import { lazy, Suspense } from "react";

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CONCEPTS } from "../java/data";
+import interview from "../java/data/interview/catalog.json";
 import { PROBLEMS } from "../dsa/data";
 import { LESSONS as GUIDE } from "../java-guide/content";
 import { LESSONS as SIMULATOR } from "../java/simulator/lessons";
@@ -15,6 +16,8 @@ export function nextSteps(dsa, java, simulator, reviews, guide) {
   for (const chapter of SIMULATOR) if (simulator?.[chapter.id] && !(reviews?.["java-simulator:" + chapter.id]?.streak > 0)) items.push({ href: "/java/simulator?chapter=" + chapter.id, title: chapter.title, detail: "Continue the walkthrough and understanding check" });
   for (const [id, lab] of Object.entries(java?.labs || {})) if (!lab.done && lab.missions.length) items.push({ href: "/java/lab/" + id, title: titleOf(id), detail: `${lab.missions.length} lab goals completed — keep going` });
   const concept = CONCEPTS.find(c => !java?.concepts?.[c.id]);
+  const question = interview.questions.find(q => !java?.concepts?.[q.id]);
+  if (question) items.push({ href: "/java/interview#" + question.id, title: question.title, detail: "Next interview question" });
   if (concept) items.push({ href: "/java/" + concept.world + "#" + concept.id, title: concept.title, detail: "Next Java concept" });
   const lesson = GUIDE.find(item => !guide?.reviewed?.includes(item.id));
   if (lesson) items.push({ href: "/java/guide#" + lesson.id, title: lesson.title, detail: "Next guide lesson" });
@@ -50,7 +53,7 @@ export default function ProgressOverview() {
       <dl className="learning-stats"><div><dt>Current streak</dt><dd>{stats.current}<span> {stats.current === 1 ? "day" : "days"}</span></dd></div><div><dt>Best streak</dt><dd>{stats.longest}<span> {stats.longest === 1 ? "day" : "days"}</span></dd></div><div><dt>Active days</dt><dd>{stats.activeDays}</dd></div></dl>
       <p>{stats.todayDone ? "Today’s practice is complete. Keep going whenever you’re ready." : "Complete a lesson, finish a lab goal, or answer a practice question to count today."}</p>
       <div className="learning-calendar"><div><span>Last 12 weeks</span><span>{activity?.timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone}</span></div><ol aria-label="Practice activity over the last 12 weeks">{dates.map(day => <li key={day} data-active={active.has(day)} title={day + (active.has(day) ? ": Practised" : ": No practice")} aria-label={day + (active.has(day) ? ": Practised" : ": No practice")} />)}</ol><small>One active day counts once, however many activities you complete.</small></div>
-      <div className="learning-tracks"><Track label="DSA problems mastered" done={PROBLEMS.filter(p => dsa?.problems?.[p.slug]?.mastered).length} total={PROBLEMS.length} /><Track label="Java concepts understood" done={CONCEPTS.filter(c => java?.concepts?.[c.id]).length} total={CONCEPTS.length} /><Track label="Simulator chapters checked" done={SIMULATOR.filter(s => reviews?.["java-simulator:" + s.id]?.streak > 0).length} total={SIMULATOR.length} /><Track label="Guide lessons reviewed" done={GUIDE.filter(g => guide?.reviewed?.includes(g.id)).length} total={GUIDE.length} /></div>
+      <div className="learning-tracks"><Track label="DSA problems mastered" done={PROBLEMS.filter(p => dsa?.problems?.[p.slug]?.mastered).length} total={PROBLEMS.length} /><Track label="Java concepts understood" done={CONCEPTS.filter(c => java?.concepts?.[c.id]).length} total={CONCEPTS.length} /><Track label="Interview questions understood" done={interview.questions.filter(q => java?.concepts?.[q.id]).length} total={interview.questions.length} /><Track label="Simulator chapters checked" done={SIMULATOR.filter(s => reviews?.["java-simulator:" + s.id]?.streak > 0).length} total={SIMULATOR.length} /><Track label="Guide lessons reviewed" done={GUIDE.filter(g => guide?.reviewed?.includes(g.id)).length} total={GUIDE.length} /></div>
       {hasPrevious && <details className="learning-import"><summary>Add previous progress</summary><p>DSA: {guest.dsa?.xp || 0} XP · Java: {guest.java?.xp || 0} XP · Guide: {guest.guide?.reviewed?.length || 0} lessons</p><button onClick={importPrevious}>Add to my progress</button></details>}
       {importError && <p role="status">{importError}</p>}
     </section>

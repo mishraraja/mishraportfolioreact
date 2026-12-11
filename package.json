@@ -33,8 +33,9 @@
   },
   "scripts": {
     "chat:index": "node scripts/gen-chat-index.cjs",
-    "prestart": "npm run chat:index",
-    "prebuild": "npm run chat:index",
+    "search:index": "node scripts/gen-search-index.cjs",
+    "prestart": "npm run chat:index && npm run search:index",
+    "prebuild": "npm run chat:index && npm run search:index",
     "test:chat": "node --test scripts/chat-api.test.cjs",
     "start": "vite --port 3000",
     "build": "vite build",

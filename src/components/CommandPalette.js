@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { navItems } from "../data/nav";
@@ -9,8 +9,11 @@ import { sfx } from "../lib/sound";
 import "./CommandPalette.css";
 import { WindowControls } from "./ui/WindowControls";
 import { useDialogFocus } from "../hooks/useDialogFocus";
+import { searchContent } from "../search/contentSearch";
+import { loadContentSearch } from "../search/loadSearch";
 
 const LEARN = [
+  { id: "java-interview", label: "Java and Spring Boot interview questions", icon: "?", path: "/java/interview" },
   { id: "learning", label: "Progress, revision and backups", icon: "+", path: "/learning" },
   { id: "engineering", label: "Technical case study: this site", icon: "+", path: "/engineering" },
   { id: "dsa", label: "Open the DSA Arcade — 75 playable interview problems", icon: "🕹", path: "/dsa" },
@@ -31,8 +34,13 @@ export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
+  const [scope, setScope] = useState("all");
+  const [contentIndex, setContentIndex] = useState(null);
+  const [searchError, setSearchError] = useState(false);
+  const deferredQuery = useDeferredValue(query);
   const listRef = useRef(null);
   const dialogRef = useRef(null);
+  const openerRef = useRef(null);
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
@@ -42,13 +50,22 @@ export function CommandPalette() {
   } = useExperience();
 
   useLockBodyScroll(open);
-  useDialogFocus(open, dialogRef, close);
+  useDialogFocus(open, dialogRef, close, openerRef);
 
   function close() {
     setOpen(false);
     setQuery("");
     setCursor(0);
+    setScope("all");
   }
+
+  useEffect(() => {
+    if (!open || contentIndex) return undefined;
+    let active = true;
+    setSearchError(false);
+    loadContentSearch().then(index => { if(active) setContentIndex(index); }).catch(() => { if(active) setSearchError(true); });
+    return () => { active = false; };
+  }, [open, contentIndex]);
 
   function scrollToId(id) {
     if (pathname !== "/") {
@@ -202,10 +219,13 @@ export function CommandPalette() {
   }, [themes, theme, soundOn, retro, cycleTheme, setTheme, toggleSound, toggleRetro, pathname, navigate]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return commands;
-    return commands.filter((c) => c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q));
-  }, [commands, query]);
+    const q = deferredQuery.trim().toLowerCase();
+    const matchingCommands = commands.filter(c => (scope === "all" || (scope === "page" ? c.path === pathname : c.path?.startsWith("/" + scope))) && (!q || c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q)));
+    if (!contentIndex) return matchingCommands;
+    const documents = q ? searchContent(contentIndex,q,{scope,pathname}) : scope === "all" ? [] : contentIndex.documents.filter(doc => scope === "page" ? doc.href.split(/[?#]/)[0] === pathname : doc.href.startsWith("/"+scope)).slice(0,24);
+    const results = documents.map(doc => ({id:"content-"+doc.id,label:doc.title,description:doc.href.startsWith("/java/interview") ? "Java Arcade · Interview question" : doc.href.startsWith("/java") ? "Java Arcade" : doc.href.startsWith("/dsa") ? "DSA Arcade" : "Portfolio",group:doc.href.startsWith("/java/interview") ? "Interview questions" : doc.href.startsWith("/java") ? "Java" : doc.href.startsWith("/dsa") ? "DSA" : "Portfolio",icon:"↗",action:()=>{close();navigate(doc.href);}}));
+    return [...results,...matchingCommands];
+  }, [commands, deferredQuery, scope, contentIndex, pathname, navigate]);
 
   /* Group the filtered list while keeping a flat index for the cursor. */
   const grouped = useMemo(() => {
@@ -218,6 +238,7 @@ export function CommandPalette() {
   }, [filtered]);
 
   useEffect(() => {
+    function openSearch() { openerRef.current = document.activeElement; setOpen(true); sfx.open(); unlock("commander"); }
     function onKeyDown(e) {
       const isMeta = e.metaKey || e.ctrlKey;
       if (isMeta && e.key.toLowerCase() === "k") {
@@ -225,6 +246,7 @@ export function CommandPalette() {
         setOpen((v) => {
           const next = !v;
           if (next) {
+            openerRef.current = document.activeElement;
             sfx.open();
             unlock("commander");
           } else sfx.close();
@@ -234,17 +256,18 @@ export function CommandPalette() {
       if (e.key === "Escape") close();
     }
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("portfolio:search", openSearch);
+    return () => { window.removeEventListener("keydown", onKeyDown); window.removeEventListener("portfolio:search", openSearch); };
   }, [unlock]);
 
   useEffect(() => {
     setCursor(0);
-  }, [query]);
+  }, [query, scope]);
 
   function onInputKey(e) {
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setCursor((c) => Math.min(c + 1, filtered.length - 1));
+      setCursor((c) => Math.min(c + 1, Math.max(0,filtered.length - 1)));
       sfx.type();
     }
     if (e.key === "ArrowUp") {
@@ -264,8 +287,8 @@ export function CommandPalette() {
 
   useEffect(() => {
     const el = listRef.current?.querySelector('[data-index="' + cursor + '"]');
-    el?.scrollIntoView({ block: "nearest" });
-  }, [cursor]);
+    el?.scrollIntoView?.({ block: "nearest" });
+  }, [cursor, filtered]);
 
   return (
     <AnimatePresence>
@@ -297,23 +320,27 @@ export function CommandPalette() {
               <input
                 autoFocus
                 className="cmdk__input"
-                placeholder="Jump somewhere, change the theme, open a shell…"
+                placeholder="Search questions, Java topics, DSA problems…"
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value);
                   sfx.type();
                 }}
                 onKeyDown={onInputKey}
-                aria-label="Command search"
+                aria-label="Search pages, topics and questions"
                 spellCheck="false"
               />
               <span className="cmdk__count">{filtered.length}</span>
             </div>
 
+            <div className="cmdk__scopes" role="group" aria-label="Search scope">{[["all","All"],["page","This page"],["java","Java"],["dsa","DSA"]].map(([id,label])=><button key={id} type="button" aria-pressed={scope===id} onClick={()=>setScope(id)}>{label}</button>)}</div>
+            {open && !contentIndex && !searchError && <p className="cmdk__status" role="status">Loading search…</p>}
+            {searchError && <p className="cmdk__status" role="status">Content search could not load. Close and reopen search to retry. Page shortcuts are still available.</p>}
+
             <div className="cmdk__list" ref={listRef}>
               {filtered.length === 0 ? (
                 <p className="cmdk__empty">
-                  Nothing matches “{query}”. Try the terminal instead — press <kbd>`</kbd>.
+                  No results for “{query}”. Try fewer words or choose All.
                 </p>
               ) : (
                 grouped.map(([group, items]) => (
@@ -339,7 +366,7 @@ export function CommandPalette() {
                             >
                               {cmd.icon}
                             </span>
-                            <span className="cmdk__label">{cmd.label}</span>
+                            <span className="cmdk__label"><span>{cmd.label}</span>{cmd.description && <small>{cmd.description}</small>}</span>
                             {cmd.hint ? <kbd className="cmdk__hint-key">{cmd.hint}</kbd> : null}
                           </button>
                         </li>

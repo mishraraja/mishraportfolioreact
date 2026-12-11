@@ -11,6 +11,7 @@ import { ControlDock } from "./ControlDock";
 import ChatLauncher from "../chat/ChatLauncher";
 import AccountEntry from "./AccountEntry";
 import StreakIndicator from "../learning/StreakIndicator";
+import SearchEntry from "./SearchEntry";
 const SECTION_IDS = ["home", ...navItems.map((item) => item.id)];
 
 export function Navbar() {
@@ -135,6 +136,7 @@ export function Navbar() {
       </nav>
 
       <div className="nav__actions">
+        <SearchEntry />
         <ControlDock />
         <ChatLauncher />
         <StreakIndicator />

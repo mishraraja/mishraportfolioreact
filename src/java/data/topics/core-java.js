@@ -13,7 +13,7 @@ export const concepts = [
       "The **JVM** loads classes, verifies the bytecode, then runs it — interpreting at first, then **JIT-compiling** hot methods to native code.",
       "**JRE = JVM + standard class libraries.** JDK = JRE + developer tools (`javac`, `jar`, `javap`, `jshell`, debugger).",
       "Bytecode is platform-independent; **the JVM itself is platform-specific**. That's what makes “write once, run anywhere” work.",
-      "Since Java 11 there's no separate JRE download — `jlink` builds a trimmed runtime for your app instead.",
+      "Many modern JDK distributions do not ship a separate JRE download. Distribution choices vary; `jlink` can build a tailored runtime for a suitable application.",
     ],
     code: `javac OrderService.java   # JDK tool: source -> bytecode (OrderService.class)
 java OrderService         # the JVM loads, verifies and runs that bytecode
@@ -32,7 +32,7 @@ javap -c OrderService     # peek at the bytecode the JVM actually executes`,
     points: [
       "**Each thread has its own stack** of frames: local variables, primitives and *references*. Too-deep recursion → `StackOverflowError`.",
       "**The heap is shared by all threads** and holds every object and array. Run out → `OutOfMemoryError: Java heap space`.",
-      "The heap is split into **young generation** (Eden + survivor spaces) and **old generation**, because most objects die young.",
+      "Generational collectors separate younger and older objects because many objects die young. Exact heap regions and organization depend on the selected collector.",
       "**Metaspace** (Java 8+, replaced PermGen) holds class metadata in native memory. Static fields live with the `Class` object on the heap.",
       "The String pool moved onto the heap in Java 7.",
     ],
@@ -60,8 +60,8 @@ javap -c OrderService     # peek at the bytecode the JVM actually executes`,
     points: [
       "String **literals are interned** into the pool; `new String(...)` always makes a new heap object.",
       "`==` compares **references** (same object?). `equals()` compares **content** (same characters?).",
-      "Strings are **immutable**: `concat`, `replace`, `toUpperCase` all return a *new* String and leave the original alone.",
-      "Immutability is what makes sharing safe: thread-safe for free, `hashCode` cached, safe as `HashMap` keys and for class names, URLs and passwords.",
+      "Strings are **immutable**: transformations return a result without changing the original. An operation can reuse an existing String when no change is needed.",
+      "Immutable contents can be shared safely across threads and remain stable as `HashMap` keys. String can cache its hash code without the character data changing underneath it.",
       "Building strings in a loop? Use `StringBuilder`. (`StringBuffer` is the older, synchronized version.)",
     ],
     code: `String a = "java";               // goes into the String pool
@@ -85,7 +85,7 @@ String d = a.concat("!");        // a is untouched; d is a new String`,
       "A primitive is a coin in your pocket. A wrapper is that coin in a labelled box, so it can go into a collection. Java boxes and unboxes for you — and keeps ready-made boxes for every number from -128 to 127.",
     points: [
       "**Autoboxing**: `Integer x = 5` compiles to `Integer.valueOf(5)`. **Unboxing**: `int y = x` compiles to `x.intValue()`.",
-      "`Integer.valueOf` returns **cached objects for -128..127**, so `==` happens to work for small numbers and silently breaks at 128.",
+      "`Integer.valueOf` caches **-128..127** and an implementation can cache more. Outside the guaranteed range, never rely on `==` for numeric equality.",
       "Unboxing a `null` wrapper throws **NullPointerException** — a classic with `Map<String, Integer>.get()`.",
       "Collections and generics need objects: `List<Integer>`, never `List<int>`.",
       "Boxing inside hot loops creates garbage; prefer primitives or `IntStream` there.",
@@ -93,13 +93,13 @@ String d = a.concat("!");        // a is untouched; d is a new String`,
     code: `Integer a = 127, b = 127;
 Integer c = 128, d = 128;
 System.out.println(a == b);      // true  – both from the -128..127 cache
-System.out.println(c == d);      // false – two separate objects
+System.out.println(c == d);      // often false; a wider cache can make it true
 System.out.println(c.equals(d)); // true  – compare values with equals()
 
 Map<String, Integer> stock = new HashMap<>();
 int left = stock.get("pen");     // NullPointerException while unboxing`,
     say: "Autoboxing calls Integer.valueOf, which caches -128 to 127 — so compare wrappers with equals(), and watch for NPEs when unboxing null.",
-    trap: "“`Integer a = 128, b = 128; a == b`?” false. Outside the cache they're two different objects.",
+    trap: "“`Integer a = 128, b = 128; a == b`?” Often false, but a wider implementation cache can make it true. Compare numeric values with equals().",
   },
   {
     id: "exceptions",
@@ -288,7 +288,7 @@ user.orElseGet(this::createGuest);   // runs only when there's no user`,
     simple:
       "Modern Java cuts the boilerplate. A record is a data class in one line. A sealed interface is a guest list: only the named types may implement it. Virtual threads are threads so cheap you can have a million.",
     points: [
-      "**Records** (Java 16): immutable data carriers with constructor, accessors, `equals`, `hashCode` and `toString` generated.",
+      "**Records** (Java 16): compact data carriers with final component fields and generated constructor, accessors, `equals`, `hashCode` and `toString`. Mutable objects held in components are not automatically made immutable.",
       "**Sealed** types (Java 17) restrict which classes may extend them, so `switch` can be checked for exhaustiveness.",
       "**Pattern matching** for `instanceof` and `switch` removes casts.",
       "**Virtual threads** (Java 21) are JVM-managed and cheap, so blocking I/O code scales without reactive rewrites.",
@@ -317,10 +317,10 @@ try (var pool = Executors.newVirtualThreadPerTaskExecutor()) {
 
 export const boss = [
   {
-    q: "Integer a = 127, b = 127; Integer c = 128, d = 128; — what do (a == b) and (c == d) give?",
+    q: "Assume the Integer cache ends at 127. Integer a = 127, b = 127; Integer c = 128, d = 128; — what do (a == b) and (c == d) give?",
     options: ["true and true", "true and false", "false and false", "false and true"],
     answer: 1,
-    why: "Integer.valueOf caches -128..127, so a and b are the same object. 128 is outside the cache, so c and d are two objects and == compares references.",
+    why: "Under the stated cache assumption, a and b share the cached object, while c and d are separate objects. A wider implementation cache can change the second result, so application code should compare boxed numeric values with equals().",
   },
   {
     q: "Inside a method you write Order order = new Order(). Where does the Order object live?",

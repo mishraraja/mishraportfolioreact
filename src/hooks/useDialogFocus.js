@@ -1,12 +1,12 @@
 import { useEffect, useRef } from "react";
 
-export function useDialogFocus(open, dialogRef, onClose) {
+export function useDialogFocus(open, dialogRef, onClose, openerRef) {
   const closeRef = useRef(onClose);
   useEffect(() => { closeRef.current = onClose; }, [onClose]);
   useEffect(() => {
     if (!open || !dialogRef.current) return undefined;
     const dialog = dialogRef.current;
-    const opener = document.activeElement;
+    const opener = openerRef?.current || document.activeElement;
     const selector = 'button:not(:disabled), a[href], input, textarea, summary, [tabindex="0"]';
     const controls = () => [...dialog.querySelectorAll(selector)].filter((element) =>
       !element.closest('details:not([open])') || element.tagName === "SUMMARY"
@@ -30,5 +30,5 @@ export function useDialogFocus(open, dialogRef, onClose) {
       if (opener?.isConnected && opener !== document.body) opener.focus({ preventScroll: true });
       else document.querySelector('.dock button[aria-label="Open terminal"]')?.focus({ preventScroll: true });
     };
-  }, [open, dialogRef]);
+  }, [open, dialogRef, openerRef]);
 }

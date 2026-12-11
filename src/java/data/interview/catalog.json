@@ -1,0 +1,1466 @@
+{
+  "chapters": [
+    {
+      "id": "initialization",
+      "title": "Java foundations and object initialization",
+      "description": "Start with compilation, objects, constructors and polymorphism.",
+      "order": 1
+    },
+    {
+      "id": "strings",
+      "title": "Strings, values and operators",
+      "description": "Trace values, equality and small expressions before tackling bigger code.",
+      "order": 2
+    },
+    {
+      "id": "exceptions",
+      "title": "Exceptions and resource safety",
+      "description": "Understand failure paths and reliable cleanup.",
+      "order": 3
+    },
+    {
+      "id": "collections",
+      "title": "Collections and generics",
+      "description": "Choose containers and reason about their contracts.",
+      "order": 4
+    },
+    {
+      "id": "runtime",
+      "title": "Threads, the JVM and concurrency",
+      "description": "Move from single-thread reasoning to shared state and runtime behavior.",
+      "order": 5
+    },
+    {
+      "id": "streams",
+      "title": "Lambdas, streams and coding practice",
+      "description": "Build transformations and explain edge cases aloud.",
+      "order": 6
+    },
+    {
+      "id": "spring",
+      "title": "Spring Core and Spring Boot",
+      "description": "Understand the container before relying on annotations.",
+      "order": 7
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration and environments",
+      "description": "Run the same application safely in different environments.",
+      "order": 8
+    },
+    {
+      "id": "rest",
+      "title": "REST APIs, MVC and validation",
+      "description": "Design request contracts and predictable responses.",
+      "order": 9
+    },
+    {
+      "id": "persistence",
+      "title": "JPA, Hibernate and transactions",
+      "description": "Connect object state to database correctness.",
+      "order": 10
+    },
+    {
+      "id": "production",
+      "title": "Security, distributed systems and production",
+      "description": "Protect data and reason about real failure modes.",
+      "order": 11
+    },
+    {
+      "id": "sql",
+      "title": "SQL and practical backend scenarios",
+      "description": "Combine the foundations to solve database and production problems.",
+      "order": 12
+    }
+  ],
+  "questions": [
+    {
+      "id": "interview-q001",
+      "title": "What is JDK, JRE and JVM?",
+      "chapter": "initialization",
+      "order": 1
+    },
+    {
+      "id": "interview-q002",
+      "title": "Why is Java platform independent?",
+      "chapter": "initialization",
+      "order": 2
+    },
+    {
+      "id": "interview-q003",
+      "title": "What is the parent-child initialization order?",
+      "chapter": "initialization",
+      "order": 3
+    },
+    {
+      "id": "interview-q004",
+      "title": "What if a parent constructor calls an overridden method?",
+      "chapter": "initialization",
+      "order": 4
+    },
+    {
+      "id": "interview-q005",
+      "title": "What if a child accesses a parent static field?",
+      "chapter": "initialization",
+      "order": 5
+    },
+    {
+      "id": "interview-q006",
+      "title": "What if a static final constant is accessed?",
+      "chapter": "initialization",
+      "order": 6
+    },
+    {
+      "id": "interview-q007",
+      "title": "How do this() and super() work?",
+      "chapter": "initialization",
+      "order": 7
+    },
+    {
+      "id": "interview-q008",
+      "title": "What if the parent has only a parameterized constructor?",
+      "chapter": "initialization",
+      "order": 8
+    },
+    {
+      "id": "interview-q009",
+      "title": "Can constructors be private, static or overridden?",
+      "chapter": "initialization",
+      "order": 9
+    },
+    {
+      "id": "interview-q010",
+      "title": "Can an abstract class have a constructor?",
+      "chapter": "initialization",
+      "order": 10
+    },
+    {
+      "id": "interview-q011",
+      "title": "Explain encapsulation, abstraction, inheritance and polymorphism.",
+      "chapter": "initialization",
+      "order": 11
+    },
+    {
+      "id": "interview-q012",
+      "title": "Overloading vs overriding?",
+      "chapter": "initialization",
+      "order": 12
+    },
+    {
+      "id": "interview-q013",
+      "title": "What happens with Parent p = new Child(); p.show()?",
+      "chapter": "initialization",
+      "order": 13
+    },
+    {
+      "id": "interview-q014",
+      "title": "Can private or final methods be overridden?",
+      "chapter": "initialization",
+      "order": 14
+    },
+    {
+      "id": "interview-q015",
+      "title": "What is covariant return type?",
+      "chapter": "initialization",
+      "order": 15
+    },
+    {
+      "id": "interview-q016",
+      "title": "Which overload is selected for null?",
+      "chapter": "initialization",
+      "order": 16
+    },
+    {
+      "id": "interview-q017",
+      "title": "Widening vs boxing vs varargs?",
+      "chapter": "initialization",
+      "order": 17
+    },
+    {
+      "id": "interview-q018",
+      "title": "Can a static method be called using a null reference?",
+      "chapter": "initialization",
+      "order": 18
+    },
+    {
+      "id": "interview-q019",
+      "title": "Is Java pass by reference?",
+      "chapter": "initialization",
+      "order": 19
+    },
+    {
+      "id": "interview-q020",
+      "title": "What does final mean?",
+      "chapter": "initialization",
+      "order": 20
+    },
+    {
+      "id": "interview-q021",
+      "title": "What is an immutable class?",
+      "chapter": "initialization",
+      "order": 21
+    },
+    {
+      "id": "interview-q022",
+      "title": "Abstract class vs interface?",
+      "chapter": "initialization",
+      "order": 22
+    },
+    {
+      "id": "interview-q023",
+      "title": "What if two interfaces define the same default method?",
+      "chapter": "initialization",
+      "order": 23
+    },
+    {
+      "id": "interview-q024",
+      "title": "What is composition over inheritance?",
+      "chapter": "initialization",
+      "order": 24
+    },
+    {
+      "id": "interview-records",
+      "title": "When should I use a record instead of a class?",
+      "chapter": "initialization",
+      "order": 25
+    },
+    {
+      "id": "interview-sealed-types",
+      "title": "What problem do sealed classes and interfaces solve?",
+      "chapter": "initialization",
+      "order": 26
+    },
+    {
+      "id": "interview-record-patterns",
+      "title": "How do pattern matching and exhaustive switch improve Java code?",
+      "chapter": "initialization",
+      "order": 27
+    },
+    {
+      "id": "interview-flexible-constructors",
+      "title": "What changed about constructor bodies in Java 25?",
+      "chapter": "initialization",
+      "order": 28
+    },
+    {
+      "id": "interview-q025",
+      "title": "String == vs equals?",
+      "chapter": "strings",
+      "order": 29
+    },
+    {
+      "id": "interview-q026",
+      "title": "Why is String immutable?",
+      "chapter": "strings",
+      "order": 30
+    },
+    {
+      "id": "interview-q027",
+      "title": "Compile-time vs runtime concatenation?",
+      "chapter": "strings",
+      "order": 31
+    },
+    {
+      "id": "interview-q028",
+      "title": "What does intern() do?",
+      "chapter": "strings",
+      "order": 32
+    },
+    {
+      "id": "interview-q029",
+      "title": "How many objects does new String(\"Java\") create?",
+      "chapter": "strings",
+      "order": 33
+    },
+    {
+      "id": "interview-q030",
+      "title": "StringBuilder vs StringBuffer?",
+      "chapter": "strings",
+      "order": 34
+    },
+    {
+      "id": "interview-q031",
+      "title": "Integer cache 127 vs 128?",
+      "chapter": "strings",
+      "order": 35
+    },
+    {
+      "id": "interview-q032",
+      "title": "What happens when Integer null is unboxed?",
+      "chapter": "strings",
+      "order": 36
+    },
+    {
+      "id": "interview-q033",
+      "title": "What is x=x++?",
+      "chapter": "strings",
+      "order": 37
+    },
+    {
+      "id": "interview-q034",
+      "title": "What is x++ + ++x when x=5?",
+      "chapter": "strings",
+      "order": 38
+    },
+    {
+      "id": "interview-q035",
+      "title": "What is 10+20+\"Java\" vs \"Java\"+10+20?",
+      "chapter": "strings",
+      "order": 39
+    },
+    {
+      "id": "interview-q036",
+      "title": "What is short-circuit evaluation?",
+      "chapter": "strings",
+      "order": 40
+    },
+    {
+      "id": "interview-q037",
+      "title": "Why does byte a+b require a cast?",
+      "chapter": "strings",
+      "order": 41
+    },
+    {
+      "id": "interview-q038",
+      "title": "What is integer overflow?",
+      "chapter": "strings",
+      "order": 42
+    },
+    {
+      "id": "interview-q039",
+      "title": "What is division by zero?",
+      "chapter": "strings",
+      "order": 43
+    },
+    {
+      "id": "interview-bigdecimal",
+      "title": "Why should money usually use BigDecimal rather than double?",
+      "chapter": "strings",
+      "order": 44
+    },
+    {
+      "id": "interview-time-api",
+      "title": "How should I represent time in a backend API?",
+      "chapter": "strings",
+      "order": 45
+    },
+    {
+      "id": "interview-q040",
+      "title": "Checked vs unchecked exceptions?",
+      "chapter": "exceptions",
+      "order": 46
+    },
+    {
+      "id": "interview-q041",
+      "title": "throw vs throws?",
+      "chapter": "exceptions",
+      "order": 47
+    },
+    {
+      "id": "interview-q042",
+      "title": "What if try and finally both return?",
+      "chapter": "exceptions",
+      "order": 48
+    },
+    {
+      "id": "interview-q043",
+      "title": "What if finally changes a returned local variable?",
+      "chapter": "exceptions",
+      "order": 49
+    },
+    {
+      "id": "interview-q044",
+      "title": "Does finally always execute?",
+      "chapter": "exceptions",
+      "order": 50
+    },
+    {
+      "id": "interview-q045",
+      "title": "Why must specific catch blocks precede general ones?",
+      "chapter": "exceptions",
+      "order": 51
+    },
+    {
+      "id": "interview-q046",
+      "title": "How does try-with-resources work?",
+      "chapter": "exceptions",
+      "order": 52
+    },
+    {
+      "id": "interview-q047",
+      "title": "What is exception chaining?",
+      "chapter": "exceptions",
+      "order": 53
+    },
+    {
+      "id": "interview-exception-design",
+      "title": "When should a service retry an exception?",
+      "chapter": "exceptions",
+      "order": 54
+    },
+    {
+      "id": "interview-q048",
+      "title": "List vs Set vs Map?",
+      "chapter": "collections",
+      "order": 55
+    },
+    {
+      "id": "interview-q049",
+      "title": "ArrayList vs LinkedList?",
+      "chapter": "collections",
+      "order": 56
+    },
+    {
+      "id": "interview-q050",
+      "title": "How does HashMap work internally?",
+      "chapter": "collections",
+      "order": 57
+    },
+    {
+      "id": "interview-q051",
+      "title": "What is equals/hashCode contract?",
+      "chapter": "collections",
+      "order": 58
+    },
+    {
+      "id": "interview-q052",
+      "title": "What if hashCode always returns 1?",
+      "chapter": "collections",
+      "order": 59
+    },
+    {
+      "id": "interview-q053",
+      "title": "What if a HashMap key is mutable?",
+      "chapter": "collections",
+      "order": 60
+    },
+    {
+      "id": "interview-q054",
+      "title": "How does HashSet work?",
+      "chapter": "collections",
+      "order": 61
+    },
+    {
+      "id": "interview-q055",
+      "title": "HashMap vs LinkedHashMap vs TreeMap?",
+      "chapter": "collections",
+      "order": 62
+    },
+    {
+      "id": "interview-q056",
+      "title": "What about null keys and values?",
+      "chapter": "collections",
+      "order": 63
+    },
+    {
+      "id": "interview-q057",
+      "title": "ConcurrentHashMap internals?",
+      "chapter": "collections",
+      "order": 64
+    },
+    {
+      "id": "interview-q058",
+      "title": "Is containsKey followed by put atomic?",
+      "chapter": "collections",
+      "order": 65
+    },
+    {
+      "id": "interview-q059",
+      "title": "SynchronizedMap vs ConcurrentHashMap?",
+      "chapter": "collections",
+      "order": 66
+    },
+    {
+      "id": "interview-q060",
+      "title": "What is fail-fast iteration?",
+      "chapter": "collections",
+      "order": 67
+    },
+    {
+      "id": "interview-q061",
+      "title": "What does List<Integer>.remove(1) do?",
+      "chapter": "collections",
+      "order": 68
+    },
+    {
+      "id": "interview-q062",
+      "title": "What is Arrays.asList?",
+      "chapter": "collections",
+      "order": 69
+    },
+    {
+      "id": "interview-q063",
+      "title": "What is subList?",
+      "chapter": "collections",
+      "order": 70
+    },
+    {
+      "id": "interview-q064",
+      "title": "Comparable vs Comparator?",
+      "chapter": "collections",
+      "order": 71
+    },
+    {
+      "id": "interview-q065",
+      "title": "What if TreeSet comparator returns zero for different objects?",
+      "chapter": "collections",
+      "order": 72
+    },
+    {
+      "id": "interview-q066",
+      "title": "What is PriorityQueue?",
+      "chapter": "collections",
+      "order": 73
+    },
+    {
+      "id": "interview-q067",
+      "title": "What is CopyOnWriteArrayList?",
+      "chapter": "collections",
+      "order": 74
+    },
+    {
+      "id": "interview-q068",
+      "title": "Why cannot List<Integer> become List<Number>?",
+      "chapter": "collections",
+      "order": 75
+    },
+    {
+      "id": "interview-q069",
+      "title": "What is PECS?",
+      "chapter": "collections",
+      "order": 76
+    },
+    {
+      "id": "interview-q070",
+      "title": "What is type erasure?",
+      "chapter": "collections",
+      "order": 77
+    },
+    {
+      "id": "interview-q071",
+      "title": "Why can arrays throw ArrayStoreException?",
+      "chapter": "collections",
+      "order": 78
+    },
+    {
+      "id": "interview-immutable-collections",
+      "title": "How do List.of, List.copyOf and unmodifiableList differ?",
+      "chapter": "collections",
+      "order": 79
+    },
+    {
+      "id": "interview-sequenced-collections",
+      "title": "What are sequenced collections in Java 21?",
+      "chapter": "collections",
+      "order": 80
+    },
+    {
+      "id": "interview-q072",
+      "title": "start vs run?",
+      "chapter": "runtime",
+      "order": 81
+    },
+    {
+      "id": "interview-q073",
+      "title": "Thread lifecycle?",
+      "chapter": "runtime",
+      "order": 82
+    },
+    {
+      "id": "interview-q074",
+      "title": "Why is count++ unsafe?",
+      "chapter": "runtime",
+      "order": 83
+    },
+    {
+      "id": "interview-q075",
+      "title": "volatile vs synchronized?",
+      "chapter": "runtime",
+      "order": 84
+    },
+    {
+      "id": "interview-q076",
+      "title": "Static vs instance synchronized?",
+      "chapter": "runtime",
+      "order": 85
+    },
+    {
+      "id": "interview-q077",
+      "title": "sleep vs wait?",
+      "chapter": "runtime",
+      "order": 86
+    },
+    {
+      "id": "interview-q078",
+      "title": "notify vs notifyAll?",
+      "chapter": "runtime",
+      "order": 87
+    },
+    {
+      "id": "interview-q079",
+      "title": "What is deadlock?",
+      "chapter": "runtime",
+      "order": 88
+    },
+    {
+      "id": "interview-q080",
+      "title": "Runnable vs Callable?",
+      "chapter": "runtime",
+      "order": 89
+    },
+    {
+      "id": "interview-q081",
+      "title": "execute vs submit?",
+      "chapter": "runtime",
+      "order": 90
+    },
+    {
+      "id": "interview-q082",
+      "title": "What happens with 100 tasks and 5 fixed workers?",
+      "chapter": "runtime",
+      "order": 91
+    },
+    {
+      "id": "interview-q083",
+      "title": "What is CompletableFuture?",
+      "chapter": "runtime",
+      "order": 92
+    },
+    {
+      "id": "interview-q084",
+      "title": "What is ThreadLocal?",
+      "chapter": "runtime",
+      "order": 93
+    },
+    {
+      "id": "interview-q085",
+      "title": "What is a race condition vs starvation vs livelock?",
+      "chapter": "runtime",
+      "order": 94
+    },
+    {
+      "id": "interview-q086",
+      "title": "What are heap, stack and Metaspace?",
+      "chapter": "runtime",
+      "order": 95
+    },
+    {
+      "id": "interview-q087",
+      "title": "StackOverflowError vs OutOfMemoryError?",
+      "chapter": "runtime",
+      "order": 96
+    },
+    {
+      "id": "interview-q088",
+      "title": "When is an object eligible for GC?",
+      "chapter": "runtime",
+      "order": 97
+    },
+    {
+      "id": "interview-q089",
+      "title": "Can Java leak memory?",
+      "chapter": "runtime",
+      "order": 98
+    },
+    {
+      "id": "interview-q090",
+      "title": "Class loading phases?",
+      "chapter": "runtime",
+      "order": 99
+    },
+    {
+      "id": "interview-q091",
+      "title": "ClassNotFoundException vs NoClassDefFoundError?",
+      "chapter": "runtime",
+      "order": 100
+    },
+    {
+      "id": "interview-q092",
+      "title": "What is JIT?",
+      "chapter": "runtime",
+      "order": 101
+    },
+    {
+      "id": "interview-q093",
+      "title": "What is serialization and transient?",
+      "chapter": "runtime",
+      "order": 102
+    },
+    {
+      "id": "interview-q094",
+      "title": "What is JDBC connection pooling?",
+      "chapter": "runtime",
+      "order": 103
+    },
+    {
+      "id": "interview-q095",
+      "title": "What is a thread-safe singleton?",
+      "chapter": "runtime",
+      "order": 104
+    },
+    {
+      "id": "interview-virtual-threads",
+      "title": "What do virtual threads improve, and what do they not improve?",
+      "chapter": "runtime",
+      "order": 105
+    },
+    {
+      "id": "interview-happens-before",
+      "title": "What does happens-before mean in the Java memory model?",
+      "chapter": "runtime",
+      "order": 106
+    },
+    {
+      "id": "interview-interruption",
+      "title": "How should a worker respond to interruption?",
+      "chapter": "runtime",
+      "order": 107
+    },
+    {
+      "id": "interview-q096",
+      "title": "What is a functional interface?",
+      "chapter": "streams",
+      "order": 108
+    },
+    {
+      "id": "interview-q097",
+      "title": "Why must captured local variables be effectively final?",
+      "chapter": "streams",
+      "order": 109
+    },
+    {
+      "id": "interview-q098",
+      "title": "Why does filter alone print nothing?",
+      "chapter": "streams",
+      "order": 110
+    },
+    {
+      "id": "interview-q099",
+      "title": "map vs flatMap?",
+      "chapter": "streams",
+      "order": 111
+    },
+    {
+      "id": "interview-q100",
+      "title": "findFirst vs findAny?",
+      "chapter": "streams",
+      "order": 112
+    },
+    {
+      "id": "interview-q101",
+      "title": "Why is parallelStream not always faster?",
+      "chapter": "streams",
+      "order": 113
+    },
+    {
+      "id": "interview-q102",
+      "title": "Optional orElse vs orElseGet?",
+      "chapter": "streams",
+      "order": 114
+    },
+    {
+      "id": "interview-q103",
+      "title": "What if toMap encounters duplicate keys?",
+      "chapter": "streams",
+      "order": 115
+    },
+    {
+      "id": "interview-q104",
+      "title": "Find second highest distinct number.",
+      "chapter": "streams",
+      "order": 116
+    },
+    {
+      "id": "interview-q105",
+      "title": "Find duplicate numbers.",
+      "chapter": "streams",
+      "order": 117
+    },
+    {
+      "id": "interview-q106",
+      "title": "Count character frequencies.",
+      "chapter": "streams",
+      "order": 118
+    },
+    {
+      "id": "interview-q107",
+      "title": "Find first non-repeated character.",
+      "chapter": "streams",
+      "order": 119
+    },
+    {
+      "id": "interview-q108",
+      "title": "Sort strings by length.",
+      "chapter": "streams",
+      "order": 120
+    },
+    {
+      "id": "interview-q109",
+      "title": "Find highest-paid employee per department.",
+      "chapter": "streams",
+      "order": 121
+    },
+    {
+      "id": "interview-q110",
+      "title": "Separate odd and even numbers.",
+      "chapter": "streams",
+      "order": 122
+    },
+    {
+      "id": "interview-q111",
+      "title": "Reverse each word.",
+      "chapter": "streams",
+      "order": 123
+    },
+    {
+      "id": "interview-q112",
+      "title": "Find missing number from 1 to n.",
+      "chapter": "streams",
+      "order": 124
+    },
+    {
+      "id": "interview-stream-tolist",
+      "title": "How does Stream.toList differ from collecting into an ArrayList?",
+      "chapter": "streams",
+      "order": 125
+    },
+    {
+      "id": "interview-collector-safety",
+      "title": "When is a stream reduction safe to run in parallel?",
+      "chapter": "streams",
+      "order": 126
+    },
+    {
+      "id": "interview-q113",
+      "title": "What is IoC and DI?",
+      "chapter": "spring",
+      "order": 127
+    },
+    {
+      "id": "interview-q114",
+      "title": "BeanFactory vs ApplicationContext?",
+      "chapter": "spring",
+      "order": 128
+    },
+    {
+      "id": "interview-q115",
+      "title": "@Component vs @Service vs @Repository vs @Controller?",
+      "chapter": "spring",
+      "order": 129
+    },
+    {
+      "id": "interview-q116",
+      "title": "@Bean vs @Component?",
+      "chapter": "spring",
+      "order": 130
+    },
+    {
+      "id": "interview-q117",
+      "title": "What is @SpringBootApplication?",
+      "chapter": "spring",
+      "order": 131
+    },
+    {
+      "id": "interview-q118",
+      "title": "How does auto-configuration work?",
+      "chapter": "spring",
+      "order": 132
+    },
+    {
+      "id": "interview-q119",
+      "title": "What happens in SpringApplication.run?",
+      "chapter": "spring",
+      "order": 133
+    },
+    {
+      "id": "interview-q120",
+      "title": "Spring MVC vs Spring Boot?",
+      "chapter": "spring",
+      "order": 134
+    },
+    {
+      "id": "interview-q121",
+      "title": "What are starters?",
+      "chapter": "spring",
+      "order": 135
+    },
+    {
+      "id": "interview-q122",
+      "title": "What are bean scopes?",
+      "chapter": "spring",
+      "order": 136
+    },
+    {
+      "id": "interview-q123",
+      "title": "100 users access one service: how many objects?",
+      "chapter": "spring",
+      "order": 137
+    },
+    {
+      "id": "interview-q124",
+      "title": "What if prototype is injected into singleton?",
+      "chapter": "spring",
+      "order": 138
+    },
+    {
+      "id": "interview-q125",
+      "title": "What is bean lifecycle?",
+      "chapter": "spring",
+      "order": 139
+    },
+    {
+      "id": "interview-q126",
+      "title": "Can @Autowired field be used in constructor?",
+      "chapter": "spring",
+      "order": 140
+    },
+    {
+      "id": "interview-q127",
+      "title": "What if two beans implement one interface?",
+      "chapter": "spring",
+      "order": 141
+    },
+    {
+      "id": "interview-q128",
+      "title": "What is circular dependency?",
+      "chapter": "spring",
+      "order": 142
+    },
+    {
+      "id": "interview-q129",
+      "title": "What is AOP?",
+      "chapter": "spring",
+      "order": 143
+    },
+    {
+      "id": "interview-q130",
+      "title": "JDK proxy vs CGLIB?",
+      "chapter": "spring",
+      "order": 144
+    },
+    {
+      "id": "interview-q131",
+      "title": "What if service is created using new?",
+      "chapter": "spring",
+      "order": 145
+    },
+    {
+      "id": "interview-constructor-tests",
+      "title": "How does constructor injection help unit testing?",
+      "chapter": "spring",
+      "order": 146
+    },
+    {
+      "id": "interview-conditions-report",
+      "title": "How would you debug a bean that was not auto-configured?",
+      "chapter": "spring",
+      "order": 147
+    },
+    {
+      "id": "interview-boot-migration",
+      "title": "What should I check when migrating from Boot 2 to Boot 3?",
+      "chapter": "spring",
+      "order": 148
+    },
+    {
+      "id": "interview-q132",
+      "title": "What is externalized configuration?",
+      "chapter": "configuration",
+      "order": 149
+    },
+    {
+      "id": "interview-q133",
+      "title": "What is property precedence?",
+      "chapter": "configuration",
+      "order": 150
+    },
+    {
+      "id": "interview-q134",
+      "title": "What are profiles?",
+      "chapter": "configuration",
+      "order": 151
+    },
+    {
+      "id": "interview-q135",
+      "title": "@Value vs @ConfigurationProperties?",
+      "chapter": "configuration",
+      "order": 152
+    },
+    {
+      "id": "interview-q136",
+      "title": "How to validate configuration?",
+      "chapter": "configuration",
+      "order": 153
+    },
+    {
+      "id": "interview-q137",
+      "title": "What is Spring Cloud Config?",
+      "chapter": "configuration",
+      "order": 154
+    },
+    {
+      "id": "interview-q138",
+      "title": "What if Config Server is down?",
+      "chapter": "configuration",
+      "order": 155
+    },
+    {
+      "id": "interview-q139",
+      "title": "How to refresh configuration?",
+      "chapter": "configuration",
+      "order": 156
+    },
+    {
+      "id": "interview-q140",
+      "title": "How to manage secrets?",
+      "chapter": "configuration",
+      "order": 157
+    },
+    {
+      "id": "interview-config-drift",
+      "title": "How do I stop configuration drift between environments?",
+      "chapter": "configuration",
+      "order": 158
+    },
+    {
+      "id": "interview-secret-rotation",
+      "title": "How can a service rotate database credentials safely?",
+      "chapter": "configuration",
+      "order": 159
+    },
+    {
+      "id": "interview-q141",
+      "title": "Explain HTTP request lifecycle.",
+      "chapter": "rest",
+      "order": 160
+    },
+    {
+      "id": "interview-q142",
+      "title": "@Controller vs @RestController?",
+      "chapter": "rest",
+      "order": 161
+    },
+    {
+      "id": "interview-q143",
+      "title": "@PathVariable vs @RequestParam vs @RequestBody?",
+      "chapter": "rest",
+      "order": 162
+    },
+    {
+      "id": "interview-q144",
+      "title": "GET POST PUT PATCH DELETE semantics?",
+      "chapter": "rest",
+      "order": 163
+    },
+    {
+      "id": "interview-q145",
+      "title": "Which HTTP status codes matter?",
+      "chapter": "rest",
+      "order": 164
+    },
+    {
+      "id": "interview-q146",
+      "title": "How to handle exceptions globally?",
+      "chapter": "rest",
+      "order": 165
+    },
+    {
+      "id": "interview-q147",
+      "title": "How to validate request DTO?",
+      "chapter": "rest",
+      "order": 166
+    },
+    {
+      "id": "interview-q148",
+      "title": "Filter vs interceptor vs AOP?",
+      "chapter": "rest",
+      "order": 167
+    },
+    {
+      "id": "interview-q149",
+      "title": "How to implement pagination?",
+      "chapter": "rest",
+      "order": 168
+    },
+    {
+      "id": "interview-q150",
+      "title": "Why use DTO instead of entity in REST?",
+      "chapter": "rest",
+      "order": 169
+    },
+    {
+      "id": "interview-q151",
+      "title": "How to make payment API idempotent?",
+      "chapter": "rest",
+      "order": 170
+    },
+    {
+      "id": "interview-problem-details",
+      "title": "What makes an API error useful to its caller?",
+      "chapter": "rest",
+      "order": 171
+    },
+    {
+      "id": "interview-cursor-pagination",
+      "title": "When would I choose cursor pagination over offset pagination?",
+      "chapter": "rest",
+      "order": 172
+    },
+    {
+      "id": "interview-api-timeouts",
+      "title": "How should timeouts propagate through a request chain?",
+      "chapter": "rest",
+      "order": 173
+    },
+    {
+      "id": "interview-q152",
+      "title": "JPA vs Hibernate vs Spring Data JPA?",
+      "chapter": "persistence",
+      "order": 174
+    },
+    {
+      "id": "interview-q153",
+      "title": "What are entity states?",
+      "chapter": "persistence",
+      "order": 175
+    },
+    {
+      "id": "interview-q154",
+      "title": "save vs saveAndFlush?",
+      "chapter": "persistence",
+      "order": 176
+    },
+    {
+      "id": "interview-q155",
+      "title": "What is first-level vs second-level cache?",
+      "chapter": "persistence",
+      "order": 177
+    },
+    {
+      "id": "interview-q156",
+      "title": "Lazy vs eager loading?",
+      "chapter": "persistence",
+      "order": 178
+    },
+    {
+      "id": "interview-q157",
+      "title": "What is N+1?",
+      "chapter": "persistence",
+      "order": 179
+    },
+    {
+      "id": "interview-q158",
+      "title": "What are cascade and orphanRemoval?",
+      "chapter": "persistence",
+      "order": 180
+    },
+    {
+      "id": "interview-q159",
+      "title": "What is mappedBy?",
+      "chapter": "persistence",
+      "order": 181
+    },
+    {
+      "id": "interview-q160",
+      "title": "JPQL vs native SQL?",
+      "chapter": "persistence",
+      "order": 182
+    },
+    {
+      "id": "interview-q161",
+      "title": "What is optimistic locking?",
+      "chapter": "persistence",
+      "order": 183
+    },
+    {
+      "id": "interview-q162",
+      "title": "What is pessimistic locking?",
+      "chapter": "persistence",
+      "order": 184
+    },
+    {
+      "id": "interview-q163",
+      "title": "What is ACID?",
+      "chapter": "persistence",
+      "order": 185
+    },
+    {
+      "id": "interview-q164",
+      "title": "How does @Transactional work?",
+      "chapter": "persistence",
+      "order": 186
+    },
+    {
+      "id": "interview-q165",
+      "title": "What if transactional method is private?",
+      "chapter": "persistence",
+      "order": 187
+    },
+    {
+      "id": "interview-q166",
+      "title": "When does Spring roll back?",
+      "chapter": "persistence",
+      "order": 188
+    },
+    {
+      "id": "interview-q167",
+      "title": "What is propagation REQUIRED vs REQUIRES_NEW?",
+      "chapter": "persistence",
+      "order": 189
+    },
+    {
+      "id": "interview-q168",
+      "title": "What is NESTED propagation?",
+      "chapter": "persistence",
+      "order": 190
+    },
+    {
+      "id": "interview-q169",
+      "title": "What is UnexpectedRollbackException?",
+      "chapter": "persistence",
+      "order": 191
+    },
+    {
+      "id": "interview-q170",
+      "title": "What are isolation levels?",
+      "chapter": "persistence",
+      "order": 192
+    },
+    {
+      "id": "interview-q171",
+      "title": "What does readOnly=true mean?",
+      "chapter": "persistence",
+      "order": 193
+    },
+    {
+      "id": "interview-q172",
+      "title": "What is OSIV?",
+      "chapter": "persistence",
+      "order": 194
+    },
+    {
+      "id": "interview-jpa-equality",
+      "title": "How should equals and hashCode be designed for JPA entities?",
+      "chapter": "persistence",
+      "order": 195
+    },
+    {
+      "id": "interview-transaction-outside-network",
+      "title": "Should I keep a database transaction open during a slow network call?",
+      "chapter": "persistence",
+      "order": 196
+    },
+    {
+      "id": "interview-q173",
+      "title": "Authentication vs authorization?",
+      "chapter": "production",
+      "order": 197
+    },
+    {
+      "id": "interview-q174",
+      "title": "How does JWT work?",
+      "chapter": "production",
+      "order": 198
+    },
+    {
+      "id": "interview-q175",
+      "title": "What is BCrypt?",
+      "chapter": "production",
+      "order": 199
+    },
+    {
+      "id": "interview-q176",
+      "title": "CSRF vs CORS?",
+      "chapter": "production",
+      "order": 200
+    },
+    {
+      "id": "interview-q177",
+      "title": "What is OAuth2 vs OpenID Connect?",
+      "chapter": "production",
+      "order": 201
+    },
+    {
+      "id": "interview-q178",
+      "title": "What is @PreAuthorize?",
+      "chapter": "production",
+      "order": 202
+    },
+    {
+      "id": "interview-q179",
+      "title": "Monolith vs microservices?",
+      "chapter": "production",
+      "order": 203
+    },
+    {
+      "id": "interview-q180",
+      "title": "What is API gateway and service discovery?",
+      "chapter": "production",
+      "order": 204
+    },
+    {
+      "id": "interview-q181",
+      "title": "What is circuit breaker?",
+      "chapter": "production",
+      "order": 205
+    },
+    {
+      "id": "interview-q182",
+      "title": "Kafka vs JMS?",
+      "chapter": "production",
+      "order": 206
+    },
+    {
+      "id": "interview-q183",
+      "title": "What is Saga and outbox?",
+      "chapter": "production",
+      "order": 207
+    },
+    {
+      "id": "interview-q184",
+      "title": "What is Actuator?",
+      "chapter": "production",
+      "order": 208
+    },
+    {
+      "id": "interview-q185",
+      "title": "Liveness vs readiness?",
+      "chapter": "production",
+      "order": 209
+    },
+    {
+      "id": "interview-q186",
+      "title": "How to investigate slow API?",
+      "chapter": "production",
+      "order": 210
+    },
+    {
+      "id": "interview-q187",
+      "title": "What if 10000 users hit an API?",
+      "chapter": "production",
+      "order": 211
+    },
+    {
+      "id": "interview-q188",
+      "title": "What happens when scheduler runs on two servers?",
+      "chapter": "production",
+      "order": 212
+    },
+    {
+      "id": "interview-q189",
+      "title": "What is @Async self-invocation?",
+      "chapter": "production",
+      "order": 213
+    },
+    {
+      "id": "interview-q190",
+      "title": "How to test Spring Boot?",
+      "chapter": "production",
+      "order": 214
+    },
+    {
+      "id": "interview-q191",
+      "title": "How to explain production experience honestly?",
+      "chapter": "production",
+      "order": 215
+    },
+    {
+      "id": "interview-rate-limits",
+      "title": "How do rate limiting and backpressure differ?",
+      "chapter": "production",
+      "order": 216
+    },
+    {
+      "id": "interview-retry-jitter",
+      "title": "Why add jitter to exponential backoff?",
+      "chapter": "production",
+      "order": 217
+    },
+    {
+      "id": "interview-kafka-delivery",
+      "title": "When should a Kafka consumer commit its offset?",
+      "chapter": "production",
+      "order": 218
+    },
+    {
+      "id": "interview-observability",
+      "title": "How do logs, metrics and traces complement one another?",
+      "chapter": "production",
+      "order": 219
+    },
+    {
+      "id": "interview-authorization-object",
+      "title": "How do I prevent one signed-in user reading another user's record?",
+      "chapter": "production",
+      "order": 220
+    },
+    {
+      "id": "interview-q192",
+      "title": "How to find second highest distinct salary?",
+      "chapter": "sql",
+      "order": 221
+    },
+    {
+      "id": "interview-q193",
+      "title": "Highest salary per department?",
+      "chapter": "sql",
+      "order": 222
+    },
+    {
+      "id": "interview-q194",
+      "title": "WHERE vs HAVING?",
+      "chapter": "sql",
+      "order": 223
+    },
+    {
+      "id": "interview-q195",
+      "title": "INNER vs LEFT JOIN?",
+      "chapter": "sql",
+      "order": 224
+    },
+    {
+      "id": "interview-q196",
+      "title": "What is an index?",
+      "chapter": "sql",
+      "order": 225
+    },
+    {
+      "id": "interview-q197",
+      "title": "How to prevent duplicate payments?",
+      "chapter": "sql",
+      "order": 226
+    },
+    {
+      "id": "interview-q198",
+      "title": "How to prevent SQL injection?",
+      "chapter": "sql",
+      "order": 227
+    },
+    {
+      "id": "interview-q199",
+      "title": "How to diagnose production memory growth?",
+      "chapter": "sql",
+      "order": 228
+    },
+    {
+      "id": "interview-execution-plan",
+      "title": "How do I read an execution plan without guessing about indexes?",
+      "chapter": "sql",
+      "order": 229
+    },
+    {
+      "id": "interview-schema-migrations",
+      "title": "How do I deploy a database schema change without breaking old instances?",
+      "chapter": "sql",
+      "order": 230
+    },
+    {
+      "id": "interview-cache-consistency",
+      "title": "How do I keep a cache consistent after a database update?",
+      "chapter": "sql",
+      "order": 231
+    }
+  ],
+  "handbookCount": 199,
+  "additionalCount": 32
+}

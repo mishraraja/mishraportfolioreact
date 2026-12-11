@@ -43,6 +43,7 @@ async function exportedData(file) {
 }
 
 const ROUTES = [
+  { path: "/java/interview", priority: "0.8", changefreq: "monthly", label: "Java & Spring Boot interview questions", description: "Study Java and Spring Boot interview questions in learning order with plain-language explanations, concise answers, practical examples and saved progress." },
   { path: "/learning", priority: "0.7", changefreq: "monthly" },
   { path: "/engineering", priority: "0.7", changefreq: "monthly" },
   { path: "/java/guide", priority: "0.8", changefreq: "monthly" },
