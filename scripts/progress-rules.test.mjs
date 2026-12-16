@@ -36,8 +36,9 @@ test("owner can save, read, list and delete progress; other accounts and guests 
   }
   assert.equal((await request("/documents/"+path,"alice",{method:"DELETE"})).status,200);
 });
-test("all six progress sections work with the published schema",async()=>{
+test("all progress sections work with the published schema",async()=>{
   const records={dsa,java:{xp:5,concepts:{a:true},labs:{},bosses:{},games:{},days:[],last:null},reviews:{},guide:{reviewed:["source-to-process"]},simulator:{runtime:{position:2,settings:{authenticated:true,quantity:2,duplicate:false,transactional:true,dependencyPresent:true},updatedAt:123}},activity:{timeZone:"Asia/Calcutta",days:["2026-12-11"],recent:[{href:"/java/simulator?chapter=runtime",title:"Java runtime",at:123}]}};
+  records.gate={lessons:{logic:true},exams:{"mock-1":{startedAt:1000,deadline:10801000,submittedAt:0,cursor:0,responses:{"mock-1-q1":["A"]},flagged:[]}}};
   for(const[kind,data]of Object.entries(records)){
     const response=await save("users/alice/learning/"+kind,"alice",data);
     assert.equal(response.status,200,kind+": "+await response.text());
@@ -47,5 +48,7 @@ test("rejects invalid shapes, extra fields, unknown sections and arbitrary user 
   for(const data of [{...dsa,xp:-1},{...dsa,predict:{right:2,total:1}},{...dsa,secret:"extra"},{xp:2}]) assert.equal((await save("users/alice/learning/dsa","alice",data)).status,403);
   assert.equal((await save("users/alice/learning/dsa","alice",dsa,{admin:{booleanValue:true}})).status,403);
   assert.equal((await save("users/alice/learning/admin","alice",{})).status,403);
+  assert.equal((await save("users/alice/learning/gate","alice",{lessons:{},exams:{},admin:true})).status,403);
+  assert.equal((await save("users/alice/learning/gate","bob",{lessons:{},exams:{}})).status,403);
   assert.equal((await save("users/alice","alice",{})).status,403);
 });

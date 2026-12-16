@@ -30,7 +30,7 @@ self.addEventListener("fetch", (event) => {
   // Do not intercept auth, API, GitHub snapshots or unrelated files.
   if (allowed.has(url.pathname) && url.pathname !== "/") {
     event.respondWith(caches.open(CACHE).then(async (cache) => (await cache.match(url.pathname)) || fetch(event.request)));
-  } else if (event.request.mode === "navigate" && /^(\/|\/learning\/?|\/engineering\/?|\/dsa(?:\/.*)?|\/java(?:\/.*)?)$/.test(url.pathname)) {
+  } else if (event.request.mode === "navigate" && /^(\/|\/learning\/?|\/engineering\/?|\/dsa(?:\/.*)?|\/java(?:\/.*)?|\/gate(?:\/.*)?)$/.test(url.pathname)) {
     event.respondWith(fetch(event.request).catch(async () => (await caches.open(CACHE)).match("/")));
   }
 });

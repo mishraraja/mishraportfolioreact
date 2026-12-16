@@ -26,7 +26,7 @@ export default function LearningSync() {
     return () => { alive = false; stop?.(); window.removeEventListener("online", connect); };
   }, [user]);
   useEffect(() => {
-    if (!/^\/(java|dsa)\//.test(location.pathname)) return undefined;
+    if (!/^\/(java|dsa|gate)\//.test(location.pathname)) return undefined;
     if (location.pathname === "/java/simulator") return undefined;
     // Let the route's title hook finish before recording its human-readable name.
     const timer = setTimeout(() => rememberLearning(location.pathname + location.hash, document.title.split(" | ")[0]), 0);

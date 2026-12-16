@@ -1014,6 +1014,78 @@
     "text": "Java Backend Arcade includes topic worlds, concept cards, interactive labs, topic quizzes, games and a revision sheet. Labs are browser simulations, not a Java runtime."
   },
   {
+    "id": "gate",
+    "title": "GATE CS Arcade",
+    "href": "/gate",
+    "text": "GATE 2027 Computer Science preparation: 55 textbook lessons covering all ten supplied CS sections plus aptitude, 110 worked lesson examples, 110 additional solved exercises, recall sheets and 520 original explanations for every question in eight official 2022–2026 CS papers. Read original wording and diagrams in the official linked PDFs. Ten 65-question, 100-mark, 180-minute mocks use ten parameter sets of 65 original question families with fully worked answers; these are recurring-skill practice rather than ten independent calibrated papers. Saved lessons, timed drafts, scoring, mistake notebooks, account sync, backups and downloaded offline textbook/solutions support the full study workflow. Visit /gate/learn, /gate/papers, /gate/practice and /gate/mocks."
+  },
+  {
+    "id": "gate-chapter:mathematics",
+    "title": "GATE CS: Engineering Mathematics",
+    "href": "/gate/learn#mathematics",
+    "text": "Logic, structures, counting, linear algebra, calculus and probability. Propositional and first order logic; sets, relations, functions, partial orders, lattices; monoids, groups; graph connectivity, matching, colouring; counting, recurrences, generating functions; matrices, determinants, linear systems, eigenvalues, eigenvectors, LU decomposition; limits, continuity, differentiability, extrema, mean value theorem, integration; random variables, uniform, normal, exponential, Poisson and binomial distributions; mean, median, mode, standard deviation; conditional probability and Bayes theorem."
+  },
+  {
+    "id": "gate-chapter:digital",
+    "title": "GATE CS: Digital Logic",
+    "href": "/gate/learn#digital",
+    "text": "From Boolean expressions to circuits and number representation. Boolean algebra and minimization: algebraic technique, Karnaugh map, tabular method. Combinational and sequential circuits. Fixed and floating point representation and arithmetic."
+  },
+  {
+    "id": "gate-chapter:architecture",
+    "title": "GATE CS: Computer Organization & Architecture",
+    "href": "/gate/learn#architecture",
+    "text": "Follow instructions through the processor, memory and I/O. Instruction set, addressing modes, ALU, hardwired and microprogrammed control, memory interfacing and hierarchy, cache mapping and performance, interrupts and DMA, instruction pipelining and hazards."
+  },
+  {
+    "id": "gate-chapter:programming",
+    "title": "GATE CS: Programming & Data Structures",
+    "href": "/gate/learn#programming",
+    "text": "Reason about C programs and choose the right data structure. Programming in C, recursion, arrays, stacks, queues, linked lists, trees, binary search trees, binary heaps and graphs."
+  },
+  {
+    "id": "gate-chapter:algorithms",
+    "title": "GATE CS: Algorithms",
+    "href": "/gate/learn#algorithms",
+    "text": "Prove correctness, derive cost and compare design strategies. Searching, sorting, hashing, asymptotic worst case time and space complexity, greedy, dynamic programming, divide-and-conquer, graph traversals, minimum spanning trees and shortest paths."
+  },
+  {
+    "id": "gate-chapter:theory",
+    "title": "GATE CS: Theory of Computation",
+    "href": "/gate/learn#theory",
+    "text": "Understand what machines can recognize and decide. Regular expressions, finite automata, context-free grammars, push-down automata, regular and context-free languages, pumping lemma, Turing machines and undecidability."
+  },
+  {
+    "id": "gate-chapter:compiler",
+    "title": "GATE CS: Compiler Design",
+    "href": "/gate/learn#compiler",
+    "text": "Turn source code into an efficient, meaningful executable. Lexical analysis, parsing, syntax-directed translation, runtime environments, intermediate code generation, local optimisation, constant propagation, liveness analysis and common subexpression elimination."
+  },
+  {
+    "id": "gate-chapter:os",
+    "title": "GATE CS: Operating System",
+    "href": "/gate/learn#os",
+    "text": "Processes, concurrency, scheduling, memory and persistent files. System calls, processes, threads, inter-process communication, concurrency and synchronization, deadlock, CPU and I/O scheduling, memory management, virtual memory and file systems."
+  },
+  {
+    "id": "gate-chapter:databases",
+    "title": "GATE CS: Databases",
+    "href": "/gate/learn#databases",
+    "text": "Model data, write queries and preserve correctness under concurrency. ER model, relational model, relational algebra, tuple calculus, SQL, integrity constraints, normal forms, file organization, B and B+ tree indexing, transactions and concurrency control."
+  },
+  {
+    "id": "gate-chapter:networks",
+    "title": "GATE CS: Computer Networks",
+    "href": "/gate/learn#networks",
+    "text": "Move data from sockets through links, routes and protocols. Layering; circuit, packet and virtual circuit switching; performance metrics; error detection, MAC, Ethernet; distance vector and link state routing; IPv4 fragmentation, CIDR, NAT; TCP flow and congestion control, socket API; DNS and HTTP."
+  },
+  {
+    "id": "gate-chapter:aptitude",
+    "title": "GATE CS: General Aptitude",
+    "href": "/gate/learn#aptitude",
+    "text": "Additional exam preparation alongside the supplied CS syllabus. Supplementary preparation: verbal, quantitative, analytical and spatial reasoning. This is an additional track; the supplied PDF contains the ten CS sections only."
+  },
+  {
     "id": "java-simulator",
     "title": "Java and Spring Boot Simulator",
     "href": "/java/simulator",

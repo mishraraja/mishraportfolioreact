@@ -3,8 +3,7 @@
   <a href="https://rajamishra.me/" target="_blank">rajamishra.me</a>
 </h2>
 
-A React portfolio and interview-learning site with separate DSA and Java
-Backend Arcades.
+A React portfolio and learning site with DSA, Java Backend and GATE CS Arcades.
 
 A cosmic portfolio with a persistent technology universe and falling comets.
 JVM is the core; Java, Spring Boot, PostgreSQL, Kafka, AWS and React/Angular orbit it.
@@ -29,6 +28,7 @@ history and the live site separately for deployment and external-service status.
 | Portfolio (`/`) | Profile, experience, selected projects, skills, API simulator, GitHub activity and contact links |
 | DSA Arcade (`/dsa`) | Animated interview problems, Java/Python solutions, quizzes, pattern practice, a study roadmap and browser-saved progress |
 | Backend Arcade (`/java`) | Beginner learning path, ten topic worlds, sixteen labs, quizzes, games, revision and a Java project guide |
+| GATE CS Arcade (`/gate`) | 55 textbook lessons, 110 worked examples, 110 additional solved exercises, all 520 explanations for official 2022–2026 CS papers, ten timed practice mocks and saved revision; [content and verification guide](src/gate/README.md) |
 | Guided simulator (`/java/simulator`) | Nine chapters: Java runtime, Spring startup, requests/transactions, collections, concurrency, JPA queries, service failures, testing and Git |
 | Learning tools (`/learning`) | Revision based on quiz answers, validated progress export/import, optional offline downloads and Google sign-in integration |
 | Technical case study (`/engineering`) | Architecture, implementation choices and limitations of this repository |
@@ -290,8 +290,8 @@ mode, in the existing Firebase project. Publish [`firestore.rules`](firestore.ru
 in that database's Rules tab. The existing four public Firebase environment
 variables are sufficient; no service-account key belongs in the frontend.
 
-Each account has six private documents at `users/{uid}/learning/{kind}`:
-`dsa`, `java`, `reviews`, `guide`, `simulator`, and `activity`. Writes are debounced,
+Each account has seven private documents at `users/{uid}/learning/{kind}`:
+`dsa`, `java`, `reviews`, `guide`, `simulator`, `activity`, and `gate`. Writes are debounced,
 merged in transactions, and retried after reconnecting. Sign-out restores the
 separate guest view. Google sessions persist until explicit sign-out.
 

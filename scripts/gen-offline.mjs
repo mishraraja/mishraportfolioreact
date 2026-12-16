@@ -1,11 +1,13 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 const build = resolve("build");
 const manifest = JSON.parse(await readFile(resolve(build, "asset-manifest.json"), "utf8"));
 // Cache the canonical document URL. With cleanUrls, /index.html redirects;
 // browsers cannot use that redirected response for an offline navigation.
-const assets = [...new Set(["/", "/favicon.svg", ...Object.values(manifest.files).filter((path) => /\.(js|css)$/.test(path))])].sort();
+const contentFiles=[];
+for(const group of ["book","solutions"])for(const file of await readdir(resolve(build,"gate-content",group)))if(file.endsWith(".json"))contentFiles.push(`/gate-content/${group}/${file}`);
+const assets = [...new Set(["/", "/favicon.svg", "/gate-syllabus-2027.pdf", ...contentFiles, ...Object.values(manifest.files).filter((path) => /\.(js|css)$/.test(path))])].sort();
 const hash = createHash("sha256");
 let bytes = 0;
 for (const asset of assets) {

@@ -50,6 +50,7 @@ const DsaArcade = lazy(() => import("./dsa/DsaArcade"));
 const JavaArcade = lazy(() => import("./java/JavaArcade"));
 const Learning = lazy(() => import("./learning/Learning"));
 const Engineering = lazy(() => import("./learning/Engineering"));
+const GateArcade = lazy(() => import("./gate/GateArcade"));
 
 function Home() {
   const location = useLocation();
@@ -200,6 +201,7 @@ function Shell() {
           <Route path="/learning" element={<Suspense fallback={<div className="section" role="status">Loading learning tools…</div>}><Learning /></Suspense>} />
           <Route path="/engineering" element={<Suspense fallback={<div className="section" role="status">Loading case study…</div>}><Engineering /></Suspense>} />
           <Route path="/java-project-guide" element={<Navigate to="/java/guide" replace />} />
+          <Route path="/gate/*" element={<Suspense fallback={<div className="section" role="status">Loading GATE CS learning tools…</div>}><GateArcade /></Suspense>} />
           <Route
             path="/dsa/*"
             element={

@@ -1,0 +1,782 @@
+[
+  [
+    1,
+    "verbal",
+    "Degrees of intensity",
+    [
+      "Diet means restricting intake; fast means abstaining for a period. The second action intensifies the first.",
+      "Apply that relation in the same direction to eating and drinking, rather than choosing an unrelated synonym.",
+      "Fast followed by starve provides the intended increasing deprivation, option A."
+    ],
+    "An analogy must preserve direction as well as subject matter.",
+    "A"
+  ],
+  [
+    2,
+    "quantitative",
+    "A constant ratio",
+    [
+      "Write x+y=k(x−y) for the proportionality constant k.",
+      "Rearranging gives (k−1)x=(k+1)y, so x/y=(k+1)/(k−1) where the ratio is defined.",
+      "Thus x/y remains constant, which is D."
+    ],
+    "Proportionality introduces a fixed multiplier, not equality of the two expressions.",
+    "D"
+  ],
+  [
+    3,
+    "quantitative",
+    "Median with an outlier",
+    [
+      "Sort the ten observations: 9,10,11,11,13,14,15,17,18,69.",
+      "For an even number of observations average the fifth and sixth order statistics.",
+      "The median is (13+14)/2=13.5, option A. The large final observation affects the mean much more."
+    ],
+    "Do not average the smallest and largest observations to find the median.",
+    "A"
+  ],
+  [
+    4,
+    "quantitative",
+    "Coin counts versus values",
+    [
+      "Represent the counts in their given ratio as 5t,3t,13t.",
+      "Their rupee contributions are 5t,15t,130t, totalling 150t.",
+      "Five-rupee coins contribute 15t/150t=10% of the value, option C."
+    ],
+    "A share of the number of coins differs from a share of their money value.",
+    "C"
+  ],
+  [
+    5,
+    "quantitative",
+    "Logarithms to an algebraic invariant",
+    [
+      "Combine logarithms to obtain p²+q²=9pq.",
+      "Squaring gives p⁴+2p²q²+q⁴=81p²q².",
+      "Subtract the middle term and divide by p²q² to obtain 79, option A."
+    ],
+    "Retain the cross term when squaring a sum.",
+    "A"
+  ],
+  [
+    6,
+    "verbal",
+    "Idiomatic uses of head",
+    [
+      "Match each expression to its context: keep one's head down means avoid attention; heading out means leaving.",
+      "Head for identifies a destination; a head on one's shoulders refers to practical judgement.",
+      "Substituting these four expressions into the sentences selects C."
+    ],
+    "Meaning alone is insufficient if the preposition does not fit the idiom.",
+    "C"
+  ],
+  [
+    7,
+    "quantitative",
+    "Cylinder formed from a sheet",
+    [
+      "Joining the longer edges makes the short dimension 4 the circumference and 54 the height.",
+      "Hence radius=2/π and cylinder volume=π(2/π)²54=216/π.",
+      "The equal-area cube has surface area 216, side 6 and volume 216. The volume ratio is 1/π, option A."
+    ],
+    "Identify which dimension wraps around before calculating the radius.",
+    "A"
+  ],
+  [
+    8,
+    "quantitative",
+    "Energy from fat",
+    [
+      "Forty-five percent of 2000 kcal is 900 kcal.",
+      "At 9 kcal per gram, divide energy by energy density.",
+      "Required fat mass is 900/9=100 g, option C."
+    ],
+    "The percentage applies to energy, not directly to food mass.",
+    "C"
+  ],
+  [
+    9,
+    "analytical-spatial",
+    "Successive paper folds",
+    [
+      "Start with dimensions 20 by 8. Halving the current longer dimension gives 10 by 8.",
+      "The next folds produce 5 by 8 and then 5 by 4.",
+      "The final perimeter is 2(5+4)=18, option A."
+    ],
+    "The longer dimension changes after folding; it is not always the original length.",
+    "A"
+  ],
+  [
+    10,
+    "analytical-spatial",
+    "Completing reflection symmetry",
+    [
+      "Use AB as a horizontal mirror and pair each existing square with the square at the reflected position.",
+      "All six drawn squares have absent reflected counterparts across AB; count the actual outlined squares rather than the empty space between their edges.",
+      "Add those six squares; every occupied position then has its mirror. The minimum is 6, option A."
+    ],
+    "Count unmatched squares, not the bounding rectangle's empty cells.",
+    "A"
+  ],
+  [
+    11,
+    "calculus",
+    "Differentiability of a maximum",
+    [
+      "The branches x and x³ meet when x³−x=0, at −1,0,1.",
+      "The larger branch on successive intervals is x,x³,x,x³. Their one-sided derivatives differ at every join: 1 versus 3, 0 versus 1, and 1 versus 3.",
+      "The nondifferentiable points are −1,0,1, option D; away from joins the selected polynomial is smooth."
+    ],
+    "Continuity at a crossing does not imply differentiability.",
+    "D"
+  ],
+  [
+    12,
+    "eigen-lu",
+    "Eigenvalue product without solving a polynomial",
+    [
+      "The product of all eigenvalues, counted with multiplicity, equals the determinant.",
+      "In the displayed matrix successive row differences are equal; the rows are linearly dependent.",
+      "The determinant and therefore the eigenvalue product are zero, option B."
+    ],
+    "Trace yields the sum of eigenvalues, not their product.",
+    "B"
+  ],
+  [
+    13,
+    "number-representation",
+    "Signed five-bit overflow",
+    [
+      "Decode the operands as A=10 and B=−6. Five-bit two's complement represents −16 through 15.",
+      "A−B=16 is outside this range. A+B=4, B−A=−16 and 2B=−12 fit.",
+      "Only option B produces signed overflow."
+    ],
+    "The negative endpoint −16 is representable; positive 16 is not.",
+    "B"
+  ],
+  [
+    14,
+    "probability",
+    "Independent relative orders",
+    [
+      "Pair every permutation with the one obtained by exchanging labels 1 and 2. Exactly half put 1 before 2.",
+      "Independently exchange labels 3 and 4. This changes their relative order while preserving the first event.",
+      "Each combination of the two relative orders has probability 1/4, so the events are independent, option B."
+    ],
+    "Independence can be established by a symmetry bijection without enumerating every permutation.",
+    "B"
+  ],
+  [
+    15,
+    "control-io",
+    "CPU involvement in I/O",
+    [
+      "Programmed I/O keeps the CPU checking the device and transferring data.",
+      "Interrupt-driven I/O lets the CPU perform other work until notification; DMA additionally removes most per-word transfer work.",
+      "The claim that programmed I/O provides better CPU utilization than interrupt-driven I/O is the false statement, C."
+    ],
+    "Lower interrupt overhead for a special workload does not justify a blanket utilization claim.",
+    "C"
+  ],
+  [
+    16,
+    "dns-http",
+    "Ordering a web request",
+    [
+      "Resolve the host before opening the connection: DNS is event ii.",
+      "Establish TCP with the SYN exchange, event iv, before the HTTP request for the index, event i.",
+      "Discover and request the referenced image afterwards, event iii. Thus ii,iv,i,iii is option C."
+    ],
+    "An embedded image URL is normally learned from the initial document.",
+    "C"
+  ],
+  [
+    17,
+    "complexity",
+    "Testing whether input is sorted",
+    [
+      "Compare adjacent values until a descending pair is found.",
+      "A sorted input requires all N−1 comparisons, giving an O(N) algorithm.",
+      "An unchecked adjacent relationship can hide an inversion, so the worst case is Ω(N). The tight bound is Θ(N), A."
+    ],
+    "Early exit improves some inputs, not the worst-case asymptotic bound.",
+    "A"
+  ],
+  [
+    18,
+    "c-language",
+    "A loop reaches a fixed point",
+    [
+      "Use integer division, not real division. The first update from a=6 gives 6/12+1=1.",
+      "With b=0, the following a+=b leaves a unchanged. Every later update maps 1 to 1.",
+      "The loop's continuation condition remains true, so execution does not terminate, option C."
+    ],
+    "A decreasing first step does not prove a loop will eventually reach zero.",
+    "C"
+  ],
+  [
+    19,
+    "recursion",
+    "Output during unwinding",
+    [
+      "Each invocation reads one character and recursively processes the rest until newline.",
+      "Printing occurs after the recursive call returns, so the deepest non-base invocation prints first.",
+      "The four digits emerge as 4321, option C."
+    ],
+    "Trace the return phase separately from the sequence of calls.",
+    "C"
+  ],
+  [
+    20,
+    "er-relational",
+    "Entities and relationships in an ER diagram",
+    [
+      "Identify Instructor, Course, Classroom and Student as entities, conventionally rectangles.",
+      "Teaching, allocation, registration and guidance are relationships, conventionally diamonds, with the endpoints stated in the specification.",
+      "Only diagram iv models all four connections with the correct roles; select D."
+    ],
+    "A diamond labelled Student represents a relationship, which does not match the specified entity.",
+    "D"
+  ],
+  [
+    21,
+    "indexing",
+    "B+ tree occupancy",
+    [
+      "Non-root B+ tree nodes must satisfy the stated minimum occupancy to maintain the height bound.",
+      "The root is exceptional: a root leaf can contain very few records, and an internal root may have only two children.",
+      "The assertion recognizing that root exception is A."
+    ],
+    "Apply occupancy rules separately to root, internal nodes and leaves.",
+    "A"
+  ],
+  [
+    22,
+    "normalization",
+    "What first normal form permits",
+    [
+      "First normal form requires atomic attribute values in the relation's chosen domains.",
+      "A key can contain several attributes, and multiple candidate keys or foreign keys do not violate atomicity.",
+      "The valid claims are A and C. A composite key is different from a composite-valued attribute."
+    ],
+    "Atomic values do not require every key to be a single column.",
+    "AC"
+  ],
+  [
+    23,
+    "automata",
+    "Closure under complement",
+    [
+      "A regular language's complement is regular, and union preserves regularity.",
+      "If the complement of a nonregular language were regular, complementing again would make the original regular, a contradiction.",
+      "These establish C and D. Disjointness alone does not imply complements, and union with a regular language may mask nonregularity by giving Σ*."
+    ],
+    "Closure theorems do not say the union of regular and nonregular must be nonregular.",
+    "CD"
+  ],
+  [
+    24,
+    "processes",
+    "Thread resources",
+    [
+      "Threads can be managed in user space or by the kernel, depending on implementation.",
+      "Threads of one process share address-space resources and open-file information but maintain separate stacks and execution registers.",
+      "The option claiming process-like isolation between such threads is false, D."
+    ],
+    "Separate stacks do not imply separate address spaces.",
+    "D"
+  ],
+  [
+    25,
+    "processes",
+    "Legal process-state transitions",
+    [
+      "A blocked process becomes ready when its awaited event occurs; the dispatcher then moves a ready process to running.",
+      "A process normally blocks while running, after requesting an unavailable resource or I/O.",
+      "Direct Waiting→Running and Ready→Waiting edges are absent from the stated three-state model, B and C."
+    ],
+    "A state transition represents an event in the scheduler model, not arbitrary movement between labels.",
+    "BC"
+  ],
+  [
+    26,
+    "parsing",
+    "Bottom-up parsing families",
+    [
+      "Bottom-up parsing reconstructs a rightmost derivation in reverse by recognizing handles.",
+      "Shift-reduce parsing and LR parsing do exactly this; predictive and recursive-descent methods grow from the start symbol downward.",
+      "Select A and D."
+    ],
+    "LR's left-to-right input scan does not make it a top-down method.",
+    "AD"
+  ],
+  [
+    27,
+    "probability",
+    "Disjoint regions of a Venn diagram",
+    [
+      "Independence would require P(A∩B)=0.3×0.5=0.15, whereas the given intersection is 0.1.",
+      "Inclusion-exclusion gives P(A∪B)=0.3+0.5−0.1=0.7, and P(A∩Bᶜ)=0.3−0.1=0.2.",
+      "The neither region has probability 1−0.7=0.3. Only B and C hold."
+    ],
+    "Subtract the intersection once when calculating a union.",
+    "BC"
+  ],
+  [
+    28,
+    "circuits",
+    "A propagation-delay glitch",
+    [
+      "Ignoring delay, the AND inputs are X and ¬X, so Y=0 identically.",
+      "When X rises, the direct input becomes one before the inverter output falls; both AND inputs can briefly be one.",
+      "A transient high is therefore possible on a rising edge, establishing A and C. A falling edge cannot create the claimed transient low from a steady high output."
+    ],
+    "Boolean equivalence describes settled values, not every intermediate circuit voltage.",
+    "AC"
+  ],
+  [
+    29,
+    "tcp-sockets",
+    "TCP connection sequence numbers",
+    [
+      "An initial sequence number is chosen to reduce confusion between connection incarnations; the given model treats it as a random selection.",
+      "SYN consumes one sequence number even though it carries no application data.",
+      "A SYN-ACK acknowledging a SYN numbered Np therefore contains ACK=Np+1. The correct statements are A and D."
+    ],
+    "A SYN is not a zero-length event for sequence-number accounting.",
+    "AD"
+  ],
+  [
+    30,
+    "routing",
+    "Forwarding and routing",
+    [
+      "Forwarding examines a packet's destination and selects an output according to installed forwarding information.",
+      "Routing computes or distributes the paths from which that information is built; these functions can be distinguished even in one device.",
+      "A, B and C match those functions. Forwarding is not restricted by an absolute requirement for special extra hardware, so D fails."
+    ],
+    "Distinguish a conceptual network function from a particular implementation.",
+    "ABC"
+  ],
+  [
+    31,
+    "ipv4",
+    "Outgoing NAT modifications",
+    [
+      "On an outbound packet, NAT substitutes its external address for the private source IP address.",
+      "Because the IPv4 header changes, its header checksum must also be updated. Destination routing information is retained for this translation.",
+      "Thus the specified modified fields are A and C. Transport checksums may also need adjustment when their pseudo-header or ports change."
+    ],
+    "Do not confuse outbound source translation with inbound destination translation.",
+    "AC"
+  ],
+  [
+    32,
+    "sets-relations",
+    "Cardinality with bijections",
+    [
+      "The bijections imply |A|=|B|=n and the stated union size is n².",
+      "Two n-element sets have n≤|A∪B|≤2n, so positive n must satisfy n≤n²≤2n.",
+      "Only n=1 or n=2 is possible; both are realizable, so there are 2 values."
+    ],
+    "The size of a union is bounded by overlap; it need not equal the sum of sizes.",
+    "2"
+  ],
+  [
+    33,
+    "parsing",
+    "A deliberately unusual operator table",
+    [
+      "Apply addition first to obtain 9*2/(9−4−7−6)/2.",
+      "Right-associative subtraction makes the denominator 9−(4−(7−6))=6. Multiplication gives 18.",
+      "Division is also right-associative: 18/(6/2)=6. Use the supplied precedence rather than C's usual table."
+    ],
+    "Associativity applies within each precedence level, including the final divisions.",
+    "6"
+  ],
+  [
+    34,
+    "graph-math",
+    "Labelled spanning trees",
+    [
+      "The graph is complete on four labelled vertices.",
+      "Cayley's formula counts n^(n−2) spanning trees of Kₙ; labels distinguish otherwise isomorphic shapes.",
+      "Substitute n=4 to obtain 4²=16."
+    ],
+    "Counting unlabelled tree shapes gives a different quantity.",
+    "16"
+  ],
+  [
+    35,
+    "query-languages",
+    "Join followed by a comparison",
+    [
+      "Join R and S on their matching first-column values: 10 and 30 contribute candidate joined tuples.",
+      "Apply the extra comparison to each tuple rather than merely counting shared keys.",
+      "Only (10,20,90) and (30,40,45) survive, giving 2 tuples."
+    ],
+    "A join can produce more than one row for one shared key before filtering.",
+    "2"
+  ],
+  [
+    36,
+    "layering-switching",
+    "Store-and-forward packet pipeline",
+    [
+      "Each 1000-byte chunk takes 8000/10⁶=0.008 seconds to serialize on either link.",
+      "There are 1000 chunks. The first arrives after two serialization times; later arrivals are separated by one serialization time because the links overlap.",
+      "Completion time=(1000+1)×0.008=8.008 seconds, option B."
+    ],
+    "Adding both complete file-transmission times ignores packet pipelining.",
+    "B"
+  ],
+  [
+    37,
+    "translation-runtime",
+    "Evaluating synthesized attributes",
+    [
+      "For two M symbols, D contributes 5+5−5=5; the empty production contributes its specified negative base.",
+      "The single L gives H=50−10=40. No C gives T=−5, while K gives U=5.",
+      "Sum 5+40−5+5=45, option A."
+    ],
+    "An epsilon production can carry a nonzero semantic value.",
+    "A"
+  ],
+  [
+    38,
+    "parsing",
+    "Reconstructing productions from sets",
+    [
+      "FIRST(T) contains epsilon but not c, forcing T→ε rather than T→cT.",
+      "To put c and f into FIRST(S), choose S→Rf with nullable R. It also places f in FOLLOW(R).",
+      "R→cTR supplies FIRST(R)={c,ε} and puts c or f after T through nullable R. All stated sets match option A."
+    ],
+    "FIRST sets alone are insufficient; check the FOLLOW consequences too.",
+    "A"
+  ],
+  [
+    39,
+    "dataflow",
+    "Basic-block leaders",
+    [
+      "A leader is the first instruction, a jump target or the instruction immediately following a jump.",
+      "The leaders are L1,L3,L4,L10,L11,L13,L15. Their blocks have lengths 2,1,6,1,2,2,1.",
+      "There are 7 blocks and the largest contains 6 instructions, option D."
+    ],
+    "The instruction after a conditional jump starts a block even when it is not a jump target.",
+    "D"
+  ],
+  [
+    40,
+    "synchronization",
+    "Order constraints between atomic statements",
+    [
+      "For a, increment-before-double gives 4 and double-before-increment gives 3. For b, double-before-increment gives 3 and the opposite gives 4.",
+      "The two per-thread orders forbid the combination (3,4): it would require a cycle in the required statement ordering.",
+      "The other combinations (4,4),(3,3),(4,3) have valid interleavings. Select A."
+    ],
+    "Independent final-value choices may be incompatible with the threads' program order.",
+    "A"
+  ],
+  [
+    41,
+    "trees-heaps",
+    "Bottom-up max-heap construction",
+    [
+      "Heapify each internal node from the last parent towards the root, sifting down to the larger child.",
+      "The 131 rises from the subtree rooted at 11, then displaces 101 and finally 82; 111 remains the largest value under the left child.",
+      "The first three heap positions are 131,111,90, option D. The array need not be sorted."
+    ],
+    "Building a heap does not sort every sibling pair.",
+    "D"
+  ],
+  [
+    42,
+    "recurrences",
+    "Normalize a square-root recurrence",
+    [
+      "Let S(n)=T(n)/n. Dividing gives S(n)=S(√n)+1.",
+      "After k expansions the argument is n^(1/2ᵏ); reaching a constant needs k=Θ(log log n).",
+      "Thus S(n)=Θ(log log n), and T(n)=Θ(n log log n), option A."
+    ],
+    "The usual fixed-ratio master theorem does not directly apply to a square-root argument.",
+    "A"
+  ],
+  [
+    43,
+    "trees-heaps",
+    "Possible position of the maximum",
+    [
+      "In a min-heap of distinct values, an internal node has a strictly larger child and cannot contain the maximum.",
+      "With 105 elements, internal indices are 1 through floor(105/2)=52.",
+      "All 53 leaf positions can contain the maximum in a valid arrangement, so the answer is A."
+    ],
+    "The maximum is not required to be the final array element.",
+    "A"
+  ],
+  [
+    44,
+    "normalization",
+    "Implications among dependencies",
+    [
+      "Decomposition gives XY→Z from XY→ZW, proving B.",
+      "From W→Y augment with X to get XW→XY, then combine with XY→Z, proving C. Ordinary transitivity proves D.",
+      "Removing Y from a determinant is not justified, so A need not hold. Select B,C,D."
+    ],
+    "A composite determinant cannot be shortened without an additional dependency.",
+    "BCD"
+  ],
+  [
+    45,
+    "graph-algorithms",
+    "A tree that is both DFS and BFS",
+    [
+      "A non-tree forward edge goes from an ancestor to a descendant at least two levels below in the DFS tree.",
+      "That edge would give the descendant a path at least one edge shorter than its tree depth, contradicting the BFS property.",
+      "Back and cross edges need not create this contradiction. Only absence of forward edges is guaranteed, C."
+    ],
+    "The argument uses directed edges; undirected DFS has different edge classifications.",
+    "C"
+  ],
+  [
+    46,
+    "transactions",
+    "Conflict-equivalent serial orders",
+    [
+      "T1 accesses only z and has no conflicts with the others.",
+      "On y, T3's write precedes T2's read and write, imposing the sole order T3→T2.",
+      "Every serial order respecting that edge is valid: T1T3T2,T3T2T1,T3T1T2, namely B,C,D."
+    ],
+    "Do not create an ordering edge merely because two transactions occur near each other.",
+    "BCD"
+  ],
+  [
+    47,
+    "boolean",
+    "A three-input majority function",
+    [
+      "The listed minterms are exactly the assignments having at least two inputs equal to one.",
+      "A sum-of-products realization is XY+YZ+XZ; its zero indices are the complementary set 0,1,2,4.",
+      "Hence both the maxterm expression in A and the minimized expression in B hold. Each input remains relevant."
+    ],
+    "A product of maxterms lists zero rows, not the one rows of a minterm list.",
+    "AB"
+  ],
+  [
+    48,
+    "c-language",
+    "An affine loop recurrence",
+    [
+      "Each iteration changes x to 2x+y while y stays constant. After y iterations the value is (x₀+y)2ʸ−y.",
+      "For (20,10), it is 30×1024−10=30710, which is below 2²⁰ but above 2¹⁰.",
+      "For (20,20) and (10,20), coefficients 40 and 30 multiply 2²⁰ before a small subtraction, exceeding 2²⁰. Thus B,D."
+    ],
+    "The options use powers of two; plain-text extraction may hide their superscripts.",
+    "BD"
+  ],
+  [
+    49,
+    "linear-systems",
+    "Rank-nullity for a wide matrix",
+    [
+      "For an n×m matrix, rank r≤n and nullity m−r≥m−n.",
+      "A basis of the nullspace therefore supplies at least m−n linearly independent solution vectors, proving A.",
+      "Equality need not hold, and the claimed coordinate patterns in C,D are not forced by dimension alone. Select only A."
+    ],
+    "At least a dimension bound does not establish an exact basis size.",
+    "A"
+  ],
+  [
+    50,
+    "automata",
+    "Equivalent states in a five-state drawing",
+    [
+      "Partition the diagram into {1}, {2,5}, {3,4}. State 1 alone is accepting; transitions preserve these equivalence classes.",
+      "Classes {2,5} and {3,4} represent opposite nonzero residues of the difference between zero and one counts modulo 3. Balanced strings return to class {1}.",
+      "States 3,4 are equivalent and states 2,5 are equivalent. The requested FALSE claims are B and C."
+    ],
+    "Read whether the question asks true or false statements before selecting equivalent-state pairs.",
+    "BC"
+  ],
+  [
+    51,
+    "graph-math",
+    "Consequences of chromatic number",
+    [
+      "A proper k-colouring partitions n vertices into k independent colour classes. Some class has at least n/k vertices, proving B.",
+      "A k-critical subgraph has minimum degree at least k−1 and at least k vertices, giving at least k(k−1)/2 edges, proving C.",
+      "Odd cycles refute the compulsory k-clique and the degree-at-least-k claim when k=3. Select B,C."
+    ],
+    "Chromatic number can exceed the largest clique size.",
+    "BC"
+  ],
+  [
+    52,
+    "orders-algebra",
+    "Testing algebraic laws by expansion",
+    [
+      "For ◊, (a◊b)◊c=a+2b+2c but a◊(b◊c)=a+2b+4c, so it is not associative.",
+      "Ordinary multiplication □ is associative. Also a(b+2c)=ab+2ac and (a+2b)c=ac+2bc, establishing distribution of □ over ◊.",
+      "Reversing the distribution gives unequal expressions in general. The true options are B,D."
+    ],
+    "The direction of a distributive law matters.",
+    "BD"
+  ],
+  [
+    53,
+    "cache",
+    "Dirty blocks and write policies",
+    [
+      "Write-through keeps updated cache data consistent with memory, so a later read eviction does not need a dirty-block write-back, proving B.",
+      "A write hit in write-back can change a clean block's dirty bit to one, proving C.",
+      "A read miss in write-back may evict a dirty block; a write-through victim is not always written back. Thus B,C only."
+    ],
+    "Replacement policy and write policy answer different questions.",
+    "BC"
+  ],
+  [
+    54,
+    "files",
+    "Disk geometry",
+    [
+      "One cylinder contains one track on each of 32 surfaces.",
+      "Its capacity is 32×4096×1024=2²⁷ bytes. The disk capacity is 512×2³⁰=2³⁹ bytes under the question's binary units.",
+      "Cylinder count=2³⁹/2²⁷=2¹²=4096."
+    ],
+    "A cylinder spans surfaces; do not treat it as a single track.",
+    "4096"
+  ],
+  [
+    55,
+    "pipeline",
+    "Parallelism with a per-core overhead",
+    [
+      "The serial work is 10 ns and parallel work on p cores is 90/p ns.",
+      "Each additional core costs 10 ns, so T(p)=10+90/p+10(p−1)=90/p+10p.",
+      "The continuous minimum has p²=9. Integer comparisons confirm p=3 gives 60 ns versus 65 at 2 and 62.5 at 4. Answer 3."
+    ],
+    "Unlimited cores do not minimize time when their overhead grows.",
+    "3"
+  ],
+  [
+    56,
+    "cache",
+    "CPI with two miss sources",
+    [
+      "Instruction misses add 0.02×100=2 cycles per instruction.",
+      "Data misses add 0.25×0.08×100=2 cycles per instruction. Actual CPI=2+2+2=6.",
+      "A perfect cache gives CPI=2. Speedup=6/2=3.00."
+    ],
+    "Weight the data miss rate by the fraction of instructions that access data.",
+    "3"
+  ],
+  [
+    57,
+    "processes",
+    "Counting forked loop executions",
+    [
+      "Each process forks before printing, so iteration one has 2 prints.",
+      "Both processes eventually continue and each forks in iteration two, giving 4 prints; iteration three gives 8.",
+      "wait changes ordering but does not discard child continuation. Total=2+4+8=14."
+    ],
+    "Count print executions across iterations, not merely the final number of processes.",
+    "14"
+  ],
+  [
+    58,
+    "ipv4",
+    "Longest matching prefix",
+    [
+      "The /25 entry for R2 covers host suffixes 128–255, but the more specific /26 entry R4 overrides suffixes 192–255.",
+      "Of the five hosts, 132 and 191 use R2; 205 uses R4, 72 uses R3 and 16 uses R1.",
+      "Two hosts each receive 20 packets via R2: 40."
+    ],
+    "A broad matching prefix loses to a more specific matching prefix.",
+    "40"
+  ],
+  [
+    59,
+    "cfg-pda",
+    "Counting CNF derivation steps",
+    [
+      "A Chomsky-normal-form parse tree for a nonempty length-n word has n terminal-producing leaves.",
+      "Its binary-variable portion has n−1 internal nodes because every such production has exactly two variable children.",
+      "For n=30+30+30=90, total rule applications are n+(n−1)=179."
+    ],
+    "Count both binary productions and terminal productions.",
+    "179"
+  ],
+  [
+    60,
+    "graph-algorithms",
+    "Components from a DFS forest",
+    [
+      "A tree on v vertices has v−1 edges.",
+      "Summing over c components of a 100-vertex graph, the DFS forest has 100−c edges.",
+      "Set 100−c=40 to obtain c=60."
+    ],
+    "The 40 edges describe the DFS forest, not every edge of the original graph.",
+    "60"
+  ],
+  [
+    61,
+    "automata",
+    "Counting outside a union of regex languages",
+    [
+      "There are 1+2+4+8+16+32=63 binary strings of length at most five.",
+      "r contains epsilon and ten nonempty constant strings, so |r|=11. s contains ten strings, two of which (0,1) already belong to r.",
+      "The union has 11+10−2=19 strings; its complement within the length bound has 63−19=44."
+    ],
+    "Both stars include zero repetitions; account for overlap before subtraction.",
+    "44"
+  ],
+  [
+    62,
+    "virtual-memory",
+    "Preserving a page offset",
+    [
+      "With 2048-byte pages, virtual address 2500 has page number 1 and offset 2500−2048=452.",
+      "The given mapping places page 1 in physical frame 3.",
+      "Physical address=3×2048+452=6596."
+    ],
+    "Translation replaces the page number while retaining the offset.",
+    "6596"
+  ],
+  [
+    63,
+    "probability",
+    "Conditioning after a known first draw",
+    [
+      "Given that the first draw is red, one red ball has already left the bag.",
+      "There remain 9 red balls among 24 balls, so the conditional probability that the second is red is 9/24.",
+      "The required probability is 0.375, inside the official accepted interval."
+    ],
+    "Do not multiply by the probability of the first red draw after it has been given as a condition.",
+    "0.375"
+  ],
+  [
+    64,
+    "circuits",
+    "A multiplexer with constant data inputs",
+    [
+      "Both inputs to M1 are one, so its output is one independently of A.",
+      "Both inputs to M2 are zero, so its output is zero independently of B. M3 therefore gives Y=1 exactly when C selects M1, C=0.",
+      "A and B are free: 2×2=4 assignments."
+    ],
+    "A select bit is irrelevant when both corresponding data inputs agree.",
+    "4"
+  ],
+  [
+    65,
+    "ipv4",
+    "Fragmenting existing fragments again",
+    [
+      "The initial payload is 1400 bytes. On MTU 542, a nonfinal payload is floor((542−20)/8)×8=520, giving payloads 520,520,360.",
+      "On MTU 360, nonfinal fragment payloads are at most 336 bytes. Each incoming fragment splits into two: 336+184,336+184,336+24.",
+      "The receiver obtains 6 fragments. The router does not reassemble all original data before refragmenting."
+    ],
+    "Payload limits exclude the IP header and nonfinal fragments must respect eight-byte offset units.",
+    "6"
+  ]
+]

@@ -60,7 +60,7 @@ export default function Learning() {
   return (
     <div className="learning-page container" data-revision={revision}>
       <header><span className="eyebrow">Learning tools</span><h1>Progress and revision</h1><p>Pick up where you left off, revisit tricky topics, and plan your next practice session.</p></header>
-      <nav className="learning-actions" aria-label="Learning shortcuts"><Link to="/dsa">DSA problems</Link><Link to="/java">Java topics</Link><Link to="/java/guide">How Java projects work</Link><Link to="/engineering">How this site is built</Link></nav>
+      <nav className="learning-actions" aria-label="Learning shortcuts"><Link to="/gate">GATE CS Arcade</Link><Link to="/dsa">DSA problems</Link><Link to="/java">Java topics</Link><Link to="/java/guide">How Java projects work</Link><Link to="/engineering">How this site is built</Link></nav>
       <ProgressOverview />
       <section className="learning-card" aria-labelledby="review-title">
         <h2 id="review-title">What to review</h2>
@@ -75,7 +75,7 @@ export default function Learning() {
         {scheduled.length > 0 && <details><summary>Upcoming reviews ({scheduled.length})</summary><ul className="learning-list">{scheduled.slice(0, 20).map((r) => <li key={r.id}><Link to={r.href}>{r.title}</Link><span>Review on {new Date(r.dueAt).toLocaleDateString()}</span></li>)}</ul></details>}
       </section>
       <section className="learning-card" aria-labelledby="backup-title">
-        <h2 id="backup-title">Back up or restore progress</h2><p>Download your DSA and Java progress, or restore a previous backup.</p>
+        <h2 id="backup-title">Back up or restore progress</h2><p>Download your DSA, Java and GATE CS progress, or restore a previous backup.</p>
         <div className="learning-actions"><button onClick={() => { try { downloadBackup(); setMessage("Backup downloaded."); } catch { setMessage("Could not download your backup. Please try again."); } }}>Download progress backup</button><label className="learning-file">Choose backup file<input type="file" accept=".json,application/json" onChange={(e) => { inspect(e.target.files?.[0]); e.target.value = ""; }} /></label></div>
         {backup && <div className="learning-confirm"><h3>Review this backup</h3><p>DSA XP: {backup.data.dsa?.xp || 0} · Java XP: {backup.data.java?.xp || 0} · Review records: {Object.keys(backup.data.reviews || {}).length}</p><p>Restoring replaces your current progress, including any sections missing from this backup. Download a backup before continuing.</p><div className="learning-actions"><button onClick={() => { try { restoreBackup(backup); setBackup(null); setRevision((n) => n + 1); setMessage("Progress restored. Open an arcade to continue."); } catch (error) { setMessage(error.message); } }}>Replace progress with this backup</button><button onClick={() => setBackup(null)}>Cancel import</button></div></div>}
         {message && <p role="status">{message}</p>}

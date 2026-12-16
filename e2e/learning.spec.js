@@ -66,6 +66,14 @@ test("saved learning routes open offline, and removal preserves progress", async
   await expect(page.locator(".arcade")).toBeVisible();
   await page.goto("/java?skipIntro=1");
   await expect(page.locator(".jarcade")).toBeVisible();
+  await page.goto("/gate/learn/cache?skipIntro=1");
+  await expect(page.locator(".gate h1")).toContainText("Memory hierarchy, cache mapping");
+  await expect(page.getByRole("heading", { name: "Tracing hits and timing correctly" })).toBeVisible();
+  await page.goto("/gate/papers/2026-cs2?skipIntro=1#q65");
+  await expect(page.locator("#q65")).toContainText("750 million");
+  await page.goto("/gate/test/mock-1?skipIntro=1");
+  await page.getByRole("button", { name: /Start Mock 01/ }).click();
+  await expect(page.getByRole("timer")).toBeVisible();
   await page.goto("/learning?skipIntro=1");
   await page.getByRole("button", { name: "Remove offline downloads" }).click();
   await expect(page.getByRole("status")).toContainText("Offline downloads removed");

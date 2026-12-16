@@ -44,8 +44,11 @@ export function parseBackup(raw) {
   try { backup = JSON.parse(raw); } catch { throw new Error("This file is not valid JSON."); }
   requireValue(backup?.format === "raja-learning-backup" && [1, 2].includes(backup.version) && isObject(backup.data), "This is not a supported learning backup.");
   const kinds = backup.version === 1 ? Object.keys(KEYS) : PROGRESS_KINDS;
-  requireValue(Object.keys(backup.data).length === kinds.length && kinds.every(k => Object.prototype.hasOwnProperty.call(backup.data, k)));
-  return { ...backup, data: Object.fromEntries(kinds.map(kind => [kind, validateProgress(kind, backup.data[kind])])) };
+  // Earlier v2 backups predate GATE. Preserve that format and initialize its
+  // absent section explicitly rather than rejecting a valid existing backup.
+  const present = kinds.filter(k => !(backup.version === 2 && k === "gate" && !(k in backup.data)));
+  requireValue(Object.keys(backup.data).length === present.length && present.every(k => Object.prototype.hasOwnProperty.call(backup.data, k)));
+  return { ...backup, data: Object.fromEntries(kinds.map(kind => [kind, validateProgress(kind, backup.data[kind] ?? null)])) };
 }
 
 export function restoreBackup(backup) {

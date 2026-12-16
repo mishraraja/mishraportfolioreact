@@ -66,6 +66,19 @@ try {
   assert.equal(guide.status,200);
   assert.equal(guide.data.fields.value.mapValue.fields.reviewed.arrayValue.values.length,1);
   console.log("PASS browser action → authenticated SDK → private database → reviewed lesson");
+  await page.goto(origin + "/gate/learn/logic?skipIntro=1");
+  await page.getByRole("checkbox", {name:/I can explain/}).check();
+  await saved(page);
+  const gate = await document(page,"gate");
+  assert.equal(gate.status,200);
+  assert.equal(gate.data.fields.value.mapValue.fields.lessons.mapValue.fields.logic.booleanValue,true);
+  await page.goto(origin + "/gate/test/mock-1?skipIntro=1");
+  await page.getByRole("button",{name:/Start Mock 01/}).click();
+  await page.locator('.gate-options input[value="A"]').check();
+  await saved(page);
+  const draft = await document(page,"gate");
+  assert.equal(draft.data.fields.value.mapValue.fields.exams.mapValue.fields["mock-1"].mapValue.fields.responses.mapValue.fields["mock-1-q1"].arrayValue.values[0].stringValue,"A");
+  console.log("PASS GATE lesson and timed-test response → authenticated SDK → private database");
 
   await page.goto(origin + "/java/simulator?chapter=runtime&skipIntro=1");
   for(let i=0;i<3;i++) await page.getByRole("button",{name:"Next step",exact:false}).click();
@@ -96,6 +109,11 @@ try {
   await returning.goto(origin + "/java/simulator?chapter=runtime&skipIntro=1");
   await expect(returning.getByRole("progressbar",{name:"Walkthrough progress"})).toHaveAttribute("value","4");
   console.log("PASS new browser/device sign-in restores chapter, exact step and account progress");
+  await returning.goto(origin + "/gate/test/mock-1?skipIntro=1");
+  await expect(returning.locator('.gate-options input[value="A"]')).toBeChecked();
+  await returning.goto(origin + "/gate/learn/logic?skipIntro=1");
+  await expect(returning.getByRole("checkbox",{name:/I can explain/})).toBeChecked();
+  await returning.goto(origin + "/java/simulator?chapter=runtime&skipIntro=1");
   await returning.evaluate(async()=>{const auth=await(await import("/src/learning/useGoogleAuth.js")).authService();await auth.signOut(auth.instance);});
   await login(returning,"bob-learning@example.test",true);
   await saved(returning);

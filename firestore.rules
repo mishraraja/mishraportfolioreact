@@ -21,14 +21,17 @@ service cloud.firestore {
         || (kind == 'reviews' && smallMap(v))
         || (kind == 'guide' && v is map && v.keys().hasAll(['reviewed']) && v.keys().hasOnly(['reviewed']) && v.reviewed is list && v.reviewed.size() <= 100)
         || (kind == 'simulator' && v is map && v.size() <= 20)
+        || (kind == 'gate' && v is map
+          && v.keys().hasAll(['lessons', 'exams']) && v.keys().hasOnly(['lessons', 'exams'])
+          && smallMap(v.lessons) && v.exams is map && v.exams.size() <= 30)
         || (kind == 'activity' && v is map
           && v.keys().hasAll(['timeZone', 'days', 'recent']) && v.keys().hasOnly(['timeZone', 'days', 'recent'])
           && v.timeZone is string && v.timeZone.size() <= 80 && days(v.days) && v.recent is list && v.recent.size() <= 12);
     }
     match /users/{uid}/learning/{kind} {
       allow read: if owns(uid);
-      allow delete: if owns(uid) && kind in ['dsa', 'java', 'reviews', 'guide', 'simulator', 'activity'];
-      allow create, update: if owns(uid) && kind in ['dsa', 'java', 'reviews', 'guide', 'simulator', 'activity']
+      allow delete: if owns(uid) && kind in ['dsa', 'java', 'reviews', 'guide', 'simulator', 'activity', 'gate'];
+      allow create, update: if owns(uid) && kind in ['dsa', 'java', 'reviews', 'guide', 'simulator', 'activity', 'gate']
         && request.resource.data.keys().hasAll(['version', 'value', 'updatedAt'])
         && request.resource.data.keys().hasOnly(['version', 'value', 'updatedAt'])
         && request.resource.data.version == 1

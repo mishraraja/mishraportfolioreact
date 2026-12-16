@@ -1,7 +1,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { isLearningPath, validateProgress } from "./validation";
 
-export const PROGRESS_KEYS = { dsa: "rm.dsa.progress.v1", java: "rm.java.progress.v1", reviews: "rm.reviews.v1", guide: "rm.java-project-guide.reviewed.v1", simulator: "rm.simulator.v2", activity: "rm.activity.v2" };
+export const PROGRESS_KEYS = { dsa: "rm.dsa.progress.v1", java: "rm.java.progress.v1", reviews: "rm.reviews.v1", guide: "rm.java-project-guide.reviewed.v1", simulator: "rm.simulator.v2", activity: "rm.activity.v2", gate: "rm.gate.v1" };
 export const PROGRESS_KINDS = Object.keys(PROGRESS_KEYS);
 let owner = null;
 let revision = 0;

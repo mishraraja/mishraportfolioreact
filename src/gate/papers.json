@@ -1,0 +1,6654 @@
+[
+  {
+    "id": "2022-cs",
+    "title": "GATE 2022 CS",
+    "year": 2022,
+    "kind": "official",
+    "minutes": 180,
+    "paperUrl": "https://gate2026.iitg.ac.in/doc/download/2022/cs_2022.pdf",
+    "keyUrl": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2022/cs_2022.pdf",
+    "sourceUrl": "https://gate2026.iitg.ac.in/download.html",
+    "checked": "2026-12-14",
+    "questions": [
+      {
+        "id": "2022-cs-q1",
+        "number": 1,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 1
+      },
+      {
+        "id": "2022-cs-q2",
+        "number": 2,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 2
+      },
+      {
+        "id": "2022-cs-q3",
+        "number": 3,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 3
+      },
+      {
+        "id": "2022-cs-q4",
+        "number": 4,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 4
+      },
+      {
+        "id": "2022-cs-q5",
+        "number": 5,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 5
+      },
+      {
+        "id": "2022-cs-q6",
+        "number": 6,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 6
+      },
+      {
+        "id": "2022-cs-q7",
+        "number": 7,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 7
+      },
+      {
+        "id": "2022-cs-q8",
+        "number": 8,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 8
+      },
+      {
+        "id": "2022-cs-q9",
+        "number": 9,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 9
+      },
+      {
+        "id": "2022-cs-q10",
+        "number": 10,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 10
+      },
+      {
+        "id": "2022-cs-q11",
+        "number": 11,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 11
+      },
+      {
+        "id": "2022-cs-q12",
+        "number": 12,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 11
+      },
+      {
+        "id": "2022-cs-q13",
+        "number": 13,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 12
+      },
+      {
+        "id": "2022-cs-q14",
+        "number": 14,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 12
+      },
+      {
+        "id": "2022-cs-q15",
+        "number": 15,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 13
+      },
+      {
+        "id": "2022-cs-q16",
+        "number": 16,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 13
+      },
+      {
+        "id": "2022-cs-q17",
+        "number": 17,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 14
+      },
+      {
+        "id": "2022-cs-q18",
+        "number": 18,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 14
+      },
+      {
+        "id": "2022-cs-q19",
+        "number": 19,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 15
+      },
+      {
+        "id": "2022-cs-q20",
+        "number": 20,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 16
+      },
+      {
+        "id": "2022-cs-q21",
+        "number": 21,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 17
+      },
+      {
+        "id": "2022-cs-q22",
+        "number": 22,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 18
+      },
+      {
+        "id": "2022-cs-q23",
+        "number": 23,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 19
+      },
+      {
+        "id": "2022-cs-q24",
+        "number": 24,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 19
+      },
+      {
+        "id": "2022-cs-q25",
+        "number": 25,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "B"
+        ],
+        "mta": false,
+        "page": 20
+      },
+      {
+        "id": "2022-cs-q26",
+        "number": 26,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "D"
+        ],
+        "mta": false,
+        "page": 20
+      },
+      {
+        "id": "2022-cs-q27",
+        "number": 27,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 21
+      },
+      {
+        "id": "2022-cs-q28",
+        "number": 28,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          509.0,
+          509.0
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2022-cs-q29",
+        "number": 29,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          5.0,
+          5.0
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2022-cs-q30",
+        "number": 30,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          36.0,
+          36.0
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2022-cs-q31",
+        "number": 31,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          8.0,
+          8.0
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2022-cs-q32",
+        "number": 32,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          7.0,
+          7.0
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2022-cs-q33",
+        "number": 33,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          0.85,
+          0.85
+        ],
+        "mta": false,
+        "page": 23
+      },
+      {
+        "id": "2022-cs-q34",
+        "number": 34,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          -0.5,
+          -0.5
+        ],
+        "mta": false,
+        "page": 23
+      },
+      {
+        "id": "2022-cs-q35",
+        "number": 35,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          4.0,
+          4.0
+        ],
+        "mta": false,
+        "page": 23
+      },
+      {
+        "id": "2022-cs-q36",
+        "number": 36,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 24
+      },
+      {
+        "id": "2022-cs-q37",
+        "number": 37,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 24
+      },
+      {
+        "id": "2022-cs-q38",
+        "number": 38,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 25
+      },
+      {
+        "id": "2022-cs-q39",
+        "number": 39,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 25
+      },
+      {
+        "id": "2022-cs-q40",
+        "number": 40,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 26
+      },
+      {
+        "id": "2022-cs-q41",
+        "number": 41,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 27
+      },
+      {
+        "id": "2022-cs-q42",
+        "number": 42,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 27
+      },
+      {
+        "id": "2022-cs-q43",
+        "number": 43,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 28
+      },
+      {
+        "id": "2022-cs-q44",
+        "number": 44,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 29
+      },
+      {
+        "id": "2022-cs-q45",
+        "number": 45,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 30
+      },
+      {
+        "id": "2022-cs-q46",
+        "number": 46,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 31
+      },
+      {
+        "id": "2022-cs-q47",
+        "number": 47,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 31
+      },
+      {
+        "id": "2022-cs-q48",
+        "number": 48,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 32
+      },
+      {
+        "id": "2022-cs-q49",
+        "number": 49,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 32
+      },
+      {
+        "id": "2022-cs-q50",
+        "number": 50,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 33
+      },
+      {
+        "id": "2022-cs-q51",
+        "number": 51,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 34
+      },
+      {
+        "id": "2022-cs-q52",
+        "number": 52,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 34
+      },
+      {
+        "id": "2022-cs-q53",
+        "number": 53,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 35
+      },
+      {
+        "id": "2022-cs-q54",
+        "number": 54,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 36
+      },
+      {
+        "id": "2022-cs-q55",
+        "number": 55,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 37
+      },
+      {
+        "id": "2022-cs-q56",
+        "number": 56,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          2.0,
+          2.0
+        ],
+        "mta": false,
+        "page": 38
+      },
+      {
+        "id": "2022-cs-q57",
+        "number": 57,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          0.5,
+          0.5
+        ],
+        "mta": false,
+        "page": 38
+      },
+      {
+        "id": "2022-cs-q58",
+        "number": 58,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          24.0,
+          24.0
+        ],
+        "mta": false,
+        "page": 39
+      },
+      {
+        "id": "2022-cs-q59",
+        "number": 59,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          7.07,
+          7.09
+        ],
+        "mta": false,
+        "page": 39
+      },
+      {
+        "id": "2022-cs-q60",
+        "number": 60,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          33.0,
+          33.0
+        ],
+        "mta": false,
+        "page": 39
+      },
+      {
+        "id": "2022-cs-q61",
+        "number": 61,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          1.42,
+          1.45
+        ],
+        "mta": false,
+        "page": 39
+      },
+      {
+        "id": "2022-cs-q62",
+        "number": 62,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          0.0,
+          0.0
+        ],
+        "mta": false,
+        "page": 40
+      },
+      {
+        "id": "2022-cs-q63",
+        "number": 63,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          153.0,
+          153.0
+        ],
+        "mta": false,
+        "page": 40
+      },
+      {
+        "id": "2022-cs-q64",
+        "number": 64,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          0.6,
+          0.6
+        ],
+        "mta": false,
+        "page": 40
+      },
+      {
+        "id": "2022-cs-q65",
+        "number": 65,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          80.0,
+          80.0
+        ],
+        "mta": false,
+        "page": 41
+      }
+    ]
+  },
+  {
+    "id": "2023-cs",
+    "title": "GATE 2023 CS",
+    "year": 2023,
+    "kind": "official",
+    "minutes": 180,
+    "paperUrl": "https://gate2026.iitg.ac.in/doc/download/2023/cs_2023.pdf",
+    "keyUrl": "https://gate2026.iitg.ac.in/doc/download/Answer_keys2023/CS_ANS_GATE2023.pdf",
+    "sourceUrl": "https://gate2026.iitg.ac.in/download.html",
+    "checked": "2026-12-14",
+    "questions": [
+      {
+        "id": "2023-cs-q1",
+        "number": 1,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 1
+      },
+      {
+        "id": "2023-cs-q2",
+        "number": 2,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [],
+        "mta": true,
+        "page": 1
+      },
+      {
+        "id": "2023-cs-q3",
+        "number": 3,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 2
+      },
+      {
+        "id": "2023-cs-q4",
+        "number": 4,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 3
+      },
+      {
+        "id": "2023-cs-q5",
+        "number": 5,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 3
+      },
+      {
+        "id": "2023-cs-q6",
+        "number": 6,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 4
+      },
+      {
+        "id": "2023-cs-q7",
+        "number": 7,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 5
+      },
+      {
+        "id": "2023-cs-q8",
+        "number": 8,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 6
+      },
+      {
+        "id": "2023-cs-q9",
+        "number": 9,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 6
+      },
+      {
+        "id": "2023-cs-q10",
+        "number": 10,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 7
+      },
+      {
+        "id": "2023-cs-q11",
+        "number": 11,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 8
+      },
+      {
+        "id": "2023-cs-q12",
+        "number": 12,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 9
+      },
+      {
+        "id": "2023-cs-q13",
+        "number": 13,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 10
+      },
+      {
+        "id": "2023-cs-q14",
+        "number": 14,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 11
+      },
+      {
+        "id": "2023-cs-q15",
+        "number": 15,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 12
+      },
+      {
+        "id": "2023-cs-q16",
+        "number": 16,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 13
+      },
+      {
+        "id": "2023-cs-q17",
+        "number": 17,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 14
+      },
+      {
+        "id": "2023-cs-q18",
+        "number": 18,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 15
+      },
+      {
+        "id": "2023-cs-q19",
+        "number": 19,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 16
+      },
+      {
+        "id": "2023-cs-q20",
+        "number": 20,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 18
+      },
+      {
+        "id": "2023-cs-q21",
+        "number": 21,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 19
+      },
+      {
+        "id": "2023-cs-q22",
+        "number": 22,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 20
+      },
+      {
+        "id": "2023-cs-q23",
+        "number": 23,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 21
+      },
+      {
+        "id": "2023-cs-q24",
+        "number": 24,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2023-cs-q25",
+        "number": 25,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "C"
+        ],
+        "mta": false,
+        "page": 23
+      },
+      {
+        "id": "2023-cs-q26",
+        "number": 26,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 24
+      },
+      {
+        "id": "2023-cs-q27",
+        "number": 27,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 25,
+        "answerVariants": [
+          [
+            "A",
+            "C",
+            "D"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ]
+      },
+      {
+        "id": "2023-cs-q28",
+        "number": 28,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 26
+      },
+      {
+        "id": "2023-cs-q29",
+        "number": 29,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "C"
+        ],
+        "mta": false,
+        "page": 27
+      },
+      {
+        "id": "2023-cs-q30",
+        "number": 30,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          2.0,
+          2.0
+        ],
+        "mta": false,
+        "page": 28,
+        "answerVariants": [
+          [
+            2.0,
+            2.0
+          ],
+          [
+            4.0,
+            4.0
+          ]
+        ]
+      },
+      {
+        "id": "2023-cs-q31",
+        "number": 31,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          0.0,
+          0.0
+        ],
+        "mta": false,
+        "page": 29
+      },
+      {
+        "id": "2023-cs-q32",
+        "number": 32,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          110.0,
+          110.0
+        ],
+        "mta": false,
+        "page": 30
+      },
+      {
+        "id": "2023-cs-q33",
+        "number": 33,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          2040.0,
+          2040.0
+        ],
+        "mta": false,
+        "page": 31
+      },
+      {
+        "id": "2023-cs-q34",
+        "number": 34,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          10.2,
+          10.2
+        ],
+        "mta": false,
+        "page": 32
+      },
+      {
+        "id": "2023-cs-q35",
+        "number": 35,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          7.0,
+          7.0
+        ],
+        "mta": false,
+        "page": 33
+      },
+      {
+        "id": "2023-cs-q36",
+        "number": 36,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 35
+      },
+      {
+        "id": "2023-cs-q37",
+        "number": 37,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 37
+      },
+      {
+        "id": "2023-cs-q38",
+        "number": 38,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 39
+      },
+      {
+        "id": "2023-cs-q39",
+        "number": 39,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 40
+      },
+      {
+        "id": "2023-cs-q40",
+        "number": 40,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 41
+      },
+      {
+        "id": "2023-cs-q41",
+        "number": 41,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 42
+      },
+      {
+        "id": "2023-cs-q42",
+        "number": 42,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 43
+      },
+      {
+        "id": "2023-cs-q43",
+        "number": 43,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 45
+      },
+      {
+        "id": "2023-cs-q44",
+        "number": 44,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 46
+      },
+      {
+        "id": "2023-cs-q45",
+        "number": 45,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 48
+      },
+      {
+        "id": "2023-cs-q46",
+        "number": 46,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 49
+      },
+      {
+        "id": "2023-cs-q47",
+        "number": 47,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 50
+      },
+      {
+        "id": "2023-cs-q48",
+        "number": 48,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 51
+      },
+      {
+        "id": "2023-cs-q49",
+        "number": 49,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 52
+      },
+      {
+        "id": "2023-cs-q50",
+        "number": 50,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 53
+      },
+      {
+        "id": "2023-cs-q51",
+        "number": 51,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "D"
+        ],
+        "mta": false,
+        "page": 54
+      },
+      {
+        "id": "2023-cs-q52",
+        "number": 52,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 55
+      },
+      {
+        "id": "2023-cs-q53",
+        "number": 53,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 56
+      },
+      {
+        "id": "2023-cs-q54",
+        "number": 54,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "D"
+        ],
+        "mta": false,
+        "page": 57
+      },
+      {
+        "id": "2023-cs-q55",
+        "number": 55,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B"
+        ],
+        "mta": false,
+        "page": 58
+      },
+      {
+        "id": "2023-cs-q56",
+        "number": 56,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          5040.0,
+          5040.0
+        ],
+        "mta": false,
+        "page": 59
+      },
+      {
+        "id": "2023-cs-q57",
+        "number": 57,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          4096.0,
+          4096.0
+        ],
+        "mta": false,
+        "page": 60
+      },
+      {
+        "id": "2023-cs-q58",
+        "number": 58,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          5.0,
+          5.0
+        ],
+        "mta": false,
+        "page": 61
+      },
+      {
+        "id": "2023-cs-q59",
+        "number": 59,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          8.0,
+          8.0
+        ],
+        "mta": false,
+        "page": 62
+      },
+      {
+        "id": "2023-cs-q60",
+        "number": 60,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          2.374,
+          2.376
+        ],
+        "mta": false,
+        "page": 63
+      },
+      {
+        "id": "2023-cs-q61",
+        "number": 61,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          2.0,
+          2.0
+        ],
+        "mta": false,
+        "page": 64
+      },
+      {
+        "id": "2023-cs-q62",
+        "number": 62,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          6.0,
+          6.0
+        ],
+        "mta": false,
+        "page": 65
+      },
+      {
+        "id": "2023-cs-q63",
+        "number": 63,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          4.0,
+          4.0
+        ],
+        "mta": false,
+        "page": 67
+      },
+      {
+        "id": "2023-cs-q64",
+        "number": 64,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          19.0,
+          19.0
+        ],
+        "mta": false,
+        "page": 68
+      },
+      {
+        "id": "2023-cs-q65",
+        "number": 65,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          3.0,
+          3.0
+        ],
+        "mta": false,
+        "page": 69
+      }
+    ]
+  },
+  {
+    "id": "2024-cs1",
+    "title": "GATE 2024 CS-1",
+    "year": 2024,
+    "kind": "official",
+    "minutes": 180,
+    "paperUrl": "https://gate2026.iitg.ac.in/doc/download/2024/CS124S5.pdf",
+    "keyUrl": "https://gate2026.iitg.ac.in/doc/download/2024/CS1FinalAnswerKey.pdf",
+    "sourceUrl": "https://gate2026.iitg.ac.in/download.html",
+    "checked": "2026-12-14",
+    "questions": [
+      {
+        "id": "2024-cs1-q1",
+        "number": 1,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 1
+      },
+      {
+        "id": "2024-cs1-q2",
+        "number": 2,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 1
+      },
+      {
+        "id": "2024-cs1-q3",
+        "number": 3,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 2
+      },
+      {
+        "id": "2024-cs1-q4",
+        "number": 4,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 2
+      },
+      {
+        "id": "2024-cs1-q5",
+        "number": 5,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 3
+      },
+      {
+        "id": "2024-cs1-q6",
+        "number": 6,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 4
+      },
+      {
+        "id": "2024-cs1-q7",
+        "number": 7,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 5
+      },
+      {
+        "id": "2024-cs1-q8",
+        "number": 8,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 6
+      },
+      {
+        "id": "2024-cs1-q9",
+        "number": 9,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 7
+      },
+      {
+        "id": "2024-cs1-q10",
+        "number": 10,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 7
+      },
+      {
+        "id": "2024-cs1-q11",
+        "number": 11,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 8
+      },
+      {
+        "id": "2024-cs1-q12",
+        "number": 12,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 8
+      },
+      {
+        "id": "2024-cs1-q13",
+        "number": 13,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 9
+      },
+      {
+        "id": "2024-cs1-q14",
+        "number": 14,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 9
+      },
+      {
+        "id": "2024-cs1-q15",
+        "number": 15,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 10
+      },
+      {
+        "id": "2024-cs1-q16",
+        "number": 16,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 11
+      },
+      {
+        "id": "2024-cs1-q17",
+        "number": 17,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 11
+      },
+      {
+        "id": "2024-cs1-q18",
+        "number": 18,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 12
+      },
+      {
+        "id": "2024-cs1-q19",
+        "number": 19,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 13
+      },
+      {
+        "id": "2024-cs1-q20",
+        "number": 20,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 14
+      },
+      {
+        "id": "2024-cs1-q21",
+        "number": 21,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 15
+      },
+      {
+        "id": "2024-cs1-q22",
+        "number": 22,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "C"
+        ],
+        "mta": false,
+        "page": 15
+      },
+      {
+        "id": "2024-cs1-q23",
+        "number": 23,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 16
+      },
+      {
+        "id": "2024-cs1-q24",
+        "number": 24,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 16
+      },
+      {
+        "id": "2024-cs1-q25",
+        "number": 25,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 17
+      },
+      {
+        "id": "2024-cs1-q26",
+        "number": 26,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "D"
+        ],
+        "mta": false,
+        "page": 17
+      },
+      {
+        "id": "2024-cs1-q27",
+        "number": 27,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 18
+      },
+      {
+        "id": "2024-cs1-q28",
+        "number": 28,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "C"
+        ],
+        "mta": false,
+        "page": 18
+      },
+      {
+        "id": "2024-cs1-q29",
+        "number": 29,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "D"
+        ],
+        "mta": false,
+        "page": 19
+      },
+      {
+        "id": "2024-cs1-q30",
+        "number": 30,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 19
+      },
+      {
+        "id": "2024-cs1-q31",
+        "number": 31,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "C"
+        ],
+        "mta": false,
+        "page": 20
+      },
+      {
+        "id": "2024-cs1-q32",
+        "number": 32,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          2.0,
+          2.0
+        ],
+        "mta": false,
+        "page": 20
+      },
+      {
+        "id": "2024-cs1-q33",
+        "number": 33,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          6.0,
+          6.0
+        ],
+        "mta": false,
+        "page": 20
+      },
+      {
+        "id": "2024-cs1-q34",
+        "number": 34,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          16.0,
+          16.0
+        ],
+        "mta": false,
+        "page": 21
+      },
+      {
+        "id": "2024-cs1-q35",
+        "number": 35,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          2.0,
+          2.0
+        ],
+        "mta": false,
+        "page": 21
+      },
+      {
+        "id": "2024-cs1-q36",
+        "number": 36,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2024-cs1-q37",
+        "number": 37,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 23
+      },
+      {
+        "id": "2024-cs1-q38",
+        "number": 38,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 24
+      },
+      {
+        "id": "2024-cs1-q39",
+        "number": 39,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 25
+      },
+      {
+        "id": "2024-cs1-q40",
+        "number": 40,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 26
+      },
+      {
+        "id": "2024-cs1-q41",
+        "number": 41,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 26
+      },
+      {
+        "id": "2024-cs1-q42",
+        "number": 42,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 27
+      },
+      {
+        "id": "2024-cs1-q43",
+        "number": 43,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 27
+      },
+      {
+        "id": "2024-cs1-q44",
+        "number": 44,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 28
+      },
+      {
+        "id": "2024-cs1-q45",
+        "number": 45,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 28
+      },
+      {
+        "id": "2024-cs1-q46",
+        "number": 46,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 29
+      },
+      {
+        "id": "2024-cs1-q47",
+        "number": 47,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B"
+        ],
+        "mta": false,
+        "page": 29
+      },
+      {
+        "id": "2024-cs1-q48",
+        "number": 48,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 30
+      },
+      {
+        "id": "2024-cs1-q49",
+        "number": 49,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 30
+      },
+      {
+        "id": "2024-cs1-q50",
+        "number": 50,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 31
+      },
+      {
+        "id": "2024-cs1-q51",
+        "number": 51,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 32
+      },
+      {
+        "id": "2024-cs1-q52",
+        "number": 52,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 32
+      },
+      {
+        "id": "2024-cs1-q53",
+        "number": 53,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 33
+      },
+      {
+        "id": "2024-cs1-q54",
+        "number": 54,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          4096.0,
+          4096.0
+        ],
+        "mta": false,
+        "page": 33
+      },
+      {
+        "id": "2024-cs1-q55",
+        "number": 55,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          3.0,
+          3.0
+        ],
+        "mta": false,
+        "page": 33
+      },
+      {
+        "id": "2024-cs1-q56",
+        "number": 56,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          3.0,
+          3.0
+        ],
+        "mta": false,
+        "page": 33
+      },
+      {
+        "id": "2024-cs1-q57",
+        "number": 57,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          14.0,
+          14.0
+        ],
+        "mta": false,
+        "page": 34
+      },
+      {
+        "id": "2024-cs1-q58",
+        "number": 58,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          40.0,
+          40.0
+        ],
+        "mta": false,
+        "page": 34
+      },
+      {
+        "id": "2024-cs1-q59",
+        "number": 59,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          179.0,
+          179.0
+        ],
+        "mta": false,
+        "page": 34
+      },
+      {
+        "id": "2024-cs1-q60",
+        "number": 60,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          60.0,
+          60.0
+        ],
+        "mta": false,
+        "page": 35
+      },
+      {
+        "id": "2024-cs1-q61",
+        "number": 61,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          44.0,
+          44.0
+        ],
+        "mta": false,
+        "page": 35
+      },
+      {
+        "id": "2024-cs1-q62",
+        "number": 62,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          6596.0,
+          6596.0
+        ],
+        "mta": false,
+        "page": 35
+      },
+      {
+        "id": "2024-cs1-q63",
+        "number": 63,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          0.37,
+          0.38
+        ],
+        "mta": false,
+        "page": 35
+      },
+      {
+        "id": "2024-cs1-q64",
+        "number": 64,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          4.0,
+          4.0
+        ],
+        "mta": false,
+        "page": 36
+      },
+      {
+        "id": "2024-cs1-q65",
+        "number": 65,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          6.0,
+          6.0
+        ],
+        "mta": false,
+        "page": 36
+      }
+    ]
+  },
+  {
+    "id": "2024-cs2",
+    "title": "GATE 2024 CS-2",
+    "year": 2024,
+    "kind": "official",
+    "minutes": 180,
+    "paperUrl": "https://gate2026.iitg.ac.in/doc/download/2024/CS224S6.pdf",
+    "keyUrl": "https://gate2026.iitg.ac.in/doc/download/2024/CS2FinalAnswerKey.pdf",
+    "sourceUrl": "https://gate2026.iitg.ac.in/download.html",
+    "checked": "2026-12-14",
+    "questions": [
+      {
+        "id": "2024-cs2-q1",
+        "number": 1,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 1
+      },
+      {
+        "id": "2024-cs2-q2",
+        "number": 2,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 1
+      },
+      {
+        "id": "2024-cs2-q3",
+        "number": 3,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 2
+      },
+      {
+        "id": "2024-cs2-q4",
+        "number": 4,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 2
+      },
+      {
+        "id": "2024-cs2-q5",
+        "number": 5,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 3
+      },
+      {
+        "id": "2024-cs2-q6",
+        "number": 6,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 4
+      },
+      {
+        "id": "2024-cs2-q7",
+        "number": 7,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 5
+      },
+      {
+        "id": "2024-cs2-q8",
+        "number": 8,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 6
+      },
+      {
+        "id": "2024-cs2-q9",
+        "number": 9,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 7
+      },
+      {
+        "id": "2024-cs2-q10",
+        "number": 10,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 8
+      },
+      {
+        "id": "2024-cs2-q11",
+        "number": 11,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 9
+      },
+      {
+        "id": "2024-cs2-q12",
+        "number": 12,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 9
+      },
+      {
+        "id": "2024-cs2-q13",
+        "number": 13,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 10
+      },
+      {
+        "id": "2024-cs2-q14",
+        "number": 14,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 11
+      },
+      {
+        "id": "2024-cs2-q15",
+        "number": 15,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 12
+      },
+      {
+        "id": "2024-cs2-q16",
+        "number": 16,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 12
+      },
+      {
+        "id": "2024-cs2-q17",
+        "number": 17,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 13
+      },
+      {
+        "id": "2024-cs2-q18",
+        "number": 18,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 13
+      },
+      {
+        "id": "2024-cs2-q19",
+        "number": 19,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 14
+      },
+      {
+        "id": "2024-cs2-q20",
+        "number": 20,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 14
+      },
+      {
+        "id": "2024-cs2-q21",
+        "number": 21,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 15
+      },
+      {
+        "id": "2024-cs2-q22",
+        "number": 22,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 16
+      },
+      {
+        "id": "2024-cs2-q23",
+        "number": 23,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 17
+      },
+      {
+        "id": "2024-cs2-q24",
+        "number": 24,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 17
+      },
+      {
+        "id": "2024-cs2-q25",
+        "number": 25,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "B"
+        ],
+        "mta": false,
+        "page": 18
+      },
+      {
+        "id": "2024-cs2-q26",
+        "number": 26,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "B"
+        ],
+        "mta": false,
+        "page": 18
+      },
+      {
+        "id": "2024-cs2-q27",
+        "number": 27,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 19
+      },
+      {
+        "id": "2024-cs2-q28",
+        "number": 28,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 19
+      },
+      {
+        "id": "2024-cs2-q29",
+        "number": 29,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 20
+      },
+      {
+        "id": "2024-cs2-q30",
+        "number": 30,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 20
+      },
+      {
+        "id": "2024-cs2-q31",
+        "number": 31,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 21
+      },
+      {
+        "id": "2024-cs2-q32",
+        "number": 32,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2024-cs2-q33",
+        "number": 33,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2024-cs2-q34",
+        "number": 34,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          5.0,
+          5.0
+        ],
+        "mta": false,
+        "page": 23
+      },
+      {
+        "id": "2024-cs2-q35",
+        "number": 35,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          3.0,
+          3.0
+        ],
+        "mta": false,
+        "page": 23
+      },
+      {
+        "id": "2024-cs2-q36",
+        "number": 36,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 24
+      },
+      {
+        "id": "2024-cs2-q37",
+        "number": 37,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 25
+      },
+      {
+        "id": "2024-cs2-q38",
+        "number": 38,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 25
+      },
+      {
+        "id": "2024-cs2-q39",
+        "number": 39,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 26
+      },
+      {
+        "id": "2024-cs2-q40",
+        "number": 40,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 27
+      },
+      {
+        "id": "2024-cs2-q41",
+        "number": 41,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 28
+      },
+      {
+        "id": "2024-cs2-q42",
+        "number": 42,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 29
+      },
+      {
+        "id": "2024-cs2-q43",
+        "number": 43,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 30
+      },
+      {
+        "id": "2024-cs2-q44",
+        "number": 44,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 31
+      },
+      {
+        "id": "2024-cs2-q45",
+        "number": 45,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 31
+      },
+      {
+        "id": "2024-cs2-q46",
+        "number": 46,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 32
+      },
+      {
+        "id": "2024-cs2-q47",
+        "number": 47,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B"
+        ],
+        "mta": false,
+        "page": 32
+      },
+      {
+        "id": "2024-cs2-q48",
+        "number": 48,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 33
+      },
+      {
+        "id": "2024-cs2-q49",
+        "number": 49,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 34
+      },
+      {
+        "id": "2024-cs2-q50",
+        "number": 50,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 35
+      },
+      {
+        "id": "2024-cs2-q51",
+        "number": 51,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 36
+      },
+      {
+        "id": "2024-cs2-q52",
+        "number": 52,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 36
+      },
+      {
+        "id": "2024-cs2-q53",
+        "number": 53,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          29.5,
+          30.5
+        ],
+        "mta": false,
+        "page": 37
+      },
+      {
+        "id": "2024-cs2-q54",
+        "number": 54,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          4.0,
+          4.0
+        ],
+        "mta": false,
+        "page": 37
+      },
+      {
+        "id": "2024-cs2-q55",
+        "number": 55,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          500.0,
+          500.0
+        ],
+        "mta": false,
+        "page": 37
+      },
+      {
+        "id": "2024-cs2-q56",
+        "number": 56,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          50.0,
+          50.0
+        ],
+        "mta": false,
+        "page": 37
+      },
+      {
+        "id": "2024-cs2-q57",
+        "number": 57,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          32.0,
+          32.0
+        ],
+        "mta": false,
+        "page": 37
+      },
+      {
+        "id": "2024-cs2-q58",
+        "number": 58,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          2.9,
+          3.1
+        ],
+        "mta": false,
+        "page": 38
+      },
+      {
+        "id": "2024-cs2-q59",
+        "number": 59,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          9.0,
+          9.0
+        ],
+        "mta": false,
+        "page": 38
+      },
+      {
+        "id": "2024-cs2-q60",
+        "number": 60,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          2.0,
+          2.0
+        ],
+        "mta": false,
+        "page": 38
+      },
+      {
+        "id": "2024-cs2-q61",
+        "number": 61,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          34.0,
+          34.0
+        ],
+        "mta": false,
+        "page": 39
+      },
+      {
+        "id": "2024-cs2-q62",
+        "number": 62,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          15.0,
+          15.0
+        ],
+        "mta": false,
+        "page": 39
+      },
+      {
+        "id": "2024-cs2-q63",
+        "number": 63,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          4.0,
+          4.0
+        ],
+        "mta": false,
+        "page": 39
+      },
+      {
+        "id": "2024-cs2-q64",
+        "number": 64,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          1028.0,
+          1028.0
+        ],
+        "mta": false,
+        "page": 40
+      },
+      {
+        "id": "2024-cs2-q65",
+        "number": 65,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          9.0,
+          9.0
+        ],
+        "mta": false,
+        "page": 40
+      }
+    ]
+  },
+  {
+    "id": "2025-cs1",
+    "title": "GATE 2025 CS-1",
+    "year": 2025,
+    "kind": "official",
+    "minutes": 180,
+    "paperUrl": "https://gate2026.iitg.ac.in/doc/download/2025/CS12025.pdf",
+    "keyUrl": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS1_Keys.pdf",
+    "sourceUrl": "https://gate2026.iitg.ac.in/download.html",
+    "checked": "2026-12-14",
+    "questions": [
+      {
+        "id": "2025-cs1-q1",
+        "number": 1,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 1
+      },
+      {
+        "id": "2025-cs1-q2",
+        "number": 2,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 2
+      },
+      {
+        "id": "2025-cs1-q3",
+        "number": 3,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 3
+      },
+      {
+        "id": "2025-cs1-q4",
+        "number": 4,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 4
+      },
+      {
+        "id": "2025-cs1-q5",
+        "number": 5,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 5
+      },
+      {
+        "id": "2025-cs1-q6",
+        "number": 6,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 6
+      },
+      {
+        "id": "2025-cs1-q7",
+        "number": 7,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 7
+      },
+      {
+        "id": "2025-cs1-q8",
+        "number": 8,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 8
+      },
+      {
+        "id": "2025-cs1-q9",
+        "number": 9,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 9
+      },
+      {
+        "id": "2025-cs1-q10",
+        "number": 10,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 10
+      },
+      {
+        "id": "2025-cs1-q11",
+        "number": 11,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 10
+      },
+      {
+        "id": "2025-cs1-q12",
+        "number": 12,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 12
+      },
+      {
+        "id": "2025-cs1-q13",
+        "number": 13,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 13
+      },
+      {
+        "id": "2025-cs1-q14",
+        "number": 14,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 14
+      },
+      {
+        "id": "2025-cs1-q15",
+        "number": 15,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 15
+      },
+      {
+        "id": "2025-cs1-q16",
+        "number": 16,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 16
+      },
+      {
+        "id": "2025-cs1-q17",
+        "number": 17,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 17
+      },
+      {
+        "id": "2025-cs1-q18",
+        "number": 18,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 18
+      },
+      {
+        "id": "2025-cs1-q19",
+        "number": 19,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 19
+      },
+      {
+        "id": "2025-cs1-q20",
+        "number": 20,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 20
+      },
+      {
+        "id": "2025-cs1-q21",
+        "number": 21,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 21
+      },
+      {
+        "id": "2025-cs1-q22",
+        "number": 22,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2025-cs1-q23",
+        "number": 23,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "D"
+        ],
+        "mta": false,
+        "page": 23
+      },
+      {
+        "id": "2025-cs1-q24",
+        "number": 24,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 24
+      },
+      {
+        "id": "2025-cs1-q25",
+        "number": 25,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 25
+      },
+      {
+        "id": "2025-cs1-q26",
+        "number": 26,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "B"
+        ],
+        "mta": false,
+        "page": 26
+      },
+      {
+        "id": "2025-cs1-q27",
+        "number": 27,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 27
+      },
+      {
+        "id": "2025-cs1-q28",
+        "number": 28,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 28
+      },
+      {
+        "id": "2025-cs1-q29",
+        "number": 29,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          21.0,
+          21.0
+        ],
+        "mta": false,
+        "page": 29
+      },
+      {
+        "id": "2025-cs1-q30",
+        "number": 30,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          195.0,
+          195.0
+        ],
+        "mta": false,
+        "page": 30
+      },
+      {
+        "id": "2025-cs1-q31",
+        "number": 31,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          -2.1,
+          -1.9
+        ],
+        "mta": false,
+        "page": 31
+      },
+      {
+        "id": "2025-cs1-q32",
+        "number": 32,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          0.49,
+          0.51
+        ],
+        "mta": false,
+        "page": 32
+      },
+      {
+        "id": "2025-cs1-q33",
+        "number": 33,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          435.0,
+          435.0
+        ],
+        "mta": false,
+        "page": 33
+      },
+      {
+        "id": "2025-cs1-q34",
+        "number": 34,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          25.0,
+          25.0
+        ],
+        "mta": false,
+        "page": 34
+      },
+      {
+        "id": "2025-cs1-q35",
+        "number": 35,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          5.0,
+          5.0
+        ],
+        "mta": false,
+        "page": 35
+      },
+      {
+        "id": "2025-cs1-q36",
+        "number": 36,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 36
+      },
+      {
+        "id": "2025-cs1-q37",
+        "number": 37,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 37
+      },
+      {
+        "id": "2025-cs1-q38",
+        "number": 38,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 38
+      },
+      {
+        "id": "2025-cs1-q39",
+        "number": 39,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 39
+      },
+      {
+        "id": "2025-cs1-q40",
+        "number": 40,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 40
+      },
+      {
+        "id": "2025-cs1-q41",
+        "number": 41,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 41
+      },
+      {
+        "id": "2025-cs1-q42",
+        "number": 42,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 42
+      },
+      {
+        "id": "2025-cs1-q43",
+        "number": 43,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 43
+      },
+      {
+        "id": "2025-cs1-q44",
+        "number": 44,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 44
+      },
+      {
+        "id": "2025-cs1-q45",
+        "number": 45,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 45
+      },
+      {
+        "id": "2025-cs1-q46",
+        "number": 46,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "D"
+        ],
+        "mta": false,
+        "page": 46
+      },
+      {
+        "id": "2025-cs1-q47",
+        "number": 47,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 47
+      },
+      {
+        "id": "2025-cs1-q48",
+        "number": 48,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 48
+      },
+      {
+        "id": "2025-cs1-q49",
+        "number": 49,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 49
+      },
+      {
+        "id": "2025-cs1-q50",
+        "number": 50,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 50
+      },
+      {
+        "id": "2025-cs1-q51",
+        "number": 51,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          65468.0,
+          65468.0
+        ],
+        "mta": false,
+        "page": 51
+      },
+      {
+        "id": "2025-cs1-q52",
+        "number": 52,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          6.0,
+          6.0
+        ],
+        "mta": false,
+        "page": 52
+      },
+      {
+        "id": "2025-cs1-q53",
+        "number": 53,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          11.83,
+          11.87
+        ],
+        "mta": false,
+        "page": 53
+      },
+      {
+        "id": "2025-cs1-q54",
+        "number": 54,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          6.0,
+          6.0
+        ],
+        "mta": false,
+        "page": 54
+      },
+      {
+        "id": "2025-cs1-q55",
+        "number": 55,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          26.0,
+          26.0
+        ],
+        "mta": false,
+        "page": 55
+      },
+      {
+        "id": "2025-cs1-q56",
+        "number": 56,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          0.949,
+          0.952
+        ],
+        "mta": false,
+        "page": 56
+      },
+      {
+        "id": "2025-cs1-q57",
+        "number": 57,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          7.0,
+          7.0
+        ],
+        "mta": false,
+        "page": 57
+      },
+      {
+        "id": "2025-cs1-q58",
+        "number": 58,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          0.3,
+          0.302
+        ],
+        "mta": false,
+        "page": 58
+      },
+      {
+        "id": "2025-cs1-q59",
+        "number": 59,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          5.0,
+          5.0
+        ],
+        "mta": false,
+        "page": 59
+      },
+      {
+        "id": "2025-cs1-q60",
+        "number": 60,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          7.0,
+          8.0
+        ],
+        "mta": false,
+        "page": 60
+      },
+      {
+        "id": "2025-cs1-q61",
+        "number": 61,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          5.0,
+          5.0
+        ],
+        "mta": false,
+        "page": 61
+      },
+      {
+        "id": "2025-cs1-q62",
+        "number": 62,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          5.0,
+          5.0
+        ],
+        "mta": false,
+        "page": 62
+      },
+      {
+        "id": "2025-cs1-q63",
+        "number": 63,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          46.0,
+          46.0
+        ],
+        "mta": false,
+        "page": 63
+      },
+      {
+        "id": "2025-cs1-q64",
+        "number": 64,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          5.0,
+          5.0
+        ],
+        "mta": false,
+        "page": 64
+      },
+      {
+        "id": "2025-cs1-q65",
+        "number": 65,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          10.0,
+          11.0
+        ],
+        "mta": false,
+        "page": 64
+      }
+    ]
+  },
+  {
+    "id": "2025-cs2",
+    "title": "GATE 2025 CS-2",
+    "year": 2025,
+    "kind": "official",
+    "minutes": 180,
+    "paperUrl": "https://gate2026.iitg.ac.in/doc/download/2025/CS22025.pdf",
+    "keyUrl": "https://gate2026.iitg.ac.in/doc/download/2025_Key/CS2_Keys.pdf",
+    "sourceUrl": "https://gate2026.iitg.ac.in/download.html",
+    "checked": "2026-12-14",
+    "questions": [
+      {
+        "id": "2025-cs2-q1",
+        "number": 1,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 1
+      },
+      {
+        "id": "2025-cs2-q2",
+        "number": 2,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 2
+      },
+      {
+        "id": "2025-cs2-q3",
+        "number": 3,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 3
+      },
+      {
+        "id": "2025-cs2-q4",
+        "number": 4,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 4
+      },
+      {
+        "id": "2025-cs2-q5",
+        "number": 5,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 5
+      },
+      {
+        "id": "2025-cs2-q6",
+        "number": 6,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 6
+      },
+      {
+        "id": "2025-cs2-q7",
+        "number": 7,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 7
+      },
+      {
+        "id": "2025-cs2-q8",
+        "number": 8,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 8
+      },
+      {
+        "id": "2025-cs2-q9",
+        "number": 9,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 9
+      },
+      {
+        "id": "2025-cs2-q10",
+        "number": 10,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 10
+      },
+      {
+        "id": "2025-cs2-q11",
+        "number": 11,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 11
+      },
+      {
+        "id": "2025-cs2-q12",
+        "number": 12,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 11
+      },
+      {
+        "id": "2025-cs2-q13",
+        "number": 13,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 12
+      },
+      {
+        "id": "2025-cs2-q14",
+        "number": 14,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 13
+      },
+      {
+        "id": "2025-cs2-q15",
+        "number": 15,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 13
+      },
+      {
+        "id": "2025-cs2-q16",
+        "number": 16,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 14
+      },
+      {
+        "id": "2025-cs2-q17",
+        "number": 17,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 15
+      },
+      {
+        "id": "2025-cs2-q18",
+        "number": 18,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 16
+      },
+      {
+        "id": "2025-cs2-q19",
+        "number": 19,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 17
+      },
+      {
+        "id": "2025-cs2-q20",
+        "number": 20,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 18
+      },
+      {
+        "id": "2025-cs2-q21",
+        "number": 21,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 18
+      },
+      {
+        "id": "2025-cs2-q22",
+        "number": 22,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 19
+      },
+      {
+        "id": "2025-cs2-q23",
+        "number": 23,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 20
+      },
+      {
+        "id": "2025-cs2-q24",
+        "number": 24,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 20
+      },
+      {
+        "id": "2025-cs2-q25",
+        "number": 25,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 21
+      },
+      {
+        "id": "2025-cs2-q26",
+        "number": 26,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 21
+      },
+      {
+        "id": "2025-cs2-q27",
+        "number": 27,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2025-cs2-q28",
+        "number": 28,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2025-cs2-q29",
+        "number": 29,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 23
+      },
+      {
+        "id": "2025-cs2-q30",
+        "number": 30,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 24
+      },
+      {
+        "id": "2025-cs2-q31",
+        "number": 31,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 25
+      },
+      {
+        "id": "2025-cs2-q32",
+        "number": 32,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          13.0,
+          13.0
+        ],
+        "mta": false,
+        "page": 25
+      },
+      {
+        "id": "2025-cs2-q33",
+        "number": 33,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          21.0,
+          21.0
+        ],
+        "mta": false,
+        "page": 26
+      },
+      {
+        "id": "2025-cs2-q34",
+        "number": 34,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          250.0,
+          250.0
+        ],
+        "mta": false,
+        "page": 26
+      },
+      {
+        "id": "2025-cs2-q35",
+        "number": 35,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          4.0,
+          4.0
+        ],
+        "mta": false,
+        "page": 26
+      },
+      {
+        "id": "2025-cs2-q36",
+        "number": 36,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 27
+      },
+      {
+        "id": "2025-cs2-q37",
+        "number": 37,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 28
+      },
+      {
+        "id": "2025-cs2-q38",
+        "number": 38,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 29
+      },
+      {
+        "id": "2025-cs2-q39",
+        "number": 39,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 30
+      },
+      {
+        "id": "2025-cs2-q40",
+        "number": 40,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 30
+      },
+      {
+        "id": "2025-cs2-q41",
+        "number": 41,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 31
+      },
+      {
+        "id": "2025-cs2-q42",
+        "number": 42,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 31
+      },
+      {
+        "id": "2025-cs2-q43",
+        "number": 43,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "D"
+        ],
+        "mta": false,
+        "page": 32
+      },
+      {
+        "id": "2025-cs2-q44",
+        "number": 44,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 33
+      },
+      {
+        "id": "2025-cs2-q45",
+        "number": 45,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 34
+      },
+      {
+        "id": "2025-cs2-q46",
+        "number": 46,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 35
+      },
+      {
+        "id": "2025-cs2-q47",
+        "number": 47,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 36
+      },
+      {
+        "id": "2025-cs2-q48",
+        "number": 48,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 37
+      },
+      {
+        "id": "2025-cs2-q49",
+        "number": 49,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 38
+      },
+      {
+        "id": "2025-cs2-q50",
+        "number": 50,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 38
+      },
+      {
+        "id": "2025-cs2-q51",
+        "number": 51,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 39
+      },
+      {
+        "id": "2025-cs2-q52",
+        "number": 52,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "C"
+        ],
+        "mta": false,
+        "page": 40
+      },
+      {
+        "id": "2025-cs2-q53",
+        "number": 53,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 41
+      },
+      {
+        "id": "2025-cs2-q54",
+        "number": 54,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 42
+      },
+      {
+        "id": "2025-cs2-q55",
+        "number": 55,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          4.0,
+          4.0
+        ],
+        "mta": false,
+        "page": 43
+      },
+      {
+        "id": "2025-cs2-q56",
+        "number": 56,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          260.2,
+          261.2
+        ],
+        "mta": false,
+        "page": 43
+      },
+      {
+        "id": "2025-cs2-q57",
+        "number": 57,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          33.0,
+          33.0
+        ],
+        "mta": false,
+        "page": 43
+      },
+      {
+        "id": "2025-cs2-q58",
+        "number": 58,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          11.0,
+          11.0
+        ],
+        "mta": false,
+        "page": 44
+      },
+      {
+        "id": "2025-cs2-q59",
+        "number": 59,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          6.0,
+          6.0
+        ],
+        "mta": false,
+        "page": 44
+      },
+      {
+        "id": "2025-cs2-q60",
+        "number": 60,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          6.0,
+          6.0
+        ],
+        "mta": false,
+        "page": 45
+      },
+      {
+        "id": "2025-cs2-q61",
+        "number": 61,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          3.0,
+          3.0
+        ],
+        "mta": false,
+        "page": 45
+      },
+      {
+        "id": "2025-cs2-q62",
+        "number": 62,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          111.0,
+          111.0
+        ],
+        "mta": false,
+        "page": 46
+      },
+      {
+        "id": "2025-cs2-q63",
+        "number": 63,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          46.0,
+          46.0
+        ],
+        "mta": false,
+        "page": 47
+      },
+      {
+        "id": "2025-cs2-q64",
+        "number": 64,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          0.5,
+          0.5
+        ],
+        "mta": false,
+        "page": 47
+      },
+      {
+        "id": "2025-cs2-q65",
+        "number": 65,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          0.7,
+          0.8
+        ],
+        "mta": false,
+        "page": 48
+      }
+    ]
+  },
+  {
+    "id": "2026-cs1",
+    "title": "GATE 2026 CS-1",
+    "year": 2026,
+    "kind": "official",
+    "minutes": 180,
+    "paperUrl": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS1.pdf",
+    "keyUrl": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS1_Keys.pdf",
+    "sourceUrl": "https://gate2026.iitg.ac.in/QPs-answer-keys.html",
+    "checked": "2026-12-14",
+    "questions": [
+      {
+        "id": "2026-cs1-q1",
+        "number": 1,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 1
+      },
+      {
+        "id": "2026-cs1-q2",
+        "number": 2,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 2
+      },
+      {
+        "id": "2026-cs1-q3",
+        "number": 3,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 3
+      },
+      {
+        "id": "2026-cs1-q4",
+        "number": 4,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 4
+      },
+      {
+        "id": "2026-cs1-q5",
+        "number": 5,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 4
+      },
+      {
+        "id": "2026-cs1-q6",
+        "number": 6,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 5
+      },
+      {
+        "id": "2026-cs1-q7",
+        "number": 7,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 6
+      },
+      {
+        "id": "2026-cs1-q8",
+        "number": 8,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 7
+      },
+      {
+        "id": "2026-cs1-q9",
+        "number": 9,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 8
+      },
+      {
+        "id": "2026-cs1-q10",
+        "number": 10,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 9
+      },
+      {
+        "id": "2026-cs1-q11",
+        "number": 11,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 10
+      },
+      {
+        "id": "2026-cs1-q12",
+        "number": 12,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 10
+      },
+      {
+        "id": "2026-cs1-q13",
+        "number": 13,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 11
+      },
+      {
+        "id": "2026-cs1-q14",
+        "number": 14,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 11
+      },
+      {
+        "id": "2026-cs1-q15",
+        "number": 15,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 12
+      },
+      {
+        "id": "2026-cs1-q16",
+        "number": 16,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 13
+      },
+      {
+        "id": "2026-cs1-q17",
+        "number": 17,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 14
+      },
+      {
+        "id": "2026-cs1-q18",
+        "number": 18,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 15
+      },
+      {
+        "id": "2026-cs1-q19",
+        "number": 19,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 15
+      },
+      {
+        "id": "2026-cs1-q20",
+        "number": 20,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 16
+      },
+      {
+        "id": "2026-cs1-q21",
+        "number": 21,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "C"
+        ],
+        "mta": false,
+        "page": 16
+      },
+      {
+        "id": "2026-cs1-q22",
+        "number": 22,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 17
+      },
+      {
+        "id": "2026-cs1-q23",
+        "number": 23,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 18
+      },
+      {
+        "id": "2026-cs1-q24",
+        "number": 24,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 19
+      },
+      {
+        "id": "2026-cs1-q25",
+        "number": 25,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 20
+      },
+      {
+        "id": "2026-cs1-q26",
+        "number": 26,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 20
+      },
+      {
+        "id": "2026-cs1-q27",
+        "number": 27,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 21
+      },
+      {
+        "id": "2026-cs1-q28",
+        "number": 28,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 21
+      },
+      {
+        "id": "2026-cs1-q29",
+        "number": 29,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "C"
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2026-cs1-q30",
+        "number": 30,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2026-cs1-q31",
+        "number": 31,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 23
+      },
+      {
+        "id": "2026-cs1-q32",
+        "number": 32,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          3.0,
+          3.0
+        ],
+        "mta": false,
+        "page": 23
+      },
+      {
+        "id": "2026-cs1-q33",
+        "number": 33,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          11.0,
+          11.0
+        ],
+        "mta": false,
+        "page": 23
+      },
+      {
+        "id": "2026-cs1-q34",
+        "number": 34,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          9.0,
+          9.0
+        ],
+        "mta": false,
+        "page": 24
+      },
+      {
+        "id": "2026-cs1-q35",
+        "number": 35,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          6.0,
+          6.0
+        ],
+        "mta": false,
+        "page": 24
+      },
+      {
+        "id": "2026-cs1-q36",
+        "number": 36,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 25
+      },
+      {
+        "id": "2026-cs1-q37",
+        "number": 37,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 26
+      },
+      {
+        "id": "2026-cs1-q38",
+        "number": 38,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 27
+      },
+      {
+        "id": "2026-cs1-q39",
+        "number": 39,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 28
+      },
+      {
+        "id": "2026-cs1-q40",
+        "number": 40,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 29
+      },
+      {
+        "id": "2026-cs1-q41",
+        "number": 41,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 30
+      },
+      {
+        "id": "2026-cs1-q42",
+        "number": 42,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 31
+      },
+      {
+        "id": "2026-cs1-q43",
+        "number": 43,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 32
+      },
+      {
+        "id": "2026-cs1-q44",
+        "number": 44,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 33
+      },
+      {
+        "id": "2026-cs1-q45",
+        "number": 45,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 34
+      },
+      {
+        "id": "2026-cs1-q46",
+        "number": 46,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 35
+      },
+      {
+        "id": "2026-cs1-q47",
+        "number": 47,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 35
+      },
+      {
+        "id": "2026-cs1-q48",
+        "number": 48,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 36
+      },
+      {
+        "id": "2026-cs1-q49",
+        "number": 49,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "D"
+        ],
+        "mta": false,
+        "page": 37
+      },
+      {
+        "id": "2026-cs1-q50",
+        "number": 50,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 38
+      },
+      {
+        "id": "2026-cs1-q51",
+        "number": 51,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 39
+      },
+      {
+        "id": "2026-cs1-q52",
+        "number": 52,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 40
+      },
+      {
+        "id": "2026-cs1-q53",
+        "number": 53,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 41
+      },
+      {
+        "id": "2026-cs1-q54",
+        "number": 54,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 42
+      },
+      {
+        "id": "2026-cs1-q55",
+        "number": 55,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 43
+      },
+      {
+        "id": "2026-cs1-q56",
+        "number": 56,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 43
+      },
+      {
+        "id": "2026-cs1-q57",
+        "number": 57,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          34.0,
+          34.0
+        ],
+        "mta": false,
+        "page": 44
+      },
+      {
+        "id": "2026-cs1-q58",
+        "number": 58,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          4.24,
+          4.26
+        ],
+        "mta": false,
+        "page": 44
+      },
+      {
+        "id": "2026-cs1-q59",
+        "number": 59,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          77.3,
+          77.3
+        ],
+        "mta": false,
+        "page": 44
+      },
+      {
+        "id": "2026-cs1-q60",
+        "number": 60,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          95.0,
+          95.0
+        ],
+        "mta": false,
+        "page": 44
+      },
+      {
+        "id": "2026-cs1-q61",
+        "number": 61,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          65536.0,
+          65536.0
+        ],
+        "mta": false,
+        "page": 45
+      },
+      {
+        "id": "2026-cs1-q62",
+        "number": 62,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          7.0,
+          7.0
+        ],
+        "mta": false,
+        "page": 45
+      },
+      {
+        "id": "2026-cs1-q63",
+        "number": 63,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          4.0,
+          4.0
+        ],
+        "mta": false,
+        "page": 46
+      },
+      {
+        "id": "2026-cs1-q64",
+        "number": 64,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          9.5,
+          9.5
+        ],
+        "mta": false,
+        "page": 46
+      },
+      {
+        "id": "2026-cs1-q65",
+        "number": 65,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          6.0,
+          6.0
+        ],
+        "mta": false,
+        "page": 46
+      }
+    ]
+  },
+  {
+    "id": "2026-cs2",
+    "title": "GATE 2026 CS-2",
+    "year": 2026,
+    "kind": "official",
+    "minutes": 180,
+    "paperUrl": "https://gate2026.iitg.ac.in/doc/download/2026/QPs/CS2.pdf",
+    "keyUrl": "https://gate2026.iitg.ac.in/doc/download/2026/Keys/CS2_Keys.pdf",
+    "sourceUrl": "https://gate2026.iitg.ac.in/QPs-answer-keys.html",
+    "checked": "2026-12-14",
+    "questions": [
+      {
+        "id": "2026-cs2-q1",
+        "number": 1,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 1
+      },
+      {
+        "id": "2026-cs2-q2",
+        "number": 2,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 2
+      },
+      {
+        "id": "2026-cs2-q3",
+        "number": 3,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 3
+      },
+      {
+        "id": "2026-cs2-q4",
+        "number": 4,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 4
+      },
+      {
+        "id": "2026-cs2-q5",
+        "number": 5,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 4
+      },
+      {
+        "id": "2026-cs2-q6",
+        "number": 6,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 5
+      },
+      {
+        "id": "2026-cs2-q7",
+        "number": 7,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 6
+      },
+      {
+        "id": "2026-cs2-q8",
+        "number": 8,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 7
+      },
+      {
+        "id": "2026-cs2-q9",
+        "number": 9,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 8
+      },
+      {
+        "id": "2026-cs2-q10",
+        "number": 10,
+        "type": "MCQ",
+        "chapter": "aptitude",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 9
+      },
+      {
+        "id": "2026-cs2-q11",
+        "number": 11,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 10
+      },
+      {
+        "id": "2026-cs2-q12",
+        "number": 12,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 11
+      },
+      {
+        "id": "2026-cs2-q13",
+        "number": 13,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 12
+      },
+      {
+        "id": "2026-cs2-q14",
+        "number": 14,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 12
+      },
+      {
+        "id": "2026-cs2-q15",
+        "number": 15,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 13
+      },
+      {
+        "id": "2026-cs2-q16",
+        "number": 16,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 14
+      },
+      {
+        "id": "2026-cs2-q17",
+        "number": 17,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 14
+      },
+      {
+        "id": "2026-cs2-q18",
+        "number": 18,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 15
+      },
+      {
+        "id": "2026-cs2-q19",
+        "number": 19,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 16
+      },
+      {
+        "id": "2026-cs2-q20",
+        "number": 20,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 17
+      },
+      {
+        "id": "2026-cs2-q21",
+        "number": 21,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 17
+      },
+      {
+        "id": "2026-cs2-q22",
+        "number": 22,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 18
+      },
+      {
+        "id": "2026-cs2-q23",
+        "number": 23,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 18
+      },
+      {
+        "id": "2026-cs2-q24",
+        "number": 24,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 19
+      },
+      {
+        "id": "2026-cs2-q25",
+        "number": 25,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "B"
+        ],
+        "mta": false,
+        "page": 20
+      },
+      {
+        "id": "2026-cs2-q26",
+        "number": 26,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 20
+      },
+      {
+        "id": "2026-cs2-q27",
+        "number": 27,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "A",
+          "C"
+        ],
+        "mta": false,
+        "page": 21
+      },
+      {
+        "id": "2026-cs2-q28",
+        "number": 28,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "D"
+        ],
+        "mta": false,
+        "page": 21
+      },
+      {
+        "id": "2026-cs2-q29",
+        "number": 29,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2026-cs2-q30",
+        "number": 30,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          3.0,
+          3.0
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2026-cs2-q31",
+        "number": 31,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          24.0,
+          24.0
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2026-cs2-q32",
+        "number": 32,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          3.0,
+          3.0
+        ],
+        "mta": false,
+        "page": 22
+      },
+      {
+        "id": "2026-cs2-q33",
+        "number": 33,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          4094.0,
+          4094.0
+        ],
+        "mta": false,
+        "page": 23
+      },
+      {
+        "id": "2026-cs2-q34",
+        "number": 34,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          -60.25,
+          -60.25
+        ],
+        "mta": false,
+        "page": 23
+      },
+      {
+        "id": "2026-cs2-q35",
+        "number": 35,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 1,
+        "answer": [
+          13.0,
+          13.0
+        ],
+        "mta": false,
+        "page": 23
+      },
+      {
+        "id": "2026-cs2-q36",
+        "number": 36,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C"
+        ],
+        "mta": false,
+        "page": 24
+      },
+      {
+        "id": "2026-cs2-q37",
+        "number": 37,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 25
+      },
+      {
+        "id": "2026-cs2-q38",
+        "number": 38,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 25
+      },
+      {
+        "id": "2026-cs2-q39",
+        "number": 39,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 26
+      },
+      {
+        "id": "2026-cs2-q40",
+        "number": 40,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 27
+      },
+      {
+        "id": "2026-cs2-q41",
+        "number": 41,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 28
+      },
+      {
+        "id": "2026-cs2-q42",
+        "number": 42,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 29
+      },
+      {
+        "id": "2026-cs2-q43",
+        "number": 43,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "D"
+        ],
+        "mta": false,
+        "page": 30
+      },
+      {
+        "id": "2026-cs2-q44",
+        "number": 44,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "B"
+        ],
+        "mta": false,
+        "page": 30
+      },
+      {
+        "id": "2026-cs2-q45",
+        "number": 45,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 31
+      },
+      {
+        "id": "2026-cs2-q46",
+        "number": 46,
+        "type": "MCQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A"
+        ],
+        "mta": false,
+        "page": 32
+      },
+      {
+        "id": "2026-cs2-q47",
+        "number": 47,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 33
+      },
+      {
+        "id": "2026-cs2-q48",
+        "number": 48,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "mta": false,
+        "page": 34
+      },
+      {
+        "id": "2026-cs2-q49",
+        "number": 49,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "C"
+        ],
+        "mta": false,
+        "page": 35
+      },
+      {
+        "id": "2026-cs2-q50",
+        "number": 50,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B"
+        ],
+        "mta": false,
+        "page": 36
+      },
+      {
+        "id": "2026-cs2-q51",
+        "number": 51,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mta": false,
+        "page": 37
+      },
+      {
+        "id": "2026-cs2-q52",
+        "number": 52,
+        "type": "MSQ",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          "A",
+          "B"
+        ],
+        "mta": false,
+        "page": 38
+      },
+      {
+        "id": "2026-cs2-q53",
+        "number": 53,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          16417.0,
+          16417.0
+        ],
+        "mta": false,
+        "page": 38
+      },
+      {
+        "id": "2026-cs2-q54",
+        "number": 54,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          1536.0,
+          1536.0
+        ],
+        "mta": false,
+        "page": 39
+      },
+      {
+        "id": "2026-cs2-q55",
+        "number": 55,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          3.0,
+          3.0
+        ],
+        "mta": false,
+        "page": 39
+      },
+      {
+        "id": "2026-cs2-q56",
+        "number": 56,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          128.0,
+          128.0
+        ],
+        "mta": false,
+        "page": 39
+      },
+      {
+        "id": "2026-cs2-q57",
+        "number": 57,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          2.3,
+          2.4
+        ],
+        "mta": false,
+        "page": 39
+      },
+      {
+        "id": "2026-cs2-q58",
+        "number": 58,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          4.0,
+          4.0
+        ],
+        "mta": false,
+        "page": 40
+      },
+      {
+        "id": "2026-cs2-q59",
+        "number": 59,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          6.0,
+          6.0
+        ],
+        "mta": false,
+        "page": 40
+      },
+      {
+        "id": "2026-cs2-q60",
+        "number": 60,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          9.0,
+          9.0
+        ],
+        "mta": false,
+        "page": 40
+      },
+      {
+        "id": "2026-cs2-q61",
+        "number": 61,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          1.0,
+          1.0
+        ],
+        "mta": false,
+        "page": 41
+      },
+      {
+        "id": "2026-cs2-q62",
+        "number": 62,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          48.0,
+          48.0
+        ],
+        "mta": false,
+        "page": 41
+      },
+      {
+        "id": "2026-cs2-q63",
+        "number": 63,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          0.5,
+          0.5
+        ],
+        "mta": false,
+        "page": 41
+      },
+      {
+        "id": "2026-cs2-q64",
+        "number": 64,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          40.0,
+          40.0
+        ],
+        "mta": false,
+        "page": 41
+      },
+      {
+        "id": "2026-cs2-q65",
+        "number": 65,
+        "type": "NAT",
+        "chapter": "cs",
+        "marks": 2,
+        "answer": [
+          30.0,
+          30.0
+        ],
+        "mta": false,
+        "page": 42
+      }
+    ]
+  }
+]

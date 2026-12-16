@@ -24,6 +24,15 @@ export function mergeProgress(kind, remote, base, local) {
   if (equal(local, base)) return remote;
   if (local === null) return null;
   const merged = mergeValue(remote, base, local);
+  if (kind === "gate") {
+    // Never combine responses from a retake with an earlier timed session.
+    for (const [id, attempt] of Object.entries(local.exams)) {
+      const other = remote?.exams?.[id];
+      if (!other) continue;
+      if (other.startedAt !== attempt.startedAt) merged.exams[id] = other.startedAt > attempt.startedAt ? other : attempt;
+      else if (other.submittedAt || attempt.submittedAt) merged.exams[id] = other.submittedAt >= attempt.submittedAt ? other : attempt;
+    }
+  }
   if (kind === "activity") {
     merged.timeZone = remote?.timeZone || local.timeZone;
     merged.days = [...new Set([...(remote?.days || []), ...local.days])].sort().slice(-3660);

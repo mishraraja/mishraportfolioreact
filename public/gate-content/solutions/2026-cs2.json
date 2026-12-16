@@ -1,0 +1,782 @@
+[
+  [
+    1,
+    "verbal",
+    "A synonym for making progress faster",
+    [
+      "Expedite,hasten and hurry all involve increasing speed or reducing delay.",
+      "Accelerate has the same direction of meaning, whereas retard means slow down.",
+      "The correct word is accelerate, A."
+    ],
+    "Compare meanings rather than grammatical appearance alone.",
+    "A"
+  ],
+  [
+    2,
+    "analytical-spatial",
+    "The complement of a cut-out shape",
+    [
+      "Trace the white gap remaining inside square PQRS row by row, preserving the horizontal arm lengths.",
+      "Rotate that missing piece to compare it with each candidate; do not reflect it unless that orientation can actually be achieved by turning the piece.",
+      "Only shape iii fills every gap without covering an already black region. It is C."
+    ],
+    "Similar silhouettes can differ by one arm segment and fail the exact complement test.",
+    "C"
+  ],
+  [
+    3,
+    "probability",
+    "Three cloudy days in four",
+    [
+      "Choose the sunny day's location in C(4,1)=4 ways.",
+      "Each particular sequence has probability (1/2)⁴=1/16 by independence.",
+      "Total probability=4/16=1/4, A."
+    ],
+    "The specified count allows four different orders.",
+    "A"
+  ],
+  [
+    4,
+    "quantitative",
+    "Weighted stock gains",
+    [
+      "The investor buys 100/50=2 units of A and 80/80=1 unit of B.",
+      "Sale proceeds are 2×55+70=180, equal to the initial 180.",
+      "Net profit is zero, A. The ten-rupee gain on A is offset by the ten-rupee loss on B."
+    ],
+    "Price changes must be weighted by units held.",
+    "A"
+  ],
+  [
+    5,
+    "logic",
+    "A valid contrapositive",
+    [
+      "Write the premise R→D for raining implies dancing.",
+      "Its equivalent contrapositive is ¬D→¬R.",
+      "That is C. The converse and inverse offered elsewhere are not forced."
+    ],
+    "Only reverse the implication when also negating both sides.",
+    "C"
+  ],
+  [
+    6,
+    "verbal",
+    "Need and what satisfies it",
+    [
+      "Water satisfies thirst, and food satisfies hunger.",
+      "Both pairs use the same object-to-need relationship.",
+      "The matched nouns are thirst and hunger, A."
+    ],
+    "Mixing an action with a need changes the analogy's relationship.",
+    "A"
+  ],
+  [
+    7,
+    "analytical-spatial",
+    "Combining dot patterns",
+    [
+      "In each row the third tile is the cellwise union of filled dots in the first two tiles, as the complete top row confirms.",
+      "For row two this produces eight filled dots with only the top-left dot open. Row three reproduces the all-filled right column pattern of its middle tile with the other dots open.",
+      "The pair shown in i satisfies both row rules, A."
+    ],
+    "Compare corresponding dot positions, not just the total number of filled dots.",
+    "A"
+  ],
+  [
+    8,
+    "graph-math",
+    "A Hamiltonian cycle and a cut vertex",
+    [
+      "The 4×4 grid has a cycle visiting each vertex once: follow a serpentine route through the inner columns and close via the outer column.",
+      "Graph ii consists of three internally disjoint branches joining its upper-left and lower-right cities. Each internal city has degree two, forcing both incident edges in a Hamiltonian cycle, which would require degree three at each joining city. That is impossible for a cycle.",
+      "The required trip exists only in i, A."
+    ],
+    "Visiting cities once is Hamiltonian; visiting highways once would be an Euler problem.",
+    "A"
+  ],
+  [
+    9,
+    "analytical-spatial",
+    "Row and column shading totals",
+    [
+      "The required row counts are 3,1,2,2 and every column count is 2.",
+      "Option ii has rows 1011,0100,0011,1100, whose row sums and column sums match all constraints.",
+      "The other grids fail at least one count, so choose B."
+    ],
+    "Checking rows alone is insufficient when columns are independently constrained.",
+    "B"
+  ],
+  [
+    10,
+    "probability",
+    "Prime sums of two dice",
+    [
+      "Possible prime sums are 2,3,5,7,11.",
+      "Their ordered-pair counts are 1,2,4,6,2 respectively, totalling 15.",
+      "Of 36 equally likely outcomes the probability is 15/36, C."
+    ],
+    "One is not prime, and distinct sums have different numbers of realizations.",
+    "C"
+  ],
+  [
+    11,
+    "logic",
+    "One shared person known by all others",
+    [
+      "Choose the special person y first using ∃y.",
+      "For every different person x, require M(x,y) and ¬M(y,x). Guard the condition with x≠y so self-knowledge is irrelevant.",
+      "The resulting quantified expression is A."
+    ],
+    "Reversing ∃ and ∀ allows different special people for different observers.",
+    "A"
+  ],
+  [
+    12,
+    "trees-heaps",
+    "Where the root is visited",
+    [
+      "Inorder places the node between its left and right subtrees.",
+      "Preorder visits the node before both, while postorder visits it after both.",
+      "The matching I-L,II-M,III-N is A."
+    ],
+    "The prefix in the traversal name describes the node's position relative to its subtrees.",
+    "A"
+  ],
+  [
+    13,
+    "decidability",
+    "Deciding means correct answers on both sides",
+    [
+      "A decider accepts every member of L and rejects every nonmember, halting in either case.",
+      "Halting alone does not guarantee the recognized language, and correct acceptance alone allows looping on nonmembers.",
+      "Only D combines both required outcomes."
+    ],
+    "Recognition and decision differ on what happens to nonmembers.",
+    "D"
+  ],
+  [
+    14,
+    "distributions",
+    "Matching a normal density",
+    [
+      "A normal density has factor 1/(σ√(2π)) and exponent −(x−μ)²/(2σ²).",
+      "Here μ=0 and 2σ²=18, so σ=3, consistent with the given prefactor.",
+      "X is normal with variance 9, option B."
+    ],
+    "Standard deviation 3 and variance 9 are not interchangeable.",
+    "B"
+  ],
+  [
+    15,
+    "er-relational",
+    "Three database schema levels",
+    [
+      "The logical schema describes relations and their logical structure.",
+      "The physical schema describes organization and indexes; external schemas provide user views.",
+      "The matching I-N,II-M,III-L is C."
+    ],
+    "A view is a user-facing logical perspective, not a physical storage layout.",
+    "C"
+  ],
+  [
+    16,
+    "boolean",
+    "Complement laws",
+    [
+      "A and its complement cannot both be one, so a·a′=0.",
+      "Their OR is one, and OR and AND each commute.",
+      "The incorrect property is B, which claims the impossible conjunction equals one."
+    ],
+    "Complement laws for OR and AND have different identity results.",
+    "B"
+  ],
+  [
+    17,
+    "translation-runtime",
+    "Dynamic storage duration",
+    [
+      "malloc obtains dynamic storage commonly managed in the heap.",
+      "A static local has static storage duration; an ordinary automatic local array and return information normally belong to activation storage.",
+      "The dynamically allocated array is C."
+    ],
+    "The pointer variable and the allocation it points to can have different storage lifetimes.",
+    "C"
+  ],
+  [
+    18,
+    "control-io",
+    "Vectored and daisy-chain interrupts",
+    [
+      "A vectored interrupt supplies or identifies the ISR entry more directly; a non-vectored mechanism typically needs extra identification work. S1 is true.",
+      "A daisy chain propagates acknowledgment through devices to select the requester rather than having the CPU individually poll each one.",
+      "S2 is false, so C."
+    ],
+    "A hardware priority chain is different from software device polling.",
+    "C"
+  ],
+  [
+    19,
+    "c-language",
+    "Nested scopes versus duplicate declarations",
+    [
+      "P1's global a and local a have different scopes, so the local declaration may shadow the global.",
+      "P2 declares the same local object name twice with initializers in one scope, and P3 gives conflicting types in one scope.",
+      "Only P1 compiles without these declaration errors, A."
+    ],
+    "Shadowing across nested scopes is different from redefining a local in the same scope.",
+    "A"
+  ],
+  [
+    20,
+    "transactions",
+    "The only nonconflicting same-item pair",
+    [
+      "Operations from different transactions conflict on one item when at least one is a write.",
+      "Two reads do not alter the item and commute for this conflict test.",
+      "Only the read/read case is nonconflicting, A."
+    ],
+    "A write conflicts with a read as well as with another write.",
+    "A"
+  ],
+  [
+    21,
+    "layering-switching",
+    "Bottleneck transfer throughput",
+    [
+      "The slowest of the three links is 500 kb/s, the ideal path throughput under the stated no-overhead assumptions.",
+      "Four million bytes are 32 million bits.",
+      "Transfer time=32000000/500000=64 seconds, B."
+    ],
+    "Link bandwidths do not add along a serial path.",
+    "B"
+  ],
+  [
+    22,
+    "ipv4",
+    "Discovering configuration before having an address",
+    [
+      "A DHCP client may not yet know its server or have a usable assigned IPv4 address.",
+      "It can broadcast discovery or request messages on the local network to obtain configuration.",
+      "DHCP is C; the other listed application exchanges do not require this discovery broadcast mechanism."
+    ],
+    "The question says may broadcast, not that every DHCP message is always broadcast.",
+    "C"
+  ],
+  [
+    23,
+    "scheduling",
+    "FCFS has no time-slice preemption",
+    [
+      "Ordinary FCFS lets the running process continue until it blocks or finishes.",
+      "SRTF and round robin are preemptive, and priority scheduling can be either preemptive or nonpreemptive.",
+      "FCFS is the algorithm that cannot be preemptive under its usual definition, B."
+    ],
+    "Blocking for I/O is not scheduler preemption.",
+    "B"
+  ],
+  [
+    24,
+    "complexity",
+    "Simplify functions before comparing growth",
+    [
+      "With base-two logarithms, 2^(log n)=n.",
+      "Stirling's bound gives log(n!)=Θ(n log n), while every positive power n^(1/3) eventually dominates log n.",
+      "Increasing order is log n,n^(1/3),n,log(n!), A."
+    ],
+    "The expression is two raised to log n, not two times log n.",
+    "A"
+  ],
+  [
+    25,
+    "recurrences",
+    "Two ways to obtain linear work",
+    [
+      "A adds a constant n−1 times, giving Θ(n). B has a full binary recursion tree with Θ(n) leaves and constant work per node, also Θ(n).",
+      "C adds n work at every level for Θ(n log n). D sums 1+2+...+n for Θ(n²).",
+      "The linear recurrences are A,B."
+    ],
+    "The number of recursive calls and the extra work at each node must both be included.",
+    "AB"
+  ],
+  [
+    26,
+    "sets-relations",
+    "Square-free parts define equivalence",
+    [
+      "xy is a perfect square exactly when x and y have the same square-free part, because prime-exponent parities match.",
+      "Equality of those parity signatures is reflexive, symmetric and transitive.",
+      "1 and 4 relate in both directions while being unequal, so antisymmetry fails. Select A,B,C."
+    ],
+    "Symmetry does not imply antisymmetry; nonidentical square-related numbers provide a counterexample.",
+    "ABC"
+  ],
+  [
+    27,
+    "integration",
+    "An odd term integrates to zero",
+    [
+      "On [−1,1], the term −ax is odd and contributes zero for every real a.",
+      "The remaining integral is [x³+x] from −1 to 1, equal to 4.",
+      "I(a) is independent of a and positive, proving A,C."
+    ],
+    "Use symmetry before attempting to solve for the arbitrary parameter.",
+    "AC"
+  ],
+  [
+    28,
+    "number-representation",
+    "Four-bit arithmetic bounds",
+    [
+      "Decode N1=−5,N2=−3,N3=−6,N4=−7. The range is −8 through 7.",
+      "N1+N2=−8 fits and N3−N4=1 fits.",
+      "N2+N3=−9 and N1+N4=−12 overflow, B,D."
+    ],
+    "The endpoint −8 is valid; a carry alone does not decide signed overflow.",
+    "BD"
+  ],
+  [
+    29,
+    "cfg-pda",
+    "Exhibiting ambiguous derivations",
+    [
+      "E+E and E*E without precedence or associativity produce multiple parse trees for id+id*id, so B is ambiguous.",
+      "In C the word a can be derived by S→aS→a or S→Sa→a, distinct parse structures.",
+      "A uniquely matches nested a/b pairs and D uniquely counts a-prefixes. The ambiguous grammars are B,C."
+    ],
+    "Different orders of expanding independent nonterminals alone do not prove ambiguity; different trees do.",
+    "BC"
+  ],
+  [
+    30,
+    "search-sort-hash",
+    "Chaining bucket loads",
+    [
+      "The residues modulo nine are 5,1,1,6,8,6,3,8,1.",
+      "Bucket 1 contains 28,19,10; buckets 6 and 8 contain two keys each.",
+      "The longest chain has length 3."
+    ],
+    "Chaining retains every colliding key in the same bucket rather than probing another slot.",
+    "3"
+  ],
+  [
+    31,
+    "linear-systems",
+    "Dependent equations",
+    [
+      "Multiple solutions require zero determinant a²−16=0, so a=4 or −4.",
+      "The second row must be a times the first, including its constant term, which gives ab=24.",
+      "Both consistent singular cases have product a·b=24."
+    ],
+    "The singular coefficient matrix still needs compatible right-hand sides.",
+    "24"
+  ],
+  [
+    32,
+    "search-sort-hash",
+    "When a merge is just concatenation",
+    [
+      "The leaf merges [8],[19] and [25],[31] are void; [10],[7] and [41],[35] are not.",
+      "The two length-four merges are not void because left maxima exceed right minima.",
+      "The final sorted left half 7,8,10,19 entirely precedes the sorted right half 25,31,35,41, so that merge is void. Total=3."
+    ],
+    "Test max(left)≤min(right) at every merge level.",
+    "3"
+  ],
+  [
+    33,
+    "ipv4",
+    "Assignable addresses in a /20",
+    [
+      "255.255.240.0 has twenty one bits, leaving twelve host bits.",
+      "The block contains 2¹²=4096 addresses.",
+      "Under the ordinary IPv4 subnet convention, reserve network and directed-broadcast addresses, leaving 4094 assignable addresses."
+    ],
+    "The question asks interface addresses, not the entire block size.",
+    "4094"
+  ],
+  [
+    34,
+    "number-representation",
+    "A negative binary32 value",
+    [
+      "C2710000 has sign one and biased exponent 132, so the actual exponent is 5.",
+      "Its fraction is .1110001₂=0.8828125; the significand is 1.8828125.",
+      "Value=−1.8828125×32=−60.25."
+    ],
+    "Restore the implicit leading one for a normalized IEEE number.",
+    "-60.25"
+  ],
+  [
+    35,
+    "lexing",
+    "Maximal munch at identifier boundaries",
+    [
+      "A digit-starting run cannot be an identifier under these rules, so 23mm becomes number 23 then id mm, and similarly 7z,14A,8H split.",
+      "The full token sequence is x1,23,mm,78,y,7,z,zz5,14,A,8,H,AaYcD.",
+      "Ignoring whitespace, there are 13 tokens."
+    ],
+    "An identifier may contain digits after its first letter but cannot start with a digit.",
+    "13"
+  ],
+  [
+    36,
+    "graph-math",
+    "Edge-disjoint spanning trees",
+    [
+      "For K5, label vertices 0..4. Cycle 0-1-2-3-4-0 and its complementary five-cycle are edge-disjoint; deleting one edge from each gives two disjoint spanning trees.",
+      "For every added vertex, attach it to vertex 0 in the first tree and vertex 1 in the second, preserving disjointness.",
+      "Thus for all n>4 the intersection can be empty, giving the minimum Jaccard coefficient zero, C."
+    ],
+    "Two spanning trees need not share an edge just because they span the same vertices.",
+    "C"
+  ],
+  [
+    37,
+    "graph-algorithms",
+    "Shortest paths in a DAG",
+    [
+      "Topologically order the graph in Θ(m+n) time.",
+      "Process vertices in that order and relax every outgoing edge once; all predecessors have already supplied their final best distances.",
+      "This works even with negative weights because there are no cycles. The total is Θ(m+n), A."
+    ],
+    "Dijkstra's priority queue is unnecessary when a topological order resolves the dependency direction.",
+    "A"
+  ],
+  [
+    38,
+    "complexity",
+    "Checking increasing first differences",
+    [
+      "Define Di=A[i+1]−A[i]. The condition says D1<D2<...<D(n−1).",
+      "Check only adjacent differences; transitivity then establishes all required pairs. One scan takes O(n).",
+      "An unchecked region can hide a violation, so worst-case work is Ω(n). The tight bound is Θ(n), A."
+    ],
+    "A universally quantified pair condition does not always require a quadratic pair scan.",
+    "A"
+  ],
+  [
+    39,
+    "design",
+    "Two valid dependency orders",
+    [
+      "Each table cell depends only on the preceding row's same column and the same row's preceding column.",
+      "B1's row-major order computes both predecessors first. B2's increasing i+j order also works because both predecessor sums are one smaller.",
+      "Both algorithms are correct, A, though B2 wastes time scanning cells outside the current diagonal."
+    ],
+    "Correctness and efficiency are separate properties; the slower cubic scan can still compute correct values.",
+    "A"
+  ],
+  [
+    40,
+    "boolean",
+    "An eight-cell Karnaugh group",
+    [
+      "Write each listed minterm in ABCD order.",
+      "All eight have B=0, while A,C,D take every possible combination.",
+      "F=¬B is therefore the exact minimal expression, B."
+    ],
+    "A variable that varies freely across the whole on-set disappears from the implicant.",
+    "B"
+  ],
+  [
+    41,
+    "parsing",
+    "Counting LR(0) shift-reduce entries",
+    [
+      "The initial state and the state after a contain A→• together with a shift on a: two conflicts.",
+      "The states after A and after a c-prefix contain C→• together with a shift on c: two more.",
+      "The state after b contains completed B→b• and a shift on b for B→b•B. Total=2+2+1=5, D."
+    ],
+    "LR(0) reductions apply without FOLLOW restrictions, unlike SLR reductions.",
+    "D"
+  ],
+  [
+    42,
+    "normalization",
+    "Deriving the union rule",
+    [
+      "From X→Y augment with X to obtain X→XY.",
+      "From X→Z augment with Y to obtain XY→YZ. Transitivity then yields X→YZ.",
+      "Only augmentation and transitivity are needed, D; reflexivity is not used. Neither of those two rules alone can make this general combination."
+    ],
+    "Set union is idempotent, so XX is just X during augmentation.",
+    "D"
+  ],
+  [
+    43,
+    "link-layer",
+    "CRC polynomial remainder",
+    [
+      "The generator 1001 has degree three, so append three zeros to 110001011.",
+      "Perform modulo-two division by XORing 1001 under each current leading one; there are no borrows or carries.",
+      "The final three-bit remainder is 100, D. Appending it makes the transmitted polynomial divisible by the generator."
+    ],
+    "CRC uses XOR arithmetic rather than ordinary binary subtraction with borrowing.",
+    "D"
+  ],
+  [
+    44,
+    "instructions",
+    "An expanding opcode space",
+    [
+      "Four-bit register indices make M operands 14 bits long, leaving a two-bit opcode. Two M opcodes consume 2×2⁴=32 of the possible six-bit opcode prefixes.",
+      "R operands use twelve bits, leaving four-bit opcodes. Seven R opcodes consume 7×2²=28 six-bit prefixes.",
+      "C has ten operand bits and hence six opcode bits. Of 64 prefixes, 64−32−28=4 remain, B."
+    ],
+    "Variable opcodes must form a uniquely decodable prefix allocation.",
+    "B"
+  ],
+  [
+    45,
+    "dataflow",
+    "Backward liveness around a loop",
+    [
+      "Use OUT(B)=union of successor IN sets and IN(B)=USE(B)∪(OUT(B)−DEF(B)), iterating through the B3→B1 loop to stability.",
+      "B4 exits with ∅ and needs d,e on entry, so OUT(B2)={d,e}. The loop makes OUT(B3)={b,c,e,f}; before either branch OUT(B1)={a,b,c,e,f}.",
+      "These four sets match A."
+    ],
+    "At a branch liveness uses union because a future read along any path makes a value live.",
+    "A"
+  ],
+  [
+    46,
+    "indexing",
+    "Dense hashing and sparse ordered indexes",
+    [
+      "A hash index cannot infer an omitted search key from nearby ordered entries; each search-key value needs representation in its bucket, making S1 true under the given definition.",
+      "A B+ tree can store separator entries for ordered data blocks and search within the chosen block, allowing a sparse index.",
+      "Both statements are true, A."
+    ],
+    "Sparse indexing relies on a suitable ordered data organization.",
+    "A"
+  ],
+  [
+    47,
+    "automata",
+    "Disjoint families of three-bit blocks",
+    [
+      "Tracing returns to the accepting start shows D1 accepts concatenations of blocks {000,001,010,101}; D2 uses {011,100,110,111}.",
+      "The block sets partition all eight three-bit words, so a nonempty string cannot be in both languages, while epsilon is in both.",
+      "Their union's Kleene star can concatenate arbitrary three-bit blocks and yields exactly lengths divisible by three. C,D hold."
+    ],
+    "The star is outside the union; it permits switching block families between concatenated words.",
+    "CD"
+  ],
+  [
+    48,
+    "cfg-pda",
+    "Which equalities one stack can enforce",
+    [
+      "A compares signed counts (a+c)−(b+d); a stack can cancel opposite contributions and retain the current sign, with finite control enforcing a*b*c*d*.",
+      "C uses nested matches a with d and b with c. D pushes for a,b and pops for c,d, comparing total counts. Both fit a PDA.",
+      "B imposes crossing independent equalities i=k,j=ℓ, the non-context-free aⁱbʲcⁱdʲ pattern. Thus A,C,D."
+    ],
+    "Nested comparisons fit a stack; crossing independent comparisons generally do not.",
+    "ACD"
+  ],
+  [
+    49,
+    "trees-heaps",
+    "Inserting one key after each eligible leaf",
+    [
+      "Each selected real key lies in a distinct open interval between consecutive inorder keys, so the intervals are disjoint and duplicate new keys are impossible.",
+      "BST search for each new key ends at its associated leaf and inserts it as that leaf's right child. Different intervals do not interfere, so height rises by at most one.",
+      "A,C hold. A one-node tree has no eligible successor, refuting B, and the number of inserted nodes need not equal the old total, refuting D."
+    ],
+    "The predecessor/successor intervals determine insertion locations even without balancing.",
+    "AC"
+  ],
+  [
+    50,
+    "linear-structures",
+    "Where stack output ends and queue output begins",
+    [
+      "A gives stack output 4,3,1 followed by queue output 2,5.",
+      "B gives stack output 4,3 followed by queue output 1,2,5.",
+      "Both concatenate to the target. C starts with 5 and D starts with 3, so only A,B are valid."
+    ],
+    "The transition from descending stack output to ascending queue output may have more than one valid boundary.",
+    "AB"
+  ],
+  [
+    51,
+    "synchronization",
+    "One critical second increment opens a gate",
+    [
+      "Semaphore A serializes the star, increment and conditional dollar. X reaches two immediately after the second star, so the dollar must appear before the third star.",
+      "Signalling B then allows hash prints to interleave with the third process's critical section. Zero,one or two hashes can occur before the third star.",
+      "These produce A,B,C. D places the dollar after three stars and is impossible."
+    ],
+    "The hash phase does not hold A, so it can interleave with later critical-section work.",
+    "ABC"
+  ],
+  [
+    52,
+    "cache",
+    "A shared block and a conflicting tag",
+    [
+      "P and R occupy the same 16-byte memory block. S has the same cache index but a different tag and evicts that block each cycle.",
+      "Thus every P misses, then R hits after P restores the shared block. Q uses a different index and hits after its first access.",
+      "S misses each time because P replaced it. The true claims are A,B."
+    ],
+    "Different byte addresses can share a block, while distant blocks can conflict in one cache line.",
+    "AB"
+  ],
+  [
+    53,
+    "files",
+    "Space for a free-block-number list",
+    [
+      "The disk has 16×2³⁰/2¹¹=2²³ block numbers to represent.",
+      "Each 2048-byte list block reserves four bytes for its next pointer, leaving room for (2048−4)/4=511 block numbers.",
+      "Required blocks=ceil(8388608/511)=16417."
+    ],
+    "The link pointer consumes a slot that otherwise could hold a free block number.",
+    "16417"
+  ],
+  [
+    54,
+    "virtual-memory",
+    "TLB entry width and reach",
+    [
+      "Reach 1 MiB with 4-KiB pages requires 256 entries.",
+      "Virtual page numbers use 36−12=24 bits, physical frame numbers 30−12=18 bits. Add four PID and two control bits: 48 bits=6 bytes per entry.",
+      "Total size=256×6=1536 bytes."
+    ],
+    "TLB reach counts mapped page bytes, not storage bytes of the TLB itself.",
+    "1536"
+  ],
+  [
+    55,
+    "virtual-memory",
+    "Best-fit leftovers",
+    [
+      "For P1=16 KiB, the smallest adequate hole is 18, leaving a 2-KiB hole.",
+      "For P2=9 KiB, the exact 9-KiB hole is consumed and leaves no hole.",
+      "The holes below 8 KiB are now 4,7,2, so their count is 3."
+    ],
+    "An exact fit leaves zero free space, not a zero-sized hole to count.",
+    "3"
+  ],
+  [
+    56,
+    "cache",
+    "Recovering a maximum cache size from an index",
+    [
+      "For a power-of-two block size 2ᵇ and cache size 2ᶜ, direct index=(address>>b) mod 2^(c−b).",
+      "Write 0xA2C28 in binary and require the extracted index to equal 176=10110000₂. The largest compatible field uses b=6 offset bits and 11 index bits; then (0xA2C28>>6) mod 2048=176.",
+      "Thus c=17 and the maximum cache size is 2¹⁷ bytes=128 KiB. A larger index field changes the required index."
+    ],
+    "The block size is not given; both offset and index widths must satisfy the observed mapping.",
+    "128"
+  ],
+  [
+    57,
+    "pipeline",
+    "Speedup when clock rates differ",
+    [
+      "Original time per instruction is 5/1.6=3.125 ns.",
+      "The pipelined CPI is 1+0.30×2=1.6 at 1.2 GHz, so its time per instruction is 1.6/1.2=1.333... ns.",
+      "Speedup=3.125/(4/3)=2.34375, rounded to 2.34."
+    ],
+    "Comparing CPIs alone misses the lower pipelined clock frequency.",
+    "2.34375"
+  ],
+  [
+    58,
+    "tcp-sockets",
+    "Reaching slow-start threshold",
+    [
+      "Start with one MSS=2 KiB. The slow-start window doubles across rounds to 4,8,16 KiB.",
+      "The transmission rounds therefore use windows 2,4,8,16 KiB, with the fourth reaching the threshold and the congestion-avoidance boundary.",
+      "The expected round count is 4. The advertised 48-KiB receiver window does not bind first."
+    ],
+    "Keep all window sizes in either bytes or MSS consistently.",
+    "4"
+  ],
+  [
+    59,
+    "circuits",
+    "Decoder inputs selected by a mux",
+    [
+      "For select 00, Y=D0, high for one A,B assignment. For 01, Y=0 for all four assignments.",
+      "For select 10, Y=1 for all four assignments. For 11, Y=D3, high for one assignment.",
+      "Total high-output assignments=1+0+4+1=6."
+    ],
+    "The decoder's middle outputs are not used by this mux; two mux inputs are constants.",
+    "6"
+  ],
+  [
+    60,
+    "c-language",
+    "Pointer reassignment changes the target",
+    [
+      "ptr=&a followed by *ptr=c sets a to 20.",
+      "ptr=&c then a=*(&b) sets a to 11 while ptr still points to c=20.",
+      "c=*ptr−a computes 20−11=9, which is printed."
+    ],
+    "Changing a scalar variable does not change which object an existing pointer targets.",
+    "9"
+  ],
+  [
+    61,
+    "recursion",
+    "A recursion that adds at most once",
+    [
+      "Track length=end+1−start. Residue 0 maps to length−1, residue 2 maps to length−2, both without adding.",
+      "Residue 1 adds one and maps to length−1, a multiple of three. From then on residues alternate 0 and 2 until zero, so no further addition is possible.",
+      "The maximum is 1, attained for length one with valid nonnegative endpoints."
+    ],
+    "Trace the remainder sequence rather than counting recursion depth.",
+    "1"
+  ],
+  [
+    62,
+    "linear-systems",
+    "Scaling every row of a determinant",
+    [
+      "Multiplying the matrix A by 2 multiplies each of its four rows by 2.",
+      "A determinant is linear in each row separately, so det(2A)=2⁴det(A).",
+      "The value is 16×3=48."
+    ],
+    "For an n×n matrix the scalar factor is raised to n, not applied once.",
+    "48"
+  ],
+  [
+    63,
+    "probability",
+    "Conditioning preserves a useful symmetry",
+    [
+      "Given E2, exactly two of tosses 1,2,3,5 are heads. By symmetry toss 2 is a head with conditional probability 1/2.",
+      "Tosses 4,6 remain independent fair tosses. If toss 2 is a head, E1 needs at least one of them heads, probability 3/4; if it is a tail, both must be heads, probability 1/4.",
+      "The conditional total is (1/2)(3/4)+(1/2)(1/4)=1/2."
+    ],
+    "E1 and E2 overlap at toss two, so do not assume their independence without reasoning.",
+    "0.5"
+  ],
+  [
+    64,
+    "calculus",
+    "Discontinuities of a decimal step function",
+    [
+      "Within each tenth, f=1 for second digits 2,3 and 6,7, creating two adjacent-digit bands.",
+      "Jumps occur at second-digit boundaries 2,4,6,8 in each of the ten tenths. The boundary between digit 9 and the next 0 has zero on both sides.",
+      "There are 4×10=40 discontinuity points. Use the ordinary terminating expansion at decimal boundaries; either assigned value still leaves a jump there."
+    ],
+    "Adjacent accepted digits form one band and do not create a jump between themselves.",
+    "40"
+  ],
+  [
+    65,
+    "link-layer",
+    "Sequence space for a full-rate minute",
+    [
+      "At 10⁸ bits/s the byte rate is 12.5 million per second. Sixty seconds uses 750 million byte sequence numbers.",
+      "Since 2²⁹<750000000<2³⁰, avoiding wrap for that long requires at least 30 bits.",
+      "One-way propagation is 3000000×5 ns=15 ms, giving only 375000 bytes in a round-trip pipe. This is far below the 30-bit sequence space, so full utilization adds no stronger constraint. N=30."
+    ],
+    "Sequence numbers count bytes here, and the 60-second requirement dominates the propagation-window requirement.",
+    "30"
+  ]
+]

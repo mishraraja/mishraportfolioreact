@@ -25,6 +25,7 @@ export function Navbar() {
   const onHome = pathname === "/";
   const inArcade = pathname.startsWith("/dsa");
   const inJava = pathname.startsWith("/java");
+  const inGate = pathname.startsWith("/gate");
 
   useLockBodyScroll(mobileOpen);
 
@@ -133,6 +134,7 @@ export function Navbar() {
         >
           Java Arcade
         </Link>
+        <Link to="/gate" className={`nav__link nav__link--arcade ${inGate ? "nav__link--active" : ""}`} aria-current={inGate ? "page" : undefined}>GATE CS</Link>
       </nav>
 
       <div className="nav__actions">
@@ -179,6 +181,7 @@ export function Navbar() {
           >
             ☕ Java Arcade
           </Link>
+          <Link to="/gate" className={`nav__mobile-link nav__mobile-link--arcade ${inGate ? "nav__mobile-link--active" : ""}`} onClick={() => setMobileOpen(false)}>GATE CS Arcade</Link>
           {profile.resumeRequestUrl ? <a className="nav__mobile-link nav__mobile-resume" href={profile.resumeRequestUrl} onClick={() => setMobileOpen(false)}>Resume access <span aria-hidden="true">↗</span></a> : null}
         </div>,
         document.body

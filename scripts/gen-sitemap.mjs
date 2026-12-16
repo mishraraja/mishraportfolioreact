@@ -145,6 +145,29 @@ async function problemRoutes() {
   }
 }
 
+async function gateRoutes() {
+  const { LESSONS } = await exportedData(resolve(__dirname, "../src/gate/curriculum.js"));
+  const papers = JSON.parse(await readFile(resolve(__dirname, "../src/gate/papers.json"), "utf8"));
+  const hubs = [
+    ["/gate", "GATE CS Arcade", "Study the GATE 2027 CS syllabus with worked lessons, five years of official paper companions, and ten timed original practice mocks."],
+    ["/gate/learn", "GATE CS study book", "Read syllabus-mapped GATE Computer Science lessons with clear definitions, worked examples, methods, self-checks and saved understanding."],
+    ["/gate/practice", "GATE CS topic practice", "Practise original GATE CS question families by subject and parameter set, check detailed explanations and schedule revision of missed concepts."],
+    ["/gate/papers", "GATE CS official papers 2022–2026", "Explore eight official GATE CS master papers from 2022 through 2026, answer keys, timed answer sheets and worked explanations for all 520 questions."],
+    ["/gate/mocks", "Ten GATE CS mock tests", "Take ten full-length parameter-based GATE CS practice mocks with MCQ, MSQ and numerical questions, a three-hour timer and detailed answer review."],
+    ["/gate/progress", "GATE CS learning progress", "Review your GATE CS lessons, saved mock test results, official paper attempts and mistake notebook to choose focused revision and practice."],
+  ].map(([path,label,description])=>({path,label,description}));
+  const book=new Map();
+  for(const chapter of new Set(LESSONS.map(l=>l.chapter)))for(const row of JSON.parse(await readFile(resolve(__dirname,`../public/gate-content/book/${chapter}.json`),"utf8")))book.set(row[0],row);
+  const extended=l=>{const row=book.get(l.id);return row[2].map(([title,body])=>`<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(body)}</p></section>`).join("")+`<h2>${escapeHtml(row[3])}</h2><ol>${row[4].map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ol><h2>Exercises with solutions</h2>${row[5].map(([q,a])=>`<h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p>`).join("")}`;};
+  const lessons = LESSONS.map(l=>({path:"/gate/learn/"+l.id,label:l.title+" · GATE CS",description:l.title+": "+l.concepts[0],fallbackHtml:`<main><h1>${escapeHtml(l.title)}</h1>${l.concepts.map(p=>`<p>${escapeHtml(p)}</p>`).join("")}<h2>Method</h2><ol>${l.method.map(p=>`<li>${escapeHtml(p)}</li>`).join("")}</ol><h2>Worked example</h2><p>${escapeHtml(l.example.question)}</p><ol>${l.example.steps.map(p=>`<li>${escapeHtml(p)}</li>`).join("")}</ol>${extended(l)}</main>`}));
+  const official = papers.flatMap(p=>[{path:"/gate/papers/"+p.id,label:p.title+" study companion",description:`${p.title}: open the official master paper and answer key, read original explanations for all 65 questions, and practise with a scored 65-question answer sheet.`},{path:"/gate/test/"+p.id,label:p.title+" timed answer sheet",description:`Attempt ${p.title} with a timed answer sheet, review flags and official-key scoring. Read question text and figures in the linked original master paper.`}]);
+  const mocks = Array.from({length:10},(_,i)=>({path:`/gate/test/mock-${i+1}`,label:`GATE CS Mock ${String(i+1).padStart(2,"0")}`,description:`GATE CS original practice mock ${i+1}: take parameter set ${i+1} with 65 questions, 100 marks, a 180-minute clock and a scored review of every response.`}));
+  const all=[...hubs,...lessons,...official,...mocks].map(r=>({...r,changefreq:"monthly",priority:"0.7",relatedPaths:["/gate","/gate/learn","/gate/papers","/gate/mocks"]}));
+  all[0].fallbackHtml=linkListFallback(all[0].label,all[0].description,hubs.slice(1));
+  all[1].fallbackHtml=linkListFallback(all[1].label,all[1].description,lessons);
+  return all;
+}
+
 function problemFallback(problem) {
   const complexity = problem.complexity || {};
   const example = problem.examples?.[0];
@@ -168,7 +191,7 @@ function linkListFallback(title, description, links) {
 
 function fallbackNavigation(path, routes) {
   const byPath = new Map(routes.map((route) => [route.path, route]));
-  const wanted = new Set(["/", "/dsa", "/java", "/java/guide", "/learning", "/engineering"]);
+  const wanted = new Set(["/", "/dsa", "/java", "/gate", "/java/guide", "/learning", "/engineering"]);
   (byPath.get(path)?.relatedPaths || []).forEach((item) => wanted.add(item));
   if (path === "/dsa") {
     routes.filter((route) => route.path.startsWith("/dsa/")).forEach((route) => wanted.add(route.path));
@@ -320,7 +343,7 @@ async function writeRouteDocuments(routes) {
   for (const route of routes) {
     if (route.path === "/") continue;
 
-    const label = pageLabel(route.path);
+    const label = route.path.startsWith("/gate") ? route.label : pageLabel(route.path);
     const title = `${label} | Raja Mishra`;
     const description = fitDescription(route.description || pageDescription(route.path, label), route.path);
     const canonical = SITE + route.path;
@@ -357,7 +380,7 @@ async function main() {
 
   const problemPages = await problemRoutes();
   const javaPages = await javaRoutes();
-  const routes = [...ROUTES, ...problemPages, ...javaPages];
+  const routes = [...ROUTES, ...problemPages, ...javaPages, ...await gateRoutes()];
   const simulator = routes.find((route) => route.path === "/java/simulator");
   const simulatorData = await exportedData(resolve(JAVA, "simulator/lessons.js"));
   simulator.fallbackHtml = `<main><h1>Java &amp; Spring Boot Simulator</h1><p>Follow a guided learning path with interactive, browser-based teaching models and focused Java labs. These simulations do not execute Java or connect to a real database.</p>${simulatorData.LESSONS.map((lesson) => `<section><h2>${escapeHtml(lesson.title)}</h2><p>${escapeHtml(lesson.goal)}</p></section>`).join("")}</main>`;

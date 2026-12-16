@@ -6,11 +6,11 @@ const fs = require("node:fs");
 function setup({ fail = false } = {}) {
   const events = {};
   const deleted = [];
-  const saved = new Map([["/", "saved app"], ["/static/app.js", "saved js"]]);
+  const saved = new Map([["/", "saved app"], ["/static/app.js", "saved js"], ["/gate-content/book/networks.json", "saved textbook"], ["/gate-content/solutions/2026-cs2.json", "saved solutions"]]);
   const cache = { match: async (key) => saved.get(key), addAll: async () => { if (fail) throw new Error("download failed"); } };
   let claimed = false;
   const context = {
-    OFFLINE_RELEASE: "new", OFFLINE_ASSETS: ["/", "/static/app.js"],
+    OFFLINE_RELEASE: "new", OFFLINE_ASSETS: [...saved.keys()],
     importScripts() {}, URL, Request: class { constructor(url) { this.url = url; } },
     fetch: async () => { throw new Error("offline"); },
     caches: { open: async () => cache, keys: async () => ["other-app", "rm-learning-old", "rm-learning-new"], delete: async (name) => deleted.push(name) },
@@ -31,7 +31,11 @@ test("offline deep links receive the cached app and JS receives its cached asset
   assert.equal(await app.fetchEvent("/"), "saved app");
   assert.equal(await app.fetchEvent("/java/core-java"), "saved app");
   assert.equal(await app.fetchEvent("/dsa/two-sum?skipIntro=1"), "saved app");
+  assert.equal(await app.fetchEvent("/gate/learn/cache"), "saved app");
+  assert.equal(await app.fetchEvent("/gate/test/mock-1"), "saved app");
   assert.equal(await app.fetchEvent("/static/app.js", "cors"), "saved js");
+  assert.equal(await app.fetchEvent("/gate-content/book/networks.json", "cors"), "saved textbook");
+  assert.equal(await app.fetchEvent("/gate-content/solutions/2026-cs2.json", "cors"), "saved solutions");
 });
 test("authentication, external traffic, API and writes bypass offline caching", () => {
   const app = setup();

@@ -1,0 +1,782 @@
+[
+  [
+    1,
+    "verbal",
+    "Price and reasonableness",
+    [
+      "A charge for travel is a fare; fair describes a price considered reasonable.",
+      "The first blank needs the noun naming the charge, and the second needs an adjective.",
+      "The combination fare/fair satisfies both meaning and grammar, giving D."
+    ],
+    "The two homophones cannot exchange grammatical roles.",
+    "D"
+  ],
+  [
+    2,
+    "integration",
+    "Area under a step function",
+    [
+      "Split the interval at the two breakpoints; endpoints of isolated intervals contribute no area.",
+      "The three rectangles contribute 2/3, 3(3/4−1/3)=5/4, and 1/4.",
+      "Their sum is 2/3+3/2=13/6, matching C."
+    ],
+    "Multiply each height by its own interval width.",
+    "C"
+  ],
+  [
+    3,
+    "linear-systems",
+    "Reduce a polynomial at its root",
+    [
+      "The root relation gives r²+2r=−6. Pair the first and last factors, then the middle two.",
+      "These products are r²+7r+10=5r+4 and r²+7r+12=5r+6.",
+      "Their product is 25r²+50r+24=25(−6)+24=−126, so choose D."
+    ],
+    "A complex root does not require calculating complex radicals.",
+    "D"
+  ],
+  [
+    4,
+    "logic",
+    "Contradictory quantified statements",
+    [
+      "The first assertion requires every member of a nonempty class to be inquisitive.",
+      "The third forbids every member from being inquisitive. Choosing any existing student contradicts one of them.",
+      "The other offered pairs admit a model, so the incompatible offered pair is A."
+    ],
+    "The explicit nonempty-domain assumption matters.",
+    "A"
+  ],
+  [
+    5,
+    "analytical-spatial",
+    "Constructing a palindrome from plates",
+    [
+      "Five-letter palindromes require two equal outer pairs and one unrestricted central letter.",
+      "In B, rotating the inverted A produces a second A; the two R plates provide the other pair.",
+      "Place D centrally to form ARDRA, using all plates once. The other offered sets cannot supply both pairs."
+    ],
+    "Rotation is allowed; reflection or changing a printed letter is not.",
+    "B"
+  ],
+  [
+    6,
+    "verbal",
+    "Inference from organizational culture",
+    [
+      "The passage explicitly conditions the benefit of measurement on a good work culture.",
+      "It also describes a counterproductive outcome under a poor culture, ruling out unconditional claims.",
+      "Only B preserves the stated positive relationship without reversing its condition."
+    ],
+    "An inference must follow the passage, not a general opinion about metrics.",
+    "B"
+  ],
+  [
+    7,
+    "quantitative",
+    "Use the qualified-candidate denominator",
+    [
+      "Among qualified candidates, girls account for 60%, leaving 40% for boys.",
+      "For any positive qualified total Q, the counts are 0.6Q and 0.4Q.",
+      "Thus fewer boys qualified, which is D. The appearance percentages do not reverse this comparison."
+    ],
+    "Appearance shares and qualification shares have different denominators.",
+    "D"
+  ],
+  [
+    8,
+    "probability",
+    "A conditional second draw",
+    [
+      "If the first draw is green, its probability is 3/5 and the remaining orange fraction is 2/4.",
+      "If the first is orange, its probability is 2/5 and replacement leaves orange fraction 2/5.",
+      "Total probability is (3/5)(1/2)+(2/5)(2/5)=3/10+4/25=23/50, giving D."
+    ],
+    "Apply the replacement rule separately on each branch.",
+    "D"
+  ],
+  [
+    9,
+    "analytical-spatial",
+    "Triangle positions and parallel lines",
+    [
+      "Fix T at one vertex; rotational symmetry permits this without losing cases. P lies on its opposite side, possibly at an endpoint.",
+      "Enumerate the remaining vertex/midpoint placements subject to PR parallel to QS and the restriction on S and U.",
+      "Every consistent placement puts S at a midpoint. P, U and R can each occupy a corner in some placement, so B alone is forced."
+    ],
+    "A point on a side may be its endpoint unless explicitly excluded.",
+    "B"
+  ],
+  [
+    10,
+    "analytical-spatial",
+    "Three cuts create four similar plots",
+    [
+      "Use lattice coordinates with the top-left at (0,0); the dangling rope endpoints are (2,4) and (4,2).",
+      "Add the diagonal joining those endpoints, the vertical from (2,4) to (2,6), and the horizontal from (4,2) to (6,2).",
+      "This produces two size-2 and two size-4 squares with proportional clipped corners, hence four similar pentagons. Three extra cuts suffice; two cannot create the required four enclosed plots. Choose D."
+    ],
+    "Compare side ratios and corner angles, not areas alone.",
+    "D"
+  ],
+  [
+    11,
+    "complexity",
+    "Polynomial growth under squaring",
+    [
+      "For a positive polynomial with leading term cnᵏ, f(n²) has leading term cn²ᵏ and f(n)² has leading term c²n²ᵏ.",
+      "Their ratio tends to 1/c, a positive constant, proving Θ equivalence in A.",
+      "For f(n)=2ⁿ, f(n²)/f(n)²=2^(n²−2n), refuting the proposed exponential upper bound; constant or decaying positive functions also defeat the universal alternatives."
+    ],
+    "f(n²) and f(n)² are different expressions.",
+    "A"
+  ],
+  [
+    12,
+    "automata",
+    "Excursions through accepting states",
+    [
+      "From the start, a enters the upper accepting state, which loops on b and returns on b; the lower branch symmetrically begins with b, loops on a and returns on a.",
+      "Complete return excursions therefore have forms ab*b and ba*a and may repeat in any order.",
+      "The final unfinished accepting excursion has form ab* or ba*. Concatenating these pieces gives option D."
+    ],
+    "A return transition must be distinguished from the loop carrying the same label.",
+    "D"
+  ],
+  [
+    13,
+    "parsing",
+    "Compiler phase and parser claims",
+    [
+      "Deterministic context-free languages have suitable LR(1) grammars, establishing D's language-class statement.",
+      "Merging equal-core LR(1) states can introduce reduce/reduce conflicts, so A is false.",
+      "Symbol information is used after lexing, and data-flow analysis is not a prerequisite for runtime allocation, eliminating B and C."
+    ],
+    "A grammar's parser conflicts and a language's membership in a class are different claims.",
+    "D"
+  ],
+  [
+    14,
+    "normalization",
+    "Two-attribute normalization",
+    [
+      "For a two-attribute relation, a nontrivial dependency with a nonempty proper determinant has the form A→B or B→A, making that determinant a key.",
+      "Under the question's usual nonconstant-dependency convention this yields BCNF, so A is the accepted statement.",
+      "All-prime attributes guarantee the 3NF right-side exception, not BCNF; BCNF decomposition need not preserve dependencies, and nonprime attributes need not exist."
+    ],
+    "An empty-determinant dependency would require separate treatment; use the conventional model of this question.",
+    "A"
+  ],
+  [
+    15,
+    "linear-structures",
+    "Reverse links in place",
+    [
+      "Keep previous, current and next pointers. Save next before redirecting current's link to previous.",
+      "Move the references forward, repeating exactly once per node, and set the head to the final previous pointer.",
+      "Visiting every node gives a matching linear lower and upper bound, Θ(n), using constant auxiliary pointers. Choose A."
+    ],
+    "Recursive reversal uses a stack and does not meet the constant-space requirement.",
+    "A"
+  ],
+  [
+    16,
+    "search-sort-hash",
+    "Expected bucket occupancy",
+    [
+      "For each key define an indicator for placement in a particular slot.",
+      "Whichever uniform hash function its parity selects, the indicator's expectation is 1/m.",
+      "Linearity of expectation gives n/m, matching B; independence between different keys is unnecessary for this expectation."
+    ],
+    "Splitting the keys by parity does not double the bucket count.",
+    "B"
+  ],
+  [
+    17,
+    "control-io",
+    "Bulk I/O throughput",
+    [
+      "Programmed transfer requires CPU participation for each word, while interrupts reduce polling but still involve service work.",
+      "DMA configures a block transfer and lets the device/controller move data through the memory interface.",
+      "This minimizes per-word CPU involvement for the stated bulk disk transfer, making A the appropriate choice."
+    ],
+    "DMA still needs setup, completion handling and bus bandwidth.",
+    "A"
+  ],
+  [
+    18,
+    "number-representation",
+    "Four-bit signed overflow",
+    [
+      "The representable interval is −8 through 7. Decode each candidate pair as signed values.",
+      "Option B adds −4 and −6, producing the mathematical value −10 outside that interval.",
+      "The other sums are −7, 7 and −8, all representable. Therefore only B overflows."
+    ],
+    "A carry bit is not equivalent to signed overflow.",
+    "B"
+  ],
+  [
+    19,
+    "synchronization",
+    "Passing a semaphore token",
+    [
+      "The thread printing B waits on S1 and then signals S3, enabling the thread printing C.",
+      "C signals S2, enabling A, which signals S1 and completes the cycle.",
+      "Start with exactly the S1 token available: S1=1, S2=S3=0. This serializes the desired B,C,A repetition, giving C."
+    ],
+    "Several initial tokens permit unwanted interleavings.",
+    "C"
+  ],
+  [
+    20,
+    "linear-systems",
+    "Cyclic trace identity",
+    [
+      "Expand tr(AB)=ΣᵢΣⱼ aᵢⱼbⱼᵢ.",
+      "Interchange the finite summations and scalar factors to obtain ΣⱼΣᵢ bⱼᵢaᵢⱼ=tr(BA), even when the two square products have different sizes.",
+      "The square-matrix case is the same identity. Both statements hold, so choose C."
+    ],
+    "AB need not equal BA for their traces to agree.",
+    "C"
+  ],
+  [
+    21,
+    "c-language",
+    "Aliasing an integer and array element",
+    [
+      "Assigning p=&x and then *p=10 changes x from 1 to 10.",
+      "The later pointer reassignment does not undo that write; &z[0]+1 addresses z[1].",
+      "The compound assignment raises z[1] from 11 to 14, while z[0] remains 10. Output is 10,10,14, option D."
+    ],
+    "Pointer reassignment changes the target of future access, not earlier writes.",
+    "D"
+  ],
+  [
+    22,
+    "ipv4",
+    "Count network segments",
+    [
+      "Routers separate IP subnets; hosts on the same Ethernet segment share one subnet.",
+      "Count the two Ethernet LANs, two router-to-router links, the firewall-facing link, and the web-server-facing link.",
+      "These are six separate internal network segments, giving C; individual computers do not each create a subnet."
+    ],
+    "Count link/LAN broadcast domains, not devices.",
+    "C"
+  ],
+  [
+    23,
+    "decidability",
+    "Decidability and closure",
+    [
+      "If L and its complement are recognizable, dovetail their recognizers until one accepts; this decides L, so B holds.",
+      "Every CFL is decidable, and decidable languages are closed under complement, establishing C.",
+      "The intersection of regular languages is regular and hence deterministic context-free, establishing D. An arbitrary subset of a recognizable language need not even be recognizable, refuting A."
+    ],
+    "A subset need not inherit decidability from its superset.",
+    "B,C,D"
+  ],
+  [
+    24,
+    "cache",
+    "Write-back versus write-through",
+    [
+      "Write-through commits each write to memory, so it need not track a dirty block; write-back records dirty data until eviction.",
+      "A write-back hit normally updates the cache only, while a read miss may evict and write back a dirty victim.",
+      "Thus A, B and D are false; C is true because a write-through eviction has no uncommitted changed block to flush."
+    ],
+    "The question asks for false statements.",
+    "A,B,D"
+  ],
+  [
+    25,
+    "query-languages",
+    "Relational division and universal ownership",
+    [
+      "Division of the ownership pairs by the complete brand set returns owners having every required brand, so A is valid.",
+      "B builds all owner/brand combinations, subtracts actual ownership, finds owners with a missing pair, and removes those owners.",
+      "C divides by only brands appearing in ownership, which can omit required brands. D's product lacks the ownership test. Select A and B."
+    ],
+    "The universal quantifier ranges over Brand, including brands nobody owns.",
+    "A,B"
+  ],
+  [
+    26,
+    "deadlock",
+    "Necessary conditions and unsafe states",
+    [
+      "Circular wait is necessary for resource deadlock, so A is true.",
+      "With multiple instances a graph cycle need not force permanent blocking; an unsafe state does not guarantee an eventual deadlock, refuting B and C.",
+      "A graph containing assignment edges only has no requests and therefore no waiting cycle. D is true."
+    ],
+    "Unsafe means no guaranteed safe completion sequence, not inevitable deadlock.",
+    "A,D"
+  ],
+  [
+    27,
+    "orders-algebra",
+    "Cancellation in groups",
+    [
+      "From xyxy=xxyy, cancel x on the left and y on the right to obtain yx=xy, proving A.",
+      "If every element equals its inverse, (xy)⁻¹=y⁻¹x⁻¹=yx also equals xy, proving B.",
+      "A group of order two is cyclic and abelian. Every subgroup of an abelian group remains abelian, so C is true and D false."
+    ],
+    "Cancellation is justified by inverses, not by numerical division.",
+    "A,B,C"
+  ],
+  [
+    28,
+    "trees-heaps",
+    "Reverse inorder in an array-stored BST",
+    [
+      "BST key order is inorder order, irrespective of the level-order array representation.",
+      "With indices 0…999 and children 2i+1,2i+2, follow the right spine and then reverse-inorder predecessors.",
+      "The largest indices in key order are 510,254,509,126,508. The third-largest element is therefore at index 509."
+    ],
+    "The final array slot does not hold the largest BST key.",
+    "509"
+  ],
+  [
+    29,
+    "parsing",
+    "Closure after shifting a terminal",
+    [
+      "The given items have the dot after S; only S→S·+R can shift the terminal +.",
+      "The resulting kernel is S→S+·R. Closure adds R→·R*P and R→·P.",
+      "Because P is now after a dot, add P→·(S) and P→·id. There are five distinct items."
+    ],
+    "Closure adds productions for a nonterminal after a dot, not for every symbol in an item.",
+    "5"
+  ],
+  [
+    30,
+    "graph-math",
+    "Densest disconnected graph",
+    [
+      "To maximize edges, make each connected component complete.",
+      "Moving vertices into a larger component increases the total possible internal pairs, so the extremal partition is 9+1.",
+      "A K9 plus an isolated vertex has C(9,2)=36 edges and is disconnected, achieving the bound."
+    ],
+    "A disconnected graph may still have one very dense component.",
+    "36"
+  ],
+  [
+    31,
+    "normalization",
+    "Count superkeys via mandatory attributes",
+    [
+      "A and B never occur on a dependency's right side, so every key must contain both.",
+      "Starting with AB derives C, then D through BC→D and E through C→E.",
+      "AB is a candidate key and every subset of {C,D,E} may be added freely, giving 2³=8 superkeys."
+    ],
+    "Count supersets of the key, not only minimal keys.",
+    "8"
+  ],
+  [
+    32,
+    "counting",
+    "Identical balls and identical bins",
+    [
+      "Identical bins make occupancy order irrelevant. Count nonincreasing triples adding to six, allowing zero.",
+      "They are (6,0,0),(5,1,0),(4,2,0),(4,1,1),(3,3,0),(3,2,1),(2,2,2).",
+      "Exactly seven partitions satisfy the conditions. Ordinary stars-and-bars would incorrectly treat the bins as distinct."
+    ],
+    "Swapping two bin occupancies does not create a new arrangement.",
+    "7"
+  ],
+  [
+    33,
+    "cache",
+    "Break-even hit rate",
+    [
+      "Original AMAT is 10+(1−0.8)100=30 ns.",
+      "Let the new hit rate be h. Require 15+(1−h)100≤30.",
+      "Solving gives 1−h≤0.15, hence h≥0.85. The minimum qualifying hit rate is 0.85."
+    ],
+    "The miss penalty is additional to cache access in this model.",
+    "0.85"
+  ],
+  [
+    34,
+    "calculus",
+    "A right-hand exponential limit",
+    [
+      "Set t=√x. As x approaches zero from the right, t approaches zero positively.",
+      "The expression becomes t/(1−e^(2t)). Use e^(2t)=1+2t+O(t²).",
+      "The denominator is −2t+O(t²), so the ratio tends to −1/2."
+    ],
+    "The denominator has a negative first-order term.",
+    "-0.5"
+  ],
+  [
+    35,
+    "dns-http",
+    "Iterative name resolution",
+    [
+      "An uncached resolver begins at a root server and receives the .in referral.",
+      "It next queries .in, then org.in, then the authoritative server for gate.org.in.",
+      "The last query obtains the www host record, for four resolver-to-server query/response pairs in the stated hierarchy."
+    ],
+    "Count server referrals, not the characters or dots in the complete host name.",
+    "4"
+  ],
+  [
+    36,
+    "recurrences",
+    "Separate odd-index corrections",
+    [
+      "Start with the sequence constantly equal to one, whose generating function is 1/(1−x).",
+      "Only odd indices have the extra n contribution. Their generating function is x+3x³+5x⁵+…=x(1+x²)/(1−x²)².",
+      "Adding the baseline and odd correction gives option A; expanding the first terms checks 1,2,1,4,1,6."
+    ],
+    "The correction is n rather than n+1 because the baseline already supplies one.",
+    "A"
+  ],
+  [
+    37,
+    "graph-math",
+    "Closed walks count triangles",
+    [
+      "The (i,i) entry of A³ counts length-three walks starting and ending at i.",
+      "In a simple graph every such walk goes around a triangle.",
+      "Each triangle is counted at three starting vertices in two directions, so divide tr(A³) by six. This is D."
+    ],
+    "The factor includes both starting-point and direction choices.",
+    "D"
+  ],
+  [
+    38,
+    "virtual-memory",
+    "Variable lookup cost in inverted tables",
+    [
+      "An inverted page table generally needs hashing or a search over frame records to locate a virtual mapping.",
+      "Collision chains or different search positions can require different numbers of memory accesses.",
+      "Thus the claim that every incoming virtual address always has identical access time is false, identifying C under the question's conventional model."
+    ],
+    "A table having one entry per frame does not make every lookup constant-cost.",
+    "C"
+  ],
+  [
+    39,
+    "transactions",
+    "Topological order of conflicts",
+    [
+      "On x, the earlier reads by T4 and T3 precede T2's write, giving T4→T2 and T3→T2.",
+      "On y, T1's operations precede T3's write and T4's final read, giving T1→T3→T4.",
+      "Combining constraints forces T1,T3,T4,T2. This is option A and is a topological ordering of the precedence graph."
+    ],
+    "Read-read pairs do not add conflict edges.",
+    "A"
+  ],
+  [
+    40,
+    "circuits",
+    "Address decoding and data selection",
+    [
+      "Selecting one of 1024 memory words requires a ten-bit address decoded into 2¹⁰ word-select outputs.",
+      "Selecting one of 32 registers similarly uses a five-to-2⁵ decoder.",
+      "The mode bit chooses one of the two resulting data words through a 2:1 multiplexer. Therefore P,Q,T match C."
+    ],
+    "A decoder chooses a word line; the final multiplexer chooses between data sources.",
+    "C"
+  ],
+  [
+    41,
+    "number-representation",
+    "Decode floating-point operands",
+    [
+      "Decode the IEEE binary32 patterns by sign, exponent and fraction: A=−12, B=36, C=12.",
+      "Then A+C=0, B=3C and B−C=24>0 are true.",
+      "A+B=24 differs from C=12, so B is the false statement."
+    ],
+    "Hexadecimal comparison alone does not compare signed floating-point values.",
+    "B"
+  ],
+  [
+    42,
+    "scheduling",
+    "Count transitions in round robin",
+    [
+      "For A, B and C, P terminates in its first quantum, Q needs three slices, R two and S one.",
+      "Their execution pattern P,Q,R,S,Q,R,Q creates exactly the required S→Q, R→Q and two Q→R transitions.",
+      "In D, Q has only two slices, producing P,Q,R,S,Q,R. Neither R slice is followed by Q, so the required R-to-Q transition never occurs. D is therefore impossible."
+    ],
+    "Include switches caused by termination as well as quantum expiry.",
+    "D"
+  ],
+  [
+    43,
+    "c-language",
+    "A fixed middle array index",
+    [
+      "The three-dimensional array is initialized consecutively in row-major order.",
+      "The loops vary i and k, but j remains zero throughout.",
+      "They therefore print a[0][0][0…2], a[1][0][0…2], a[2][0][0…2]: rows 1,2,3; 10,11,12; 19,20,21. Choose A."
+    ],
+    "An initialized loop variable does not change unless the code updates it.",
+    "A"
+  ],
+  [
+    44,
+    "c-language",
+    "Character output after bit operations",
+    [
+      "ASCII P=80 and x=120. Their AND is 80, OR is 120, and XOR is 40.",
+      "The arithmetic gives c=80+42=122, d=120−45=75 and e=40+43=83.",
+      "The %c conversions print the corresponding characters z,K,S, matching A rather than their numeric codes."
+    ],
+    "The format specifier determines whether a code is printed as a number or character.",
+    "A"
+  ],
+  [
+    45,
+    "eigen-lu",
+    "Elimination multipliers and substitution",
+    [
+      "Subtract row one from row two, and twice row one from row three. The remaining rows are [0,2,1|3] and [0,−1,−1|−1].",
+      "The second-column multiplier is L32=−1/2; elimination leaves U33=−1/2 with right side 1/2.",
+      "Back substitution gives x3=−1, x2=2 and x1=0. These values match D."
+    ],
+    "Store the signed elimination multiplier in L, not its negation.",
+    "D"
+  ],
+  [
+    46,
+    "decidability",
+    "Semantic properties versus a fixed step bound",
+    [
+      "Language equivalence of arbitrary Turing machines is undecidable; fixing one machine reduces language-emptiness to the equivalence problem.",
+      "Regularity and universality are nontrivial semantic properties of recognized languages, so Rice-style undecidability applies to B and C.",
+      "D has a fixed finite time bound: explore the finite input prefixes that can be inspected within 1073 steps and simulate them. It is decidable. Select A,B,C."
+    ],
+    "A very large fixed finite bound still permits a terminating decision procedure.",
+    "A,B,C"
+  ],
+  [
+    47,
+    "cfg-pda",
+    "Short witnesses can remove apparent counting",
+    [
+      "In L1, allowing n=0 yields every string; if n is read as positive, choosing n=1 reduces membership to matching outer a's. Either interpretation is regular.",
+      "For L2 choose a one-symbol w: membership is precisely length at least three with equal first and last symbols, a regular condition.",
+      "Both languages are therefore regular and hence context-free. A,B,C hold; the assertion 'not regular' in D fails."
+    ],
+    "An existential decomposition can choose a very short witness.",
+    "A,B,C"
+  ],
+  [
+    48,
+    "cfg-pda",
+    "CFL closure does not include intersection",
+    [
+      "The copy language ww is not context-free; L2 and L3 each compare one adjacent pair of counts and are deterministic context-free.",
+      "Their intersection is {aⁿbⁿcⁿ}, which is not context-free, making C false; B is false because L2 is context-free.",
+      "The complement of ww is context-free by nondeterministically detecting a corresponding-position mismatch or odd length. Thus D is also false; select B,C,D."
+    ],
+    "The question asks for false statements, and CFLs are not closed under intersection.",
+    "B,C,D"
+  ],
+  [
+    49,
+    "graph-algorithms",
+    "Forced edges under distinct weights",
+    [
+      "Kruskal must accept the first two edges of a simple graph: two edges cannot form a cycle.",
+      "If the third edge is rejected, it closes a triangle with those two; the fourth cannot also lie in that already completed triangle, so it is accepted.",
+      "The unique lightest edge crossing a cut is safe, proving C. Distinct weights imply a unique MST, refuting D. Choose A,B,C."
+    ],
+    "Simplicity of the graph is needed when reasoning about the earliest cycles.",
+    "A,B,C"
+  ],
+  [
+    50,
+    "graph-math",
+    "Properties of the Petersen graph",
+    [
+      "The displayed graph contains an odd cycle, requiring at least three colours; a three-colouring can be assigned along the outer and inner cycles.",
+      "It has a Hamiltonian path, although not a Hamiltonian cycle. Relabelling preserves the adjacency pattern of the alternative drawing, establishing C.",
+      "Its maximum independent set has size four, not three. Therefore A,B,C hold and D fails."
+    ],
+    "A Hamiltonian path is weaker than a Hamiltonian cycle.",
+    "A,B,C"
+  ],
+  [
+    51,
+    "recurrences",
+    "Binary rotation recurrence",
+    [
+      "Induction on n proves f(n)=2(n−2^floor(log₂n))+1: remove the leading binary one and append it at the end.",
+      "For 2ᵏ−1 this gives 2ᵏ−1; for 2ᵏ it gives 1; for 5·2ᵏ it gives 2^(k+1)+1.",
+      "For 2ᵏ+1 the value is only 3, so D's claimed value is not generally true. Select A,B,C."
+    ],
+    "Use the same exponent variable consistently when substituting into the closed form.",
+    "A,B,C"
+  ],
+  [
+    52,
+    "graph-math",
+    "Adjacency powers and counterexamples",
+    [
+      "(A²)ii=Σⱼaᵢⱼaⱼᵢ equals the degree in a simple undirected graph, proving A.",
+      "A single power A^(n−1) counts only one walk length; even a connected bipartite graph can have zero entries for parity reasons, refuting B.",
+      "A triangle plus an isolated vertex refutes C, while two disjoint edges refute D. Thus A alone holds."
+    ],
+    "Connectivity is characterized by an appropriate sum of powers, not one fixed power plus I.",
+    "A"
+  ],
+  [
+    53,
+    "eigen-lu",
+    "Test candidate eigenvectors directly",
+    [
+      "Multiply the matrix by each proposed vector instead of finding its characteristic polynomial.",
+      "The products for A,C,D are respectively their vectors multiplied by 1,3,3.",
+      "For B the product is (−7,−5,12,25), which cannot be a scalar multiple of (1,0,−1,0). Therefore select A,C,D."
+    ],
+    "A zero coordinate in an eigenvector must remain zero after multiplication.",
+    "A,C,D"
+  ],
+  [
+    54,
+    "cache",
+    "Two colliding cache blocks",
+    [
+      "There are 32 lines and six offset bits. P and S share line 9 and tag 20; Q and R map to line 10 with different tags 24 and 25.",
+      "P loads their shared block before S is accessed, making every S access a hit and preserving P throughout.",
+      "Q and R evict each other every repetition; R evicts Q each time. The final cache includes P/S and R, so A,B,D are true and C false."
+    ],
+    "Two different words may occupy the same already-loaded block.",
+    "A,B,D"
+  ],
+  [
+    55,
+    "ipv4",
+    "Aggregate only aligned address blocks",
+    [
+      "The 164–167 range forms 12.20.164.0/22, including the more specific 166–167 route.",
+      "The 168–169 and 170–171 /23 ranges combine into the aligned 168–171 /22.",
+      "Thus B and D together cover the listed subnets without adding unrelated addresses. A /21 or /20 starting at 164 is not correctly aligned."
+    ],
+    "A prefix's starting address must have zero host bits.",
+    "B,D"
+  ],
+  [
+    56,
+    "query-languages",
+    "No missing required course",
+    [
+      "The subquery selects the D01 course set, C11 and C12.",
+      "EXCEPT removes the student's registrations; NOT EXISTS succeeds exactly when no required course remains.",
+      "Only students S01 and S04 are registered in both C11 and C12. Their department is irrelevant to the outer predicate. The query returns two rows."
+    ],
+    "The query requires all D01 courses, not membership in D01.",
+    "2"
+  ],
+  [
+    57,
+    "routing",
+    "Which distance-vector update arrives first?",
+    [
+      "After Q–R fails, Q's direct route is invalid, but P may still advertise its stale route to R through Q.",
+      "If P's stale advertisement reaches Q first, Q adopts P and a loop begins. If Q's failure update reaches P first, that stale dependency is removed.",
+      "The two equal-rate independent update opportunities are symmetric, so the loop-forming event has probability 1/2=0.5."
+    ],
+    "The result depends on the stipulated random update model, not a universal routing probability.",
+    "0.5"
+  ],
+  [
+    58,
+    "graph-math",
+    "Count descending rooted trees",
+    [
+      "Every usable edge runs from a larger label to a smaller one. Self-loops cannot belong to a tree.",
+      "Each vertex j<5 independently chooses its parent from j+1,…,5: there are 5−j choices.",
+      "Following parents strictly increases labels, so no cycle occurs and every chain reaches 5. Total trees=4·3·2·1=24."
+    ],
+    "The orientation must lead outward from root 5, so parents have larger labels.",
+    "24"
+  ],
+  [
+    59,
+    "layering-switching",
+    "Transmission plus propagation",
+    [
+      "The packet contains 8000 bits, requiring 8000/10⁸=0.08 ms to transmit.",
+      "Propagation over 2.1×10⁶ metres takes 2.1×10⁶/(3×10⁸)=7 ms.",
+      "The final bit arrives after both delays: 7.08 ms, inside the official rounding interval."
+    ],
+    "Convert kilometres to metres and bytes to bits before calculating.",
+    "7.08"
+  ],
+  [
+    60,
+    "tcp-sockets",
+    "Avoid sequence-number wraparound",
+    [
+      "TCP sequence numbers count bytes. At 10⁹ bits/s the byte rate is 125,000,000 per second.",
+      "Over 60 seconds the sequence space must distinguish 7,500,000,000 byte positions.",
+      "2³²=4,294,967,296 is too small; 2³³=8,589,934,592 suffices. The minimum field width is 33 bits."
+    ],
+    "Using a bit rate directly would overestimate byte-sequence consumption.",
+    "33"
+  ],
+  [
+    61,
+    "pipeline",
+    "Speedup from reduced branch stalls",
+    [
+      "Original CPI=1+0.30·2=1.6.",
+      "Only the 20% mispredicted branches retain the two-cycle penalty, so new CPI=1+0.30·0.20·2=1.12.",
+      "With equal instruction count and frequency, speedup is old CPI/new CPI=1.6/1.12=10/7≈1.43."
+    ],
+    "Correct predictions remove stalls; wrong predictions have no additional penalty here.",
+    "1.428571"
+  ],
+  [
+    62,
+    "linear-structures",
+    "Reverse by rotating the destination queue",
+    [
+      "Move the first source element to Q2. For every next source element, enqueue it into Q2.",
+      "Rotate the previous Q2 contents behind that new element by dequeuing and re-enqueuing them within Q2.",
+      "The destination becomes reversed after each insertion. No element is ever enqueued into Q1, so the requested minimum is zero."
+    ],
+    "Only enqueues into Q1 are being minimized, not all queue operations.",
+    "0"
+  ],
+  [
+    63,
+    "files",
+    "Insertion costs under two allocations",
+    [
+      "Contiguous allocation shifts 50 blocks right: 50 reads and 50 writes, plus one write of the new block, totaling 101 accesses.",
+      "Linked allocation traverses the first 50 blocks, writes the new block, and rewrites block 50's link, totaling 52 accesses under the stated model.",
+      "Thus nA+nB=101+52=153."
+    ],
+    "The new block's data is already in memory, so do not charge a read for it.",
+    "153"
+  ],
+  [
+    64,
+    "virtual-memory",
+    "LRU page-fault trace",
+    [
+      "Track four frames ordered by most recent use, updating recency even on hits.",
+      "Faults occur at reference positions 1,2,4,6,8,9,10,12,13; repeated 7 at position 11 is a hit.",
+      "There are nine faults in fifteen accesses, giving a page-fault rate of 9/15=0.6."
+    ],
+    "A hit changes LRU order even though frame membership is unchanged.",
+    "0.6"
+  ],
+  [
+    65,
+    "translation-runtime",
+    "Evaluate the grammar's precedence",
+    [
+      "The grammar places % within T and # within S, so division has higher precedence than multiplication; the left recursion makes repeated % left-associative.",
+      "Evaluate the T groups: 20, 10/5=2, and (8/2)/2=2.",
+      "The # translation multiplies those group values: 20·2·2=80."
+    ],
+    "Operator symbols get their meanings from the translation rules, not from conventional punctuation.",
+    "80"
+  ]
+]

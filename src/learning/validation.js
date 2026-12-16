@@ -1,5 +1,5 @@
 const ID = /^[a-z0-9][a-z0-9:-]{0,119}$/;
-const PATH = /^(?:\/(dsa|java)\/[a-z0-9/-]+|\/java\/simulator\?chapter=[a-z-]+)$/;
+const PATH = /^(?:\/(dsa|java|gate)\/[a-z0-9/-]+|\/java\/simulator\?chapter=[a-z-]+)$/;
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 function requireValue(condition, message = "The backup contains invalid progress data.") {
   if (!condition) throw new Error(message);
@@ -29,7 +29,7 @@ function list(value, validate, max = 2000) {
 }
 export const validDay = d => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d;
 const days = (v) => list(v, (d) => { requireValue(validDay(d)); return d; }, 3660);
-export const isLearningPath = value => typeof value === "string" && /^(?:\/dsa(?:\/[a-z0-9-]+)?|\/java(?:\/[a-z0-9/-]+)?)(?:\?chapter=[a-z-]+)?(?:#[a-z0-9-]+)?$/.test(value) && !value.includes("//") && !value.includes("..");
+export const isLearningPath = value => typeof value === "string" && /^(?:\/dsa(?:\/[a-z0-9-]+)?|\/(?:java|gate)(?:\/[a-z0-9/-]+)?)(?:\?chapter=[a-z-]+)?(?:#[a-z0-9-]+)?$/.test(value) && !value.includes("//") && !value.includes("..");
 const last = (v) => v === null ? null : text(v);
 const record = (v) => fields(v, { seen: bool, watched: bool, mastered: bool, masteredAt: number, reviewedAt: number, reviews: number });
 export { ID, PATH, isObject, requireValue };
@@ -64,6 +64,20 @@ export function validateProgress(kind, value) {
       requireValue(checkpoint.position <= 100 && ["position", "settings", "updatedAt"].every(k => k in checkpoint));
       return checkpoint;
     });
+  } else if (kind === "gate") {
+    const response = v => {
+      if (typeof v === "string") return text(v, 50);
+      const choices = list(v, s => { requireValue(["A","B","C","D"].includes(s)); return s; }, 4);
+      requireValue(new Set(choices).size === choices.length); return choices;
+    };
+    const exam = v => {
+      const result = fields(v, { startedAt: number, deadline: number, submittedAt: number, cursor: number, responses: r => { requireValue(Object.keys(r).length <= 65); return map(r, response); }, flagged: r => list(r, id => { requireValue(ID.test(id)); return id; }, 65) });
+      requireValue(["startedAt","deadline","submittedAt","cursor","responses","flagged"].every(k => k in result));
+      requireValue(result.cursor < 65 && result.deadline >= result.startedAt && result.deadline - result.startedAt <= 180*60000 && (!result.submittedAt || result.submittedAt >= result.startedAt));
+      return result;
+    };
+    cleaned = fields(value, { lessons: v => map(v, bool), exams: v => { requireValue(Object.keys(v).length <= 30); return map(v, exam); } });
+    requireValue(["lessons","exams"].every(k => k in cleaned));
   } else if (kind === "activity") {
     const location = v => {
       const r = fields(v, { href: s => { requireValue(isLearningPath(s)); return s; }, title: text, at: number });

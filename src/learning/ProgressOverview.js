@@ -5,6 +5,7 @@ import interview from "../java/data/interview/catalog.json";
 import { PROBLEMS } from "../dsa/data";
 import { LESSONS as GUIDE } from "../java-guide/content";
 import { LESSONS as SIMULATOR } from "../java/simulator/lessons";
+import { LESSONS as GATE } from "../gate/curriculum";
 import { activityStats, previousDay } from "./activity";
 import { getProgress, PROGRESS_KINDS, progressOwner, retryProgressSync, syncState, useLearningRevision } from "./progressStore";
 import { importPreviousProgress } from "./importPrevious";
@@ -37,11 +38,14 @@ export default function ProgressOverview() {
   const dsa = getProgress("dsa"), java = getProgress("java"), reviews = getProgress("reviews"), guide = getProgress("guide"), simulator = getProgress("simulator"), activity = getProgress("activity");
   const stats = activityStats(activity), status = syncState(), uid = progressOwner();
   const pending = nextSteps(dsa, java, simulator, reviews, guide);
+  const gate = getProgress("gate");
+  const nextGate = GATE.find(item => !gate?.lessons?.[item.id]);
+  if (nextGate) pending.unshift({ href: "/gate/learn/" + nextGate.id, title: nextGate.title, detail: "Next GATE CS lesson" });
   const active = new Set(activity?.days || []);
   const dates = []; let cursor = stats.today;
   for (let i = 0; i < 84; i++) { dates.unshift(cursor); cursor = previousDay(cursor); }
   const guest = uid ? Object.fromEntries(PROGRESS_KINDS.map(kind => [kind, getProgress(kind, null)])) : null;
-  const hasPrevious = guest && [guest.dsa?.xp, Object.keys(guest.dsa?.problems || {}).length, guest.java?.xp, guest.java?.last, guest.guide?.reviewed?.length, Object.keys(guest.reviews || {}).length, Object.keys(guest.simulator || {}).length, guest.activity?.recent?.length].some(Boolean);
+  const hasPrevious = guest && [guest.dsa?.xp, Object.keys(guest.dsa?.problems || {}).length, guest.java?.xp, guest.java?.last, guest.guide?.reviewed?.length, Object.keys(guest.reviews || {}).length, Object.keys(guest.simulator || {}).length, guest.activity?.recent?.length, Object.values(guest.gate?.lessons || {}).some(Boolean), Object.keys(guest.gate?.exams || {}).length].some(Boolean);
   function importPrevious() {
     try { importPreviousProgress(); setImportError(""); }
     catch (error) { setImportError(error.message); }
@@ -54,7 +58,8 @@ export default function ProgressOverview() {
       <p>{stats.todayDone ? "Today’s practice is complete. Keep going whenever you’re ready." : "Complete a lesson, finish a lab goal, or answer a practice question to count today."}</p>
       <div className="learning-calendar"><div><span>Last 12 weeks</span><span>{activity?.timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone}</span></div><ol aria-label="Practice activity over the last 12 weeks">{dates.map(day => <li key={day} data-active={active.has(day)} title={day + (active.has(day) ? ": Practised" : ": No practice")} aria-label={day + (active.has(day) ? ": Practised" : ": No practice")} />)}</ol><small>One active day counts once, however many activities you complete.</small></div>
       <div className="learning-tracks"><Track label="DSA problems mastered" done={PROBLEMS.filter(p => dsa?.problems?.[p.slug]?.mastered).length} total={PROBLEMS.length} /><Track label="Java concepts understood" done={CONCEPTS.filter(c => java?.concepts?.[c.id]).length} total={CONCEPTS.length} /><Track label="Interview questions understood" done={interview.questions.filter(q => java?.concepts?.[q.id]).length} total={interview.questions.length} /><Track label="Simulator chapters checked" done={SIMULATOR.filter(s => reviews?.["java-simulator:" + s.id]?.streak > 0).length} total={SIMULATOR.length} /><Track label="Guide lessons reviewed" done={GUIDE.filter(g => guide?.reviewed?.includes(g.id)).length} total={GUIDE.length} /></div>
-      {hasPrevious && <details className="learning-import"><summary>Add previous progress</summary><p>DSA: {guest.dsa?.xp || 0} XP · Java: {guest.java?.xp || 0} XP · Guide: {guest.guide?.reviewed?.length || 0} lessons</p><button onClick={importPrevious}>Add to my progress</button></details>}
+      <div className="learning-tracks"><Track label="GATE CS lessons understood" done={GATE.filter(l => gate?.lessons?.[l.id]).length} total={GATE.length} /></div>
+      {hasPrevious && <details className="learning-import"><summary>Add previous progress</summary><p>DSA: {guest.dsa?.xp || 0} XP · Java: {guest.java?.xp || 0} XP · Guide: {guest.guide?.reviewed?.length || 0} lessons · GATE: {Object.values(guest.gate?.lessons || {}).filter(Boolean).length} lessons</p><button onClick={importPrevious}>Add to my progress</button></details>}
       {importError && <p role="status">{importError}</p>}
     </section>
     <section className="learning-card" aria-labelledby="continue-title"><h2 id="continue-title">Continue where you left off</h2>{activity?.recent?.[0] ? <Link className="learning-resume" to={activity.recent[0].href}><span>Last opened</span><strong>{activity.recent[0].title}</strong><span>Continue →</span></Link> : <p>Choose a topic below to start your learning path.</p>}<h3>Next steps</h3>{pending.length ? <><TaskList items={pending.slice(0, 8)} />{pending.length > 8 && <details><summary>More unfinished work ({pending.length - 8})</summary><TaskList items={pending.slice(8)} /></details>}</> : <p>You’ve completed every item in this learning path. Revisit a topic or practise a review question.</p>}{activity?.recent?.length > 1 && <details><summary>Recently opened</summary><ul className="learning-list">{activity.recent.slice(1, 6).map(item => <li key={item.href}><Link to={item.href}>{item.title}</Link></li>)}</ul></details>}</section>

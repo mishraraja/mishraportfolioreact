@@ -1,0 +1,782 @@
+[
+  [
+    1,
+    "verbal",
+    "Opposing a protagonist",
+    [
+      "A protagonist is the principal character or leading participant.",
+      "An antagonist opposes that character or participant.",
+      "The antonym is antagonist, B; the other words describe unrelated beliefs or actions."
+    ],
+    "A shared word ending does not establish an antonym.",
+    "B"
+  ],
+  [
+    2,
+    "analytical-spatial",
+    "A tile-area obstruction",
+    [
+      "Every available piece contains four unit tiles, so any nonoverlapping construction must have area divisible by four.",
+      "Option C is a three-by-five rectangle with 15 tiles, which fails this necessary condition.",
+      "The others are 2×4,3×4,4×5 and can be tiled with the allowed bars or squares. Thus C cannot be constructed."
+    ],
+    "Check area before attempting complicated tilings.",
+    "C"
+  ],
+  [
+    3,
+    "counting",
+    "Eliminations count games",
+    [
+      "Every game eliminates exactly one player.",
+      "A tournament beginning with 64 players must eliminate 63 to leave one champion.",
+      "Exactly 63 games are required, C, independent of bracket arrangement."
+    ],
+    "Do not count the champion as a player who must be eliminated.",
+    "C"
+  ],
+  [
+    4,
+    "quantitative",
+    "Maximizing optional credits",
+    [
+      "Mandatory core and project credits total 15+20=35.",
+      "Use the minimum permitted specialization credits, 10, and the maximum total, 70, to maximize electives.",
+      "Electives can be 70−35−10=25, D; the minimum total of 60 does not impose a smaller maximum."
+    ],
+    "Choose constraint endpoints consistent with the quantity being maximized.",
+    "D"
+  ],
+  [
+    5,
+    "logic",
+    "Converse versus consequences",
+    [
+      "Write T→(standing∧silent for all students). This implies both standing and silence separately.",
+      "Its contrapositive says a violation by any student implies ¬T, so A,B,D follow.",
+      "All students standing does not imply T; that is an unsupported converse. C is not necessarily true."
+    ],
+    "A necessary consequence is not automatically a sufficient condition.",
+    "C"
+  ],
+  [
+    6,
+    "verbal",
+    "Some does not mean always",
+    [
+      "The passage describes combinatorial modelling as occurring sometimes and probability assignments as enabling averages.",
+      "The universal claim P overstates that scope, while Q accurately describes some such models.",
+      "The intended truth combination is P false,Q true, option B."
+    ],
+    "Respect qualifying words such as sometimes rather than strengthening them to always.",
+    "B"
+  ],
+  [
+    7,
+    "analytical-spatial",
+    "Matching two orthographic projections",
+    [
+      "From above, the footprint includes the shown stepped notch; from the front, the left column rises one block higher than the other visible columns.",
+      "Check footprint occupancy separately from the maximum height along each front-view sightline.",
+      "Only structure iv satisfies both constraints together, option D."
+    ],
+    "One matching projection does not establish a matching three-dimensional structure.",
+    "D"
+  ],
+  [
+    8,
+    "quantitative",
+    "A capped ramp from hinge functions",
+    [
+      "Below S=10 both H10 and H20 are zero.",
+      "Between 10 and 20 their difference is S−10. Above 20 it is (S−10)−(S−20)=10.",
+      "These pieces match the graph, so N=H10−H20, A."
+    ],
+    "Subtracting twice the second hinge would make the final segment slope downward.",
+    "A"
+  ],
+  [
+    9,
+    "analytical-spatial",
+    "Deducing the medal-winning round",
+    [
+      "Vesely's best cannot be in rounds one or two by the first observation, or after round four by the third.",
+      "If it were in round four, Vadlejch's better throw in that round would put Vadlejch ahead after four, contradicting Vesely's second place then.",
+      "Only round three remains, A."
+    ],
+    "Combine rankings across rounds rather than interpreting each observation alone.",
+    "A"
+  ],
+  [
+    10,
+    "probability",
+    "Counting ordered multiples",
+    [
+      "For first-roll values 1,2,3,4,5,6, the possible second-roll multiples number 6,3,2,1,1,1.",
+      "There are 14 favourable ordered pairs among 36 equally likely outcomes.",
+      "Probability=14/36=7/18, C. Equality is a valid integer multiple."
+    ],
+    "The two dice positions are ordered, and a number is a multiple of itself.",
+    "C"
+  ],
+  [
+    11,
+    "probability",
+    "Reinforcement changes the second draw",
+    [
+      "Equal final colour counts require one red and one blue addition.",
+      "Red then blue has probability (1/2)(1/3)=1/6 because the red count was reinforced; blue then red has the same probability.",
+      "Their sum is 1/3, B."
+    ],
+    "The second draw is not made from the original equal-colour urn.",
+    "B"
+  ],
+  [
+    12,
+    "counting",
+    "Independent parity choices",
+    [
+      "Choose the upper-left 3×3 binary entries freely.",
+      "Even parity fixes the final entry in each of the first three rows and columns; the final corner is then fixed consistently by either remaining condition.",
+      "There are nine independent choices, yielding 2⁹=512, A."
+    ],
+    "The eight row/column parity conditions have one redundancy.",
+    "A"
+  ],
+  [
+    13,
+    "eigen-lu",
+    "Maximum eigenvalue multiplicity",
+    [
+      "The characteristic polynomial has degree n, so no eigenvalue can have algebraic multiplicity exceeding n.",
+      "The matrix λI attains multiplicity n, and its eigenspace also has dimension n.",
+      "The attainable maximum is n, A."
+    ],
+    "A repeated eigenvalue is permitted even for a real matrix.",
+    "A"
+  ],
+  [
+    14,
+    "instructions",
+    "Addressing modes and language objects",
+    [
+      "Immediate addressing embeds a constant; indirect addressing follows a pointer.",
+      "A base plus a changing index naturally locates an array element; a base plus fixed displacement locates a record field.",
+      "The mapping P4,Q2,R1,S3 is B."
+    ],
+    "An array index varies between elements whereas a field offset is fixed by layout.",
+    "B"
+  ],
+  [
+    15,
+    "instructions",
+    "Load-store evaluation of an expression",
+    [
+      "Arithmetic instructions in a load-store ISA take register operands rather than reading arbitrary memory operands.",
+      "Load X and Y into registers, add them into a register, then store that register to Z.",
+      "Only D follows this complete sequence with the given destination-first notation."
+    ],
+    "A three-address expression in a high-level language does not imply a memory-to-memory ADD instruction.",
+    "D"
+  ],
+  [
+    16,
+    "pipeline",
+    "A true producer-consumer dependence",
+    [
+      "A later instruction may need a register value produced by an earlier instruction before that write has completed.",
+      "This is read-after-write, the true data dependence that requires forwarding or a stall in the ordinary in-order pipeline model.",
+      "The expected answer is B. WAR and WAW can matter in more general out-of-order or differently timed pipelines."
+    ],
+    "The official single-choice question uses the conventional in-order pipeline interpretation.",
+    "B"
+  ],
+  [
+    17,
+    "recurrences",
+    "Solve the inner recurrence first",
+    [
+      "For T2, the benchmark is n^(log₄5), which dominates the logarithmic extra work, so T2=Θ(n^(log₄5)).",
+      "For T1, four subproblems of half size give benchmark n². Its added T2 work is polynomially smaller because log₄5<2.",
+      "The master theorem gives T1=Θ(n²), A."
+    ],
+    "Do not compare the outer recurrence with the inner recurrence's unsolved syntax.",
+    "A"
+  ],
+  [
+    18,
+    "tcp-sockets",
+    "Simultaneous TCP close",
+    [
+      "TCP is full-duplex and either endpoint can initiate its close independently.",
+      "It is possible for their FIN segments to cross in the network, producing a simultaneous close.",
+      "D is correct. Establishment normally uses a three-way handshake, and a server need not wait for the client to close."
+    ],
+    "Client/server roles do not impose an order on connection teardown.",
+    "D"
+  ],
+  [
+    19,
+    "dns-http",
+    "Persistent HTTP/1.1 connections",
+    [
+      "A connection to the same server can carry multiple object requests or multiple pages, proving A,D.",
+      "HTTP/1.1 pipelining permits issuing another request before an earlier response is completely received, proving C, even though responses have ordering constraints.",
+      "Objects on unrelated servers do not automatically share that server connection. Select A,C,D."
+    ],
+    "Protocol capability and whether a particular browser enables pipelining are different questions.",
+    "ACD"
+  ],
+  [
+    20,
+    "linear-systems",
+    "A nonzero null vector",
+    [
+      "The given basis vector e2 is nonzero and satisfies Me2=0, so M is singular and det(M)=0.",
+      "Every real scalar multiple of e2 also lies in the nullspace, including two distinct nonzero vectors e2 and 2e2.",
+      "B,D hold. These vectors need not be linearly independent, and rank is not forced to one."
+    ],
+    "Two nonzero null vectors do not necessarily imply nullity at least two.",
+    "BD"
+  ],
+  [
+    21,
+    "boolean",
+    "OR XOR AND",
+    [
+      "Let A=¬P and B=Q. For two Boolean inputs, (A+B)⊕AB equals A⊕B by checking the four assignments.",
+      "Thus F=¬P⊕Q, which equals the complement of P⊕Q.",
+      "The equivalent expressions are A,C."
+    ],
+    "XORing both complemented inputs would restore XOR rather than its complement.",
+    "AC"
+  ],
+  [
+    22,
+    "number-representation",
+    "Sign-magnitude overflow",
+    [
+      "Sign-magnitude decodes X as −52 and Y as +76. Eight bits represent magnitudes only up to 127.",
+      "X+Y=24 and −X−Y=−24 fit. X−Y=−128 and −X+Y=128 do not.",
+      "Overflow occurs in B,C."
+    ],
+    "Sign-magnitude's range differs from two's complement and does not include −128.",
+    "BC"
+  ],
+  [
+    23,
+    "trees-heaps",
+    "Internal indices of an odd-sized heap",
+    [
+      "In a one-indexed heap internal nodes are indices 1 through floor(n/2)=(n−1)/2.",
+      "The listed (n−1)/2 and (n−3)/2 lie in that range for n>100.",
+      "The other listed indices are leaves. The nonleaf options are B,C."
+    ],
+    "The first leaf of an odd-sized heap is (n+1)/2.",
+    "BC"
+  ],
+  [
+    24,
+    "search-sort-hash",
+    "Wraparound linear probing",
+    [
+      "Insert 1 at 8 and 13 at 9. Insert 22 at 7 and 15 at 0.",
+      "11 hashes to 7 but moves through occupied 7,8,9 to 10. 24 hashes to 9 then probes 10,0 and finally 1.",
+      "The occupied slots are 0,1,7,8,9,10; among the choices only 2 is empty, C."
+    ],
+    "Linear probes wrap modulo the table size.",
+    "C"
+  ],
+  [
+    25,
+    "cfg-pda",
+    "Ambiguity and a particular unique word",
+    [
+      "abb can use S→aSbS with the extra b generated either inside the first S or by the final S, giving different parse structures.",
+      "This proves ambiguity and the two-derivation claim. For abab, the first a must match its immediately following b; consuming the later b would leave an impossible a-leading middle, so its rightmost derivation is unique.",
+      "A,B,C hold. Every context-free language is decidable, so D is false."
+    ],
+    "An ambiguous grammar may still have some words with unique parse trees.",
+    "ABC"
+  ],
+  [
+    26,
+    "automata",
+    "The power-set upper bound",
+    [
+      "Subset construction from six NFA states has at most 2⁶=64 subsets.",
+      "A minimal equivalent DFA cannot exceed the size of this constructed DFA.",
+      "65 and 128 are therefore impossible, B,D. Redundancy can reduce the minimum to one, and 32 is within the attainable range."
+    ],
+    "Count subsets rather than multiplying the number of NFA states by two.",
+    "BD"
+  ],
+  [
+    27,
+    "lexing",
+    "Lexical versus semantic errors",
+    [
+      "S1 lacks a closing quotation mark, so the scanner cannot complete its string token: a lexical error.",
+      "S2 is a valid declaration with a semicolon inside the string. S3 uses a well-formed declaration but initializes an int pointer from an incompatible character-string pointer.",
+      "S3 is a type/semantic error in the question's classification. Select C."
+    ],
+    "A semicolon inside a quoted string is data, not a statement terminator.",
+    "C"
+  ],
+  [
+    28,
+    "parsing",
+    "Predictive parsing constraints",
+    [
+      "LL(1) uses one lookahead and a deterministic table, so it does not backtrack and cannot tolerate left recursion.",
+      "Competing alternatives must be left-factored so the lookahead can select a production; factoring alone does not guarantee the remaining FIRST/FOLLOW conditions.",
+      "The intended true statement is C. SLR recognizes a broader grammar class."
+    ],
+    "A necessary preparation step is not by itself a sufficient LL(1) test.",
+    "C"
+  ],
+  [
+    29,
+    "deadlock",
+    "Avoidance versus prevention",
+    [
+      "Banker's algorithm avoids unsafe allocations using future maximum demands; it is classified as avoidance, so A's 'prevention' claim is false.",
+      "An assignment edge runs from resource to process, not the reverse, making C false.",
+      "Eliminating hold-and-wait prevents deadlock, and a safe sequence guarantees completion under the stated demands. The FALSE options are A,C."
+    ],
+    "Request and assignment arrows have opposite directions.",
+    "AC"
+  ],
+  [
+    30,
+    "normalization",
+    "Combining determinant information",
+    [
+      "From P→R augment to PQ→R, proving D.",
+      "Together P→R and Q→S imply PQ→RS by augmentation and union, proving C.",
+      "Neither a composite dependency nor an extra redundant one permits removing an essential determinant attribute. A,B fail; choose C,D."
+    ],
+    "An OR conclusion requires a separate proof; neither half follows from PQ→R alone.",
+    "CD"
+  ],
+  [
+    31,
+    "normalization",
+    "What 3NF synthesis guarantees",
+    [
+      "The synthesis algorithm produces a dependency-preserving 3NF decomposition, proving A.",
+      "A 3NF result also satisfies 2NF and 1NF, so B is achievable and D's impossibility claim is false.",
+      "BCNF can sacrifice dependency preservation; C is true. Select A,B,C."
+    ],
+    "A stronger normal form's achievable decomposition also witnesses achievable weaker normal forms.",
+    "ABC"
+  ],
+  [
+    32,
+    "calculus",
+    "Continuity with a logarithmic divergence",
+    [
+      "As x→0+, ln(1/x) diverges to +infinity while eˣ→1.",
+      "A finite right limit of 3 therefore forces c2=0, and then c1=3.",
+      "The required sum is c1+c2=3."
+    ],
+    "A bounded exponential term cannot cancel an unbounded logarithm with fixed coefficients.",
+    "3"
+  ],
+  [
+    33,
+    "trees-heaps",
+    "Maximum height of a full binary tree",
+    [
+      "A full binary tree with 23 nodes has (23−1)/2=11 internal nodes.",
+      "A longest root-leaf path can pass through at most those eleven internal nodes.",
+      "A comb-shaped full tree attains one continuing internal child at each level, so maximum edge-height is 11."
+    ],
+    "Full means zero or two children, not balanced or complete.",
+    "11"
+  ],
+  [
+    34,
+    "c-language",
+    "Block scope and shadowing",
+    [
+      "func receives parameter i=9. Inside the if block a new local i starts at zero and reaches ten.",
+      "That inner variable ceases to be in scope at the closing brace.",
+      "printf refers to the unchanged parameter i and prints 9."
+    ],
+    "Identical names in nested scopes can denote different objects.",
+    "9"
+  ],
+  [
+    35,
+    "deadlock",
+    "Enough identical resources for progress",
+    [
+      "With five instances, each of five processes can hold one and wait forever for a second.",
+      "With six instances, after every process holds one there is still an instance that lets some process acquire its second, finish and release resources.",
+      "Repeating this progress argument gives a deadlock-free minimum of 6."
+    ],
+    "A possible deadlock allocation establishes why five is insufficient.",
+    "6"
+  ],
+  [
+    36,
+    "number-representation",
+    "Aligning floating-point significands",
+    [
+      "Decode X as 1.5×2⁻²⁰ and Y as 1.25×2⁻²².",
+      "Align Y to exponent −20: Y=0.3125×2⁻²⁰. Their exact sum is 1.8125×2⁻²⁰.",
+      "The biased exponent is 107 and fraction .8125=.1101₂, encoding hexadecimal 35E80000, C."
+    ],
+    "Align exponents before adding fraction fields.",
+    "C"
+  ],
+  [
+    37,
+    "circuits",
+    "D inputs from a saturating state table",
+    [
+      "A D flip-flop's input equals its required next-state bit. For P=0 the transitions are 00→01→10→11→11; for P=1 they reverse with 00 saturated.",
+      "Grouping the one rows gives D1=¬P Q1+¬P Q0+Q1Q0 and D0=¬P¬Q0+¬P Q1+Q1¬Q0.",
+      "These expressions are the pair in B."
+    ],
+    "At the endpoints a saturating counter stays put rather than wrapping.",
+    "B"
+  ],
+  [
+    38,
+    "cache",
+    "Associativity moves bits from index to tag",
+    [
+      "The direct cache has 2²³/2⁷=2¹⁶ lines, so tag width M=32−16−7=9.",
+      "K=2ᴸ ways gives 2^(16−L) sets, reducing index width by L while retaining the same offset.",
+      "The tag gains L bits: N=M+L, A."
+    ],
+    "Use log₂(number of ways), not the number of ways itself, in the bit calculation.",
+    "A"
+  ],
+  [
+    39,
+    "recursion",
+    "A last-node base case",
+    [
+      "The function assumes a nonempty list and returns one for a node with no successor.",
+      "Otherwise count this node plus the recursively measured suffix beginning at head->next.",
+      "E1=head->next==NULL and E2=1+getListSize(head->next), B."
+    ],
+    "A null-pointer base case returning one would overcount and may dereference null.",
+    "B"
+  ],
+  [
+    40,
+    "trees-heaps",
+    "Insertion ancestors in a perfect BST",
+    [
+      "Fifteen keys in a complete tree fill every level, forcing root 8, its children 4,12 and grandchildren 2,6,10,14.",
+      "Every ancestor must be inserted before its descendant. The third insertion can be a child or a grandchild whose parent was second.",
+      "Key 5 also needs ancestors 8,4,6, so it cannot be third. Select D."
+    ],
+    "The requested final complete shape constrains more than just the first inserted root.",
+    "D"
+  ],
+  [
+    41,
+    "graph-algorithms",
+    "Distances with an edge-count budget",
+    [
+      "Allowing k+1 edges includes all paths allowed with k edges, so the minimum cannot rise: S1 is true.",
+      "S2 can fail even with positive weights. Take edges s-a=1,a-u=1,u-v=1 and s-v=10. Edge u-v lies on the shortest s-to-v path, but at budget k=1, d1(u)=infinity while d1(v)=10.",
+      "Thus S2 confuses an unrestricted shortest-path prefix with distances under the same restricted edge budget. Only S1 is guaranteed, option A."
+    ],
+    "A shortest path's cumulative weights need not increase when negative edge weights are allowed.",
+    "A"
+  ],
+  [
+    42,
+    "dataflow",
+    "Availability at a merge",
+    [
+      "g*k is computed on both paths B2 and B3, and neither operand changes. It is available at B4 even though B2 overwrites the variable that first held it.",
+      "b+i from B1 is killed on the B3 path by assigning b. c+m was computed only on B3, so it is not available along every path into B5.",
+      "Thus B4 has {g*k} and B5 has no redundant expression, D. Reusing a value may require preserving it in a temporary."
+    ],
+    "Availability is an intersection across incoming paths, not a union.",
+    "D"
+  ],
+  [
+    43,
+    "query-languages",
+    "Joining the shared existential variable",
+    [
+      "The calculus uses R(u,v) and S(v,w), so the common variable v equates R.Q and S.X.",
+      "The result projects u, the P attribute of R; w need only exist.",
+      "Projection of P from S joined to R on S.X=R.Q is B."
+    ],
+    "Track variable positions before choosing join columns.",
+    "B"
+  ],
+  [
+    44,
+    "tcp-sockets",
+    "Locating a segment in slow-start rounds",
+    [
+      "Starting with one segment, round sizes are 1,2,4,... while the threshold remains far away.",
+      "By the end of the round starting at 9 ms, 1+2+...+512=1023 segments have been sent.",
+      "The round starting at 10 ms sends segments 1024 through 2047, containing segment 2000. Therefore 10≤t<11, B."
+    ],
+    "Use cumulative segments, not just the current congestion-window size.",
+    "B"
+  ],
+  [
+    45,
+    "link-layer",
+    "Window required to hide propagation",
+    [
+      "One frame takes 1000/100000=10 ms to serialize.",
+      "Its acknowledgment returns after serialization plus round-trip propagation: 10+200=210 ms.",
+      "A window must cover 210/10=21 frames to avoid an idle gap, so B."
+    ],
+    "Round-trip bandwidth-delay product alone omits the first frame's serialization time.",
+    "B"
+  ],
+  [
+    46,
+    "calculus",
+    "A differentiable function with a corner in its derivative",
+    [
+      "Read the formula as (|x|/2−x)(x−|x|/2). For x≥0 it is −x²/4; for x<0 it is −9x²/4.",
+      "Both pieces meet with derivative zero, so f has a local maximum at zero and f′ is continuous everywhere.",
+      "The derivative's slopes at zero are −9/2 and −1/2, so f′ is not differentiable there. A,C,D hold."
+    ],
+    "The half applies only to |x|, not to the entire difference.",
+    "ACD"
+  ],
+  [
+    47,
+    "graph-math",
+    "Forcing a high-degree vertex into a minimum cover",
+    [
+      "If v were omitted from a vertex cover, every neighbour of v would have to be included to cover its incident edges.",
+      "Degree at least k+1 would then require at least k+1 cover vertices, contradicting the minimum cover size k.",
+      "Hence v belongs to every size-k cover, A. Merely lying on a long path, cycle or clique does not give that bound."
+    ],
+    "The argument concerns all neighbours of one omitted vertex.",
+    "A"
+  ],
+  [
+    48,
+    "boolean",
+    "Two minimum covers of the same on-set",
+    [
+      "The groups ¬PS and Q¬R are required large implicants; together they leave minterms 2,10,14 uncovered.",
+      "B covers them with ¬P¬QR and PR¬S. D instead uses PQ¬S and ¬QR¬S. Each has four terms and ten literals and covers exactly the given minterms.",
+      "A misses 14, while C misses 2. The minimal sum-of-products choices are B,D."
+    ],
+    "A plausible grouping must cover every on-set row and no off-set row.",
+    "BD"
+  ],
+  [
+    49,
+    "graph-algorithms",
+    "Cycle and cut properties with unique weights",
+    [
+      "The unique heaviest edge on a cycle is excluded from every MST, proving A.",
+      "The unique cheapest edge crossing the cut consisting of one vertex versus the rest is included in every MST, proving D.",
+      "The lightest edge of a particular cycle need not be a globally safe cut edge, and an incident maximum may be a bridge. Thus only A,D."
+    ],
+    "Cycle-minimum and vertex-maximum statements do not follow by reversing the valid theorems.",
+    "AD"
+  ],
+  [
+    50,
+    "graph-algorithms",
+    "DFS intervals in a DAG",
+    [
+      "DFS intervals are nested for ancestor/descendant pairs and disjoint otherwise, so a partial overlap d[u]<d[v]<f[u]<f[v] is impossible: D.",
+      "B places v as an ancestor of u while edge u→v is present, creating a back edge and a directed cycle, impossible in a DAG.",
+      "Tree/forward edges and cross edges allow A,C respectively. The never-correct options are B,D."
+    ],
+    "Use both the parenthesis theorem and the DAG restriction.",
+    "BD"
+  ],
+  [
+    51,
+    "automata",
+    "What a regular intersection does not imply",
+    [
+      "Every regular language is context-free, so L2 is certainly context-free, C.",
+      "Choose L2 empty and L1 any non-context-free language. Their intersection is regular, satisfying the premise while refuting all claims about L1 and its union with empty L2.",
+      "Only C always follows."
+    ],
+    "An empty intersection can hide arbitrary complexity outside L2.",
+    "C"
+  ],
+  [
+    52,
+    "cfg-pda",
+    "Count invariants through recursive productions",
+    [
+      "B produces equal positive counts of a and b. A's terminating rule contributes one extra a, and each recursive A rule adds one more extra a plus balanced B strings.",
+      "Thus every A has a≥b and a≤2b: the terminal rule has counts 3,2 before its balanced B, and each recursive contribution adds 2 a,1 b plus balanced strings.",
+      "S adds equal fixed counts and combines two A strings and a balanced B string, preserving both inequalities. B,D hold."
+    ],
+    "Prove an invariant for every production rather than only one short derivation.",
+    "BD"
+  ],
+  [
+    53,
+    "translation-runtime",
+    "Equivalent declaration grammars",
+    [
+      "Both grammars derive one type keyword followed by one or more identifiers, so their languages agree, A.",
+      "SDD2 propagates types upward through synthesized attributes, making it S-attributed, B. SDD1 also has synthesized attributes for T and D, so 'only inherited' is false.",
+      "Both attach the same declared type to each identifier through put, proving D. Select A,B,D."
+    ],
+    "L-attributed permits synthesized attributes as well as restricted inherited ones.",
+    "ABD"
+  ],
+  [
+    54,
+    "virtual-memory",
+    "Translation and physical-cache coherence",
+    [
+      "A valid TLB hit already supplies a resident translation; it cannot coexist with the claimed page-table miss in B.",
+      "If the page is absent from memory, the given eviction rule invalidates its cache blocks, so a cache hit after that fault in C is impossible.",
+      "A TLB miss can still find a resident page and cached block, and a page fault can lead to a cache miss. The impossible sequences are B,C."
+    ],
+    "The explicit cache invalidation assumption removes stale physical-cache-hit cases.",
+    "BC"
+  ],
+  [
+    55,
+    "graph-math",
+    "Testing bipartiteness",
+    [
+      "Alternating two colours along an odd cycle eventually requires the first vertex to have the opposite of its own colour, so odd cycles are impossible.",
+      "Even cycles are allowed. BFS or DFS assigns colours and checks every adjacency in Θ(|V|+|E|) time using adjacency lists.",
+      "The true statements are B,C."
+    ],
+    "A traversal must restart in disconnected components too.",
+    "BC"
+  ],
+  [
+    56,
+    "ipv4",
+    "Capacity and alignment of an assigned block",
+    [
+      "6000 addresses require a power-of-two allocation of at least 8192, hence /19.",
+      "Within the ISP's /15, a /19 begins on a third-octet multiple of 32. The blocks starting 0,64,32 in A,B,C are aligned and contained.",
+      "Third octet 24 is not a /19 boundary. Select A,B,C."
+    ],
+    "Having the right prefix length does not make a nonaligned written network address valid.",
+    "ABC"
+  ],
+  [
+    57,
+    "graph-math",
+    "All matchings of a path",
+    [
+      "Let m(n) count matchings of an n-vertex path, including the empty matching.",
+      "The first vertex is either unmatched, leaving m(n−1), or paired with its neighbour, leaving m(n−2). With m(0)=m(1)=1, the values are 1,1,2,3,5,8,13,21,34.",
+      "Thus m(8)=34."
+    ],
+    "Count all matchings, not just maximum or perfect matchings.",
+    "34"
+  ],
+  [
+    58,
+    "probability",
+    "A weighted expectation",
+    [
+      "Values 1,2,5,7 have probability 1/6 each; their weighted contribution is 15/6.",
+      "Values 3,4,6,8 have probability 1/12 each; their contribution is 21/12.",
+      "E[X]=2.5+1.75=4.25. The probabilities sum to one."
+    ],
+    "The outcomes are not uniformly distributed over eight values.",
+    "4.25"
+  ],
+  [
+    59,
+    "files",
+    "Seek, rotation and sector transfer",
+    [
+      "Track movement is 0→5→12→7, totalling 5+7+5=17 adjacent-track moves, or 17 ms.",
+      "15000 RPM gives a 4-ms rotation and 2-ms average rotational latency. Thirty randomly located sectors cost 60 ms of latency.",
+      "Each sector transfers in 4/400=0.01 ms, adding 0.3 ms. Total=17+60+0.3=77.3 ms."
+    ],
+    "Include seek once per requested track movement and rotational latency per random sector.",
+    "77.3"
+  ],
+  [
+    60,
+    "pipeline",
+    "Multicycle occupancy of one EX stage",
+    [
+      "With a 1-ns clock, a t-ns EX operation occupies ceil(t) cycles and stalls followers for ceil(t)−1.",
+      "LOAD,IMUL,FADD,FSUB each add one stall: 15+10+10+5=40. IDIV and FMUL add two each: 10+30=40. FDIV adds three each: 15.",
+      "Other instructions add zero. Total stalls=40+40+15=95 cycles."
+    ],
+    "Round each operation's stage occupancy up before multiplying by its instruction count.",
+    "95"
+  ],
+  [
+    61,
+    "recursion",
+    "Inverse thresholds for iterated logarithms",
+    [
+      "For positive integer n, bar(n)=floor(log₂n). foo repeatedly applies that map until reaching one, counting levels including the base.",
+      "The smallest n values producing foo=1,2,3,4 are 1,2,4,16 respectively: to reach the next level require bar(n) to reach the previous threshold.",
+      "For foo=5 the minimum is 2¹⁶=65536."
+    ],
+    "Invert floor-log thresholds; repeatedly doubling 16 would not add the required level.",
+    "65536"
+  ],
+  [
+    62,
+    "trees-heaps",
+    "Reconstructing postorder from BST preorder",
+    [
+      "Split around root 50. Its left subtree postorder is 13,30,47,40,25.",
+      "In the right subtree rooted at 75, node 60 has right child 70, so its postorder begins 70,60, followed by 77,80,75.",
+      "Complete postorder is 13,30,47,40,25,70,60,77,80,75,50. The one-based position of 60 is 7."
+    ],
+    "Subtree boundaries in BST preorder follow the root-value ranges.",
+    "7"
+  ],
+  [
+    63,
+    "processes",
+    "Only the newest child continues",
+    [
+      "At each fork the parent sees a nonzero result and breaks out of the loop to print.",
+      "Only the child sees zero and continues to the next iteration. This makes a chain of three forks rather than a doubling tree.",
+      "Three parents and the final child print once each, for 4 prints."
+    ],
+    "Read the control flow after fork before assuming a factor of two per iteration.",
+    "4"
+  ],
+  [
+    64,
+    "scheduling",
+    "FCFS with two arrival streams",
+    [
+      "Arrival order is A10,C11,A20,C22,A30,C33,A40,C44,A50,C55. Their service starts are 10,16,24,30,38,44,52,58,66,72.",
+      "Subtract arrival times to get waits 0,5,4,8,8,11,12,14,16,17.",
+      "The sum is 95 seconds, so average waiting time=95/10=9.5 seconds."
+    ],
+    "Merge the two arrival streams before accumulating service times.",
+    "9.5"
+  ],
+  [
+    65,
+    "normalization",
+    "Counting supersets of two candidate keys",
+    [
+      "AB has four supersets in ABCD, and AC also has four.",
+      "Their common supersets contain ABC and number two: ABC and ABCD.",
+      "Inclusion-exclusion gives 4+4−2=6 superkeys. The premise excludes any other minimal key."
+    ],
+    "A relation may have several candidate keys but a superkey containing both is counted only once.",
+    "6"
+  ]
+]
