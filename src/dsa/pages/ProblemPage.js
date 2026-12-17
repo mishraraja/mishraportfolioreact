@@ -1,3 +1,5 @@
+import Checkpoint from "../../learning/Checkpoint";
+import challenges from "../challenges.json";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getProblem, neighbours, leetcodeUrl } from "../data";
@@ -114,6 +116,7 @@ export function ProblemPage() {
           <span aria-hidden="true">🎮</span> Play it
         </h2>
         <Player key={problem.slug} problem={problem} onFinish={onFinish} onPredict={predicted} />
+        <Checkpoint key={problem.slug} item={challenges[pattern.id]} />
       </section>
 
       <div className="pp__learn">

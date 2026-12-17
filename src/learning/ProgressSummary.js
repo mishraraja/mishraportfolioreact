@@ -16,9 +16,3 @@ export function AccountProgress() {
   const stats = progressSummary();
   return <div className="account-progress"><dl className="account-details"><div><dt>Current streak</dt><dd>{stats.current} {stats.current === 1 ? "day" : "days"}</dd></div><div><dt>DSA problems mastered</dt><dd>{stats.mastered}</dd></div><div><dt>Java concepts understood</dt><dd>{stats.concepts}</dd></div></dl><a className="account-progress__link" href="/learning">View learning progress →</a></div>;
 }
-export function LearningReturn() {
-  useLearningRevision();
-  const { resume } = progressSummary();
-  if (!resume) return null;
-  return <aside className="arrival__return" aria-label="Resume learning"><a href={resume.href}><span>Continue learning</span><strong>{resume.title}</strong><span aria-hidden="true">↗</span></a><a href="/learning">View progress</a></aside>;
-}

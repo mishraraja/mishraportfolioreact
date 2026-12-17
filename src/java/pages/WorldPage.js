@@ -1,3 +1,5 @@
+import Checkpoint from "../../learning/Checkpoint";
+import experiments from "../experiments.json";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { WORLDS, getWorld } from "../data/worlds";
@@ -109,6 +111,7 @@ export function WorldPage() {
         </div>
       </header>
 
+      <Checkpoint key={worldId} item={experiments[worldId]} />
       <section className="arcade-section" aria-labelledby="world-cards">
         <div className="arcade-section__head">
           <div>

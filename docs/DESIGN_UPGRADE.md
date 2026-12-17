@@ -59,8 +59,13 @@ from its app. No third-party component source or graphics were copied.
 - Replace the About focus cards with an interactive, connected engineering atlas.
 - Use open chapter headers and ruled sections through the portfolio, DSA, Java,
   learning and engineering. Keep actual controls and data structures bounded.
-- Suppress achievement toasts while terminal, chess or secrets are open, so they
-  do not cover window controls or command output.
+- Keep the latest achievement and learning points inside the header bell.
+  Idle reading earns its achievement silently. Continue learning and the
+  progress dashboard stay available from the same control while scrolling.
+- Use `src/components/ui/WindowControls` at the left of panel headers.
+  Supply a descriptive title for the close button. Add yellow and green
+  controls only where the panel supports minimizing and resizing. Pass
+  `closeRef` when a dialog needs to focus the close button on open.
 - Award console exploration only after an explicit console function call.
   Remove the image-preview getter that Safari can trigger during ordinary loading.
 

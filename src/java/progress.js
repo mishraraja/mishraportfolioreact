@@ -1,5 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef } from "react";
+import { notify } from "../learning/notices";
 import { useExperience } from "../context/ExperienceContext";
 import { dayKey } from "../dsa/progress";
 import { sfx } from "../lib/sound";
@@ -59,18 +59,9 @@ const ProgressContext = createContext(null);
 export function JavaProgressProvider({ children }) {
   const { fireConfetti } = useExperience();
   const [state, setState, uid] = useProgressState("java", EMPTY);
-  const [toast, setToast] = useState(null);
-  const toastTimer = useRef(null);
   const stateRef = useRef(state);
   stateRef.current = state;
 
-  const notify = useCallback((message, icon = "✨") => {
-    setToast({ message, icon, key: Date.now() });
-    clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), 2800);
-  }, []);
-
-  useEffect(() => () => clearTimeout(toastTimer.current), []);
 
   const levelRef = useRef(levelIndex(state.xp));
   useEffect(() => {
@@ -82,7 +73,7 @@ export function JavaProgressProvider({ children }) {
       fireConfetti();
     }
     levelRef.current = now;
-  }, [state.xp, notify, fireConfetti]);
+  }, [state.xp, fireConfetti]);
 
   const visit = useCallback((where) => {
     setState((prev) => (prev.last === where ? prev : { ...prev, last: where }));
@@ -131,7 +122,7 @@ export function JavaProgressProvider({ children }) {
       }
       return true;
     },
-    [notify, fireConfetti, setState, uid]
+    [fireConfetti, setState, uid]
   );
 
   /** Returns { won, firstWin, gained } for the boss fight that just ended. */
@@ -197,29 +188,11 @@ export function JavaProgressProvider({ children }) {
       reset,
       notify,
     };
-  }, [state, visit, toggleConcept, mission, boss, game, reset, notify]);
+  }, [state, visit, toggleConcept, mission, boss, game, reset]);
 
   return (
     <ProgressContext.Provider value={value}>
       {children}
-      <AnimatePresence>
-        {toast ? (
-          <motion.div
-            key={toast.key}
-            className="arcade-toast"
-            role="status"
-            initial={{ opacity: 0, y: 16, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.98 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <span className="arcade-toast__icon" aria-hidden="true">
-              {toast.icon}
-            </span>
-            {toast.message}
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
     </ProgressContext.Provider>
   );
 }

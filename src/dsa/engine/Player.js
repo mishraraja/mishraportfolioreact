@@ -103,6 +103,11 @@ export function Player({ problem, onFinish, onPredict }) {
     finishedRef.current = false;
   }, [run]);
 
+  const prior = useMemo(() => {
+    const values = Object.create(null);
+    for (let i = 0; i < Math.min(idx, frames.length); i++) Object.assign(values, frames[i].vars);
+    return values;
+  }, [frames, idx]);
   const frame = frames[Math.min(idx, last)];
 
   // Watching only counts when most of the run was actually seen, not scrubbed past.
@@ -321,7 +326,10 @@ export function Player({ problem, onFinish, onPredict }) {
               {Object.entries(frame.vars).map(([k, v]) => (
                 <span key={k} className="player__var">
                   <em>{k}</em>
-                  {typeof v === "string" ? v : formatValue(v)}
+                  {Object.hasOwn(prior,k) && formatValue(prior[k]) !== formatValue(v) && (
+                    <span className="variable-history"><span className="sr-only">previously </span>{typeof prior[k] === "string" ? prior[k] : formatValue(prior[k])} →</span>
+                  )}
+                  <span key={formatValue(v)} className="variable-current">{typeof v === "string" ? v : formatValue(v)}</span>
                 </span>
               ))}
             </div>

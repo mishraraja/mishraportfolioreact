@@ -21,6 +21,8 @@ test("learning progress resumes the simulator step after reopening and counts re
   await expect(page.locator('.learning-stats > div').first().locator('dd')).toContainText('1');
   await expect(page.locator('.learning-track').filter({ hasText: 'Guide lessons reviewed' })).toContainText('1 /');
   await page.goto('/?skipIntro=1');
+  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+  await page.locator('.streak__trigger').click();
   await expect(page.getByRole('complementary', { name: 'Resume learning' })).toBeVisible();
 });
 

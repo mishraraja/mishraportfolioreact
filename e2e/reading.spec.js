@@ -93,7 +93,7 @@ test("header streak changes from complete to maintain to missed across calendar 
   await page.addInitScript(() => localStorage.setItem("rm.activity.v2",JSON.stringify({timeZone:"Asia/Calcutta",days:["2026-12-10","2026-12-11"],recent:[]})));
   await page.goto("/?skipIntro=1");
   const flame = page.locator(".streak__trigger");
-  await expect(flame).toHaveAccessibleName("2 day streak. Daily goal complete");
+  await expect(flame).toHaveAccessibleName("Learning reminders and progress. 2 day streak. Daily goal complete");
   await flame.click();
   const panel = page.getByRole("region", { name: "Daily streak" });
   await expect(panel).toContainText("Best: 2");
@@ -102,11 +102,11 @@ test("header streak changes from complete to maintain to missed across calendar 
   expect(report.violations).toEqual([]);
   await page.clock.setSystemTime(new Date("2026-12-12T12:00:00Z"));
   await page.clock.runFor(15001);
-  await expect(flame).toHaveAccessibleName("2 day streak. Keep your streak going");
+  await expect(flame).toHaveAccessibleName("Learning reminders and progress. 2 day streak. Keep your streak going");
   await expect(panel).toContainText("maintain your streak");
   await page.clock.setSystemTime(new Date("2026-12-13T12:00:00Z"));
   await page.clock.runFor(15001);
-  await expect(flame).toHaveAccessibleName("0 day streak. Start a new streak");
+  await expect(flame).toHaveAccessibleName("Learning reminders and progress. 0 day streak. Start a new streak");
   await expect(panel).toContainText("You missed a day");
   await expect(panel).toContainText("Best: 2");
   await page.keyboard.press("Escape");

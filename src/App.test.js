@@ -140,8 +140,10 @@ describe("achievements", () => {
     fireEvent.keyDown(window, { key: "k", ctrlKey: true });
 
     expect(await screen.findByRole("dialog", { name: /command palette/i })).toBeInTheDocument();
-    expect(await screen.findByText(/secret unlocked/i)).toBeInTheDocument();
-    expect(await screen.findByText("Commander")).toBeInTheDocument();
+    expect(screen.queryByText(/secret unlocked/i)).not.toBeInTheDocument();
+    fireEvent.keyDown(document.activeElement, { key: "Escape" });
+    fireEvent.click(await screen.findByRole("button", {name:/Learning reminders and progress/i}));
+    expect(await screen.findByText(/Latest achievement · Commander/)).toBeInTheDocument();
   });
 });
 

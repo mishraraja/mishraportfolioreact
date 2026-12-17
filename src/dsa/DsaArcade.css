@@ -273,31 +273,6 @@ button.achip:hover {
   color: var(--color-accent-3);
 }
 
-/* ---------- toast ---------- */
-.arcade-toast {
-  position: fixed;
-  left: 50%;
-  bottom: var(--space-6);
-  z-index: var(--z-toast);
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  max-width: calc(100vw - 2rem);
-  padding: 0.8rem 1.2rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid color-mix(in srgb, var(--color-accent-2) 50%, transparent);
-  background: color-mix(in srgb, var(--color-bg-secondary) 92%, transparent);
-  box-shadow: var(--shadow-lg), 0 0 40px -18px var(--color-accent-2);
-  backdrop-filter: blur(12px);
-  font-weight: 600;
-  font-size: var(--fs-small);
-  translate: -50% 0;
-}
-
-.arcade-toast__icon {
-  font-size: 1.3rem;
-}
-
 /* ---------- not found ---------- */
 .arcade-missing {
   display: grid;

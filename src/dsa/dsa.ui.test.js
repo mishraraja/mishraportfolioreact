@@ -2,6 +2,7 @@ import { render, screen, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { ExperienceProvider } from "../context/ExperienceContext";
 import DsaArcade from "./DsaArcade";
+import StreakIndicator from "../learning/StreakIndicator";
 import { PROBLEMS, getProblem } from "./data";
 import { runTrace } from "./engine/trace";
 import { Stage } from "./engine/Stage";
@@ -10,6 +11,7 @@ function renderAt(path) {
   return render(
     <ExperienceProvider>
       <MemoryRouter initialEntries={[path]}>
+        <StreakIndicator />
         <Routes>
           <Route path="/dsa/*" element={<DsaArcade />} />
         </Routes>
@@ -56,7 +58,9 @@ describe("problem page", () => {
     const next = screen.getByRole("button", { name: "Next step" });
     for (let i = 0; i < 20 && !next.disabled; i += 1) fireEvent.click(next);
     expect(screen.getByText("[0, 1]", { selector: ".player__done code" })).toBeInTheDocument();
-    expect(await screen.findByText(/watched it all the way through/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", {name:/Learning reminders and progress/i}));
+    const panel = screen.getByRole("region", {name:"Daily streak"});
+    expect(await within(panel).findByText(/10 XP.*watched it all the way through/i)).toBeVisible();
   });
 
   test("predict mode pauses and asks what happens next", () => {

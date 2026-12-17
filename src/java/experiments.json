@@ -1,0 +1,242 @@
+{
+  "core-java": {
+    "question": "Do two names mean two objects?",
+    "steps": [
+      "a → [7]",
+      "b = a",
+      "b[0] = 9"
+    ],
+    "options": [
+      "a[0] is 7",
+      "a[0] is 9"
+    ],
+    "answer": 1,
+    "why": "Assignment copies the reference. Both variables point at the same array, so writing through b changes what a reads. Replace b = a with b = a.clone() and the two int arrays have independent slots.",
+    "variant": {
+      "action": "Clone the array",
+      "steps": [
+        "a → [7]",
+        "b = a.clone()",
+        "b[0] = 9"
+      ],
+      "result": "a[0] stays 7",
+      "reason": "The clone owns a new sequence of int slots. With an array of objects, cloning the array would still share the referenced objects."
+    }
+  },
+  "oop": {
+    "question": "Which price method runs?",
+    "steps": [
+      "Plan p",
+      "p = new StudentPlan()",
+      "p.price()"
+    ],
+    "options": [
+      "StudentPlan.price",
+      "Plan.price"
+    ],
+    "answer": 0,
+    "why": "StudentPlan overrides the instance method. The declared type controls which calls compile, while the receiver’s runtime class selects the override. A static method would be resolved from the declared type.",
+    "variant": {
+      "action": "Use a static method",
+      "steps": [
+        "Plan p",
+        "p = new StudentPlan()",
+        "static price() via p"
+      ],
+      "result": "Plan.price",
+      "reason": "A static method is hidden, not overridden. The compiler resolves p.price() using the declared Plan type. Write Plan.price() to make that choice explicit."
+    }
+  },
+  "collections": {
+    "question": "Why did a map key disappear?",
+    "steps": [
+      "hash uses name",
+      "put(key, 8)",
+      "rename the key"
+    ],
+    "options": [
+      "Always finds 8",
+      "Lookup can fail"
+    ],
+    "answer": 1,
+    "why": "HashMap recorded the original hash at insertion. A changed hash can send get to a different bin, even with the same reference. Use immutable fields for equality and hashing, or remove the entry before editing and reinsert it.",
+    "variant": {
+      "action": "Use a stable key",
+      "steps": [
+        "Key = customer ID 8",
+        "put(8, account)",
+        "Rename the customer"
+      ],
+      "result": "Lookup succeeds",
+      "reason": "The name lives in the value. Changing it leaves the integer key unchanged, so get(8) still reaches the original entry."
+    }
+  },
+  "concurrency": {
+    "question": "Can two increments produce one?",
+    "steps": [
+      "count = 0",
+      "A and B read 0",
+      "Both write 1"
+    ],
+    "options": [
+      "Final count 1",
+      "Final count 2"
+    ],
+    "answer": 0,
+    "why": "Each thread adds one to its own copy of zero. The second write replaces the first. Volatile alone does not make the whole read, add and write atomic. AtomicInteger.incrementAndGet or a shared lock protects the operation.",
+    "variant": {
+      "action": "Use an atomic counter",
+      "steps": [
+        "count = 0",
+        "A increments to 1",
+        "B increments to 2"
+      ],
+      "result": "Final count 2",
+      "reason": "Each increment takes effect as a single operation. Either thread can finish first. Once both complete, the two increments must both be reflected in the counter."
+    }
+  },
+  "spring": {
+    "question": "Where does the transaction start?",
+    "steps": [
+      "No transaction",
+      "this.save()",
+      "@Transactional save"
+    ],
+    "options": [
+      "New transaction",
+      "No transaction"
+    ],
+    "answer": 1,
+    "why": "With Spring’s default proxy mode, a call through this stays inside the object. It never crosses the interceptor. Put the boundary on the externally invoked service method or call a separate proxied bean.",
+    "variant": {
+      "action": "Call through the proxy",
+      "steps": [
+        "Caller has no transaction",
+        "Proxy intercepts save",
+        "Enter service method"
+      ],
+      "result": "Transaction active",
+      "reason": "With a configured transaction manager and default REQUIRED propagation, the interceptor starts a transaction before calling the implementation. An existing transaction would normally be joined."
+    }
+  },
+  "microservices": {
+    "question": "The payment succeeded but the reply was lost",
+    "steps": [
+      "Debit ₹500",
+      "Timeout",
+      "Retry same ID"
+    ],
+    "options": [
+      "One debit",
+      "Two debits"
+    ],
+    "answer": 0,
+    "why": "Assume a unique request ID and an atomic transaction that records both the debit and its result. The second attempt finds the original result. A fresh ID would make the same retry look like a new payment.",
+    "variant": {
+      "action": "Retry with a new ID",
+      "steps": [
+        "Debit ₹500 as A",
+        "Response lost",
+        "Retry as B"
+      ],
+      "result": "Possible debit ₹1,000",
+      "reason": "If the service deduplicates only by request ID, it cannot connect B to A. Generate the ID once per business action and reuse it across network retries."
+    }
+  },
+  "database": {
+    "question": "Who gets the last ticket?",
+    "steps": [
+      "stock = 1",
+      "A commits 1 → 0",
+      "B tries stock > 0"
+    ],
+    "options": [
+      "B sells one",
+      "B updates zero rows"
+    ],
+    "answer": 1,
+    "why": "B runs UPDATE tickets SET stock = stock - 1 WHERE id = 7 AND stock > 0 after A commits. The predicate is false. Check the affected row count before confirming the sale. A separate earlier read cannot guarantee availability.",
+    "variant": {
+      "action": "Remove the stock check",
+      "steps": [
+        "One unit left",
+        "A sells it",
+        "B decrements again"
+      ],
+      "result": "Stock becomes −1",
+      "reason": "Without the predicate or a database constraint, both writes succeed. A nonnegative CHECK constraint can provide another line of defence."
+    }
+  },
+  "testing": {
+    "question": "Can the test catch the boundary bug?",
+    "steps": [
+      "Free at ₹500 or more",
+      "Code uses > 500",
+      "Try ₹499 and ₹501"
+    ],
+    "options": [
+      "Bug survives",
+      "Bug detected"
+    ],
+    "answer": 0,
+    "why": "Both implementations charge at 499 and waive at 501. Only 500 separates > from ≥. Include the boundary itself and its nearest neighbours when extracting test cases from a requirement.",
+    "variant": {
+      "action": "Include exactly ₹500",
+      "steps": [
+        "Expected fee ₹0",
+        "500 > 500 is false",
+        "Code charges a fee"
+      ],
+      "result": "The test fails",
+      "reason": "This failure distinguishes the incorrect comparison from the required threshold. Correct the condition to >= and keep the case as a regression test."
+    }
+  },
+  "git": {
+    "question": "Which version enters the commit?",
+    "steps": [
+      "File contains A",
+      "Stage version B",
+      "Edit to C, commit"
+    ],
+    "options": [
+      "Version C",
+      "Version B"
+    ],
+    "answer": 1,
+    "why": "A plain git commit takes the index snapshot. Editing after git add changes the working tree alone. Compare git diff with git diff --cached to see the two differences before committing.",
+    "variant": {
+      "action": "Stage the edit again",
+      "steps": [
+        "Stage version B",
+        "Edit to C",
+        "Stage C, commit"
+      ],
+      "result": "Version C",
+      "reason": "The second git add replaces the staged snapshot of that file. Further edits still stay out of a plain commit until staged."
+    }
+  },
+  "agile": {
+    "question": "How much work is actually finished?",
+    "steps": [
+      "Three stories",
+      "Two pass all checks",
+      "One awaits testing"
+    ],
+    "options": [
+      "Two done",
+      "Three done"
+    ],
+    "answer": 0,
+    "why": "If testing belongs to the Definition of Done, the third story cannot count as complete. Split a large story into smaller testable behaviours so feedback arrives before the end of the sprint.",
+    "variant": {
+      "action": "Complete the last check",
+      "steps": [
+        "Two stories done",
+        "Last checks pass",
+        "All criteria satisfied"
+      ],
+      "result": "Three done",
+      "reason": "The third story now meets the shared criteria. Count completed outcomes, then ask which checks can run earlier next time."
+    }
+  }
+}

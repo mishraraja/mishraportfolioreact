@@ -220,6 +220,16 @@ control dock.
 
 ## Interactive walkthroughs
 
+Each Java chapter includes a prediction followed by a second scenario.
+DSA problems share one challenge per pattern and show the last recorded
+value when a trace variable changes. These practice checks are ungraded.
+Edit `src/java/experiments.json` and `src/dsa/challenges.json` to update them.
+
+GATE worked examples show the entire solution by default. Choose
+**Solve step by step** to practise recall. Printing always includes all
+steps. Cache, pipeline, virtual memory and IPv4 lessons also include
+adjustable examples in `src/gate/Derivation.js`.
+
 Open Java Arcade, DSA or GATE CS. Each hub includes a diagram. Select a diagram component to
 jump to its first step, or use Play for a timed walkthrough. Switch the
 scenario to compare the first point of divergence, then answer a question
@@ -258,8 +268,9 @@ keep asking (the "Blind 75"), built so learning them feels like playing.
   recognition game, a study roadmap with spaced reviews, a Big-O lab and an
   interview playbook.
 - **Progress** includes account-based saves, unfinished work, daily practice
-  streaks, simulator checkpoints, XP and revision. Open `/learning` or choose
-  **Profile → View learning progress**.
+  streaks, simulator checkpoints, XP and revision. Open the header bell to
+  resume your last lesson, check reminders and view progress while scrolling.
+  The dashboard remains available at `/learning`.
 
 The arcade is lazy-loaded, so the portfolio's first load doesn't pay for it.
 Problem content lives in `src/dsa/data/problems/`; the test suite runs every
@@ -439,8 +450,8 @@ src/
   components/   nav, footer, control dock, trophy case, command palette
     background/ starfield, nebula, technology orbits and comets
     orbital/    request flow and engineering atlas
-    easter/     terminal, chess puzzle, idle nudge
-    fx/         confetti, achievement toast
+    easter/     terminal, chess puzzle, quiet reading achievement
+    fx/         confetti
     ui/         buttons, headings, reveal primitives
   sections/     Hero, About, Experience, Projects, Arcade teaser, Skills,
                 ApiConsole, GithubActivity, Contact, NotFound

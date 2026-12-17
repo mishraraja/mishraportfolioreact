@@ -1,5 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef } from "react";
+import { notify } from "../learning/notices";
 import { useExperience } from "../context/ExperienceContext";
 import { sfx } from "../lib/sound";
 import { getProgress, recordPractice, useProgressState } from "../learning/progressStore";
@@ -86,18 +86,9 @@ const ProgressContext = createContext(null);
 export function DsaProgressProvider({ children }) {
   const { fireConfetti } = useExperience();
   const [state, setState, uid] = useProgressState("dsa", EMPTY);
-  const [toast, setToast] = useState(null);
-  const toastTimer = useRef(null);
   const stateRef = useRef(state);
   stateRef.current = state;
 
-  const notify = useCallback((message, icon = "✨") => {
-    setToast({ message, icon, key: Date.now() });
-    clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), 2800);
-  }, []);
-
-  useEffect(() => () => clearTimeout(toastTimer.current), []);
 
   // Level-ups are detected from the committed value, so a double-invoked
   // state updater can never celebrate twice.
@@ -111,7 +102,7 @@ export function DsaProgressProvider({ children }) {
       fireConfetti();
     }
     levelRef.current = now;
-  }, [state.xp, notify, fireConfetti]);
+  }, [state.xp, fireConfetti]);
 
   const patchProblem = useCallback((slug, patch, xp = 0) => {
     recordPractice(Date.now(), uid);
@@ -147,7 +138,7 @@ export function DsaProgressProvider({ children }) {
       notify("+" + XP.watch + " XP — watched it all the way through", "🎬");
       sfx.success();
     },
-    [patchProblem, notify]
+    [patchProblem]
   );
 
   const predicted = useCallback((correct) => {
@@ -184,7 +175,7 @@ export function DsaProgressProvider({ children }) {
 
       return "early";
     },
-    [patchProblem, notify, fireConfetti]
+    [patchProblem, fireConfetti]
   );
 
   const radar = useCallback(
@@ -231,29 +222,11 @@ export function DsaProgressProvider({ children }) {
       reset,
       notify,
     };
-  }, [state, visit, watched, predicted, mastered, radar, reset, notify]);
+  }, [state, visit, watched, predicted, mastered, radar, reset]);
 
   return (
     <ProgressContext.Provider value={value}>
       {children}
-      <AnimatePresence>
-        {toast ? (
-          <motion.div
-            key={toast.key}
-            className="arcade-toast"
-            role="status"
-            initial={{ opacity: 0, y: 16, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.98 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <span className="arcade-toast__icon" aria-hidden="true">
-              {toast.icon}
-            </span>
-            {toast.message}
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
     </ProgressContext.Provider>
   );
 }

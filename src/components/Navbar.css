@@ -78,18 +78,6 @@
   white-space: nowrap;
 }
 
-.nav__link--arcade::after {
-  content: "";
-  position: absolute;
-  top: 7px;
-  right: 5px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--color-accent-2);
-  box-shadow: 0 0 8px var(--color-accent-2);
-}
-
 .nav__mobile-link--arcade {
   color: var(--color-accent-2-strong);
 }

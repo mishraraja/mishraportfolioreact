@@ -1,3 +1,4 @@
+import { WindowControls } from "./ui/WindowControls";
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import GoogleAccount, { AccountAvatar } from "../learning/GoogleAccount";
@@ -25,7 +26,7 @@ export default function AccountEntry() {
     {profileOpen && createPortal(
       <div className="account-overlay" onClick={(event) => { if (event.target === event.currentTarget) setOpen(false); }}>
         <div ref={dialogRef} className="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-dialog-title">
-          <div className="account-dialog__header"><h2 id="account-dialog-title">Profile</h2><button type="button" aria-label="Close profile" onClick={() => setOpen(false)}><span aria-hidden="true">×</span></button></div>
+          <div className="account-dialog__header"><WindowControls title="profile" onClose={() => setOpen(false)} /><h2 id="account-dialog-title">Profile</h2></div>
           <GoogleAccount embedded initialUser={user} />
         </div>
       </div>, document.body

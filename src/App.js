@@ -9,7 +9,6 @@ import { CommandPalette } from "./components/CommandPalette";
 import { CosmicBackground } from "./components/background/CosmicBackground";
 import { SolarSceneProvider } from "./context/SolarSceneContext";
 import { Confetti } from "./components/fx/Confetti";
-import { AchievementToast } from "./components/fx/AchievementToast";
 import { sfx } from "./lib/sound";
 import { IdleNudge } from "./components/easter/IdleNudge";
 import { Hero } from "./sections/Hero";
@@ -208,7 +207,6 @@ function Shell() {
       <OptionalTools />
       <IdleNudge />
       <Confetti />
-      <AchievementToast />
       <GlobalInteractions />
       <ScrollOnRouteChange />
 

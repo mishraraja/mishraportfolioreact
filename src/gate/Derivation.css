@@ -1,0 +1,19 @@
+.derive-tools,.number-key,.number-lab label {display:flex;align-items:center;flex-wrap:wrap;gap:.7rem;margin:1rem 0}
+.derive-tools span {max-width:48ch}
+.number-lab {padding:clamp(1rem,3vw,2rem);background:var(--color-surface);border:1px solid var(--color-border-strong);border-radius:16px;overflow-wrap:anywhere}
+.number-lab label {font-weight:600}
+.number-bars {display:flex;gap:4px;border-radius:7px;overflow:hidden}
+.number-bars i {height:1.6rem;flex-basis:0}
+.number-bars i,.number-key span:before {background:var(--color-accent-strong)}
+.number-bars i:nth-child(2),.number-key span:nth-child(2):before {background:#27b69d}
+.number-bars i:nth-child(3),.number-key span:nth-child(3):before {background:#df9048}
+.number-key span:before {content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.4rem}
+.number-key {font:500 .88rem/1.5 var(--font-mono)}
+.gate .gate-textbook p,.gate .derive-steps li {max-width:73ch;line-height:1.85;overflow-wrap:anywhere}
+@media screen {.gate .derive-steps li[data-hidden=true] {display:none}}
+@media print {.derive-tools {display:none}}
+@keyframes derive-in {from {opacity:.5;transform:translateY(4px)}}
+@media screen and (prefers-reduced-motion:no-preference){
+  html:not([data-motion=paused]) .number-bars i {transition:flex-grow .38s ease-in-out}
+  html:not([data-motion=paused]) .derive-steps li {animation:derive-in .25s ease-out}
+}

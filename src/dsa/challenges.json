@@ -1,0 +1,338 @@
+{
+  "hashing": {
+    "question": "Can a single 4 make a pair?",
+    "steps": [
+      "Target 8",
+      "Read first 4",
+      "Need another 4"
+    ],
+    "options": [
+      "Match now",
+      "Store and wait"
+    ],
+    "answer": 1,
+    "why": "Look up the complement before insertion. Every stored index is strictly earlier than the current one. Inserting first lets one element match itself."
+  },
+  "two-pointers": {
+    "question": "Which end can we discard?",
+    "steps": [
+      "Sorted [1,3,5,9]",
+      "Target 12",
+      "1 + 9 = 10"
+    ],
+    "options": [
+      "Discard 1",
+      "Discard 9"
+    ],
+    "answer": 0,
+    "why": "Even the largest partner leaves 1 short. Every smaller partner also fails, so advancing the left pointer loses no solution. Without sorted order that proof fails."
+  },
+  "sliding-window": {
+    "question": "Does a long window always stay too large?",
+    "steps": [
+      "Limit 5",
+      "Sum [6] = 6",
+      "Next value −2"
+    ],
+    "options": [
+      "Always shrink",
+      "Keep 6 possible"
+    ],
+    "answer": 1,
+    "why": "The full sum is 4. For the longest valid subarray, shrinking immediately loses a length-two solution. The usual shrink-on-overflow proof needs nonnegative values."
+  },
+  "prefix-suffix": {
+    "question": "Which prefix cancels the left side?",
+    "steps": [
+      "[2,5,7]",
+      "P = [0,2,7,14]",
+      "Sum indices 1..2"
+    ],
+    "options": [
+      "14 − 2",
+      "14 − 7"
+    ],
+    "answer": 0,
+    "why": "P[k] covers exactly k values. Subtract P[1] from P[3] to keep 5 and 7. The leading zero also handles intervals starting at index zero."
+  },
+  "greedy": {
+    "question": "Can the biggest coin lead you astray?",
+    "steps": [
+      "Coins 1,3,4",
+      "Amount 6",
+      "Take 4 first"
+    ],
+    "options": [
+      "Optimal",
+      "One extra coin"
+    ],
+    "answer": 1,
+    "why": "Greedy needs 4 + 1 + 1. Two threes suffice, and no single coin equals six. A local choice needs a proof that an optimal solution can contain it."
+  },
+  "binary-search": {
+    "question": "Where is the first 5?",
+    "steps": [
+      "[2,5,5,8]",
+      "Mid index 2",
+      "Value equals 5"
+    ],
+    "options": [
+      "Keep left half and mid",
+      "Return 2"
+    ],
+    "answer": 0,
+    "why": "A match is only a candidate. Save it and inspect smaller indices. For a half-open lower-bound search set high to mid. Index 1 is the first match."
+  },
+  "bit-manipulation": {
+    "question": "What does clearing one bit do?",
+    "steps": [
+      "x = 1100",
+      "x − 1 = 1011",
+      "x AND (x − 1)"
+    ],
+    "options": [
+      "0100",
+      "1000"
+    ],
+    "answer": 1,
+    "why": "Subtracting one flips the lowest set bit and all lower bits. AND keeps the higher bits and clears that set bit. Repeating until zero counts the ones."
+  },
+  "dp-1d": {
+    "question": "How many ways reach stair four?",
+    "steps": [
+      "Steps 1 or 2",
+      "Ways to 2 = 2",
+      "Ways to 3 = 3"
+    ],
+    "options": [
+      "5 ways",
+      "6 ways"
+    ],
+    "answer": 0,
+    "why": "Every path ends with a single step from 3 or a double step from 2. Those groups never overlap, so add their counts instead of multiplying."
+  },
+  "dp-2d": {
+    "question": "What enters this grid cell?",
+    "steps": [
+      "Right or down",
+      "Above has 4 paths",
+      "Left has 3 paths"
+    ],
+    "options": [
+      "12 paths",
+      "7 paths"
+    ],
+    "answer": 1,
+    "why": "The final move is either down or right. These disjoint path groups add. An obstacle at the destination instead forces the count to zero."
+  },
+  "stack": {
+    "question": "Which bracket must close next?",
+    "steps": [
+      "Read (",
+      "Read [",
+      "Read )"
+    ],
+    "options": [
+      "Reject",
+      "Continue"
+    ],
+    "answer": 0,
+    "why": "The latest unmatched opening bracket is [. Closing the earlier parenthesis would cross pairs. Counting opening and closing symbols alone misses this error."
+  },
+  "graph-traversal": {
+    "question": "Which path does BFS find first?",
+    "steps": [
+      "A → B → C",
+      "A → C",
+      "Equal edge cost"
+    ],
+    "options": [
+      "Two edges",
+      "One edge"
+    ],
+    "answer": 1,
+    "why": "BFS processes whole distance layers. C is discovered directly from A before B is expanded. Unequal costs break the link between fewest edges and minimum cost."
+  },
+  "topo-sort": {
+    "question": "Can any course start?",
+    "steps": [
+      "A needs B",
+      "B needs C",
+      "C needs A"
+    ],
+    "options": [
+      "No course",
+      "Start with A"
+    ],
+    "answer": 0,
+    "why": "Every course has one unmet prerequisite. No zero-indegree vertex exists. If the queue empties before all vertices are removed, a directed cycle remains."
+  },
+  "union-find": {
+    "question": "Will the next edge create a cycle?",
+    "steps": [
+      "Join A–B",
+      "Join B–C",
+      "Add A–C"
+    ],
+    "options": [
+      "No",
+      "Yes"
+    ],
+    "answer": 1,
+    "why": "A and C already share a representative. A path exists, so the extra undirected edge closes a cycle. This test does not establish a directed cycle."
+  },
+  "intervals": {
+    "question": "Do these bookings conflict?",
+    "steps": [
+      "[1,3)",
+      "[3,5)",
+      "Boundary 3"
+    ],
+    "options": [
+      "No overlap",
+      "Overlap"
+    ],
+    "answer": 0,
+    "why": "The first booking excludes 3. With half-open intervals, overlap requires next.start < end. Closed intervals would share the endpoint."
+  },
+  "fast-slow": {
+    "question": "How quickly does the gap close?",
+    "steps": [
+      "Cycle length 5",
+      "Slow moves 1",
+      "Fast moves 2"
+    ],
+    "options": [
+      "Two per tick",
+      "One per tick"
+    ],
+    "answer": 1,
+    "why": "Relative speed is 2 − 1. Once both pointers are in the cycle, the relative position visits every residue modulo five and must hit zero."
+  },
+  "list-rewire": {
+    "question": "What must survive reversal?",
+    "steps": [
+      "A → B → C",
+      "Current B",
+      "Set B.next to A"
+    ],
+    "options": [
+      "Save C first",
+      "Read B.next later"
+    ],
+    "answer": 0,
+    "why": "Overwriting the only forward link loses the remaining suffix. Save the successor, reverse the edge, then advance using the saved reference."
+  },
+  "heap": {
+    "question": "Which value should leave?",
+    "steps": [
+      "Keep two largest",
+      "Heap has 5,8",
+      "Insert 7"
+    ],
+    "options": [
+      "Remove 8",
+      "Remove 5"
+    ],
+    "answer": 1,
+    "why": "A min-heap exposes the weakest of the current winners. Evicting 5 keeps 7 and 8. The root is now the second largest value seen."
+  },
+  "matrix": {
+    "question": "Where does the top left go?",
+    "steps": [
+      "3 × 3 grid",
+      "Transpose",
+      "Reverse each row"
+    ],
+    "options": [
+      "Top right",
+      "Bottom left"
+    ],
+    "answer": 0,
+    "why": "Transpose swaps row and column. Reversing each row maps column c to 2 − c. Together (r,c) becomes (c,2 − r), a clockwise turn."
+  },
+  "backtracking": {
+    "question": "What belongs in the next branch?",
+    "steps": [
+      "Choose A",
+      "Try B after A",
+      "Return to A"
+    ],
+    "options": [
+      "Keep B",
+      "Remove B"
+    ],
+    "answer": 1,
+    "why": "Restore the state to the exact prefix that existed at entry. Otherwise trying C produces ABC instead of AC. A copied immutable path avoids explicit undo."
+  },
+  "tree-dfs": {
+    "question": "How tall is the parent in edges?",
+    "steps": [
+      "Left height 2",
+      "Right height 4",
+      "Move up one edge"
+    ],
+    "options": [
+      "5",
+      "7"
+    ],
+    "answer": 0,
+    "why": "A downward path can choose only one child. Height is one plus the larger height. Combining both children instead describes a path through the parent."
+  },
+  "tree-bfs": {
+    "question": "How many nodes belong to this level?",
+    "steps": [
+      "Queue [A,B]",
+      "Pop A",
+      "Enqueue C,D"
+    ],
+    "options": [
+      "Three left here",
+      "One left here"
+    ],
+    "answer": 1,
+    "why": "Capture the level size before expansion. B belongs to this level, C and D to the next. Processing until the queue empties merges the layers."
+  },
+  "bst": {
+    "question": "Where can 6 be?",
+    "steps": [
+      "Root 8",
+      "Left child 4",
+      "Search for 6"
+    ],
+    "options": [
+      "Right of 4",
+      "Right of 8"
+    ],
+    "answer": 0,
+    "why": "Six is below eight but above four. The search carries both bounds down the tree. Checking only the immediate parent is insufficient when validating an entire BST."
+  },
+  "trie": {
+    "question": "Is the prefix a stored word?",
+    "steps": [
+      "Insert cart",
+      "Walk c → a → r",
+      "Search car"
+    ],
+    "options": [
+      "Yes",
+      "No"
+    ],
+    "answer": 1,
+    "why": "The path proves that a word begins with car. Exact lookup also needs an end marker at r. Inserting car adds that marker without removing the branch to t."
+  },
+  "design": {
+    "question": "Can a separator appear in the data?",
+    "steps": [
+      "Fields a,b and c",
+      "Join with comma",
+      "Read a,b,c"
+    ],
+    "options": [
+      "Ambiguous",
+      "Unique"
+    ],
+    "answer": 0,
+    "why": "The same string could represent three fields. A length prefix such as 3:a,b1:c tells the decoder exactly how many characters to consume. Encoder and decoder must agree on the length unit."
+  }
+}

@@ -48,7 +48,7 @@ html { background: var(--color-bg); }
 .cosmos > * { display: block; }
 .cosmos__grid { display: none; }
 [data-theme="cyberpunk"] .cosmos__grid { display: block; opacity: .1; }
-.section { padding-block: clamp(3rem, 6vw, 5rem); }
+.section { padding-block: clamp(2rem, 4vw, 3.5rem); }
 .container { max-width: 1160px; }
 .section-heading { margin-bottom: 2rem; }
 .section-heading__title { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.035em; }
@@ -166,8 +166,8 @@ html[data-retro="on"] :is(.btn--primary, .hub__btn--primary, .lab-btn--primary, 
 .nav .site-chat-load-error { top: calc(100% + 8px); bottom: auto; }
 .welcome.section { padding-top: 4rem; }
 .arcade { padding-top: 2.5rem; }
-html { scroll-padding-top: 100px; }
-main :is(h1,h2,h3,section,[id]) { scroll-margin-top: 16px; }
+html { scroll-padding-top: 70px; }
+main :is(h1,h2,h3,section,[id]) { scroll-margin-top: 8px; }
 .footer { padding-bottom: 2rem; }
 @media(max-width:1050px) { .nav__resume { display: none; } }
 @media(max-width:960px) { .nav__links { display: none; } .nav__toggle { display: flex; } }
@@ -176,8 +176,6 @@ main :is(h1,h2,h3,section,[id]) { scroll-margin-top: 16px; }
 .nav__search { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 38px; color: var(--color-fg-muted); border-radius: 8px; }
 .nav__search:hover { color: var(--color-fg); background: var(--color-accent-soft); }
 @media(max-width:360px) { .nav__search { width: 30px; } .nav__actions .streak__trigger { min-width: 32px; padding-inline: .15rem; } .nav__actions .streak__trigger svg { width: 16px; } }
-.nav .nav__studio { color:var(--color-accent-strong); font-weight:600; }
-.nav .nav__studio[aria-current] { background:var(--color-accent-soft); }
 @media(min-width:961px) and (max-width:1190px) {
  .nav .nav__link { padding-inline:.4rem; font-size:.79rem; }
  .nav .nav__resume { display:none; }
@@ -187,3 +185,19 @@ main :is(h1,h2,h3,section,[id]) { scroll-margin-top: 16px; }
 .nav .nav__resume { white-space:nowrap; }
 @media(min-width:1191px){ .nav .nav__link { padding-inline:.62rem; } }
 @media(min-width:961px) and (max-width:1030px){ .nav .nav__link { padding-inline:.27rem; } }
+
+/* The sticky header already occupies its own row. Keep the first task close. */
+main .arcade,main .gate.container,main .learning-page.container,main .orbit-studio.container {padding-top:clamp(.65rem,1.4vw,1.2rem)}
+main .arcade .arcade-nav,main .gate .gate-nav {margin-bottom:1.15rem;padding-block:.55rem;row-gap:.4rem}
+main .arcade .arcade-nav__link {padding:.4rem .62rem}
+main .gate .gate-intro {padding:0 0 1.25rem}
+main .gate .gate-back {margin-bottom:.8rem}
+main .gate .gate-intro h1 {margin:.55rem 0 .85rem;font-size:clamp(2rem,4.25vw,3.7rem)}
+main .gate .gate-article .gate-intro h1 {font-size:clamp(1.8rem,3.3vw,3rem)}
+main .gate .gate-textbook>section {scroll-margin-top:8px}
+main .orbit-studio .orbit-tabs {margin:.7rem 0 1rem}
+main .arcade :is(.beginner-hub__header,.hub__hero,.learn__head,.pp__head,.simulator__header) {margin-top:0;padding-top:0}
+@media(max-width:700px){
+  main .gate .gate-nav,main .arcade .arcade-nav {margin-bottom:.9rem}
+  main .gate .gate-nav a,main .arcade .arcade-nav__link {padding:.48rem .55rem}
+}

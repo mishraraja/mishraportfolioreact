@@ -53,15 +53,12 @@ export function ExperienceProvider({ children }) {
   const [retro, setRetro] = useState(false);
   const [unlocked, setUnlocked] = useState(() => new Set(stored.unlocked || []));
   const [seenThemes, setSeenThemes] = useState(() => new Set(stored.seenThemes || [stored.theme || DEFAULT_THEME]));
-  const [toast, setToast] = useState(null);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [trophyOpen, setTrophyOpen] = useState(false);
   const [chessOpen, setChessOpen] = useState(false);
   const [confettiBurst, setConfettiBurst] = useState(0);
 
-  const toastTimer = useRef(null);
 
-  useEffect(() => () => clearTimeout(toastTimer.current), []);
 
   /* ---------------- persistence ---------------- */
   useEffect(() => {
@@ -112,11 +109,8 @@ export function ExperienceProvider({ children }) {
         queueMicrotask(() => {
           // Ordinary scrolling should not cover the work with a celebration.
           // The discovery still counts and remains visible in the trophy case.
-          if (id === "first-contact" && next.size !== TOTAL_ACHIEVEMENTS) return;
+          if ((id === "first-contact" || id === "persistent") && next.size !== TOTAL_ACHIEVEMENTS) return;
           sfx.unlock();
-          setToast({ ...meta, count: next.size });
-          clearTimeout(toastTimer.current);
-          toastTimer.current = setTimeout(() => setToast(null), 4200);
           if (next.size === TOTAL_ACHIEVEMENTS) {
             setConfettiBurst((c) => c + 1);
           }
@@ -214,8 +208,6 @@ export function ExperienceProvider({ children }) {
       unlock,
       hasUnlocked,
       resetProgress,
-      toast,
-      dismissToast: () => setToast(null),
       terminalOpen,
       setTerminalOpen,
       trophyOpen,
@@ -227,7 +219,7 @@ export function ExperienceProvider({ children }) {
     }),
     [
       theme, setTheme, cycleTheme, soundOn, toggleSound, motionPaused, toggleMotion, retro, toggleRetro, unlocked,
-      unlock, hasUnlocked, resetProgress, toast, terminalOpen, trophyOpen, chessOpen,
+      unlock, hasUnlocked, resetProgress, terminalOpen, trophyOpen, chessOpen,
       confettiBurst, fireConfetti,
     ]
   );
