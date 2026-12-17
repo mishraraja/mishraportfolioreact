@@ -43,7 +43,7 @@ test("the beginner path opens a simulator, explains runtime and saves a review",
   await expect(page.getByRole("heading", { name: "Return from the method" })).toBeVisible();
   await page.getByLabel("No. Both references still reach the same object.", { exact: true }).check();
   await page.getByRole("button", { name: "Check answer", exact: true }).click();
-  await expect(page.getByRole("status")).toContainText("Correct");
+  await expect(page.locator(".simulator__quiz").getByRole("status")).toContainText("Correct");
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("rm.reviews.v1"))["java-simulator:runtime"].attempts)).toBe(1);
   const report = await new AxeBuilder({ page }).include(".simulator").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
   expect(report.violations).toEqual([]);

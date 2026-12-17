@@ -11,6 +11,7 @@ test("every sitemap page renders with valid internal links and assets", async ({
   const links = new Set();
   const ids = new Map();
   const errors = [];
+  let sharedNavigation;
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("response", (response) => {
     if (response.url().startsWith(`${localOrigin}/`) && response.status() >= 400 && !response.url().endsWith("/api/chat")) errors.push(`${response.status()} ${response.url()}`);
@@ -30,10 +31,19 @@ test("every sitemap page renders with valid internal links and assets", async ({
       await page.evaluate(() => { document.documentElement.dataset.theme = "nebula"; });
     }
     const content = await page.evaluate(() => ({
+      shell: {
+        header: document.querySelectorAll("header.nav").length,
+        footer: document.querySelectorAll("footer.footer").length,
+        chat: document.querySelectorAll(".site-chat-launch").length,
+      },
+      navigation: [...document.querySelectorAll(".nav__links a, .footer a")].map(a => [a.textContent.trim(), a.getAttribute("href")]),
       links: [...document.querySelectorAll("a[href]")].map((a) => a.href),
       ids: [...document.querySelectorAll("[id]")].map((el) => el.id),
       overflow: document.documentElement.scrollWidth > innerWidth + 1,
     }));
+    expect(content.shell, path).toEqual({ header: 1, footer: 1, chat: 1 });
+    sharedNavigation ??= content.navigation;
+    expect(content.navigation, path).toEqual(sharedNavigation);
     expect(content.overflow, `Horizontal overflow at ${path}`).toBe(false);
     ids.set(path, new Set(content.ids));
     content.links.forEach((link) => links.add(link));

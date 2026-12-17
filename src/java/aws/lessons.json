@@ -1,0 +1,363 @@
+[
+  {
+    "id": "compute",
+    "track": "EC2 & routing",
+    "title": "How does a request reach Spring Boot?",
+    "summary": "Deploy two Java servers across Availability Zones and follow a request through an Application Load Balancer.",
+    "nodes": [
+      "Browser",
+      "ALB",
+      "EC2 · A",
+      "EC2 · B",
+      "Orders DB"
+    ],
+    "icons": [
+      "person",
+      "network",
+      "chip",
+      "chip",
+      "data"
+    ],
+    "change": "Fail health check A",
+    "steps": [
+      [
+        0,
+        1,
+        "One public address",
+        "A Region is a geographic area. Inside it, separate Availability Zones provide isolated locations. Our virtual network (VPC) spans two zones. The browser sends HTTPS to a public Application Load Balancer (ALB).",
+        "GET /orders/42"
+      ],
+      [
+        1,
+        2,
+        "Check the target",
+        "Each EC2 virtual machine runs the same Spring Boot application. The ALB periodically probes a configured path on each registered target, independently of user requests. Assume B is healthy.",
+        "A · GET /ready"
+      ]
+    ],
+    "normal": [
+      [
+        1,
+        2,
+        "Route to a healthy server",
+        "A has passed its checks. In this example the load balancer selects A. Its security group permits the application port from the load balancer’s security group.",
+        "A · HTTP 200 · port 8080"
+      ],
+      [
+        2,
+        4,
+        "Read the shared order",
+        "The controller calls a repository. Order data lives outside the individual server, so a different server can handle the next request.",
+        "orders.findById(42)"
+      ]
+    ],
+    "alternate": [
+      [
+        1,
+        3,
+        "Route around A",
+        "After enough failed probes, A is marked unhealthy. B still passes, so new requests can go there. This does not move a request already executing on A.",
+        "A unhealthy → B healthy"
+      ],
+      [
+        3,
+        4,
+        "Recover the same order",
+        "B can read the shared record. An order kept only in A’s memory would be unavailable. If every registered target fails its checks, an ALB can fail open, so health checks alone cannot guarantee success.",
+        "B → orders.findById(42)"
+      ]
+    ],
+    "quiz": [
+      "Why can B serve an order created on A?",
+      [
+        "The ALB copies Java objects",
+        "Both use shared storage",
+        "EC2 shares heap memory"
+      ],
+      1,
+      "Separate JVMs have separate heaps. A shared database keeps the record accessible when the next request reaches a different instance."
+    ],
+    "example": "Readiness probe",
+    "code": "@GetMapping(\"/ready\")\nResponseEntity<Void> ready() {\n    return acceptingTraffic.get()\n        ? ResponseEntity.ok().build()\n        : ResponseEntity.status(503).build();\n}",
+    "note": "Assume acceptingTraffic is an AtomicBoolean maintained by the application. Configure the target group to expect 200. A failed check is a signal, not an immediate shutdown.",
+    "href": "/java/aws",
+    "next": "/java/aws/storage",
+    "link": "Next · IAM & S3"
+  },
+  {
+    "id": "storage",
+    "track": "IAM & S3",
+    "title": "Who can download a receipt?",
+    "summary": "Trace a signed request from the AWS SDK for Java to an object in Amazon S3. Compare missing permissions with missing credentials.",
+    "nodes": [
+      "Customer",
+      "Java API",
+      "IAM role",
+      "Amazon S3",
+      "Receipt"
+    ],
+    "icons": [
+      "person",
+      "code",
+      "result",
+      "network",
+      "data"
+    ],
+    "change": "Remove read grant",
+    "steps": [
+      [
+        0,
+        1,
+        "Check ownership first",
+        "The API verifies that the signed-in customer owns order 42. It builds the object key from the verified order. S3 stores objects in buckets, and a slash is part of the key.",
+        "receipts/42.pdf"
+      ],
+      [
+        1,
+        2,
+        "Identify the application",
+        "Assume an EC2 instance role and no earlier credential source. The Java SDK obtains temporary credentials through instance metadata. The application’s AWS identity is separate from the customer’s login.",
+        "Role · ReceiptReader"
+      ],
+      [
+        1,
+        3,
+        "Sign the request",
+        "The SDK signs the request using the credentials. In this simplified same-account example, one policy grant controls object reads, with no other grants, denies or extra encryption permissions involved.",
+        "GetObject · receipts/42.pdf"
+      ]
+    ],
+    "normal": [
+      [
+        3,
+        4,
+        "Match the allowed resource",
+        "The role allows s3:GetObject on the bucket’s receipts/* objects. S3 retrieves the private PDF. Listing the entire bucket is a separate action.",
+        "s3:GetObject → allowed"
+      ],
+      [
+        3,
+        1,
+        "Stream the content",
+        "The API streams the response and closes the stream when finished. The customer never receives the instance credentials.",
+        "200 · application/pdf"
+      ]
+    ],
+    "alternate": [
+      [
+        3,
+        1,
+        "A known caller can still be denied",
+        "The signature identifies the role, but no applicable policy now grants the read. This is an authorization failure. Creating another access key for the same role would not grant permission.",
+        "403 · AccessDenied"
+      ],
+      [
+        1,
+        0,
+        "Return a controlled error",
+        "Keep storage details out of the customer response. Investigate the action, resource and caller before changing a policy. Repeating the identical denied call will not fix permissions.",
+        "Receipt unavailable"
+      ]
+    ],
+    "quiz": [
+      "Which action reads a known receipt key?",
+      [
+        "s3:GetObject",
+        "s3:ListBucket",
+        "s3:PutObject"
+      ],
+      0,
+      "GetObject reads the object. ListBucket enumerates keys and PutObject writes content. Scope the read grant to the necessary objects."
+    ],
+    "example": "Stream a private receipt",
+    "code": "var request = GetObjectRequest.builder()\n    .bucket(bucket).key(verifiedKey).build();\ntry (var body = s3.getObject(request)) {\n    body.transferTo(output);\n}",
+    "note": "Here s3 is a reusable AWS SDK for Java 2.x S3Client. The method handles or declares IOException. Missing credentials can prevent signing before any S3 request is sent.",
+    "href": "/java/aws/storage",
+    "next": "/java/aws/database",
+    "link": "Next · RDS failover"
+  },
+  {
+    "id": "database",
+    "track": "RDS failover",
+    "title": "What happens when the writer fails?",
+    "summary": "Explore an Amazon RDS Multi-AZ DB instance with one standby and a Spring connection pool.",
+    "nodes": [
+      "Client",
+      "Spring API",
+      "Pool",
+      "Primary",
+      "Standby"
+    ],
+    "icons": [
+      "person",
+      "code",
+      "network",
+      "data",
+      "data"
+    ],
+    "change": "Lose primary",
+    "steps": [
+      [
+        0,
+        1,
+        "Ask for order history",
+        "Amazon RDS manages the database infrastructure. The application still owns its schema, queries and connection management. This example uses a read with no side effects.",
+        "GET /orders/42/history"
+      ],
+      [
+        1,
+        2,
+        "Borrow a connection",
+        "A JDBC pool reuses open connections. The configured hostname is the RDS endpoint, not a hard-coded server IP address.",
+        "dataSource.getConnection()"
+      ],
+      [
+        2,
+        3,
+        "Send the query",
+        "The connection points to the current primary. This Multi-AZ DB instance maintains a synchronous standby in another zone for recovery.",
+        "SELECT status FROM orders WHERE id = ?"
+      ]
+    ],
+    "normal": [
+      [
+        3,
+        2,
+        "Read from the primary",
+        "The standby in this deployment does not accept application reads. A read replica is a different feature and may lag behind the writer.",
+        "status = SHIPPED"
+      ],
+      [
+        2,
+        1,
+        "Return the connection",
+        "Closing a pooled JDBC connection normally returns it to the pool. Other requests can reuse it rather than opening a TCP connection per query.",
+        "Connection returned"
+      ]
+    ],
+    "alternate": [
+      [
+        3,
+        4,
+        "Promote the standby",
+        "Assume RDS detects a primary failure and completes failover. The existing connection can break. The endpoint’s DNS record changes to the new primary, but an open socket cannot follow that change.",
+        "Standby → new primary"
+      ],
+      [
+        2,
+        4,
+        "Reconnect through the endpoint",
+        "Discard invalid connections. After DNS refresh, a new connection can reach the promoted instance. Retry this read with bounded backoff. A write with an unknown commit result needs reconciliation before retrying.",
+        "Same hostname · new connection"
+      ]
+    ],
+    "quiz": [
+      "What should the connection pool replace?",
+      [
+        "The database schema",
+        "Every order ID",
+        "Broken connections"
+      ],
+      2,
+      "The hostname can stay stable while the underlying server changes. Existing sockets may be unusable, so the pool must obtain fresh connections."
+    ],
+    "example": "Bound connection lifetime in a request",
+    "code": "try (var c = dataSource.getConnection();\n     var q = c.prepareStatement(\n         \"SELECT status FROM orders WHERE id = ?\")) {\n    q.setLong(1, orderId);\n    try (var rows = q.executeQuery()) {\n        if (rows.next()) return rows.getString(1);\n    }\n}\nreturn \"UNKNOWN\";",
+    "note": "This method declares SQLException. A failed query is different from an empty result. Let connection errors reach the retry boundary instead of treating them as missing rows.",
+    "href": "/java/aws/database",
+    "next": "/java/aws/queue",
+    "link": "Next · SQS workers"
+  },
+  {
+    "id": "queue",
+    "track": "SQS workers",
+    "title": "Why did one order reach two workers?",
+    "summary": "Use a standard Amazon SQS queue to decouple checkout from rewards processing. Explore visibility timeouts and duplicate deliveries.",
+    "nodes": [
+      "Orders",
+      "SQS",
+      "Worker A",
+      "Worker B",
+      "Ledger"
+    ],
+    "icons": [
+      "code",
+      "network",
+      "chip",
+      "chip",
+      "data"
+    ],
+    "change": "Slow worker A",
+    "steps": [
+      [
+        0,
+        1,
+        "Publish an event",
+        "A producer sends an order event. A queue lets workers process it later. Use a stable business event ID so repeated deliveries can be recognized.",
+        "eventId = reward-42"
+      ],
+      [
+        1,
+        2,
+        "Start a visibility window",
+        "A receives the message. SQS temporarily hides it from other consumers, but receiving a message does not delete it. This example uses a 30-second timeout.",
+        "t = 0 s · timeout = 30 s"
+      ]
+    ],
+    "normal": [
+      [
+        2,
+        4,
+        "Commit the reward",
+        "A records the event ID and updates the points balance in one database transaction. A unique key prevents the same event from awarding points twice.",
+        "t = 12 s · +10 points"
+      ],
+      [
+        2,
+        1,
+        "Delete after commit",
+        "A deletes the message with its receipt handle. Standard queues provide at-least-once delivery. Even a timely delete does not replace duplicate handling.",
+        "t = 13 s · DeleteMessage"
+      ]
+    ],
+    "alternate": [
+      [
+        1,
+        3,
+        "Visibility expires",
+        "A is still busy when the timeout expires. The message becomes eligible for another receive. In this run B receives it at second 31. A has not been stopped.",
+        "t = 31 s · second delivery"
+      ],
+      [
+        3,
+        4,
+        "B commits first",
+        "B inserts the event ID and credits the account together. It deletes its delivery after committing.",
+        "t = 35 s · +10 points"
+      ],
+      [
+        2,
+        4,
+        "Reject the duplicate",
+        "At second 45 A tries to insert the same event ID. The unique constraint blocks a second credit. If long tasks are expected, extend visibility before the deadline.",
+        "t = 45 s · total +10 points"
+      ]
+    ],
+    "quiz": [
+      "A worker commits and crashes before deletion. What protects the balance?",
+      [
+        "A faster polling loop",
+        "An atomic event record and balance update",
+        "A larger batch"
+      ],
+      1,
+      "The next worker may receive the same event. Its event insert must succeed before points are awarded, with both changes inside the same transaction."
+    ],
+    "example": "Handle a delivery safely",
+    "code": "rewards.applyOnce(eventId, accountId, 10);\nsqs.deleteMessage(r -> r.queueUrl(queueUrl)\n    .receiptHandle(message.receiptHandle()));",
+    "note": "Assume applyOnce returns only after commit or confirmation of an earlier commit. If it throws, skip deletion. The receipt handle belongs to this receive operation and is separate from the business event ID.",
+    "href": "/java/aws/queue",
+    "next": "/java",
+    "link": "Return to Java Arcade"
+  }
+]

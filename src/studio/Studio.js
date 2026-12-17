@@ -6,6 +6,7 @@ import { useScrollLocked } from "../hooks/useLockBodyScroll";
 import { getProgress, progressOwner, useLearningRevision } from "../learning/progressStore";
 import { recordAnswer } from "../learning/storage";
 import Diagram from "./Diagram";
+import { narrationSource, useStepPlayback } from "./narration";
 import scenes from "./scenes.json";
 import "./Studio.css";
 
@@ -13,20 +14,20 @@ const number = n => String(n).padStart(2, "0");
 const href = scene => "/"+scene.area+"/visual/"+scene.id;
 const keyFor = scene => "studio:" + scene.id;
 
-function Player({ scene }) {
+export function Player({ scene, children, reviewId=keyFor(scene) }) {
   const [branch,setBranch] = useState(false);
   const [index,setIndex] = useState(0);
   const [playing,setPlaying] = useState(false);
   const [manual,setManual] = useState(false);
-  const [voice,setVoice] = useState(false);
+  const [voice,setVoice] = useState(true);
   const [rate,setRate] = useState(1);
+  const [finished,setFinished] = useState(false);
   const [answer,setAnswer] = useState(null);
   const [notice,setNotice] = useState("");
   const [visible,setVisible] = useState(!document.hidden);
   const stage = useRef(null);
   const reduced = useReducedMotion();
   const locked = useScrollLocked();
-  const synth = window.speechSynthesis;
   const steps = [...scene.steps, ...(branch ? scene.alternate : scene.normal)];
   const step = steps[index];
   const [from,to,title,description,trace] = step;
@@ -45,25 +46,27 @@ function Player({ scene }) {
     return ()=>{observer?.disconnect();document.removeEventListener("visibilitychange",sync);};
   },[]);
   useEffect(()=>{ if(reduced) setPlaying(false); },[reduced]);
-  useEffect(()=>{
-    if (!active || !playing) return;
-    function advance(){
-      if(last) setPlaying(false);
+  const audio = useStepPlayback({
+    source: narrationSource(scene,index,branch),
+    running: active && playing, voice, rate, description,
+    onAdvance(){
+      if (last) { setPlaying(false); setFinished(true); }
       else setIndex(i=>i+1);
+    },
+    onFailure(){
+      setVoice(false);
+      setNotice("Mary's audio is unavailable. Continuing with captions.");
     }
-    if(voice && synth){
-      const utterance = new SpeechSynthesisUtterance(title + ". " + description);
-      utterance.rate=rate;
-      utterance.lang="en-IN";
-      utterance.onend=advance;
-      utterance.onerror=()=>{setVoice(false);setNotice("Voice unavailable. Continuing with captions.");};
-      synth.speak(utterance);
-      return ()=>{utterance.onend=null;utterance.onerror=null;synth.cancel();};
-    }
-    const timer=setTimeout(advance,Math.max(5500, description.split(" ").length*360)/rate);
-    return ()=>clearTimeout(timer);
-  },[active,playing,voice,synth,title,description,rate,last]);
-  function seek(n){setManual(true);setPlaying(false);setNotice("");setIndex(n);}
+  });
+  function togglePlay(){
+    if (finished) { setIndex(0); setFinished(false); }
+    setManual(false);
+    setPlaying(!playing);
+  }
+  function seek(n){
+    if (audio.current) audio.current.currentTime=0;
+    setFinished(false); setManual(true); setPlaying(false); setNotice(""); setIndex(n);
+  }
   function inspect(i){
     const n=steps.findIndex(([a,b])=>b===i||a===i);
     if(n>=0) seek(n);
@@ -77,7 +80,7 @@ function Player({ scene }) {
   function respond(i){
     setPlaying(false);
     setManual(false);setAnswer(i);
-    const saved=recordAnswer(keyFor(scene),scene.title,href(scene),i===correct);
+    const saved=recordAnswer(reviewId,scene.title,scene.href || href(scene),i===correct);
     setNotice(saved?"Added to your revision schedule.":"Your answer could not be saved.");
   }
   return <>
@@ -97,16 +100,18 @@ function Player({ scene }) {
         <div className="orbit-text" aria-live={playing?"off":"polite"}><h2>{title}</h2><p>{description}</p></div>
         <div className="orbit-controls">
           <button disabled={!index} onClick={()=>seek(index-1)} aria-label="Previous step">←</button>
-          <button className="orbit-primary" onClick={()=>{setManual(false);if(last&&!playing)setIndex(0);setPlaying(!playing);}}>{playing?"Ⅱ  Pause":last?"↻  Replay":"▶  Play"}</button>
+          <button className="orbit-primary" onClick={togglePlay}>{playing?"Ⅱ  Pause":finished?"↻  Replay":"▶  Play"}</button>
           <button disabled={last} onClick={()=>seek(index+1)} aria-label="Next step">→</button>
         </div>
         <div className="orbit-tools">
-          {synth && window.SpeechSynthesisUtterance && <label><input type="checkbox" checked={voice} onChange={e=>setVoice(e.target.checked)}/> Narrate on play</label>}
-          <select aria-label="Playback speed" value={rate} onChange={e=>setRate(Number(e.target.value))}>{[0.75,1,1.25,1.5].map(n=><option key={n} value={n}>{n}×</option>)}</select>
+          <audio ref={audio} preload="none" />
+          <label><input type="checkbox" checked={voice} onChange={e=>{setVoice(e.target.checked);setNotice("");}}/> Narrate on play · Mary</label>
+          <select aria-label="Playback speed" value={rate} onChange={e=>setRate(Number(e.target.value))}>{[0.75,0.92,1,1.25,1.5].map(n=><option key={n} value={n}>{n}×</option>)}</select>
         </div>
       </section>
     </div>
     <div className="orbit-note" role="status">{notice||"Select a component to jump to its first step. Switch the scenario to compare outcomes."}</div>
+    {children}
     <section className="orbit-quiz">
       <div><span className="orbit-tag">Check your reasoning</span><h2>{question}</h2></div>
       <div>{options.map((option,i)=><button key={option} aria-pressed={answer===i} onClick={()=>respond(i)}><b>{String.fromCharCode(65+i)}</b>{option}</button>)}

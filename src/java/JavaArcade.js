@@ -11,11 +11,13 @@ import { NotFound } from "../sections/NotFound";
 import Simulator from "./simulator/Simulator";
 import "../dsa/sharedStyles";
 import "./JavaArcade.css";
+const AwsCourse = lazy(() => import("./aws/AwsCourse"));
 const InterviewBank = lazy(() => import("./pages/InterviewBank"));
 
 const LINKS = [
   { to: "/java", label: "Start here", icon: "01", end: true },
   { to: "/java/simulator", label: "Simulator", icon: "02" },
+  { to: "/java/aws", label: "AWS", icon: "☁" },
   { to: "/java/interview", label: "Interview questions", icon: "03" },
   { to: "/java/labs", label: "Labs", icon: "🧪" },
   { to: "/java/revise", label: "Revision", icon: "↗" },
@@ -65,6 +67,7 @@ export default function JavaArcade() {
             <Route path="play/guess-output" element={<GuessOutput />} />
             <Route path="revise" element={<Revise />} />
             <Route path="guide" element={<JavaProjectGuide />} />
+            <Route path="aws/:topic?" element={<Suspense fallback={<p role="status">Loading AWS simulator…</p>}><AwsCourse /></Suspense>} />
             <Route path="simulator" element={<Simulator />} />
             <Route path="interview" element={<Suspense fallback={<p role="status">Opening interview questions…</p>}><InterviewBank /></Suspense>} />
             <Route path=":worldId" element={<WorldPage />} />

@@ -40,28 +40,49 @@ test("both outcomes of each walkthrough fit narrow screens", async ({ page }) =>
   }
 });
 
-test("playback follows the spoken step and stops on pause", async ({page}) => {
+test("Mary follows the current step, speed, pause and branch", async ({page, browserName}) => {
   await page.emulateMedia({ reducedMotion:"no-preference" });
-  await page.addInitScript(() => {
-    Object.defineProperty(window, "SpeechSynthesisUtterance", {
-      value: class { constructor(text) { this.text = text; } }
-    });
-    Object.defineProperty(window, "speechSynthesis", { value:{
-      speak(step) { window.currentSpeech = step; },
-      cancel() { window.currentSpeech = null; }
-    } });
-  });
   await page.goto("/java/visual/agent");
-  await page.getByLabel("Narrate on play").check();
-  await page.getByLabel("Playback speed").selectOption("1.5");
-  await page.locator(".orbit-primary").click();
-  await expect.poll(()=>page.evaluate(()=>window.currentSpeech?.rate)).toBe(1.5);
+  const audio = page.locator(".orbit-tools audio");
+  const play = page.locator(".orbit-primary");
+  const speed = page.getByLabel("Playback speed");
+  const voice = page.getByLabel("Narrate on play");
+  await expect(voice).toBeChecked();
+  await expect(speed).toHaveValue("1");
+  await expect(audio).not.toHaveAttribute("src", /.+/);
+  await play.click();
+  await expect(audio).toHaveAttribute("src", "/narration/mary/agent-steps-1.mp3");
+  // The Windows WebKit port can advertise MP3 support without a media backend.
+  // Verify the real fallback there, even if the OS advertises a speech voice.
+  if (browserName==="webkit" && process.platform==="win32" &&
+      await page.evaluate(()=>!window.AudioContext && !window.webkitAudioContext)) {
+    await expect(page.locator(".orbit-note")).toContainText("Continuing with captions");
+    await expect(voice).not.toBeChecked();
+    await expect(play).toContainText("Pause");
+    return;
+  }
+  await expect.poll(()=>audio.evaluate(a=>a.currentTime)).toBeGreaterThan(0.15);
   await expect(page.locator(".orbit-stage animateMotion")).toHaveCount(1);
-  await page.evaluate(()=>window.currentSpeech.onend());
-  await expect.poll(()=>page.evaluate(()=>window.currentSpeech?.text)).toContain("Ask the model to plan");
-  await page.locator(".orbit-primary").click();
-  await expect.poll(()=>page.evaluate(()=>window.currentSpeech)).toBeNull();
+  await play.click();
+  await expect(audio).toHaveJSProperty("paused",true);
+  const position = await audio.evaluate(a=>a.currentTime);
   await expect(page.locator(".orbit-stage animateMotion")).toHaveCount(0);
+  await speed.selectOption("1.25");
+  await play.click();
+  await expect(audio).toHaveJSProperty("playbackRate",1.25);
+  await expect(audio).toHaveJSProperty("preservesPitch",true);
+  await expect.poll(()=>audio.evaluate(a=>a.currentTime)).toBeGreaterThan(position);
+  await audio.evaluate(a=>{a.currentTime=a.duration-0.2;});
+  await expect(page.locator(".orbit-text h2")).toHaveText("Ask the model to plan");
+  await expect(audio).toHaveAttribute("src", "/narration/mary/agent-steps-2.mp3");
+  await expect(audio).toHaveJSProperty("playbackRate",1.25);
+  await page.locator(".orbit-switch").click();
+  await expect(audio).toHaveJSProperty("paused",true);
+  await play.click();
+  await expect(audio).toHaveAttribute("src","/narration/mary/agent-alternate-1.mp3");
+  await voice.uncheck();
+  await expect(audio).toHaveJSProperty("paused",true);
+  await expect(play).toContainText("Pause");
 });
 
 test("legacy walkthroughs open in the relevant Arcade",async({page})=>{
@@ -76,4 +97,18 @@ test("legacy walkthroughs open in the relevant Arcade",async({page})=>{
     await page.goto("/studio/"+id);
     await expect(page.locator(".orbit-head a").first()).toHaveAttribute("href","/"+area);
   }
+});
+
+test("AWS uses Mary without system voices and falls back to captions on audio failure",async({page})=>{
+  await page.addInitScript(()=>{
+    Object.defineProperty(window,"speechSynthesis",{value:undefined});
+  });
+  await page.route("**/narration/mary/compute-steps-1.mp3",route=>route.abort());
+  await page.goto("/java/aws");
+  const audio=page.locator(".orbit-tools audio");
+  await page.locator(".orbit-primary").click();
+  await expect(audio).toHaveAttribute("src","/narration/mary/compute-steps-1.mp3");
+  await expect(page.locator(".orbit-note")).toContainText("Continuing with captions");
+  await expect(page.getByLabel("Narrate on play")).not.toBeChecked();
+  await expect(page.locator(".orbit-primary")).toContainText("Pause");
 });

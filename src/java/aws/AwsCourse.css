@@ -1,0 +1,22 @@
+.aws-course.orbit-studio {padding:0 0 2rem}
+.aws-course > p {margin:.35rem 0 1rem;font-size:.84rem}
+.aws-java,.aws-timing {padding:clamp(1rem,2.5vw,2rem);background:var(--color-surface);border:1px solid var(--color-border-strong);border-radius:18px;margin:1.3rem 0;overflow-wrap:anywhere}
+.aws-java {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:1rem}
+.aws-java > * {min-width:0;max-width:100%}
+.aws-timing label {display:grid;gap:.45rem;margin:1.15rem 0;font-size:.94rem}
+.aws-timing input {width:100%;accent-color:var(--color-accent-strong);cursor:pointer}
+.aws-timing label span {height:12px;background:var(--color-border);border-radius:12px;overflow:hidden}
+.aws-timing i {height:100%;display:block;transform-origin:left;background:var(--color-accent-strong)}
+.aws-timing label+label i {background:#219e90}
+.aws-timing p[role=status] {font-weight:600;color:var(--color-fg);margin-bottom:.7rem}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion=paused]) .aws-timing i {transition:transform .2s ease-out}}
+@media(max-width:800px){.aws-java {grid-template-columns:minmax(0,1fr)}}
+
+@media(min-width:851px) and (max-height:950px) {
+  .aws-course .orbit-controls {order:-1;padding:0 0 .85rem;margin:0}
+  .aws-course .orbit-map {max-height:clamp(240px,39svh,360px)}
+  .aws-course .orbit-text {min-height:0;flex:1}
+  .aws-course .orbit-tools {margin-top:1rem}
+  .aws-course .orbit-script {padding:1.2rem}
+  .aws-course .orbit-field {padding:1rem}
+}

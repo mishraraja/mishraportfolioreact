@@ -218,6 +218,24 @@ control dock.
 | Konami code | Retro CRT mode |
 | Type `chess` / `hire` | You will find out |
 
+## AWS for Java developers
+
+Choose AWS in Java Arcade or open `/java/aws`. The course uses a simulated
+Spring Boot order service and requires no credentials. Each diagram supports
+component selection, playback, optional narration, a failure switch and a
+review question. Java snippets illustrate individual methods and assume the
+surrounding application supplies the clients and dependencies.
+
+| Lesson | Experiment |
+| --- | --- |
+| `/java/aws` | Take an EC2 target out of rotation using ALB health checks |
+| `/java/aws/storage` | Remove permission to read a private S3 receipt |
+| `/java/aws/database` | Follow an RDS failover and a new JDBC connection |
+| `/java/aws/queue` | Compare SQS visibility and worker duration, then trace a duplicate |
+
+Lessons live in `src/java/aws/lessons.json`. Run `npm run build` and
+`npm run test:browser -- e2e/aws.spec.js` to verify the production pages.
+
 ## Interactive walkthroughs
 
 Each Java chapter includes a prediction followed by a second scenario.
@@ -245,8 +263,19 @@ to add the lesson to the shared revision schedule.
 | `/gate/visual/cache` | GATE CS cache access times |
 
 These are scripted simulations. The captions work without an API key.
-Optional narration uses the browser's speech service and depends on available
-voices. To add a lesson, extend `src/studio/scenes.json` with five nodes,
+Press Play to hear Mary, an Indian English voice generated with
+[Indic Parler-TTS](https://huggingface.co/ai4bharat/indic-parler-tts).
+Her short explanations run at about 152 words per minute at 1×. The full
+step descriptions stay visible. Turn off **Narrate on play** to use captions
+only. Audio loads on demand and falls back to captions if unavailable.
+
+The Studio and AWS player share `public/narration/mary/`. Each MP3 covers
+one step. Use the lesson ID, path (`steps`, `normal` or `alternate`) and
+one-based position within that path, for example `agent-steps-1.mp3`.
+Update the matching recording and transcript in `transcripts.json` when
+changing the lesson or reordering steps.
+
+To add a lesson, extend `src/studio/scenes.json` with five nodes,
 shared steps, both endings and a quiz. Map the icons in `Diagram.js`. Keep
 lesson IDs stable for saved reviews. Run `npm run build` to regenerate the
 search sources, offline assets and route metadata, then
@@ -466,7 +495,7 @@ src/
   gate/         textbook, past papers, practice questions and timed exams
   learning/     account sync, backups, offline mode and progress dashboard
   java-guide/   Java project guide
-  chat/         chat UI and local source search
+  chat/         shared bottom-right help button, chat UI and local source search
   search/       command palette search index
   context/      global state — theme, sound, the secret hunt
   lib/          api, sound, achievements, console egg

@@ -47,7 +47,7 @@ for(const [route,heading] of [["/gate","One syllabus."],["/gate/learn","The GATE
 test("read a lesson, save understanding, reload, and find it through search",async({page})=>{
   await page.goto("/gate/learn?skipIntro=1");
   await page.getByRole("searchbox",{name:"Find a topic"}).fill("cache mapping");
-  await expect(page.getByRole("status")).toContainText("1 lessons found");
+  await expect(page.locator("main").getByRole("status")).toContainText("1 lessons found");
   await page.getByRole("link",{name:/Memory hierarchy, cache mapping/}).click();
   await page.getByRole("button",{name:"Check your reasoning"}).click();
   await expect(page.locator(".gate-check")).toContainText("7 ns");

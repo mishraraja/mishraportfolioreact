@@ -12,6 +12,7 @@ export function Hero() {
   const { unlock } = useExperience();
   const { selected, select } = useSolarScene();
   const [exploring, setExploring] = useState(false);
+  const copy = useRef(null);
   const sky = useRef(null);
   const skyBoundary = useRef(null);
   const technology = technologyBodies.find(item => item.id === selected) || technologyBodies[1];
@@ -40,6 +41,8 @@ export function Hero() {
       frame = requestAnimationFrame(measure);
     };
     const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(sync) : null;
+    // Mobile text can reflow after fonts load, moving the sky without resizing it.
+    if (copy.current) observer?.observe(copy.current);
     if (sky.current) observer?.observe(sky.current);
     // Fade at the start of the sticky scene, before reading content reaches it.
     // A tiny sentinel gives one transition in either direction, without a
@@ -71,7 +74,7 @@ export function Hero() {
     <div className="container arrival__inner">
       <div className="arrival__edition"><span className="arrival__status"><i />{profile.openToWork ? "Open to opportunities" : "Java & Spring Boot"}</span></div>
       <div className="arrival__stage">
-        <div className="arrival__copy">
+        <div className="arrival__copy" ref={copy}>
           <p className="arrival__byline">Raja Mishra <span>Java backend developer</span></p>
           <h1 className="hero__name arrival__headline">Java systems.<br /><span>Inside out.</span></h1>
           <p className="arrival__description">I build Spring Boot APIs and event-driven services. Explore my work, then trace the decisions behind a working system.</p>

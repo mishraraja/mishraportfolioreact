@@ -40,8 +40,8 @@ from its app. No third-party component source or graphics were copied.
   horizon, fixed top progress line, and decorative rules below the hero copy,
   retaining the curved field.
 - Keep the hero copy first on narrow screens, followed by the orbital scene.
-- Collapse the floating chat launcher to its orbit icon on small phones so it
-  covers less content while keeping its accessible name.
+- Keep the chat button at the bottom right with safe-area spacing, a speech
+  bubble and a visible label on keyboard focus.
 - Replace project initials with project-specific architecture sketches. Preserve
   the real government portal image, project facts, links and expandable details.
 - Use alternating editorial project rows, pressed-state filters, stable numbering,

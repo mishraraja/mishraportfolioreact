@@ -18,6 +18,30 @@
     "text": "Eight official CS master papers and answer keys, 520 scoring records and 520 worked solutions with detailed reasoning and subject links."
   },
   {
+    "id": "aws:compute",
+    "title": "AWS simulator · EC2 & routing",
+    "href": "/java/aws",
+    "text": "How does a request reach Spring Boot? Deploy two Java servers across Availability Zones and follow a request through an Application Load Balancer. Fail health check A Assume acceptingTraffic is an AtomicBoolean maintained by the application. Configure the target group to expect 200. A failed check is a signal, not an immediate shutdown. Browser ALB EC2 · A EC2 · B Orders DB"
+  },
+  {
+    "id": "aws:storage",
+    "title": "AWS simulator · IAM & S3",
+    "href": "/java/aws/storage",
+    "text": "Who can download a receipt? Trace a signed request from the AWS SDK for Java to an object in Amazon S3. Compare missing permissions with missing credentials. Remove read grant Here s3 is a reusable AWS SDK for Java 2.x S3Client. The method handles or declares IOException. Missing credentials can prevent signing before any S3 request is sent. Customer Java API IAM role Amazon S3 Receipt"
+  },
+  {
+    "id": "aws:database",
+    "title": "AWS simulator · RDS failover",
+    "href": "/java/aws/database",
+    "text": "What happens when the writer fails? Explore an Amazon RDS Multi-AZ DB instance with one standby and a Spring connection pool. Lose primary This method declares SQLException. A failed query is different from an empty result. Let connection errors reach the retry boundary instead of treating them as missing rows. Client Spring API Pool Primary Standby"
+  },
+  {
+    "id": "aws:queue",
+    "title": "AWS simulator · SQS workers",
+    "href": "/java/aws/queue",
+    "text": "Why did one order reach two workers? Use a standard Amazon SQS queue to decouple checkout from rewards processing. Explore visibility timeouts and duplicate deliveries. Slow worker A Assume applyOnce returns only after commit or confirmation of an earlier commit. If it throws, skip deletion. The receipt handle belongs to this receive operation and is separate from the business event ID. Orders SQS Worker A Worker B Ledger"
+  },
+  {
     "id": "lab:string-pool",
     "title": "The String Hotel",
     "href": "/java/lab/string-pool",

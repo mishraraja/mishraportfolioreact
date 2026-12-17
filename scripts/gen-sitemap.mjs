@@ -50,6 +50,9 @@ const ROUTES = [
   { path: "/learning", priority: "0.7", changefreq: "monthly" },
   { path: "/engineering", priority: "0.7", changefreq: "monthly" },
   { path: "/java/guide", priority: "0.8", changefreq: "monthly" },
+  ...JSON.parse(await readFile(resolve(JAVA, "aws/lessons.json"), "utf8")).map(item => ({
+    path:item.href, label:"AWS simulator · "+item.title, description:item.summary, priority:"0.7", changefreq:"monthly"
+  })),
   { path: "/java/simulator", priority: "0.8", changefreq: "monthly", label: "Java & Spring Boot Simulator", description: "Understand Java runtime, Spring startup, HTTP requests and transactions with step-by-step simulations and focused backend labs." },
   { path: "/", priority: "1.0", changefreq: "weekly" },
   { path: "/dsa", priority: "0.9", changefreq: "weekly" },

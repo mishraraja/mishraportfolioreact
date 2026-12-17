@@ -2,15 +2,16 @@ const { diagramView, explanationView, explore } = require("./learning-views.cjs"
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 
-test("header utilities remain compact and leave the reading area clear while scrolling", async ({ page }, testInfo) => {
+test("chat stays in the lower right while header controls remain in the header", async ({ page }, testInfo) => {
   await page.goto("/java/simulator?chapter=request&skipIntro=1");
   const launcher = page.getByRole("button", { name: "Ask about this site", exact: true });
   const header = page.locator("header.nav");
   const hint = page.getByRole("tooltip", { name: "Ask about this site" });
   await expect(launcher).toBeVisible();
   const bounds = await launcher.boundingBox();
-  expect(bounds.width).toBeLessThanOrEqual(40);
-  expect(bounds.height).toBeLessThanOrEqual(40);
+  expect(bounds.width).toBeGreaterThanOrEqual(44);
+  expect(bounds.height).toBeGreaterThanOrEqual(44);
+  await expect(header.locator(".site-chat-launch")).toHaveCount(0);
   await launcher.focus();
   await expect(hint).toBeVisible();
   await page.keyboard.press("Tab");
@@ -21,8 +22,12 @@ test("header utilities remain compact and leave the reading area clear while scr
     if (target === ".simulator__readout") await explanationView(page);
     await page.locator(target).scrollIntoViewIfNeeded();
     const [nav,button,dock] = await Promise.all([header.boundingBox(),launcher.boundingBox(),page.locator(".dock").boundingBox()]);
-    expect(button.y).toBeGreaterThanOrEqual(nav.y);
-    expect(button.y + button.height).toBeLessThanOrEqual(nav.y + nav.height + 1);
+    // The stable scrollbar gutter is part of clientWidth in Chromium.
+    const { width, height } = await page.evaluate(() => ({ width: document.documentElement.getBoundingClientRect().right, height: innerHeight }));
+    expect(height - button.y - button.height).toBeGreaterThanOrEqual(10);
+    expect(height - button.y - button.height).toBeLessThanOrEqual(28);
+    expect(width - button.x - button.width).toBeGreaterThanOrEqual(10);
+    expect(width - button.x - button.width).toBeLessThanOrEqual(28);
     expect(dock.y + dock.height).toBeLessThanOrEqual(nav.y + nav.height + 1);
     expect(nav.y).toBeGreaterThanOrEqual(-1);
     expect(button.x + button.width).toBeLessThanOrEqual(page.viewportSize().width);

@@ -4,6 +4,7 @@ import { MotionConfig } from "framer-motion";
 import { ExperienceProvider, useExperience } from "./context/ExperienceContext";
 import { Loader } from "./components/Loader";
 import { Navbar } from "./components/Navbar";
+import ChatLauncher from "./chat/ChatLauncher";
 import { Footer } from "./components/Footer";
 import { CommandPalette } from "./components/CommandPalette";
 import { CosmicBackground } from "./components/background/CosmicBackground";
@@ -59,12 +60,15 @@ function Home() {
   // Section links followed from another page arrive with the section to land on.
   useEffect(() => {
     const target = location.hash.slice(1) || location.state?.scrollTo;
-    if (!target) return undefined;
+    if (!target) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      return;
+    }
     const element = document.getElementById(target);
     const disclosure = element?.closest("details");
     if (disclosure) disclosure.open = true;
     element?.scrollIntoView();
-  }, [location.state, location.hash]);
+  }, [location.key, location.state, location.hash]);
 
   return (
     <>
@@ -98,7 +102,7 @@ function ScrollOnRouteChange() {
     const url = new URL(pathname, CANONICAL_SITE_URL).href;
     canonical.href = url;
     document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
-    if (state?.scrollTo || hash) return;
+    if (pathname === "/" || state?.scrollTo || hash) return;
     // Instant, not smooth: the new page shouldn't visibly scroll up through itself.
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     // Only a change of page should reset the scroll, not a change of state.
@@ -240,6 +244,7 @@ function Shell() {
       </main>
 
       <Footer />
+      <ChatLauncher />
     </MotionConfig>
   );
 }

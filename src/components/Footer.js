@@ -1,6 +1,6 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { profile } from "../data/profile";
-import { navItems } from "../data/nav";
+import { arcadeLinks, navItems } from "../data/nav";
 import { useExperience } from "../context/ExperienceContext";
 import { sfx } from "../lib/sound";
 import "./Footer.css";
@@ -9,58 +9,34 @@ export function Footer() {
   const year = new Date().getFullYear();
   const { unlockedCount, total, rank, setTrophyOpen } = useExperience();
   const found = unlockedCount > 0;
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
-
-  function go(id) {
-    if (pathname !== "/") {
-      navigate("/", { state: { scrollTo: id } });
-      return;
-    }
-    document.getElementById(id)?.scrollIntoView();
-  }
 
   return (
     <footer className="footer">
       <div className="container footer__inner">
         <div className="footer__top">
-          <a
-            href="/"
-            className="footer__brand"
-            onClick={(e) => {
-              e.preventDefault();
-              go("home");
-            }}
-          >
-            {profile.name}
-          </a>
+          <div className="footer__identity">
+            <Link to="/" className="footer__brand">{profile.name}</Link>
+            <p>{profile.headline}</p>
+          </div>
 
-          <nav className="footer__nav" aria-label="Footer">
-            <Link to="/gate">GATE CS Arcade</Link>
-            <Link to="/learning">Learning tools</Link>
-            <Link to="/engineering">Technical case study</Link>
+          <nav className="footer__nav" aria-label="Portfolio">
+            <strong>Portfolio</strong>
             {navItems.map((item) => (
-              <a
-                key={item.id}
-                href={"/#" + item.id}
-                onClick={(e) => {
-                  e.preventDefault();
-                  go(item.id);
-                }}
-                onPointerEnter={sfx.hover}
-              >
+              <Link key={item.id} to={"/#" + item.id} onPointerEnter={sfx.hover}>
                 {item.label}
-              </a>
+              </Link>
             ))}
-            <Link to="/dsa" onPointerEnter={sfx.hover}>
-              DSA Arcade
-            </Link>
-            <Link to="/java" onPointerEnter={sfx.hover}>
-              Java Arcade
-            </Link>
+            <Link to="/engineering">Engineering</Link>
+          </nav>
+
+          <nav className="footer__nav" aria-label="Learning">
+            <strong>Learning</strong>
+            {arcadeLinks.map(({ to, label }) => <Link key={to} to={to}>{label}</Link>)}
+            <Link to="/learning">Learning tools</Link>
           </nav>
 
           <div className="footer__socials">
+            <strong>Connect</strong>
             {profile.social.github ? (
               <a href={profile.social.github} target="_blank" rel="noreferrer">
                 GitHub
@@ -69,9 +45,9 @@ export function Footer() {
             <a href={profile.social.linkedin} target="_blank" rel="noreferrer">
               LinkedIn
             </a>
-            <a href={profile.social.twitter} target="_blank" rel="noreferrer">
-              Twitter
-            </a>
+            {profile.social.twitter && (
+              <a href={profile.social.twitter} target="_blank" rel="noreferrer">X (Twitter)</a>
+            )}
           </div>
         </div>
 
