@@ -1,3 +1,4 @@
+import VisualPreview from "../studio/VisualPreview";
 import { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, Route, Routes, useParams, useLocation } from "react-router-dom";
 import { useTitle } from "../dsa/useTitle";
@@ -40,7 +41,7 @@ function Hub() {
   const draft=Object.entries(progress.exams).find(([,a])=>!a.submittedAt);
   return <>
     <Intro eyebrow="GATE 2027 / Computer Science & Information Technology" title={<>One syllabus.<br/><span>A clear path forward.</span></>}><p>Build the foundations. Work through the reasoning. Put your knowledge to the test.</p><div className="gate-actions"><Link className="gate-primary" to={`/gate/learn/${next.id}`}>{done?"Continue reading":"Start with the foundations"} <span aria-hidden="true">→</span></Link><Link to="/gate/papers">Explore past papers</Link></div></Intro>
-    <Link className="studio-invite" to="/studio/cache"><span>◈ &nbsp; Systems studio</span> Calculate cache access time step by step <b>↗</b></Link>
+    <VisualPreview area="gate"/>
     <dl className="gate-metrics"><div><dt>Learning chapters</dt><dd>10 <small>+ aptitude</small></dd></div><div><dt>Worked lessons</dt><dd>{LESSONS.length}</dd></div><div><dt>Official paper years</dt><dd>2022–26</dd></div><div><dt>Timed mock tests</dt><dd>10</dd></div></dl>
     {draft && <aside className="gate-notice"><strong>You have a test in progress.</strong><Link to={`/gate/test/${draft[0]}`}>Return to {paperOf(draft[0])?.title||"your test"} →</Link></aside>}
     <section className="gate-section"><div className="gate-section-heading"><div><span className="eyebrow">Your flight plan</span><h2>Learn. Practice. Review.</h2></div><span>{done} / {LESSONS.length} lessons marked understood</span></div><div className="gate-paths"><Link to="/gate/learn"><span>01 / Understand</span><h3>The study book</h3><p>Definitions, methods, worked examples, mistakes to avoid and self-checks, mapped to the supplied syllabus.</p><strong>Open the chapters →</strong></Link><Link to="/gate/papers"><span>02 / Apply</span><h3>Five years of GATE CS</h3><p>Eight official master papers, all 520 answer-key records, and {SOLUTIONS.length} worked solutions.</p><strong>Study the official papers →</strong></Link><Link to="/gate/mocks"><span>03 / Rehearse</span><h3>The exam room</h3><p>Ten full-length practice papers, a running clock, review flags, automatic scoring and a question-by-question debrief.</p><strong>Choose a mock test →</strong></Link></div></section>

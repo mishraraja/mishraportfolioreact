@@ -1,9 +1,8 @@
 # Learning studio and appearance
 
-## Systems studio
+## Arcade walkthroughs
 
-The Studio link opens `/studio`. The gallery previews a walkthrough on
-hover or keyboard focus. Each lesson starts paused and supports step
+Java Arcade contains four walkthroughs. DSA covers hashing and GATE CS covers cache timing. Old Studio links redirect to their Arcade. Each lesson starts paused and supports step
 selection, component inspection and two alternative endings. Switching
 the scenario jumps to the first step where the paths diverge. The quiz
 records an answer under `studio:<lesson-id>` in the shared review store.

@@ -194,3 +194,20 @@ test("a lesson links directly to its worked official question",async({page})=>{
   await expect(page.locator("#q11 .gate-explanation")).toContainText("special person");
   await expect(page.locator("#q11")).toBeInViewport();
 });
+
+test("exam display controls preserve the current answer",async({page})=>{
+  await page.goto("/gate/test/mock-1");
+  await startExam(page);
+  const option=page.locator(".gate-options input").first();
+  await option.check();
+  await page.getByRole("button",{name:"Larger question text"}).click();
+  await expect(page.locator(".gate-exam")).toHaveAttribute("data-large","true");
+  const hide=page.getByRole("button",{name:"Hide palette"});
+  if(await hide.isVisible()){
+    await hide.click();
+    await expect(page.locator(".gate-palette")).toBeHidden();
+    await page.getByRole("button",{name:"Show palette"}).click();
+    await expect(page.locator(".gate-palette")).toBeVisible();
+  }
+  await expect(option).toBeChecked();
+});

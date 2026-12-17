@@ -1,6 +1,6 @@
 import { useReadingFocus } from "../../hooks/useReadingFocus";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { runTrace, parseInputs, formatField, formatValue } from "./trace";
 import { Stage } from "./Stage";
 import { rich } from "./views/format";
@@ -66,6 +66,13 @@ function Icon({ name }) {
  */
 export function Player({ problem, onFinish, onPredict }) {
   const [sceneRef, revealScene] = useReadingFocus({ focus: false, always: false });
+  const inView=useInView(sceneRef,{initial:true});
+  const [hidden,setHidden]=useState(document.hidden);
+  useEffect(()=>{
+    const sync=()=>setHidden(document.hidden);
+    document.addEventListener("visibilitychange",sync);
+    return ()=>document.removeEventListener("visibilitychange",sync);
+  },[]);
   const first = problem.examples[0].input;
   const [input, setInput] = useState(first);
   const [raw, setRaw] = useState(() => rawFrom(problem, first));
@@ -136,7 +143,7 @@ export function Player({ problem, onFinish, onPredict }) {
   }, [idx, last, predict, frames, answered, playing, revealScene]);
 
   useEffect(() => {
-    if (!playing || question || !frame) return undefined;
+    if (!playing || hidden || !inView || question || !frame) return undefined;
     if (idx >= last) {
       setPlaying(false);
       return undefined;
@@ -144,7 +151,7 @@ export function Player({ problem, onFinish, onPredict }) {
     const wait = (900 + Math.min(2600, frame.say.length * 22)) / speed;
     const timer = setTimeout(() => advance(false), wait);
     return () => clearTimeout(timer);
-  }, [playing, question, frame, idx, last, speed, advance]);
+  }, [playing, hidden, inView, question, frame, idx, last, speed, advance]);
 
   function togglePlay() {
     revealScene();
@@ -304,7 +311,7 @@ export function Player({ problem, onFinish, onPredict }) {
             <span className="player__guide" aria-hidden="true">
               🧑‍🚀
             </span>
-            <motion.p key={idx + ":" + frame.say} className="player__say" initial={{ opacity: 0.2, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22 }}>
+            <motion.p key={idx + ":" + frame.say} className="player__say" initial={{ opacity: 0.75, y: 2 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22 }}>
               {rich(frame.say)}
             </motion.p>
           </div>

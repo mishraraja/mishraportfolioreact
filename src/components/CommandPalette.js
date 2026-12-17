@@ -13,7 +13,6 @@ import { searchContent } from "../search/contentSearch";
 import { loadContentSearch } from "../search/loadSearch";
 
 const LEARN = [
-  { id: "studio", label: "Systems studio · Visual lessons and narration", icon: "◈", path: "/studio" },
   { id: "gate", label: "GATE CS: syllabus, lessons, past papers and mock tests", icon: "◎", path: "/gate" },
   { id: "java-interview", label: "Java and Spring Boot interview questions", icon: "?", path: "/java/interview" },
   { id: "learning", label: "Progress, revision and backups", icon: "+", path: "/learning" },

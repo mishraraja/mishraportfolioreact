@@ -111,7 +111,6 @@ export function Navbar() {
       </div>
 
       <nav className="nav__links" aria-label="Primary">
-        <Link className="nav__link nav__studio" to="/studio" aria-current={pathname.startsWith("/studio")?"page":undefined}>Studio</Link>
         {navItems.map((item) => (
           <a
             key={item.id}
@@ -159,7 +158,6 @@ export function Navbar() {
         <div ref={menuRef} id="mobile-navigation" className="nav__mobile" role="dialog" aria-modal="true" aria-label="Mobile navigation">
           <div className="nav__mobile-window"><WindowControls title="menu" onClose={() => setMobileOpen(false)} /><span>NAVIGATION / RM</span></div>
           <div className="nav__mobile-tools" aria-label="Site controls"><ControlDock onAction={() => setMobileOpen(false)} /></div>
-          <Link to="/studio" className="nav__mobile-link" onClick={()=>setMobileOpen(false)}>Systems studio</Link>
           {navItems.map((item) => (
             <a
               key={item.id}

@@ -1,3 +1,4 @@
+import VisualPreview from "../../studio/VisualPreview";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { PROBLEMS, getProblem } from "../data";
@@ -131,7 +132,7 @@ export function Hub() {
           <strong>predict</strong>. Each one comes with a story that makes the trick stick, working Java and Python, and a
           one-question check that tells you when you really get it.
         </p>
-        <Link className="studio-invite" to="/studio/pairs"><span>◈ &nbsp; Systems studio</span> Trace a hash lookup with duplicate values <b>↗</b></Link>
+        <VisualPreview area="dsa"/>
         <div className="hub__cta">
           {continueTo ? (
             <Link to={"/dsa/" + continueTo.slug} className="hub__btn hub__btn--primary" onClick={sfx.click}>

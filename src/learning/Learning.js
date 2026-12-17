@@ -60,7 +60,7 @@ export default function Learning() {
   return (
     <div className="learning-page container" data-revision={revision}>
       <header><span className="eyebrow">Learning tools</span><h1>Progress and revision</h1><p>Pick up where you left off, revisit tricky topics, and plan your next practice session.</p></header>
-      <nav className="learning-actions" aria-label="Learning shortcuts"><Link to="/studio">Systems studio</Link><Link to="/gate">GATE CS Arcade</Link><Link to="/dsa">DSA problems</Link><Link to="/java">Java topics</Link><Link to="/java/guide">How Java projects work</Link><Link to="/engineering">How this site is built</Link></nav>
+      <nav className="learning-actions" aria-label="Learning shortcuts"><Link to="/gate">GATE CS Arcade</Link><Link to="/dsa">DSA problems</Link><Link to="/java">Java topics</Link><Link to="/java/guide">How Java projects work</Link><Link to="/engineering">How this site is built</Link></nav>
       <ProgressOverview />
       <section className="learning-card" aria-labelledby="review-title">
         <h2 id="review-title">What to review</h2>

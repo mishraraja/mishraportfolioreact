@@ -205,3 +205,25 @@
   .gate-exam-stage .gate-cbt-actions { position:sticky; bottom:0; z-index:1; }
   .gate-exam-stage .gate-cbt-question { scroll-margin-top:5rem; }
 }
+
+.cbt-progress { accent-color:#198449; display:block; height:5px; width:100%; flex-shrink:0; }
+.gate-exam[data-large=true] .gate-question-content :is(h2,.gate-options label,.gate-options label span,.gate-nat input) { font-size:1.32rem; line-height:1.7; }
+.gate-cbt-toolbar button[aria-pressed=true] { background:#115689; color:white; }
+.gate-cbt-toolbar { flex-wrap:wrap; }
+@media(min-width:721px){
+  .gate-exam[data-wide=true] .gate-cbt-layout {grid-template-columns:minmax(0,1fr);}
+  .gate-exam-stage .gate-exam[data-wide=true] .gate-palette {display:none;}
+}
+@media(max-width:720px){ .gate-cbt-toolbar .cbt-width {display:none;} }
+
+@media(min-width:721px) and (max-height:900px) {
+  .gate-exam-stage .gate-question-content { padding:.8rem 1.35rem; scrollbar-gutter:stable; }
+  .gate-question-content .gate-cbt-subject { margin-bottom:.4rem; }
+  .gate-cbt-question h2 { margin-bottom:.6rem; line-height:1.5; }
+  .gate-cbt-question .gate-options { margin:.5rem 0; }
+  .gate-cbt-question .gate-options legend { padding-bottom:.4rem; }
+  .gate-cbt-question .gate-options label { padding:.54rem .85rem; margin-bottom:.37rem; }
+  .gate-cbt-question .gate-save-state { margin-top:.55rem; }
+  .gate-cbt-header,.gate-cbt-actions {padding-block:.55rem;}
+  .gate-cbt-toolbar>span {white-space:nowrap;}
+}

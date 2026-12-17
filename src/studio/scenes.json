@@ -1,6 +1,6 @@
 [
   {
-    "id":"agent","track":"AI agents","title":"Where is my order?",
+    "id":"agent","area":"java","track":"AI agents","title":"Where is my order?",
     "summary":"Follow an AI assistant from a customer question to a verified delivery update.",
     "nodes":["Customer","Agent","LLM","MCP server","Order store"],
     "change":"Deny access",
@@ -13,10 +13,10 @@
     "normal":[[3,4,"Read the source","The service filters by both account and order. A matching row says the parcel shipped today. Only the fields needed to answer are returned.","42 · SHIPPED"],[4,3,"Return a small result","The server receives a status and timestamp. It leaves out the shipping address because the question does not need it.","status = shipped"],[3,1,"Ground the answer","The agent receives the tool result. This simple flow uses a fixed response template, so a second model call is optional.","evidence = order 42"],[1,0,"Reply with evidence","The customer sees that parcel 42 has shipped. The result contains no arrival date, so the assistant leaves the delivery estimate open.","Your parcel shipped today."]],
     "alternate":[[3,1,"Stop before the data store","The account lacks permission. The tool reports an access error without revealing a record. Retrying with the same permissions would not help.","access denied"],[1,0,"Offer a safe next step","Ask the customer to check which account they used. The agent must never fill in a missing status with a plausible guess.","Please check your account."]],
     "quiz":["Who enforces access before the lookup?",["The language model","The tool service","The customer’s message"],1,"The service checks the authenticated account. A model proposal only describes the call it wants to make."],
-    "next":"/studio/retrieval","link":"Explore retrieval"
+    "next":"/java/visual/retrieval","link":"Explore retrieval"
   },
   {
-    "id":"retrieval","track":"AI memory","title":"Can we cite the policy?",
+    "id":"retrieval","area":"java","track":"AI memory","title":"Can we cite the policy?",
     "summary":"See how retrieval adds fresh evidence to a language model’s context.",
     "nodes":["Reader","Assistant","Encoder","Search index","LLM"],
     "change":"Remove the matching policy",
@@ -24,10 +24,10 @@
     "normal":[[3,1,"Inspect the evidence","A passage from policy P7 explicitly allows returns within 30 days of delivery. Keep the source ID and the condition together so the answer can be checked.","P7 · 30 days from delivery"],[1,4,"Build a short context","The assistant passes the question and passage to the model. This changes the input for one response, leaving the model weights unchanged.","context = [P7]"],[4,1,"Check the draft","Compare the generated answer with the passage. Thirty days from purchase would be wrong because delivery may be later.","date origin = delivery"],[1,0,"Show the source","Give the reader the answer and a citation so they can verify the condition in the original policy.","30 days from delivery · P7"]],
     "alternate":[[3,1,"Reject a weak match","The only result discusses exchanges. Its wording is similar but it gives no return period. The evidence check fails.","relevant passages = 0"],[1,0,"Leave the answer open","The assistant asks for a current returns document. There is no reliable basis for a specific number of days.","Policy unavailable"]],
     "quiz":["What changes during retrieval?",["The prompt context","The model weights","The store policy"],0,"Retrieved passages are temporary inputs. Updating a search index and training a model are separate operations."],
-    "next":"/studio/cache","link":"Explore caching"
+    "next":"/gate/visual/cache","link":"Explore caching"
   },
   {
-    "id":"checkout","track":"Java & Spring","title":"Can an order fail halfway?",
+    "id":"checkout","area":"java","track":"Java & Spring","title":"Can an order fail halfway?",
     "summary":"Trace a Spring checkout from HTTP request to database commit or rollback.",
     "nodes":["Browser","Controller","Service","Database","Receipt"],
     "change":"Run out of stock",
@@ -38,7 +38,7 @@
     "next":"/java/simulator?chapter=request","link":"Run the Spring simulator"
   },
   {
-    "id":"events","track":"Event streams","title":"What if a message arrives twice?",
+    "id":"events","area":"java","track":"Event streams","title":"What if a message arrives twice?",
     "summary":"Follow a Kafka delivery and protect a rewards balance from a repeated event.",
     "nodes":["Orders","Kafka","Consumer","Ledger","Rewards"],
     "change":"Crash before acknowledgement",
@@ -49,7 +49,7 @@
     "next":"/java/microservices","link":"Study microservices"
   },
   {
-    "id":"pairs","track":"DSA · Hashing","title":"Which two numbers add to nine?",
+    "id":"pairs","area":"dsa","track":"DSA · Hashing","title":"Which two numbers add to nine?",
     "summary":"Trace a one-pass hash map and see how duplicate values affect Two Sum.",
     "nodes":["Input","Scan","Subtract","Hash map","Indices"],
     "change":"Use two equal values",
@@ -60,7 +60,7 @@
     "next":"/dsa/two-sum","link":"Try your own array"
   },
   {
-    "id":"cache","track":"GATE · Architecture","title":"Where did those cycles go?",
+    "id":"cache","area":"gate","track":"GATE · Architecture","title":"Where did those cycles go?",
     "summary":"Calculate average memory access time and see why the miss rate matters.",
     "nodes":["CPU","L1 cache","Tag check","Memory","Register"],
     "change":"Raise misses to 20%",

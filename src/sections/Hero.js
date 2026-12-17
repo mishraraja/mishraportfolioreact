@@ -77,7 +77,7 @@ export function Hero() {
           <p className="arrival__byline">Raja Mishra <span>Java backend developer</span></p>
           <h1 className="hero__name arrival__headline">Java systems.<br /><span>Inside out.</span></h1>
           <p className="arrival__description">I build Spring Boot APIs and event-driven services. Explore my work, then trace the decisions behind a working system.</p>
-          <div className="arrival__actions"><Link to="/studio" className="arrival__primary">Open systems studio <span aria-hidden="true">↗</span></Link><a href="#projects" className="arrival__secondary">View selected work <span aria-hidden="true">↗</span></a></div>
+          <div className="arrival__actions"><Link to="/java" className="arrival__primary">Explore Java Arcade <span aria-hidden="true">↗</span></Link><a href="#projects" className="arrival__secondary">View selected work <span aria-hidden="true">↗</span></a></div>
           <a className="arrival__about-link" href="#about">A little about me <span aria-hidden="true">↓</span></a>
         </div>
         <div className="arrival__space" ref={sky} aria-hidden="true"><span className="arrival__sky-boundary" ref={skyBoundary} /></div>

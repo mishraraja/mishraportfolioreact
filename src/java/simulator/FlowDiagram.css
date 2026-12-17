@@ -8,11 +8,11 @@
 .ray-diagram__rays { overflow: visible; }
 .ray-diagram__edge { color: var(--color-accent); }
 .ray-diagram__wire { fill: none; stroke: currentColor; stroke-width: 1.5; opacity: .23; }
-.ray-diagram__packet { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 98; opacity: .4; animation: ray-travel 3.8s linear infinite; animation-play-state: paused; }
+.ray-diagram__packet { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 3 97; opacity: .32; transition:opacity .22s; animation: ray-travel 2.8s linear infinite; animation-play-state: paused; }
 .ray-diagram__edge.is-return { color: var(--color-accent-2-strong); }
 .ray-diagram__edge.is-return .ray-diagram__wire { stroke-dasharray: 5 5; }
 .ray-diagram__edge.is-related .ray-diagram__wire { opacity: .8; stroke-width: 2; }
-.ray-diagram__edge.is-related .ray-diagram__packet { opacity: 1; stroke-width: 4; filter: drop-shadow(0 0 4px var(--color-accent-border)); }
+.ray-diagram__edge.is-related .ray-diagram__packet { opacity: 1; stroke-width: 4; animation-duration:1.9s; }
 .ray-diagram__edge.is-reached .ray-diagram__wire { opacity: .55; }
 .ray-diagram__edge.is-blocked .ray-diagram__wire { stroke: var(--color-fg-faint); opacity: .12; stroke-dasharray: 2 7; }
 .ray-diagram__edge.is-blocked .ray-diagram__packet { display: none; }

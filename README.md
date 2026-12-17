@@ -3,7 +3,7 @@
   <a href="https://rajamishra.me/" target="_blank">rajamishra.me</a>
 </h2>
 
-Raja Mishra’s Java backend portfolio includes the [Systems studio](#systems-studio), [DSA Arcade](https://rajamishra.me/dsa),
+Raja Mishra’s Java backend portfolio includes [interactive walkthroughs](#interactive-walkthroughs), [DSA Arcade](https://rajamishra.me/dsa),
 [Java Arcade](https://rajamishra.me/java), [GATE CS course](https://rajamishra.me/gate)
 and [shared learning dashboard](https://rajamishra.me/learning).
 The opening scene places the JVM at the centre of six orbiting technologies.
@@ -218,21 +218,21 @@ control dock.
 | Konami code | Retro CRT mode |
 | Type `chess` / `hire` | You will find out |
 
-## Systems studio
+## Interactive walkthroughs
 
-Open `/studio` from the header or home page. Select a diagram component to
+Open Java Arcade, DSA or GATE CS. Each hub includes a diagram. Select a diagram component to
 jump to its first step, or use Play for a timed walkthrough. Switch the
 scenario to compare the first point of divergence, then answer a question
 to add the lesson to the shared revision schedule.
 
 | Lesson | Compare |
 | --- | --- |
-| `/studio/agent` | An authorized order lookup and an access denial |
-| `/studio/retrieval` | Policy answers with and without usable evidence |
-| `/studio/checkout` | Spring transaction commit and rollback |
-| `/studio/events` | Kafka redelivery and duplicate processing |
-| `/studio/pairs` | Hash table lookups for a target sum |
-| `/studio/cache` | GATE CS cache access times |
+| `/java/visual/agent` | An authorized order lookup and an access denial |
+| `/java/visual/retrieval` | Policy answers with and without usable evidence |
+| `/java/visual/checkout` | Spring transaction commit and rollback |
+| `/java/visual/events` | Kafka redelivery and duplicate processing |
+| `/dsa/visual/pairs` | Hash table lookups for a target sum |
+| `/gate/visual/cache` | GATE CS cache access times |
 
 These are scripted simulations. The captions work without an API key.
 Optional narration uses the browser's speech service and depends on available

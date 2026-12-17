@@ -123,7 +123,7 @@ Cache installation must finish before the release can activate. The update
 button allows a waiting release to activate; activation removes older app caches.
 An active worker may also check for updates during later visits.
 
-Offline routes include `/studio`, `/learning`, `/engineering`, `/dsa`, `/java` and `/gate`.
+Offline routes include `/learning`, `/engineering`, `/dsa`, `/java` and `/gate`.
 The GATE textbook, mock exams and solutions are included. Official paper PDFs,
 other external links, Google login and live GitHub calls require connectivity. Browser eviction
 can remove downloads, and private browsing can restrict storage. The removal

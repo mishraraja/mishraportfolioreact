@@ -16,13 +16,11 @@ The reader and command palette share one copy of the GATE curriculum. The
 terminal loads on first use and keeps its history after it closes. React is
 in a separate cacheable file.
 
-## Systems studio build
+## Earlier standalone walkthrough build
 
 With the gallery and six walkthroughs included, the production budget check
 reported 174.9 KiB initial JavaScript, 20.8 KiB initial CSS, 193.4 KiB for
-the learning dashboard and 779.4 KiB across all JavaScript (gzip). Studio
-loads on navigation. The home page requests its diagram preview as the
-learning section approaches the viewport. The offline bundle includes
+the learning dashboard and 779.4 KiB across all JavaScript (gzip). The current version loads the diagram preview as it approaches the viewport on Java, DSA and GATE hubs. The offline bundle includes
 73 files totalling 3.12 MB before compression.
 
 ## Browser observations

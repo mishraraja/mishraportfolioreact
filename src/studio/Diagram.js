@@ -22,7 +22,7 @@ const symbols = {
   cache:["chip","data","code","data","signal"]
 };
 
-export default function Diagram({ scene, step, onPick, visible = true }) {
+export default function Diagram({ scene, step, onPick, visible = true, repeat = true, speed = 1 }) {
   const reduced = useReducedMotion();
   const [hidden,setHidden] = useState(document.hidden);
   useEffect(()=>{
@@ -33,7 +33,7 @@ export default function Diagram({ scene, step, onPick, visible = true }) {
   const [from,to] = step;
   const links = new Set([...scene.steps,...scene.normal,...scene.alternate].map(([a,b])=>[a,b].sort().join("-")));
   const [x,y] = points[from], [tx,ty] = points[to];
-  return <svg className="orbit-map" viewBox="0 0 568 420" role={onPick ? "group" : "img"}
+  return <svg data-moving={!hidden&&!reduced&&visible} className="orbit-map" viewBox="0 0 568 420" role={onPick ? "group" : "img"}
     aria-label={scene.nodes[from]+" to "+scene.nodes[to]}>
     {Array.from(links, key=>{
       const [a,b]=key.split("-");
@@ -43,9 +43,14 @@ export default function Diagram({ scene, step, onPick, visible = true }) {
     <g transform={`translate(${(x+tx)/2} ${(y+ty)/2}) rotate(${Math.atan2(ty-y,tx-x)*180/Math.PI})`}>
       <path d="M-5 -7L5 0L-5 7" stroke="var(--color-fg)" strokeWidth="3" fill="none"/>
     </g>
-    {!reduced && !hidden && visible && <circle key={from+"-"+to} r="6" fill={colors[to]} stroke="#162038" strokeWidth="2">
-      <animateMotion path={`M${x} ${y}L${tx} ${ty}`} dur="2.3s" repeatCount="indefinite"/>
-    </circle>}
+    {!reduced && !hidden && visible && <g key={[from,to,repeat,speed].join("-")}>
+      <animateMotion path={`M${x} ${y}L${tx} ${ty}`} rotate="auto" dur={1.65/speed+"s"}
+        calcMode="spline" keyTimes="0;1" keySplines=".32 0 .22 1" repeatCount={repeat?"indefinite":"1"} fill="freeze"/>
+      <path d="M-31 0H0" stroke={colors[to]} strokeWidth="7" opacity=".35" strokeLinecap="round"/>
+      <circle r="13" fill={colors[to]} opacity=".24"/>
+      <circle r="7" fill={colors[to]} stroke="#17243d" strokeWidth="2"/>
+      <circle r="3" fill="white"/>
+    </g>}
     {scene.nodes.map((name,i)=>{
       const active=i===to, color=colors[i];
       return <g key={name} transform={`translate(${points[i].join(" ")})`} className="orbit-device"
@@ -54,6 +59,7 @@ export default function Diagram({ scene, step, onPick, visible = true }) {
         onKeyDown={onPick?event=>{if(["Enter"," "].includes(event.key)){event.preventDefault();onPick(i);}}:undefined}>
         <ellipse className="orbit-focus" cy="17" rx="72" ry="42" stroke={color} strokeWidth="2" strokeDasharray="5 5" fill="none" opacity={active?1:0}/>
         <ellipse cy="28" rx="53" ry="25" fill="#070d23" opacity=".2"/>
+        <g className="flow-body">
         {symbols[scene.id][i]==="data" ? <g stroke="#18233c" strokeWidth="2.5" fill={color}>
           <path d="M-45 -14V21A45 22 0 0 0 45 21V-14Z"/>
           <path d="M-45 -14V21A45 22 0 0 0 45 21V-14Z" fill="#172844" fillOpacity=".16"/>
@@ -70,6 +76,7 @@ export default function Diagram({ scene, step, onPick, visible = true }) {
           <path d="M-43 6L-19 19M-43 13L-25 23" opacity=".65"/>
           <circle cx="39" cy="12" r="3.4" fill={active?"#fff":"#18233c"}/>
         </g>}
+        </g>
         <text y="78" fill="var(--color-fg)" textAnchor="middle" fontSize="20" fontWeight="600" stroke="var(--color-surface)" strokeWidth="6" paintOrder="stroke">{name}</text>
       </g>;
     })}

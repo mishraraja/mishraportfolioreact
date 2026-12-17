@@ -72,7 +72,7 @@ for (const lesson of LESSONS) {
   ]);
 }
 for (const scene of require("../src/studio/scenes.json")) {
-  add("studio:" + scene.id, scene.track + " · " + scene.title, "/studio/" + scene.id,
+  add("studio:" + scene.id, scene.track + " · " + scene.title, "/" + scene.area + "/visual/" + scene.id,
     [scene.summary, ...scene.nodes, ...scene.steps.map(step => step[2]), scene.quiz[3]]);
 }
 add("learning", "Progress, backups and offline learning", "/learning", ["Review missed questions, follow your revision schedule, download a progress backup and practise with downloaded lessons offline."]);

@@ -1238,37 +1238,37 @@
   {
     "id": "studio:agent",
     "title": "AI agents · Where is my order?",
-    "href": "/studio/agent",
+    "href": "/java/visual/agent",
     "text": "Follow an AI assistant from a customer question to a verified delivery update. Customer Agent LLM MCP server Order store A question arrives Ask the model to plan Check the proposal Call the tool The service checks the authenticated account. A model proposal only describes the call it wants to make."
   },
   {
     "id": "studio:retrieval",
     "title": "AI memory · Can we cite the policy?",
-    "href": "/studio/retrieval",
+    "href": "/java/visual/retrieval",
     "text": "See how retrieval adds fresh evidence to a language model’s context. Reader Assistant Encoder Search index LLM Ask a specific question Encode the meaning Retrieve candidates Retrieved passages are temporary inputs. Updating a search index and training a model are separate operations."
   },
   {
     "id": "studio:checkout",
     "title": "Java & Spring · Can an order fail halfway?",
-    "href": "/studio/checkout",
+    "href": "/java/visual/checkout",
     "text": "Trace a Spring checkout from HTTP request to database commit or rollback. Browser Controller Service Database Receipt Submit a basket Enter the service Reserve stock atomically A conditional update can complete successfully with zero matching rows. The service must decide whether to roll back."
   },
   {
     "id": "studio:events",
     "title": "Event streams · What if a message arrives twice?",
-    "href": "/studio/events",
+    "href": "/java/visual/events",
     "text": "Follow a Kafka delivery and protect a rewards balance from a repeated event. Orders Kafka Consumer Ledger Rewards Publish the event Read the partition Make the write idempotent The ledger remembers the event and changes the balance atomically. A crash between two independent writes could otherwise lose or duplicate a credit."
   },
   {
     "id": "studio:pairs",
     "title": "DSA · Hashing · Which two numbers add to nine?",
-    "href": "/studio/pairs",
+    "href": "/dsa/visual/pairs",
     "text": "Trace a one-pass hash map and see how duplicate values affect Two Sum. Input Scan Subtract Hash map Indices Read the first value Calculate the complement Look before inserting Looking up the complement before inserting the current value prevents the same index from being used twice."
   },
   {
     "id": "studio:cache",
     "title": "GATE · Architecture · Where did those cycles go?",
-    "href": "/studio/cache",
+    "href": "/gate/visual/cache",
     "text": "Calculate average memory access time and see why the miss rate matters. CPU L1 cache Tag check Memory Register Issue a load Check the tag Every access pays 2 ns. Ten percent also pay 50 ns, giving 2 + 0.1 × 50 = 7 ns."
   },
   {
