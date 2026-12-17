@@ -93,7 +93,7 @@ test("missing beans stop startup and every focused chapter opens without errors"
   await explore(page, "Explore Ready");
   await expect(value(page, "Application")).toHaveText("Ready");
   for (const chapter of ["Collections & identity", "Threads & shared state", "JPA & database queries", "Service failures", "Testing behavior", "Git & safe delivery"]) {
-    await page.getByRole("navigation", { name: "Simulator chapters" }).getByRole("button", { name: new RegExp(chapter.replaceAll("&", "&")) }).click();
+    await page.getByRole("navigation", { name: "Simulator chapters" }).getByRole("button", { name: chapter }).click();
     await expect(page.getByRole("heading", { level: 2, name: chapter, exact: true })).toBeVisible();
     await expect(page.getByRole("region", { name: "Hands-on simulator" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
