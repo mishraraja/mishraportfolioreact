@@ -45,12 +45,32 @@ The 2023 key's marks-to-all question and disjoint alternate MSQ/NAT answers are
 preserved. In particular, accepting 2 or 4 never incorrectly accepts 3.
 
 Timers use saved absolute deadlines and do not pause on route changes, tab hiding
-or reload. The current response and review flags save immediately. Submission
+or reload. `ExamRoom.js` opens a dedicated modal exam workspace, with GA/CS
+section tabs, five-state question palette and filters, an on-screen NAT keypad,
+scientific calculator, question overview, instructions and a submission summary.
+Light/dark exam display is separate from the visitor's portfolio palette.
+Selection edits are drafts: Save & Next commits a response and removes its review
+flag; Mark for Review & Next commits and flags it. Palette/section navigation
+discards unsaved changes, retaining the last saved response. Clear Response
+removes that saved response. The last question can still be saved. The submission
+summary warns about an unsaved draft and lets the candidate save it first or
+explicitly submit only saved answers. Leaving the exam retains the running timer.
+Visited metadata is optional for backwards compatibility with existing attempts.
+Submission
 freezes the snapshot and records answered questions in the shared spaced-review
 schedule. A retake requires an explicit replacement action; only the latest
 attempt per paper is retained. Lesson understanding, drafts and results use the
 existing per-account caches, guest import, cloud sync, backups and deletion.
 Existing v2 backups without a GATE section remain supported.
+
+Interface references checked 17 December 2026: the official
+[GATE 2027 mock directory](https://gate2027.iitm.ac.in/mock_test_links) links CS-1
+and CS-2. Direct Digialm inspection was blocked (HTTP 400 / browser approval
+timeout), so this is not described as a verified replica of the current official
+screen. Save/navigation behavior is supported by the
+[published GATE instructions in the official archive](https://gate2024.iisc.ac.in/wp-content/uploads/2014/xe_2014.pdf).
+The original calculator uses a bounded expression parser without JavaScript
+evaluation; its layout and functions may differ from the official calculator.
 
 Publish the updated `firestore.rules` with the application release. Production
 Firebase rules have not been deployed by this change. The frontend's Firebase

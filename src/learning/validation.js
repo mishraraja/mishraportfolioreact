@@ -71,7 +71,8 @@ export function validateProgress(kind, value) {
       requireValue(new Set(choices).size === choices.length); return choices;
     };
     const exam = v => {
-      const result = fields(v, { startedAt: number, deadline: number, submittedAt: number, cursor: number, responses: r => { requireValue(Object.keys(r).length <= 65); return map(r, response); }, flagged: r => list(r, id => { requireValue(ID.test(id)); return id; }, 65) });
+      const questionIds = r => list(r, id => { requireValue(ID.test(id)); return id; }, 65);
+      const result = fields(v, { startedAt: number, deadline: number, submittedAt: number, cursor: number, responses: r => { requireValue(Object.keys(r).length <= 65); return map(r, response); }, flagged: questionIds, visited: questionIds });
       requireValue(["startedAt","deadline","submittedAt","cursor","responses","flagged"].every(k => k in result));
       requireValue(result.cursor < 65 && result.deadline >= result.startedAt && result.deadline - result.startedAt <= 180*60000 && (!result.submittedAt || result.submittedAt >= result.startedAt));
       return result;

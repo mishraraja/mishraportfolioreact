@@ -1,5 +1,19 @@
 const {test,expect}=require("@playwright/test");
 const AxeBuilder=require("@axe-core/playwright").default;
+async function startExam(page,name="Mock 01") {
+  await page.getByRole("checkbox",{name:/I have read the instructions/}).check();
+  await page.getByRole("button",{name:new RegExp(`Start ${name}`)}).click();
+}
+async function palette(page) {
+  await expect(page.locator(".gate-exam-stage")).toBeVisible();
+  const toggle=page.getByRole("button",{name:/^Questions [−+]/});
+  if(await toggle.isVisible() && await toggle.getAttribute("aria-expanded")==="false")await toggle.click();
+}
+async function question(page,n) {
+  await palette(page);
+  await page.getByLabel("Show questions").selectOption("all");
+  await page.getByRole("button",{name:new RegExp(`^Question ${n},`)}).click();
+}
 
 for(const [route,heading] of [["/gate","One syllabus."],["/gate/learn","The GATE CS study book"],["/gate/papers","Learn from the real papers."],["/gate/mocks","Turn preparation into practice."],["/gate/progress","Build on what you know."]]){
   test(`${route}: readable, accessible and within the viewport`,async({page},info)=>{
@@ -42,19 +56,25 @@ test("untimed numerical practice checks an answer and schedules revision",async(
 
 test("timed mock supports each response type, review flags, reload and scored submission",async({page},info)=>{
   await page.goto("/gate/test/mock-1?skipIntro=1");
-  await page.getByRole("button",{name:/Start Mock 01/}).click();
+  await startExam(page);
   await page.locator('.gate-options input[value="A"]').check();
-  await page.getByRole("button",{name:"Mark for review"}).click();
-  await page.getByRole("button",{name:"Question 11",exact:true}).click();
-  await page.getByRole("textbox",{name:/Numerical answer/}).fill("2");
-  await page.getByRole("button",{name:"Question 39",exact:true}).click();
+  await page.getByRole("button",{name:"Mark for Review & Next"}).click();
+  await page.getByRole("button",{name:/Computer Science & IT/}).click();
+  await page.getByRole("button",{name:"Enter 2",exact:true}).click();
+  await page.getByRole("button",{name:"Save & Next"}).click();
+  await question(page,39);
   await page.locator('.gate-options input[value="A"]').check();
   await page.locator('.gate-options input[value="C"]').check();
+  await page.getByRole("button",{name:"Save & Next"}).click();
+  page.once("dialog",dialog=>dialog.accept());
   await page.reload();
+  await question(page,39);
   await expect(page.locator('.gate-options input[value="A"]')).toBeChecked();
   await expect(page.locator('.gate-options input[value="C"]')).toBeChecked();
-  await expect(page.getByRole("button",{name:"Question 1, answered, flagged"})).toBeVisible();
-  await page.screenshot({path:info.outputPath("gate-exam.png"),fullPage:true});
+  await palette(page);
+  await expect(page.getByRole("button",{name:"Question 1, answered & marked for review"})).toBeVisible();
+  if(await page.getByRole("button",{name:"Close question navigator"}).isVisible())await page.getByRole("button",{name:"Close question navigator"}).click();
+  await page.screenshot({path:info.outputPath("gate-exam.png")});
   const report=await new AxeBuilder({page}).include(".gate-exam").withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();expect(report.violations).toEqual([]);
   await page.getByRole("button",{name:"Review & submit"}).click();
   await page.getByRole("button",{name:"Submit test now"}).click();
@@ -64,17 +84,68 @@ test("timed mock supports each response type, review flags, reload and scored su
   await expect(page.locator(".gate-review-list details")).toHaveCount(3);
   await page.locator(".gate-review-list summary").first().click();
   await expect(page.locator(".gate-explanation").first()).toContainText("Accepted answer");
+  await expect.poll(()=>page.evaluate(()=>document.body.style.overflow)).not.toBe("hidden");
 });
 
 test("an expired saved test is submitted automatically on reload",async({page})=>{
   await page.goto("/gate/test/mock-2?skipIntro=1");
-  await page.getByRole("button",{name:/Start Mock 02/}).click();
+  await startExam(page,"Mock 02");
   await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem("rm.gate.v1"));p.exams["mock-2"].startedAt=Date.now()-11000000;p.exams["mock-2"].deadline=Date.now()-1;localStorage.setItem("rm.gate.v1",JSON.stringify(p));});
   // Use a valid duration so schema validation does not discard the fixture.
   await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem("rm.gate.v1"));p.exams["mock-2"].startedAt=p.exams["mock-2"].deadline-10800000;localStorage.setItem("rm.gate.v1",JSON.stringify(p));});
+  page.once("dialog",dialog=>dialog.accept());
   await page.reload();
   await expect(page.locator(".gate h1")).toHaveText("Your test, explained.");
   await expect(page.locator(".gate-metrics")).toContainText("0.00");
+});
+
+test("exam tools, unsaved drafts, leave/resume and display modes work without changing the portfolio palette",async({page},info)=>{
+  await page.goto("/gate/test/mock-1?skipIntro=1");
+  const theme=await page.locator("html").getAttribute("data-theme");
+  await startExam(page);
+  await page.locator('.gate-options input[value="A"]').check();
+  await question(page,2);
+  await expect(page.locator(".gate-cbt-feedback")).toContainText("discarded");
+  await question(page,1);
+  await expect(page.locator('.gate-options input[value="A"]')).not.toBeChecked();
+  await page.getByRole("button",{name:"Calculator",exact:true}).click();
+  const calc=page.getByRole("dialog",{name:"Scientific calculator",exact:true});
+  await calc.getByLabel("Expression",{exact:true}).fill("sin(30)+2^3");
+  await calc.getByRole("button",{name:"Calculate",exact:true}).click();
+  await expect(calc.getByLabel("Calculator result")).toHaveText("8.5");
+  await page.screenshot({path:info.outputPath("gate-calculator.png")});
+  const calcAxe=await new AxeBuilder({page}).include(".gate-exam-tool").withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();expect(calcAxe.violations).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(calc).not.toBeVisible();
+  await expect(page.getByRole("button",{name:"Calculator",exact:true})).toBeFocused();
+  await page.getByRole("button",{name:"Calculator",exact:true}).click();
+  await expect(page.getByLabel("Calculator result")).toHaveText("8.5");
+  await page.getByRole("button",{name:"Close exam tool"}).click();
+  await page.getByLabel("Exam display").selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
+  const darkAxe=await new AxeBuilder({page}).include(".gate-exam").withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();expect(darkAxe.violations).toEqual([]);
+  await page.screenshot({path:info.outputPath("gate-exam-dark.png")});
+  expect(await page.locator(".gate-exam").evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+  await page.getByRole("button",{name:"Question paper",exact:true}).click();
+  await page.getByRole("button",{name:/Q65 ·/}).click();
+  await expect(page.locator(".gate-cbt-question")).toContainText("Question 65 / 65");
+  await page.getByRole("button",{name:"Enter 4",exact:true}).click();
+  await page.getByRole("button",{name:"Review & submit",exact:true}).click();
+  await expect(page.getByRole("alert")).toContainText("unsaved changes");
+  await page.getByRole("button",{name:"Save current response",exact:true}).click();
+  await page.getByRole("button",{name:"Keep working",exact:true}).click();
+  await page.getByRole("button",{name:"Leave exam",exact:true}).click();
+  await page.getByRole("link",{name:"Leave and keep timer running"}).click();
+  await expect(page).toHaveURL(/\/gate\/mocks$/);
+  await expect.poll(()=>page.evaluate(()=>document.body.style.overflow)).not.toBe("hidden");
+  await page.locator('.gate-paper-card').first().getByRole("link",{name:/Resume test/}).click();
+  await expect(page.locator(".gate-cbt-question")).toContainText("Question 65 / 65");
+  await expect(page.getByRole("textbox",{name:/Numerical answer/})).toHaveValue("4");
+  await page.getByRole("button",{name:"Clear Response",exact:true}).click();
+  await page.getByRole("button",{name:"Review & submit",exact:true}).click();
+  await page.screenshot({path:info.outputPath("gate-submit-summary.png")});
+  await page.getByRole("button",{name:"Submit test now",exact:true}).click();
+  await expect(page.locator(".gate h1")).toHaveText("Your test, explained.");
 });
 
 test("official sources, alternate accepted answers and solution links are preserved",async({page})=>{

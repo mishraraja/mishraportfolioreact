@@ -4,7 +4,7 @@ import { gradeQuestion } from "./questions";
 
 export const EMPTY_GATE = { lessons: {}, exams: {} };
 export function newAttempt(paper, now = Date.now()) {
-  return { startedAt: now, deadline: now + paper.minutes*60000, submittedAt: 0, cursor: 0, responses: {}, flagged: [] };
+  return { startedAt: now, deadline: now + paper.minutes*60000, submittedAt: 0, cursor: 0, responses: {}, flagged: [], visited: [paper.questions[0].id] };
 }
 export function remainingSeconds(attempt, now = Date.now()) {
   return attempt && !attempt.submittedAt ? Math.max(0,Math.ceil((attempt.deadline-now)/1000)) : 0;

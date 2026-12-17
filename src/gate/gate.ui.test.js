@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const open=path=>render(<MemoryRouter initialEntries={[path]}><Routes><Route path="/gate/*" element={<GateArcade/>}/></Routes></MemoryRouter>);
+const startMock=()=>{fireEvent.click(screen.getByRole("checkbox",{name:/I have read the instructions/}));fireEvent.click(screen.getByRole("button",{name:/Start Mock 01/}));};
 beforeEach(()=>{localStorage.clear();setProgressOwner(null);global.fetch=jest.fn(async url=>({ok:true,json:async()=>JSON.parse(readFileSync(resolve("public",url.slice(1)),"utf8"))}));});
 afterEach(()=>{jest.useRealTimers();setProgressOwner(null);});
 
@@ -37,14 +38,15 @@ test("practice hides solutions until a committed answer, then records revision",
 
 test("a mock saves answers and flags, resumes and requires a concrete submission",()=>{
   const {unmount}=open("/gate/test/mock-1");
-  fireEvent.click(screen.getByRole("button",{name:/Start Mock 01/}));
+  expect(screen.getByRole("button",{name:/Start Mock 01/})).toBeDisabled();
+  startMock();
   fireEvent.click(screen.getAllByRole("radio")[0]);
-  fireEvent.click(screen.getByRole("button",{name:"Mark for review"}));
-  fireEvent.click(screen.getByRole("button",{name:/Save & next/}));
+  expect(getProgress("gate").exams["mock-1"].responses).toEqual({});
+  fireEvent.click(screen.getByRole("button",{name:"Mark for Review & Next"}));
   expect(getProgress("gate").exams["mock-1"].cursor).toBe(1);
   unmount();open("/gate/test/mock-1");
   expect(screen.getByText("Question 2 / 65")).toBeInTheDocument();
-  expect(screen.getByRole("button",{name:"Question 1, answered, flagged"})).toBeInTheDocument();
+  expect(screen.getByRole("button",{name:"Question 1, answered & marked for review"})).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button",{name:"Review & submit"}));
   expect(getProgress("gate").exams["mock-1"].submittedAt).toBe(0);
   fireEvent.click(screen.getByRole("button",{name:"Submit test now"}));
@@ -65,6 +67,21 @@ test("expiry automatically submits the saved snapshot, including on an expired r
   unmount();setProgress("gate",{lessons:{},exams:{[paper.id]:attempt}});
   open("/gate/test/mock-1");
   expect(screen.getByRole("heading",{level:1})).toHaveTextContent("Your test, explained");
+});
+
+test("expiry evaluates a saved answer and excludes a later unsaved draft",()=>{
+  jest.useFakeTimers();jest.setSystemTime(20000);
+  const paper=makeMock("mock-1"),attempt=newAttempt(paper,1000);attempt.deadline=21000;
+  attempt.responses[paper.questions[0].id]=["A"];attempt.cursor=1;
+  setProgress("gate",{lessons:{},exams:{[paper.id]:attempt}});
+  open("/gate/test/mock-1");
+  fireEvent.click(screen.getAllByRole("radio")[0]);
+  act(()=>jest.advanceTimersByTime(1000));
+  const saved=getProgress("gate").exams[paper.id];
+  expect(saved.responses[paper.questions[0].id]).toEqual(["A"]);
+  expect(saved.responses[paper.questions[1].id]).toBeUndefined();
+  expect(screen.getByRole("heading",{level:1})).toHaveTextContent("Your test, explained");
+  expect(document.body.style.overflow).not.toBe("hidden");
 });
 
 test("official study questions have complete worked solutions and preserved alternative keys",async()=>{
