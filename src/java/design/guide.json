@@ -1,0 +1,8 @@
+{
+  "normal": "Follow a request from the load balancer to a server and the cache.",
+  "burst": "Add more servers, then increase the cache hit rate to protect the database.",
+  "server": "One server is down. Add another replica to handle the remaining traffic.",
+  "database": "The database is offline. Only requests that hit the cache can succeed.",
+  "consumer": "The consumer has stopped. Watch the queue grow while users still receive responses.",
+  "delay": "Network delays increase response time, even when every request succeeds."
+}

@@ -49,6 +49,7 @@ add("java", "Java Backend Arcade", "/java", ["Java Backend Arcade includes topic
 const gate = data("src/gate/curriculum.js");
 add("gate", "GATE CS Arcade", "/gate", ["GATE 2027 Computer Science preparation: 55 textbook lessons covering all ten supplied CS sections plus aptitude, 110 worked lesson examples, 110 additional solved exercises, recall sheets and 520 original explanations for every question in eight official 2022–2026 CS papers. Read original wording and diagrams in the official linked PDFs. Ten 65-question, 100-mark, 180-minute mocks use ten parameter sets of 65 original question families with fully worked answers; these are recurring-skill practice rather than ten independent calibrated papers. Saved lessons, timed drafts, scoring, mistake notebooks, account sync, backups and downloaded offline textbook/solutions support the full study workflow. Visit /gate/learn, /gate/papers, /gate/practice and /gate/mocks."]);
 for (const chapter of gate.CHAPTERS) add("gate-chapter:"+chapter.id,"GATE CS: "+chapter.title,"/gate/learn#"+chapter.id,[chapter.summary,chapter.syllabus]);
+add("system-design", "System design playground", "/java/system-design", ["Simulate traffic, scale Spring Boot servers, route reads through Redis and PostgreSQL, and explore Kafka backlogs and network latency."]);
 for (const item of require("../src/java/aws/lessons.json")) {
   add("aws:"+item.id, "AWS simulator · "+item.track, item.href, [item.title,item.summary,item.change,item.note,...item.nodes]);
 }

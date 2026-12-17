@@ -11,6 +11,7 @@ import { NotFound } from "../sections/NotFound";
 import Simulator from "./simulator/Simulator";
 import "../dsa/sharedStyles";
 import "./JavaArcade.css";
+const Playground = lazy(() => import("./design/Playground"));
 const AwsCourse = lazy(() => import("./aws/AwsCourse"));
 const InterviewBank = lazy(() => import("./pages/InterviewBank"));
 
@@ -67,6 +68,7 @@ export default function JavaArcade() {
             <Route path="play/guess-output" element={<GuessOutput />} />
             <Route path="revise" element={<Revise />} />
             <Route path="guide" element={<JavaProjectGuide />} />
+            <Route path="system-design" element={<Suspense fallback={<p role="status">Loading design playground...</p>}><Playground /></Suspense>} />
             <Route path="aws/:topic?" element={<Suspense fallback={<p role="status">Loading AWS simulator…</p>}><AwsCourse /></Suspense>} />
             <Route path="simulator" element={<Simulator />} />
             <Route path="interview" element={<Suspense fallback={<p role="status">Opening interview questions…</p>}><InterviewBank /></Suspense>} />

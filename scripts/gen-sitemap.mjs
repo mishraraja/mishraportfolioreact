@@ -49,6 +49,7 @@ const ROUTES = [
   })),
   { path: "/learning", priority: "0.7", changefreq: "monthly" },
   { path: "/engineering", priority: "0.7", changefreq: "monthly" },
+  { path: "/java/system-design", priority: "0.8", changefreq: "monthly", label: "System Design Playground", description: "Simulate a Spring Boot service under load. Change caching, replicas and network delay to explore outages, database capacity and Kafka backlogs." },
   { path: "/java/guide", priority: "0.8", changefreq: "monthly" },
   ...JSON.parse(await readFile(resolve(JAVA, "aws/lessons.json"), "utf8")).map(item => ({
     path:item.href, label:"AWS simulator · "+item.title, description:item.summary, priority:"0.7", changefreq:"monthly"

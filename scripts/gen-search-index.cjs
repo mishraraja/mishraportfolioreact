@@ -23,6 +23,7 @@ function add(id, title, href, content) {
 add("gate-hub","GATE CS Arcade","/gate",["GATE 2027 Computer Science syllabus, study book, original practice questions, official previous papers 2022 2023 2024 2025 2026, ten timed mock tests and saved progress."]);
 add("gate-mocks","GATE CS mock tests","/gate/mocks",["Ten timed full-length original parameter-based practice mocks. 65 questions, 100 marks, 180 minutes, MCQ MSQ NAT and explanations."]);
 add("gate-papers","GATE CS official past papers 2022–2026","/gate/papers",["Eight official CS master papers and answer keys, 520 scoring records and 520 worked solutions with detailed reasoning and subject links."]);
+add("system-design", "System design playground", "/java/system-design", ["Simulate traffic, scale Spring Boot servers, route reads through Redis and PostgreSQL, and explore Kafka backlogs and network latency."]);
 for (const item of require("../src/java/aws/lessons.json")) {
   add("aws:"+item.id, "AWS simulator · "+item.track, item.href, [item.title,item.summary,item.change,item.note,...item.nodes]);
 }

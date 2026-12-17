@@ -1086,6 +1086,12 @@
     "text": "Additional exam preparation alongside the supplied CS syllabus. Supplementary preparation: verbal, quantitative, analytical and spatial reasoning. This is an additional track; the supplied PDF contains the ten CS sections only."
   },
   {
+    "id": "system-design",
+    "title": "System design playground",
+    "href": "/java/system-design",
+    "text": "Simulate traffic, scale Spring Boot servers, route reads through Redis and PostgreSQL, and explore Kafka backlogs and network latency."
+  },
+  {
     "id": "aws:compute",
     "title": "AWS simulator · EC2 & routing",
     "href": "/java/aws",

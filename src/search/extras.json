@@ -18,6 +18,12 @@
     "text": "Eight official CS master papers and answer keys, 520 scoring records and 520 worked solutions with detailed reasoning and subject links."
   },
   {
+    "id": "system-design",
+    "title": "System design playground",
+    "href": "/java/system-design",
+    "text": "Simulate traffic, scale Spring Boot servers, route reads through Redis and PostgreSQL, and explore Kafka backlogs and network latency."
+  },
+  {
     "id": "aws:compute",
     "title": "AWS simulator · EC2 & routing",
     "href": "/java/aws",

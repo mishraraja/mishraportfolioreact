@@ -523,3 +523,13 @@ technology bodies visible. Section links respect the visitor's motion setting.
 The browser suite checks keyboard focus, contrast, motion controls, mobile
 layouts, a short landscape exam viewport and offline learning. Live account
 access and assistive technology testing require separate verification.
+
+## System design playground
+
+Open /java/system-design from Java Arcade or search for System design. Each control models one new second of independent reads. The calculation lives in src/java/design/model.js. Six narrated scenarios share their wording with guide.json. Dragging changes the layout. The Redis and Kafka checkboxes change the request path.
+
+## Production checks
+
+Run npm run monitor to probe the public site, or set LIVE_SITE_URL to a staged deployment. GitHub Actions runs Production health twice an hour on the default branch. Failed runs are visible in Actions. Configure GitHub notification preferences to receive alerts.
+
+Filter Vercel function logs for client-error to find browser reports. The client sends only a fixed event category and broad site area, once per category per page load. The platform can retain standard request metadata. The reporting endpoint limits logs per warm instance. Treat client reports as unverified signals.
