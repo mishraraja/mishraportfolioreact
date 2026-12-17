@@ -33,7 +33,16 @@ export default defineConfig(({ command, mode }) => {
       },
       react(),
     ],
-    build: { outDir: "build", manifest: true },
+    build: {
+      outDir: "build",
+      manifest: true,
+      // Keep React cacheable across content and route updates.
+      rolldownOptions: {
+        output: { codeSplitting: { groups: [
+          { name: "react-runtime", test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+        ] } },
+      },
+    },
     optimizeDeps: {
       entries: ["index.html"],
       rolldownOptions: { moduleTypes: { ".js": "jsx" } },

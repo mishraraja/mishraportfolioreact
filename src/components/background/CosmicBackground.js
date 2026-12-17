@@ -1,4 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useScrollLocked } from "../../hooks/useLockBodyScroll";
+import { useReducedMotion } from "../../hooks/useReducedMotion";
 import "./CosmicBackground.css";
 import { SolarSystem } from "./SolarSystem";
 import { Comets } from "./Comets";
@@ -8,6 +10,24 @@ import { useLocation } from "react-router-dom";
 export function CosmicBackground() {
   const { pathname } = useLocation();
   const canvasRef = useRef(null);
+  const locked = useScrollLocked();
+  const reduced = useReducedMotion();
+  const [hidden, setHidden] = useState(() => document.hidden);
+  const [pastHero, setPastHero] = useState(false);
+  useEffect(() => {
+    const sync = () => setHidden(document.hidden);
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
+  }, []);
+  const home = pathname === "/";
+  useEffect(() => {
+    const hero = home && document.getElementById("home");
+    if (!hero || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => setPastHero(!entry.isIntersecting));
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [home]);
+  const animate = !reduced && !hidden && !locked;
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext?.("2d");
@@ -45,7 +65,7 @@ export function CosmicBackground() {
   return <><div className={"cosmos" + homeClass} aria-hidden="true">
     <div className="cosmos__nebula" /><div className="cosmos__grid" />
     <canvas className="cosmos__stars" ref={canvasRef} />
-    <Comets />
+    <Comets animated={animate} />
     <div className="cosmos__vignette" />
-  </div><div className={"cosmos-orbits" + homeClass} aria-hidden="true"><div className="cosmos-orbits__anchor"><SolarSystem /></div></div></>;
+  </div><div className={"cosmos-orbits" + homeClass} aria-hidden="true"><div className="cosmos-orbits__anchor"><SolarSystem animated={animate && !(home && pastHero)} /></div></div></>;
 }

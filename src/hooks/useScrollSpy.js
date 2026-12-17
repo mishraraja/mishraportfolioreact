@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 
 /** Tracks which section id is currently most visible in the viewport. */
-export function useScrollSpy(ids, options) {
+export function useScrollSpy(ids, enabled = true) {
   const [activeId, setActiveId] = useState(ids[0]);
 
   useEffect(() => {
+    if (!enabled || !window.IntersectionObserver) return;
+    setActiveId(ids[0]);
     const elements = ids
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -21,12 +23,12 @@ export function useScrollSpy(ids, options) {
           setActiveId(visible[0].target.id);
         }
       },
-      { rootMargin: "-30% 0px -60% 0px", threshold: [0, 0.25, 0.5, 1], ...options }
+      { rootMargin: "-80px 0px -35% 0px", threshold: 0 }
     );
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [ids, options]);
+  }, [ids, enabled]);
 
   return activeId;
 }

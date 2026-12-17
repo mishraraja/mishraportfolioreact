@@ -6,7 +6,10 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
+
+html[data-motion="paused"] { scroll-behavior: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   html {

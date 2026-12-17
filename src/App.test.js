@@ -70,7 +70,7 @@ describe("terminal", () => {
   test("the readable brand and theme command use the active theme registry", async () => {
     render(<App />);
     fireEvent.keyDown(window, { key: "`" });
-    const dialog = await screen.findByRole("dialog", { name: /interactive terminal/i });
+    const dialog = await screen.findByRole("dialog", { name: /interactive terminal/i }, { timeout: 3000 });
     expect(within(dialog).getByRole("heading", { name: "Raja Mishra" })).toBeInTheDocument();
     expect(within(dialog).getByText("Cosmos")).toBeInTheDocument();
     const input = within(dialog).getByLabelText("Terminal input");
@@ -84,7 +84,7 @@ describe("terminal", () => {
   test("backtick opens the shell", async () => {
     render(<App />);
     fireEvent.keyDown(window, { key: "`" });
-    expect(await screen.findByRole("dialog", { name: /interactive terminal/i })).toBeInTheDocument();
+    expect(await screen.findByRole("dialog", { name: /interactive terminal/i }, { timeout: 3000 })).toBeInTheDocument();
   });
 
   test("running whoami prints the name", async () => {

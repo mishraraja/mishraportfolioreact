@@ -3,7 +3,7 @@ import globals from "globals";
 import hooks from "eslint-plugin-react-hooks";
 
 export default [
-  { ignores: ["build/**", "node_modules/**", "playwright-report/**", "test-results/**"] },
+  { ignores: ["build/**", "node_modules/**", "playwright-report/**", "test-results/**", "coverage/**", "tmp/**", ".github/modernize/.runtime/**"] },
   js.configs.recommended,
   {
     files: ["**/*.{js,jsx,mjs,cjs}"],

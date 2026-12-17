@@ -117,14 +117,15 @@ statistics and must not be used for trusted rewards or competitive rankings.
 ## Offline behavior
 
 `npm run build` generates `/offline-assets.js` and `/offline-info.json`. Visitors
-opt in from `/learning`. The worker saves the app HTML, favicon, JS and CSS as one
+opt in from `/learning`. The worker saves the app HTML, favicon, JS, CSS, GATE syllabus and course JSON as one
 release. It excludes source maps, auth responses, API calls and external media.
 Cache installation must finish before the release can activate. The update
 button allows a waiting release to activate; activation removes older app caches.
 An active worker may also check for updates during later visits.
 
-Offline routes include `/learning`, `/engineering`, `/dsa` and `/java`. External
-links, Google login and live GitHub calls require connectivity. Browser eviction
+Offline routes include `/studio`, `/learning`, `/engineering`, `/dsa`, `/java` and `/gate`.
+The GATE textbook, mock exams and solutions are included. Official paper PDFs,
+other external links, Google login and live GitHub calls require connectivity. Browser eviction
 can remove downloads, and private browsing can restrict storage. The removal
 button clears only this app's offline caches and worker, preserving progress.
 
@@ -147,8 +148,9 @@ npx playwright install chromium webkit
 npm run test:browser
 ```
 
-The production build enforces gzip budgets: 185 KiB initial JS, 25 KiB initial
-CSS and 800 KiB total JS. CI browser tests cover desktop Chromium, a 320px mobile
+The production build limits initial JavaScript to 185 KiB, initial CSS to 25 KiB,
+the learning dashboard and its static JavaScript dependencies to 210 KiB, and
+all JavaScript to 800 KiB after gzip. CI browser tests cover desktop Chromium, a 320px mobile
 viewport and mobile WebKit, including accessibility checks on the new pages.
 Offline network simulation runs in Chromium. Lighthouse now fails its workflow
 for a mobile performance score below 0.80 or accessibility below 0.90.

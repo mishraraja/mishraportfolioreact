@@ -72,6 +72,7 @@ test("saved learning routes open offline, and removal preserves progress", async
   await page.goto("/gate/papers/2026-cs2?skipIntro=1#q65");
   await expect(page.locator("#q65")).toContainText("750 million");
   await page.goto("/gate/test/mock-1?skipIntro=1");
+  await page.getByRole("checkbox", { name: /I have read the instructions/ }).check();
   await page.getByRole("button", { name: /Start Mock 01/ }).click();
   await expect(page.getByRole("timer")).toBeVisible();
   await page.goto("/learning?skipIntro=1");

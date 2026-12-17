@@ -12,5 +12,5 @@ module.exports = defineConfig({
     { name: "chromium-small-mobile", use: { ...devices["Pixel 7"], viewport: { width: 320, height: 740 } } },
     { name: "webkit-mobile", use: { ...devices["iPhone 13"] } },
   ],
-  webServer: externalBaseURL ? undefined : { command: "node scripts/serve-build.mjs", url: `http://127.0.0.1:${port}`, reuseExistingServer: false },
+  globalSetup: externalBaseURL ? undefined : require.resolve("./scripts/serve-build.mjs"),
 });

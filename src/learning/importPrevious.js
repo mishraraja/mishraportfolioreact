@@ -1,4 +1,4 @@
-import { getProgress, notifyProgressChange, progressKey, progressOwner, PROGRESS_KINDS } from "./progressStore";
+import { getProgress, commitBulkProgress, progressKey, progressOwner, PROGRESS_KINDS } from "./progressStore";
 import { mergeProgress } from "./mergeProgress";
 import { validateProgress } from "./validation";
 
@@ -25,5 +25,5 @@ export function importPreviousProgress() {
     }
     throw new Error("Previous progress could not be added. Please try again.");
   }
-  notifyProgressChange();
+  commitBulkProgress(written);
 }

@@ -37,7 +37,7 @@ export function WorldPage() {
     if (!hash) return undefined;
     const timer = setTimeout(() => {
       const el = document.getElementById(hash.slice(1));
-      if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ behavior: "auto", block: "start" });
     }, 150);
     return () => clearTimeout(timer);
   }, [hash, worldId]);

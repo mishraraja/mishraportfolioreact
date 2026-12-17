@@ -1,5 +1,5 @@
 const ID = /^[a-z0-9][a-z0-9:-]{0,119}$/;
-const PATH = /^(?:\/(dsa|java|gate)\/[a-z0-9/-]+|\/java\/simulator\?chapter=[a-z-]+)$/;
+const PATH = /^(?:\/studio\/[a-z-]+|\/gate\/papers\/20\d{2}-cs[12]?#q(?:[1-9]|[1-5]\d|6[0-5])|\/(dsa|java|gate)\/[a-z0-9/-]+|\/java\/simulator\?chapter=[a-z-]+)$/;
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 function requireValue(condition, message = "The backup contains invalid progress data.") {
   if (!condition) throw new Error(message);
@@ -29,7 +29,7 @@ function list(value, validate, max = 2000) {
 }
 export const validDay = d => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d;
 const days = (v) => list(v, (d) => { requireValue(validDay(d)); return d; }, 3660);
-export const isLearningPath = value => typeof value === "string" && /^(?:\/dsa(?:\/[a-z0-9-]+)?|\/(?:java|gate)(?:\/[a-z0-9/-]+)?)(?:\?chapter=[a-z-]+)?(?:#[a-z0-9-]+)?$/.test(value) && !value.includes("//") && !value.includes("..");
+export const isLearningPath = value => typeof value === "string" && /^(?:\/dsa(?:\/learn)?(?:\/[a-z0-9-]+)?|\/(?:java|gate|studio)(?:\/[a-z0-9/-]+)?)(?:\?chapter=[a-z-]+)?(?:#[a-z0-9-]+)?$/.test(value) && !value.includes("//") && !value.includes("..");
 const last = (v) => v === null ? null : text(v);
 const record = (v) => fields(v, { seen: bool, watched: bool, mastered: bool, masteredAt: number, reviewedAt: number, reviews: number });
 export { ID, PATH, isObject, requireValue };
@@ -50,7 +50,7 @@ export function validateProgress(kind, value) {
     requireValue(["xp", "concepts", "labs", "bosses", "games", "days", "last"].every((k) => k in cleaned));
   } else if (kind === "reviews") {
     cleaned = map(value, (r) => {
-      const review = fields(r, { title: text, href: (s) => { requireValue(PATH.test(s)); return s; }, attempts: number, wrong: number, streak: number, lastAt: number, dueAt: number, lastWrongAt: number });
+      const review = fields(r, { title: text, href: (s) => { requireValue(typeof s === "string" && PATH.test(s)); return s; }, attempts: number, wrong: number, streak: number, lastAt: number, dueAt: number, lastWrongAt: number });
       requireValue(["title", "href", "attempts", "wrong", "streak", "lastAt", "dueAt", "lastWrongAt"].every((k) => k in review));
       requireValue(review.wrong <= review.attempts && review.streak <= review.attempts);
       return review;
@@ -71,7 +71,7 @@ export function validateProgress(kind, value) {
       requireValue(new Set(choices).size === choices.length); return choices;
     };
     const exam = v => {
-      const questionIds = r => list(r, id => { requireValue(ID.test(id)); return id; }, 65);
+      const questionIds = r => list(r, id => { requireValue(typeof id === "string" && ID.test(id)); return id; }, 65);
       const result = fields(v, { startedAt: number, deadline: number, submittedAt: number, cursor: number, responses: r => { requireValue(Object.keys(r).length <= 65); return map(r, response); }, flagged: questionIds, visited: questionIds });
       requireValue(["startedAt","deadline","submittedAt","cursor","responses","flagged"].every(k => k in result));
       requireValue(result.cursor < 65 && result.deadline >= result.startedAt && result.deadline - result.startedAt <= 180*60000 && (!result.submittedAt || result.submittedAt >= result.startedAt));

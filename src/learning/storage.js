@@ -1,5 +1,5 @@
 import { ID, PATH, isObject, requireValue, validateProgress } from "./validation";
-import { getProgress, setProgress, recordPractice, progressKey, notifyProgressChange, PROGRESS_KINDS } from "./progressStore";
+import { getProgress, setProgress, recordPractice, progressKey, rawProgress, commitBulkProgress, PROGRESS_KINDS } from "./progressStore";
 export { validateProgress } from "./validation";
 export const KEYS = { dsa: "rm.dsa.progress.v1", java: "rm.java.progress.v1", reviews: "rm.reviews.v1" };
 export const MAX_BACKUP_BYTES = 1024 * 1024;
@@ -9,13 +9,22 @@ export function readProgress(kind) {
 }
 
 export function recordAnswer(id, title, href, correct, now = Date.now()) {
-  if (!ID.test(id) || ["constructor", "prototype", "__proto__"].includes(id) || !PATH.test(href)) return false;
+  return recordAnswers([{ id, title, href, correct }], now);
+}
+
+// A whole paper is a single review update, even when all 65 questions were answered.
+export function recordAnswers(answers, now = Date.now()) {
+  if (!answers.length) return true;
   const reviews = readProgress("reviews") || {};
-  const old = reviews[id] || { attempts: 0, wrong: 0, streak: 0, lastAt: 0, dueAt: 0, lastWrongAt: 0 };
-  // Repeated answers in one session do not lengthen the review interval.
-  const streak = correct ? Math.max(1, old.streak + (now >= old.dueAt ? 1 : 0)) : 0;
-  const interval = [1, 3, 7, 14, 30][Math.min(Math.max(streak - 1, 0), 4)];
-  reviews[id] = { title: title.slice(0, 240), href, attempts: old.attempts + 1, wrong: old.wrong + (correct ? 0 : 1), streak, lastAt: now, lastWrongAt: correct ? old.lastWrongAt : now, dueAt: correct && now < old.dueAt ? old.dueAt : now + (correct ? interval : 1) * DAY };
+  for (const { id, title, href, correct } of answers) {
+    if (typeof id !== "string" || !ID.test(id) || ["constructor", "prototype", "__proto__"].includes(id) ||
+        typeof href !== "string" || !PATH.test(href) || typeof title !== "string") return false;
+    const old = reviews[id] || { attempts: 0, wrong: 0, streak: 0, lastAt: 0, dueAt: 0, lastWrongAt: 0 };
+    // Repeated answers in one session do not lengthen the review interval.
+    const streak = correct ? Math.max(1, old.streak + (now >= old.dueAt ? 1 : 0)) : 0;
+    const interval = [1, 3, 7, 14, 30][Math.min(Math.max(streak - 1, 0), 4)];
+    reviews[id] = { title: title.slice(0, 240), href, attempts: old.attempts + 1, wrong: old.wrong + (correct ? 0 : 1), streak, lastAt: now, lastWrongAt: correct ? old.lastWrongAt : now, dueAt: correct && now < old.dueAt ? old.dueAt : now + (correct ? interval : 1) * DAY };
+  }
   try { setProgress("reviews", reviews); recordPractice(now); return true; }
   catch { return false; }
 }
@@ -30,7 +39,7 @@ export function recommendations(reviews, now = Date.now()) {
 export function createBackup() {
   const data = {};
   for (const kind of PROGRESS_KINDS) {
-    const raw = localStorage.getItem(progressKey(kind));
+    const raw = rawProgress(progressKey(kind));
     // Do not silently drop damaged data from a backup.
     const parsed = raw === null ? null : JSON.parse(raw);
     data[kind] = validateProgress(kind, kind === "guide" && Array.isArray(parsed) ? { reviewed: parsed } : parsed);
@@ -68,5 +77,5 @@ export function restoreBackup(backup) {
     }
     throw new Error("Could not save the backup. Check browser storage permissions and available space.");
   }
-  notifyProgressChange();
+  commitBulkProgress(written.map(kind => progressKey(kind)));
 }

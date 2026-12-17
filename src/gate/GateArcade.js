@@ -40,6 +40,7 @@ function Hub() {
   const draft=Object.entries(progress.exams).find(([,a])=>!a.submittedAt);
   return <>
     <Intro eyebrow="GATE 2027 / Computer Science & Information Technology" title={<>One syllabus.<br/><span>A clear path forward.</span></>}><p>Build the foundations. Work through the reasoning. Put your knowledge to the test.</p><div className="gate-actions"><Link className="gate-primary" to={`/gate/learn/${next.id}`}>{done?"Continue reading":"Start with the foundations"} <span aria-hidden="true">→</span></Link><Link to="/gate/papers">Explore past papers</Link></div></Intro>
+    <Link className="studio-invite" to="/studio/cache"><span>◈ &nbsp; Systems studio</span> Calculate cache access time step by step <b>↗</b></Link>
     <dl className="gate-metrics"><div><dt>Learning chapters</dt><dd>10 <small>+ aptitude</small></dd></div><div><dt>Worked lessons</dt><dd>{LESSONS.length}</dd></div><div><dt>Official paper years</dt><dd>2022–26</dd></div><div><dt>Timed mock tests</dt><dd>10</dd></div></dl>
     {draft && <aside className="gate-notice"><strong>You have a test in progress.</strong><Link to={`/gate/test/${draft[0]}`}>Return to {paperOf(draft[0])?.title||"your test"} →</Link></aside>}
     <section className="gate-section"><div className="gate-section-heading"><div><span className="eyebrow">Your flight plan</span><h2>Learn. Practice. Review.</h2></div><span>{done} / {LESSONS.length} lessons marked understood</span></div><div className="gate-paths"><Link to="/gate/learn"><span>01 / Understand</span><h3>The study book</h3><p>Definitions, methods, worked examples, mistakes to avoid and self-checks, mapped to the supplied syllabus.</p><strong>Open the chapters →</strong></Link><Link to="/gate/papers"><span>02 / Apply</span><h3>Five years of GATE CS</h3><p>Eight official master papers, all 520 answer-key records, and {SOLUTIONS.length} worked solutions.</p><strong>Study the official papers →</strong></Link><Link to="/gate/mocks"><span>03 / Rehearse</span><h3>The exam room</h3><p>Ten full-length practice papers, a running clock, review flags, automatic scoring and a question-by-question debrief.</p><strong>Choose a mock test →</strong></Link></div></section>
@@ -121,27 +122,39 @@ function Test() {
   const {paperId}=useParams();const paper=useMemo(()=>paperOf(paperId),[paperId]);
   const [progress,setProgress,uid]=useProgressState("gate",EMPTY_GATE);
   const attempt=progress.exams[paperId];
-  const [tick,setTick]=useState(()=>Date.now()),[error,setError]=useState(""),[ready,setReady]=useState(false);
+  const [error,setError]=useState(""),[ready,setReady]=useState(false);
   useTitle(paper?`${paper.title} · GATE CS test`:"Test not found");
-  const submittedAt=attempt?.submittedAt,deadline=attempt?.deadline;
-  useEffect(()=>{
-    if(!deadline||submittedAt||!paper)return undefined;
-    function update() {
-      const now=Date.now();setTick(now);
-      if(now>=deadline) { try { finishAttempt(paper,uid,now); } catch { setError("Your time is up, but the submission could not be saved. Free some browser storage, then submit again."); } }
+  const { startedAt, submittedAt, deadline } = attempt || {};
+  useEffect(() => {
+    if (!deadline || submittedAt || !paper) return;
+    let timer;
+    function checkDeadline() {
+      window.clearTimeout(timer);
+      const now = Date.now();
+      if (now < deadline) {
+        timer = window.setTimeout(checkDeadline, Math.min(deadline - now, 2147483647));
+        return;
+      }
+      try { finishAttempt(paper, uid, now, startedAt); }
+      catch { setError("Your time is up, but the submission could not be saved. Free some browser storage, then submit again."); }
     }
-    update();const timer=window.setInterval(update,1000);
-    window.addEventListener("focus",update);document.addEventListener("visibilitychange",update);
-    return ()=>{clearInterval(timer);window.removeEventListener("focus",update);document.removeEventListener("visibilitychange",update);};
-  },[deadline,submittedAt,paper,uid]);
+    checkDeadline();
+    window.addEventListener("focus", checkDeadline);
+    document.addEventListener("visibilitychange", checkDeadline);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("focus", checkDeadline);
+      document.removeEventListener("visibilitychange", checkDeadline);
+    };
+  }, [deadline, startedAt, submittedAt, paper, uid]);
   if(!paper)return <Missing/>;
-  function start(){const now=Date.now();setTick(now);setProgress(p=>({...p,exams:{...p.exams,[paper.id]:newAttempt(paper,now)}}));}
+  function start(){const now=Date.now();setError("");setProgress(p=>({...p,exams:{...p.exams,[paper.id]:newAttempt(paper,now)}}));}
   if(!attempt)return <><Link className="gate-back" to="/gate/mocks">← Mock tests</Link><Intro eyebrow={paper.kind==="official"?"Official master paper / Timed companion":"Exam room / Timed mock"} title={paper.title}><p>Set aside three uninterrupted hours. The exam opens in a dedicated workspace with a question palette, numerical keypad and scientific calculator.</p></Intro><dl className="gate-preflight-stats"><div><dt>Duration</dt><dd>180 minutes</dd></div><div><dt>Questions</dt><dd>65</dd></div><div><dt>Total marks</dt><dd>100</dd></div><div><dt>Sections</dt><dd>GA + CS</dd></div></dl><section className="gate-panel"><ExamInstructions/></section>{paper.kind==="official"&&<section className="gate-panel"><h2>Keep the official question PDF open.</h2><p>This test provides a scored answer sheet alongside the original paper. You will read questions and diagrams in the PDF and enter responses here.</p><External href={paper.paperUrl}>Open the official question paper</External></section>}<div className="gate-panel"><h2>Ready to begin?</h2><label className="gate-readiness"><input type="checkbox" checked={ready} onChange={e=>setReady(e.target.checked)}/> I have read the instructions and understand that the timer continues when I leave.</label><button className="gate-primary" disabled={!ready} onClick={start}>Start {paper.title} · 180 minutes</button></div></>;
   if(attempt.submittedAt)return <Result paper={paper} attempt={attempt} onRestart={start}/>;
-  const seconds=remainingSeconds(attempt,tick);
-  function updateAttempt(fn){if(Date.now()>=attempt.deadline)return;setProgress(p=>{const current=p.exams[paper.id];if(!current||current.submittedAt||Date.now()>=current.deadline)return p;return {...p,exams:{...p.exams,[paper.id]:fn(current)}};});}
-  function submit(){try {finishAttempt(paper,uid);setError("");}catch{setError("The submission could not be saved. Your answers remain here. Check storage availability and try again.");}}
-  return <ExamRoom key={`${uid||"guest"}:${attempt.startedAt}`} paper={paper} attempt={attempt} seconds={seconds} expired={seconds===0} updateAttempt={updateAttempt} submit={submit} error={error}/>;
+  const expired=Date.now()>=attempt.deadline;
+  function updateAttempt(fn){if(Date.now()>=attempt.deadline)return;setProgress(p=>{const current=p.exams[paper.id];if(!current||current.startedAt!==startedAt||current.submittedAt||Date.now()>=current.deadline)return p;return {...p,exams:{...p.exams,[paper.id]:fn(current)}};});}
+  function submit(){try {finishAttempt(paper,uid,Date.now(),startedAt);setError("");}catch{setError("The submission could not be saved. Your answers remain here. Check storage availability and try again.");}}
+  return <ExamRoom key={`${uid||"guest"}:${attempt.startedAt}`} paper={paper} attempt={attempt} expired={expired} updateAttempt={updateAttempt} submit={submit} error={error}/>;
 }
 
 function Result({paper,attempt,onRestart}) {

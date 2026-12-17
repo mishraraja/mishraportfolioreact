@@ -1,15 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { CONCEPTS } from "../java/data";
+import catalog from "./catalog.json";
 import interview from "../java/data/interview/catalog.json";
-import { PROBLEMS } from "../dsa/data";
-import { LESSONS as GUIDE } from "../java-guide/content";
-import { LESSONS as SIMULATOR } from "../java/simulator/lessons";
-import { LESSONS as GATE } from "../gate/curriculum";
 import { activityStats, previousDay } from "./activity";
 import { getProgress, PROGRESS_KINDS, progressOwner, retryProgressSync, syncState, useLearningRevision } from "./progressStore";
 import { importPreviousProgress } from "./importPrevious";
 
+const { CONCEPTS, PROBLEMS, GUIDE, SIMULATOR, GATE } = catalog;
 const titleOf = slug => slug.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
 export function nextSteps(dsa, java, simulator, reviews, guide) {
   const items = [];

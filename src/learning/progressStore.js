@@ -1,4 +1,4 @@
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 import { isLearningPath, validateProgress } from "./validation";
 
 export const PROGRESS_KEYS = { dsa: "rm.dsa.progress.v1", java: "rm.java.progress.v1", reviews: "rm.reviews.v1", guide: "rm.java-project-guide.reviewed.v1", simulator: "rm.simulator.v2", activity: "rm.activity.v2", gate: "rm.gate.v1" };
@@ -12,7 +12,13 @@ let retry = () => {};
 export const progressOwner = () => owner;
 export const progressKey = (kind, uid = owner) => uid ? `rm.learning.v2:${encodeURIComponent(uid)}:${kind}` : PROGRESS_KEYS[kind];
 const baseKey = (kind, uid) => progressKey(kind, uid) + ":base";
-const raw = key => transient.has(key) ? transient.get(key) : localStorage.getItem(key);
+export const rawProgress = key => transient.has(key) ? transient.get(key) : localStorage.getItem(key);
+// Bulk writes bypass persist(). Only discard the in-memory copy after the
+// entire restore/import succeeds, so a failed write remains recoverable.
+export function commitBulkProgress(keys) {
+  keys.forEach(key => transient.delete(key));
+  notifyProgressChange();
+}
 export function notifyProgressChange() { revision++; listeners.forEach(fn => fn()); }
 export function subscribeProgress(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 export const progressRevision = () => revision;
@@ -23,10 +29,10 @@ function parse(kind, value) {
   return validateProgress(kind, kind === "guide" && Array.isArray(data) ? { reviewed: data } : data);
 }
 export function getProgress(kind, uid = owner) {
-  try { return parse(kind, raw(progressKey(kind, uid))); } catch { return null; }
+  try { return parse(kind, rawProgress(progressKey(kind, uid))); } catch { return null; }
 }
 export function getBaseline(kind, uid = owner) {
-  try { return parse(kind, raw(baseKey(kind, uid))); } catch { return null; }
+  try { return parse(kind, rawProgress(baseKey(kind, uid))); } catch { return null; }
 }
 function persist(key, value) {
   if (value === null) localStorage.removeItem(key);
@@ -46,9 +52,13 @@ export function setProgressOwner(uid) {
   notifyProgressChange();
 }
 export function useProgressState(kind, empty) {
-  useLearningRevision();
+  const version = useLearningRevision();
   const uid = owner;
-  const state = getProgress(kind) || empty;
+  // Validate once per store change, including cross-tab updates.
+  const state = useMemo(() => {
+    if (version !== progressRevision()) return empty;
+    return getProgress(kind, uid) || empty;
+  }, [kind, uid, empty, version]);
   const update = useCallback(action => {
     // A delayed callback from an old account must never write to the new one.
     if (owner !== uid) return;

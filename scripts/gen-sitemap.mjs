@@ -44,6 +44,10 @@ async function exportedData(file) {
 
 const ROUTES = [
   { path: "/java/interview", priority: "0.8", changefreq: "monthly", label: "Java & Spring Boot interview questions", description: "Study Java and Spring Boot interview questions in learning order with plain-language explanations, concise answers, practical examples and saved progress." },
+  { path: "/studio", label: "Systems studio", priority: "0.8", changefreq: "monthly", description: "Explore AI agents, retrieval, Spring transactions, Kafka, hashing and cache performance with narrated interactive diagrams and short quizzes." },
+  ...JSON.parse(await readFile(resolve(__dirname, "../src/studio/scenes.json"), "utf8")).map(scene => ({
+    path: "/studio/" + scene.id, priority: "0.7", changefreq: "monthly", label: scene.title, description: scene.summary
+  })),
   { path: "/learning", priority: "0.7", changefreq: "monthly" },
   { path: "/engineering", priority: "0.7", changefreq: "monthly" },
   { path: "/java/guide", priority: "0.8", changefreq: "monthly" },
@@ -191,8 +195,9 @@ function linkListFallback(title, description, links) {
 
 function fallbackNavigation(path, routes) {
   const byPath = new Map(routes.map((route) => [route.path, route]));
-  const wanted = new Set(["/", "/dsa", "/java", "/gate", "/java/guide", "/learning", "/engineering"]);
+  const wanted = new Set(["/", "/dsa", "/java", "/gate", "/java/guide", "/studio", "/learning", "/engineering"]);
   (byPath.get(path)?.relatedPaths || []).forEach((item) => wanted.add(item));
+  if (path === "/studio") routes.filter(route => route.path.startsWith("/studio/")).forEach(route => wanted.add(route.path));
   if (path === "/dsa") {
     routes.filter((route) => route.path.startsWith("/dsa/")).forEach((route) => wanted.add(route.path));
   } else if (path === "/java") {

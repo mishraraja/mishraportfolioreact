@@ -1,6 +1,20 @@
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 
+test("returning from an arcade reconnects section tracking and pauses distant orbits", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/gate?skipIntro=1");
+  await page.locator(".nav__brand").click();
+  const sky = page.locator(".cosmos-solar");
+  await expect(page.locator("#home")).toBeVisible();
+  await page.locator("#projects").evaluate(node => node.scrollIntoView({ behavior: "instant" }));
+  await expect(page.locator('.nav__links [href="/#projects"]')).toHaveClass(/nav__link--active/);
+  await expect(sky).toHaveAttribute("data-animated", "false");
+  await expect(sky.locator("[data-technology]")).toHaveCount(6);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect(sky).toHaveAttribute("data-animated", "true");
+});
+
 test("orbit labels fade before reading content overlaps and return when scrolling back", async ({ page }, testInfo) => {
   await page.goto("/?skipIntro=1");
   await expect(page.locator('.arrival__sky-boundary')).toBeAttached();

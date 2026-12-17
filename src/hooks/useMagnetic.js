@@ -17,10 +17,15 @@ export function useMagnetic(strength = 0.35, radius = 90) {
     if (!el || reduced) return;
     if (!window.matchMedia("(pointer: fine)").matches) return;
 
-    let raf = null;
+    let raf = null, pointer = null;
     let curX = 0, curY = 0, tgtX = 0, tgtY = 0;
 
     function onMove(e) {
+      pointer = e;
+      if (raf === null && !document.hidden) raf = requestAnimationFrame(tick);
+    }
+
+    function target(e) {
       const r = el.getBoundingClientRect();
       const cx = r.left + r.width / 2;
       const cy = r.top + r.height / 2;
@@ -36,11 +41,12 @@ export function useMagnetic(strength = 0.35, radius = 90) {
         tgtX = 0;
         tgtY = 0;
       }
-      if (raf === null && !document.hidden) raf = requestAnimationFrame(tick);
     }
 
     function tick() {
       raf = null;
+      if (pointer) { target(pointer); pointer = null; }
+      if (!curX && !curY && !tgtX && !tgtY) return;
       curX += (tgtX - curX) * 0.15;
       curY += (tgtY - curY) * 0.15;
       if (Math.abs(curX) < 0.01 && Math.abs(curY) < 0.01) {
@@ -51,13 +57,21 @@ export function useMagnetic(strength = 0.35, radius = 90) {
       if (Math.abs(tgtX - curX) > .01 || Math.abs(tgtY - curY) > .01) raf = requestAnimationFrame(tick);
     }
 
-    window.addEventListener("pointermove", onMove, { passive: true });
-
-    return () => {
+    function stop() {
       window.removeEventListener("pointermove", onMove);
-      if (raf) cancelAnimationFrame(raf);
+      if (raf !== null) cancelAnimationFrame(raf);
+      raf = pointer = null;
+      curX = curY = tgtX = tgtY = 0;
       el.style.transform = "";
-    };
+    }
+    function listen() { window.addEventListener("pointermove", onMove, { passive: true }); }
+    const observer = window.IntersectionObserver && new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) listen();
+      else stop();
+    }, { rootMargin: radius + "px" });
+    if (observer) observer.observe(el);
+    else listen();
+    return () => { observer?.disconnect(); stop(); };
   }, [strength, radius, reduced]);
 
   return ref;

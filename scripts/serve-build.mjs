@@ -1,3 +1,5 @@
+import { once } from "node:events";
+import { pathToFileURL } from "node:url";
 import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
@@ -7,7 +9,7 @@ const port = Number(process.env.PORT || 4173);
 const deployment = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
 const securityHeaders = Object.fromEntries(deployment.headers.find((rule) => rule.source === "/(.*)").headers.map(({ key, value }) => [key, value]));
 const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".pdf": "application/pdf" };
-http.createServer(async (req, res) => {
+async function serve(req, res) {
   for (const [key, value] of Object.entries(securityHeaders)) res.setHeader(key, value);
   try {
     if (req.method !== "GET" && req.method !== "HEAD") { res.writeHead(405).end(); return; }
@@ -48,4 +50,19 @@ http.createServer(async (req, res) => {
     res.writeHead(status, { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store", "Content-Length": body.length });
     res.end(req.method === "HEAD" ? undefined : body);
   } catch { res.writeHead(500).end(); }
-}).listen(port, "127.0.0.1", () => console.log(`Production preview: http://127.0.0.1:${port}`));
+}
+
+// Playwright can own this server directly, including on Windows where killing
+// a shell-launched process tree may leave the preview running after tests.
+export default async function startPreview() {
+  const server = http.createServer(serve);
+  server.listen(port, "127.0.0.1");
+  await once(server, "listening");
+  console.log(`Production preview: http://127.0.0.1:${port}`);
+  return () => new Promise(resolve => {
+    server.close(resolve);
+    server.closeAllConnections();
+  });
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) await startPreview();

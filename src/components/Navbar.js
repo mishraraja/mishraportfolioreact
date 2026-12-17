@@ -19,10 +19,10 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const menuRef = useRef(null);
   const toggleRef = useRef(null);
-  const activeId = useScrollSpy(SECTION_IDS);
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const onHome = pathname === "/";
+  const activeId = useScrollSpy(SECTION_IDS, onHome);
   const inArcade = pathname.startsWith("/dsa");
   const inJava = pathname.startsWith("/java");
   const inGate = pathname.startsWith("/gate");
@@ -64,13 +64,17 @@ export function Navbar() {
     return () => {
       menu.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("resize", onResize);
-      toggle?.focus();
+      toggle?.focus({ preventScroll: true });
     };
   }, [mobileOpen]);
 
   useEffect(() => {
+    let previous;
     function onScroll() {
-      setScrolled(window.scrollY > 24);
+      const next = window.scrollY > 24;
+      if (previous === next) return;
+      previous = next;
+      setScrolled(next);
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -84,11 +88,11 @@ export function Navbar() {
       navigate("/", { state: { scrollTo: id } });
       return;
     }
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(id)?.scrollIntoView();
   }
 
   return (
-    <header className={`nav ${scrolled ? "nav--scrolled" : ""}`}>
+    <header className={`nav ${scrolled ? "nav--scrolled" : ""}`} inert={mobileOpen}>
       <div className="nav__identity">
         <button
           ref={toggleRef}
@@ -107,6 +111,7 @@ export function Navbar() {
       </div>
 
       <nav className="nav__links" aria-label="Primary">
+        <Link className="nav__link nav__studio" to="/studio" aria-current={pathname.startsWith("/studio")?"page":undefined}>Studio</Link>
         {navItems.map((item) => (
           <a
             key={item.id}
@@ -153,7 +158,8 @@ export function Navbar() {
       {mobileOpen && createPortal(
         <div ref={menuRef} id="mobile-navigation" className="nav__mobile" role="dialog" aria-modal="true" aria-label="Mobile navigation">
           <div className="nav__mobile-window"><WindowControls title="menu" onClose={() => setMobileOpen(false)} /><span>NAVIGATION / RM</span></div>
-          <div className="nav__mobile-tools" aria-label="Site controls"><ControlDock onAction={() => { setMobileOpen(false); toggleRef.current?.focus({ preventScroll: true }); }} /></div>
+          <div className="nav__mobile-tools" aria-label="Site controls"><ControlDock onAction={() => setMobileOpen(false)} /></div>
+          <Link to="/studio" className="nav__mobile-link" onClick={()=>setMobileOpen(false)}>Systems studio</Link>
           {navItems.map((item) => (
             <a
               key={item.id}

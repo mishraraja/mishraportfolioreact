@@ -19,8 +19,7 @@ function add(id, title, href, content) {
   if (!text) throw new Error("Missing public text: " + id);
   entries.push({ id, title, href, text });
 }
-const gate = data("src/gate/curriculum.js");
-for (const lesson of gate.LESSONS) add("gate:"+lesson.id, "GATE CS: "+lesson.title, "/gate/learn/"+lesson.id, [...lesson.concepts,...lesson.method,lesson.example.question,...lesson.example.steps,...lesson.pitfalls,lesson.check.prompt,lesson.check.answer]);
+// The palette shares the lazy GATE curriculum chunk with the course reader.
 add("gate-hub","GATE CS Arcade","/gate",["GATE 2027 Computer Science syllabus, study book, original practice questions, official previous papers 2022 2023 2024 2025 2026, ten timed mock tests and saved progress."]);
 add("gate-mocks","GATE CS mock tests","/gate/mocks",["Ten timed full-length original parameter-based practice mocks. 65 questions, 100 marks, 180 minutes, MCQ MSQ NAT and explanations."]);
 add("gate-papers","GATE CS official past papers 2022–2026","/gate/papers",["Eight official CS master papers and answer keys, 520 scoring records and 520 worked solutions with detailed reasoning and subject links."]);

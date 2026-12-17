@@ -56,9 +56,12 @@ removes that saved response. The last question can still be saved. The submissio
 summary warns about an unsaved draft and lets the candidate save it first or
 explicitly submit only saved answers. Leaving the exam retains the running timer.
 Visited metadata is optional for backwards compatibility with existing attempts.
-Submission
-freezes the snapshot and records answered questions in the shared spaced-review
-schedule. A retake requires an explicit replacement action; only the latest
+Submission freezes the snapshot and saves answered questions in one review
+update. Official reviews link to the exact worked solution, such as
+`/gate/papers/2026-cs2#q65`. A stale deadline cannot submit a newer attempt.
+The countdown updates separately from the question and palette. Short windows
+use vertical scrolling to keep the full question and controls reachable.
+A retake requires an explicit replacement action. Only the latest
 attempt per paper is retained. Lesson understanding, drafts and results use the
 existing per-account caches, guest import, cloud sync, backups and deletion.
 Existing v2 backups without a GATE section remain supported.

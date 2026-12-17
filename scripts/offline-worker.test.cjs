@@ -31,6 +31,7 @@ test("offline deep links receive the cached app and JS receives its cached asset
   assert.equal(await app.fetchEvent("/"), "saved app");
   assert.equal(await app.fetchEvent("/java/core-java"), "saved app");
   assert.equal(await app.fetchEvent("/dsa/two-sum?skipIntro=1"), "saved app");
+  assert.equal(await app.fetchEvent("/studio/agent"), "saved app");
   assert.equal(await app.fetchEvent("/gate/learn/cache"), "saved app");
   assert.equal(await app.fetchEvent("/gate/test/mock-1"), "saved app");
   assert.equal(await app.fetchEvent("/static/app.js", "cors"), "saved js");

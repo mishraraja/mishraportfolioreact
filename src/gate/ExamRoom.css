@@ -191,3 +191,17 @@
   .gate-submit-table th,.gate-submit-table td { padding:.4rem .25rem; }
   .gate-submit-actions { flex-wrap:wrap; }
 }
+
+/* Keep small landscape screens and zoomed windows usable. Allow the exam
+   to scroll as one page when its toolbars would crowd out the question. */
+@media (max-height: 650px) {
+  .gate.gate-exam-stage { overflow-y:auto; overscroll-behavior:contain; }
+  .gate-exam-stage .gate-exam { height:auto; min-height:100%; }
+  .gate-exam-stage .gate-cbt-header { position:sticky; top:0; z-index:3; padding-block:.4rem; }
+  .gate-exam-stage .gate-cbt-layout { flex:auto; }
+  .gate-exam-stage .gate-cbt-main { min-height:28rem; }
+  .gate-exam-stage .gate-question-content { overflow:visible; flex:auto; }
+  .gate-exam-stage .gate-palette { max-height:max(28rem, 85dvh); }
+  .gate-exam-stage .gate-cbt-actions { position:sticky; bottom:0; z-index:1; }
+  .gate-exam-stage .gate-cbt-question { scroll-margin-top:5rem; }
+}

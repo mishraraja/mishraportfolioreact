@@ -75,18 +75,18 @@ export function Hero() {
       <div className="arrival__stage">
         <div className="arrival__copy">
           <p className="arrival__byline">Raja Mishra <span>Java backend developer</span></p>
-          <h1 className="hero__name arrival__headline">Built on Java.<br /><span>Connected<br className="arrival__desktop-break" /> by design.</span></h1>
-          <p className="arrival__description">Spring Boot services, event-driven systems, and the APIs that connect them.</p>
-          <div className="arrival__actions"><a href="#projects" className="arrival__primary">View selected work <span aria-hidden="true">↗</span></a><Link to="/java/simulator" className="arrival__secondary">Explore the simulator <span aria-hidden="true">↗</span></Link></div>
+          <h1 className="hero__name arrival__headline">Java systems.<br /><span>Inside out.</span></h1>
+          <p className="arrival__description">I build Spring Boot APIs and event-driven services. Explore my work, then trace the decisions behind a working system.</p>
+          <div className="arrival__actions"><Link to="/studio" className="arrival__primary">Open systems studio <span aria-hidden="true">↗</span></Link><a href="#projects" className="arrival__secondary">View selected work <span aria-hidden="true">↗</span></a></div>
           <a className="arrival__about-link" href="#about">A little about me <span aria-hidden="true">↓</span></a>
         </div>
         <div className="arrival__space" ref={sky} aria-hidden="true"><span className="arrival__sky-boundary" ref={skyBoundary} /></div>
-        <div className="arrival__orbit-caption"><span className="arrival__crosshair" aria-hidden="true">+</span><span>A connected backend.<br /><strong>One technology at a time.</strong></span></div>
+        <div className="arrival__orbit-caption"><span className="arrival__crosshair" aria-hidden="true">+</span><span>From code to production.<br /><strong>Six tools orbit the JVM.</strong></span></div>
         <div className="arrival__scene-index"><span>01 / The technology universe</span><span>Explore the stack below ↓</span></div>
       </div>
       <div className="arrival__reading">
         <div className="arrival__stack">
-          <div className="arrival__stack-heading"><span>In my orbit</span><p>Different tools.<br />One connected system.</p></div>
+          <div className="arrival__stack-heading"><span>In my orbit</span><p>Choose a tool.<br />See its role.</p></div>
           <div className="arrival__stack-main">
             <div className="arrival__technology-picker" role="group" aria-label="Explore the technology stack">{technologyBodies.map(item => <button key={item.id} aria-label={`Explore ${item.name}`} aria-pressed={selected === item.id} onClick={() => select(item.id)}><span className="arrival__tech-dot" style={{ "--body-color": item.color }} />{item.name}</button>)}</div>
             <div className="arrival__technology-info" aria-live="polite" aria-atomic="true"><h2>{technology.name} <span>{technology.role}</span></h2><p>{technology.detail}</p></div>
@@ -96,6 +96,7 @@ export function Hero() {
           <Link to="/java/simulator"><span>Explore / 01</span><strong>See the backend work <span aria-hidden="true">↗</span></strong><small>Follow Java & Spring Boot in the simulator.</small></Link>
           <Link to="/java"><span>Understand / 02</span><strong>Build your foundations <span aria-hidden="true">↗</span></strong><small>A guided path through Java.</small></Link>
           <Link to="/dsa"><span>Practise / 03</span><strong>Think in algorithms <span aria-hidden="true">↗</span></strong><small>Work through 75 problems visually.</small></Link>
+          <Link to="/gate"><span>Prepare / 04</span><strong>Study for GATE CS <span aria-hidden="true">↗</span></strong><small>Read, practise and sit timed exams.</small></Link>
         </nav>
         <details className="arrival__lab" onToggle={event => setExploring(event.currentTarget.open)}><summary>Follow a request through the system <span aria-hidden="true">+</span></summary>{exploring && <div className="hero__visual"><Suspense fallback={<p role="status">Loading the request explorer…</p>}><RequestFlow /></Suspense></div>}</details>
       </div>

@@ -149,3 +149,32 @@ test("a delayed submission from another account cannot write to the current acco
   setProgressOwner("bob");expect(finishAttempt(p,"alice")).toBe(false);
   expect(getProgress("gate")).toBeNull();expect(getProgress("reviews")).toBeNull();
 });
+
+test("official papers schedule exact question links with one review write per submission", () => {
+  const paper = PAPERS[0], attempt = newAttempt(paper, 1000);
+  for (const q of paper.questions) if (!q.mta) attempt.responses[q.id] = responseFor(q);
+  setProgress("gate", { lessons: {}, exams: { [paper.id]: attempt } });
+  const write = jest.spyOn(Storage.prototype, "setItem");
+  try {
+    expect(finishAttempt(paper, null, 3000)).toBe(true);
+    expect(write.mock.calls.filter(([key]) => key === "rm.reviews.v1")).toHaveLength(1);
+    const reviews = parseBackup(JSON.stringify(createBackup())).data.reviews;
+    for (const q of paper.questions.filter(q => !q.mta)) {
+      expect(reviews["gate:" + q.id].href).toBe(`/gate/papers/${paper.id}#q${q.number}`);
+    }
+  } finally { write.mockRestore(); }
+});
+
+test("a timer from an earlier attempt cannot submit a later retake", () => {
+  const paper = makeMock("mock-1");
+  setProgress("gate", { lessons: {}, exams: { [paper.id]: newAttempt(paper, 2000) } });
+  expect(finishAttempt(paper, null, 5000, 1000)).toBe(false);
+  expect(getProgress("gate").exams[paper.id].submittedAt).toBe(0);
+});
+
+test("concurrent saves preserve other questions without combining different answers", () => {
+  const paper = makeMock("mock-1"), attempt = newAttempt(paper, 1000);
+  const state = responses => ({ lessons: {}, exams: { [paper.id]: { ...attempt, responses } } });
+  const merged = mergeProgress("gate", state({ a: ["B"], b: ["D"] }), state({ a: ["A"] }), state({ a: ["C"] }));
+  expect(merged.exams[paper.id].responses).toEqual({ a: ["C"], b: ["D"] });
+});

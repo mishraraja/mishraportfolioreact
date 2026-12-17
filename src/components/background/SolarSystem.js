@@ -1,5 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
-import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { useEffect, useId, useRef } from "react";
 import { technologyBodies, technologyCore } from "../../data/solar";
 import { useSolarScene } from "../../context/SolarSceneContext";
 
@@ -19,24 +18,21 @@ const ray = (body, time) => {
   return `M720 470Q${(720 + x) / 2 + 20} ${(470 + y) / 2 - 35} ${x} ${y}`;
 };
 
-export function SolarSystem() {
+export function SolarSystem({ animated }) {
   const { selected } = useSolarScene();
-  const reduced = useReducedMotion();
   const id = useId().replaceAll(":", "");
   const nodes = useRef([]), rays = useRef([]), time = useRef(0);
   const active = useRef(selected);
   useEffect(() => { active.current = selected; }, [selected]);
-  const [hidden, setHidden] = useState(() => document.hidden);
   useEffect(() => {
-    const sync = () => setHidden(document.hidden);
-    document.addEventListener("visibilitychange", sync);
-    return () => document.removeEventListener("visibilitychange", sync);
-  }, []);
-  useEffect(() => {
-    if (reduced || hidden) return undefined;
-    let frame, last = performance.now();
+    if (!animated) return undefined;
+    // Keep a steady cadence on 60/90/120 Hz displays, carrying any fractional
+    // frame forward instead of losing it at every tick.
+    const interval = 1000 / 24;
+    let frame, last = performance.now(), next = last + interval;
     function draw(now) {
-      if (now - last >= 1000 / 24) {
+      if (now >= next - 1) {
+        next = Math.max(next + interval, now + 1);
         time.current += Math.min((now - last) / 1000, .1); last = now;
         technologyBodies.forEach((body, index) => {
           nodes.current[index]?.setAttribute("transform", transform(body, time.current));
@@ -49,9 +45,9 @@ export function SolarSystem() {
     }
     frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
-  }, [reduced, hidden]);
+  }, [animated]);
 
-  return <svg className="cosmos-solar" viewBox="0 0 1440 940" preserveAspectRatio="xMidYMid meet" focusable="false" data-animated={!reduced && !hidden}>
+  return <svg className="cosmos-solar" viewBox="0 0 1440 940" preserveAspectRatio="xMidYMid meet" focusable="false" data-animated={animated}>
     <defs>
       <radialGradient id={`${id}-core`} cx="35%" cy="25%"><stop stopColor="#fff6dc" /><stop offset=".5" stopColor="#ffc36c" /><stop offset="1" stopColor="#a64b21" /></radialGradient>
       <radialGradient id={`${id}-halo`}><stop stopColor="#f2a54a" stopOpacity=".32" /><stop offset=".4" stopColor="#f2a54a" stopOpacity=".08" /><stop offset="1" stopColor="#f2a54a" stopOpacity="0" /></radialGradient>

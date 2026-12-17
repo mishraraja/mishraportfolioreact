@@ -1,11 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useLocation } from "react-router-dom";
 import { useGoogleAuth } from "./useGoogleAuth";
-import { rememberLearning, setSyncRetry, setSyncState } from "./progressStore";
+import { subscribeProgress, progressOwner, rememberLearning, setSyncRetry, setSyncState } from "./progressStore";
 
 export default function LearningSync() {
   const { user } = useGoogleAuth();
-  const location = useLocation();
   useEffect(() => {
     if (!user) return undefined;
     let alive = true, stop;
@@ -25,12 +24,20 @@ export default function LearningSync() {
     connect();
     return () => { alive = false; stop?.(); window.removeEventListener("online", connect); };
   }, [user]);
+  return null;
+}
+
+// Mount alongside the resolved route so a slow chunk cannot record the
+// previous page's title against the new URL.
+export function LearningHistory() {
+  const location = useLocation();
+  const uid = useSyncExternalStore(subscribeProgress, progressOwner, () => null);
   useEffect(() => {
-    if (!/^\/(java|dsa|gate)\//.test(location.pathname)) return undefined;
+    if (!/^\/(java|dsa|gate|studio)\//.test(location.pathname)) return undefined;
     if (location.pathname === "/java/simulator") return undefined;
     // Let the route's title hook finish before recording its human-readable name.
     const timer = setTimeout(() => rememberLearning(location.pathname + location.hash, document.title.split(" | ")[0]), 0);
     return () => clearTimeout(timer);
-  }, [location.pathname, location.hash, user]);
+  }, [location.pathname, location.hash, uid]);
   return null;
 }

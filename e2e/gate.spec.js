@@ -15,6 +15,23 @@ async function question(page,n) {
   await page.getByRole("button",{name:new RegExp(`^Question ${n},`)}).click();
 }
 
+test("a landscape exam keeps questions readable and pauses covered motion", async ({page}) => {
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.setViewportSize({width:568, height:320});
+  await page.goto("/gate/test/mock-1?skipIntro=1");
+  await startExam(page);
+  await expect(page.locator(".cosmos-solar")).toHaveAttribute("data-animated","false");
+  await expect(page.locator(".cosmos-comets")).toHaveAttribute("data-animated","false");
+  const content = page.locator(".gate-question-content");
+  expect(await content.evaluate(el => el.clientHeight)).toBeGreaterThan(200);
+  const timer = page.getByRole("timer");
+  const before = await timer.textContent();
+  await expect(timer).not.toHaveText(before);
+  await page.getByRole("button",{name:"Save & Next", exact:true}).click();
+  await expect(page.locator(".gate-cbt-question")).toHaveAttribute("aria-label","Question 2");
+  await expect(content.locator("h2")).toBeInViewport();
+});
+
 for(const [route,heading] of [["/gate","One syllabus."],["/gate/learn","The GATE CS study book"],["/gate/papers","Learn from the real papers."],["/gate/mocks","Turn preparation into practice."],["/gate/progress","Build on what you know."]]){
   test(`${route}: readable, accessible and within the viewport`,async({page},info)=>{
     const errors=[];page.on("pageerror",e=>errors.push(e.message));

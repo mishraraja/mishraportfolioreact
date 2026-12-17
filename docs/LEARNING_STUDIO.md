@@ -1,4 +1,18 @@
-# Learning studio and appearance — 10 December 2026
+# Learning studio and appearance
+
+## Systems studio
+
+The Studio link opens `/studio`. The gallery previews a walkthrough on
+hover or keyboard focus. Each lesson starts paused and supports step
+selection, component inspection and two alternative endings. Switching
+the scenario jumps to the first step where the paths diverge. The quiz
+records an answer under `studio:<lesson-id>` in the shared review store.
+
+Play uses timed captions by default. If narration is available, the
+player can follow the browser's speech completion events. The player
+stops speaking when the stage leaves the viewport, a modal opens or
+the tab becomes hidden. The current step restarts when playback resumes.
+Reduced motion keeps the diagram visible without moving packets.
 
 ## What changed
 
@@ -23,6 +37,12 @@ boundary no longer changes the scene's height or teleports it back into view.
 Intersection observation handles the reading fade, and the orbit loop updates
 only the selected visible connection. A browser regression checks scrolling in
 both directions for size jumps and root-style writes.
+
+The orbit loop also stops when the home introduction leaves the viewport.
+Opening an overlay holds a shared scroll lock. Closing an inner dialog keeps
+the lock and ambient pause in place until the last overlay closes. The
+Contact button starts listening for pointer movement only near the viewport.
+See the [performance checks](PERFORMANCE.md) for measurements and regression tests.
 
 ## Simulator
 

@@ -43,7 +43,7 @@ function writeStored(state) {
 }
 
 export function ExperienceProvider({ children }) {
-  const stored = useRef(readStored()).current;
+  const [stored] = useState(readStored);
 
   const [theme, setThemeState] = useState(stored.theme || DEFAULT_THEME);
   const [themeChosen, setThemeChosen] = useState(Boolean(stored.themeChosen));

@@ -69,8 +69,12 @@ export function Terminal() {
   function restore() { setMinimized(false); setTerminalOpen(true); sfx.open(); }
   const restoreFocus = useCallback(() => {
     const previous = openerRef.current;
-    const target = previous?.isConnected && previous !== document.body
-      ? previous : document.querySelector('.dock button[aria-label="Open terminal"]');
+    // The mobile menu opener disappears as soon as its action is invoked.
+    // WebKit can report the body as focused while the lazy dialog loads.
+    const target = previous?.isConnected && previous !== document.body && previous.getClientRects().length
+      ? previous
+      : [...document.querySelectorAll('.nav .dock button[aria-label="Open terminal"], .nav__toggle')]
+          .reverse().find(button => button.getClientRects().length);
     target?.focus({ preventScroll: true });
   }, []);
 
@@ -197,7 +201,7 @@ export function Terminal() {
           if (pathname !== "/") {
             navigate("/", { state: { scrollTo: id } });
           } else {
-            document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+            document.getElementById(id)?.scrollIntoView();
           }
           setTerminalOpen(false);
           return ["Navigating to #" + id];
@@ -388,22 +392,6 @@ export function Terminal() {
   useEffect(() => {
     if (bodyRef.current) bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
   }, [lines]);
-
-  /* Global open/close key */
-  useEffect(() => {
-    function onKey(e) {
-      const tag = e.target?.tagName;
-      const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable;
-
-      if (e.key === "`" && !typing) {
-        e.preventDefault();
-        setTerminalOpen(true);
-        sfx.open();
-      }
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [terminalOpen, setTerminalOpen]);
 
   function onKeyDown(e) {
     if (e.key === "Enter") {

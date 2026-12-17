@@ -10,10 +10,10 @@ import { CosmicBackground } from "./components/background/CosmicBackground";
 import { SolarSceneProvider } from "./context/SolarSceneContext";
 import { Confetti } from "./components/fx/Confetti";
 import { AchievementToast } from "./components/fx/AchievementToast";
-import { Terminal } from "./components/easter/Terminal";
+import { sfx } from "./lib/sound";
 import { IdleNudge } from "./components/easter/IdleNudge";
 import { Hero } from "./sections/Hero";
-import LearningSync from "./learning/LearningSync";
+import LearningSync, { LearningHistory } from "./learning/LearningSync";
 import { MissionControl } from "./sections/MissionControl";
 import { About } from "./sections/About";
 import { Experience } from "./sections/Experience";
@@ -33,6 +33,7 @@ import "./styles/base.css";
 import "./styles/interface.css";
 import "./styles/reading.css";
 
+const Terminal = lazy(() => import("./components/easter/Terminal").then(m => ({ default: m.Terminal })));
 const TrophyCase = lazy(() => import("./components/TrophyCase").then((m) => ({ default: m.TrophyCase })));
 const ChessPuzzle = lazy(() => import("./components/easter/ChessPuzzle").then((m) => ({ default: m.ChessPuzzle })));
 const ApiConsole = lazy(() => import("./sections/ApiConsole").then((m) => ({ default: m.ApiConsole })));
@@ -48,6 +49,7 @@ const DsaArcade = lazy(() => import("./dsa/DsaArcade"));
 // The Backend Arcade — Java, Spring, SQL, testing and Git as cards, labs and
 // games — loads the same way.
 const JavaArcade = lazy(() => import("./java/JavaArcade"));
+const Studio = lazy(() => import("./studio/Studio"));
 const Learning = lazy(() => import("./learning/Learning"));
 const Engineering = lazy(() => import("./learning/Engineering"));
 const GateArcade = lazy(() => import("./gate/GateArcade"));
@@ -59,13 +61,10 @@ function Home() {
   useEffect(() => {
     const target = location.hash.slice(1) || location.state?.scrollTo;
     if (!target) return undefined;
-    const timer = setTimeout(() => {
-      const element = document.getElementById(target);
-      const disclosure = element?.closest("details");
-      if (disclosure) disclosure.open = true;
-      element?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-    }, 80);
-    return () => clearTimeout(timer);
+    const element = document.getElementById(target);
+    const disclosure = element?.closest("details");
+    if (disclosure) disclosure.open = true;
+    element?.scrollIntoView();
   }, [location.state, location.hash]);
 
   return (
@@ -88,7 +87,7 @@ function Home() {
 
 /** A new page starts at its top, unless the link asked for a particular section. */
 function ScrollOnRouteChange() {
-  const { pathname, state } = useLocation();
+  const { pathname, state, hash } = useLocation();
 
   useEffect(() => {
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -100,7 +99,7 @@ function ScrollOnRouteChange() {
     const url = new URL(pathname, CANONICAL_SITE_URL).href;
     canonical.href = url;
     document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
-    if (state && state.scrollTo) return;
+    if (state?.scrollTo || hash) return;
     // Instant, not smooth: the new page shouldn't visibly scroll up through itself.
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     // Only a change of page should reset the scroll, not a change of state.
@@ -117,13 +116,13 @@ function ScrollOnRouteChange() {
  */
 function GlobalInteractions() {
   const {
-    toggleRetro, cycleTheme, setChessOpen, setTrophyOpen, unlock,
+    toggleRetro, cycleTheme, setTerminalOpen, setChessOpen, setTrophyOpen, unlock,
   } = useExperience();
 
   useKonami(toggleRetro);
   useTypedWord("chess", () => setChessOpen(true));
   useTypedWord("hire", () => {
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("contact")?.scrollIntoView();
   });
 
   useEffect(() => {
@@ -139,6 +138,11 @@ function GlobalInteractions() {
       // Single letters are reserved for the typed-word eggs ("chess", "hire"),
       // so only keys that cannot appear inside those words get a shortcut.
       const key = e.key.toLowerCase();
+      if (key === "`") {
+        e.preventDefault();
+        setTerminalOpen(true);
+        sfx.open();
+      }
       if (key === "t") {
         e.preventDefault();
         cycleTheme();
@@ -150,14 +154,26 @@ function GlobalInteractions() {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [cycleTheme, setTrophyOpen]);
+  }, [cycleTheme, setTerminalOpen, setTrophyOpen]);
 
   return null;
 }
 
-function Shell() {
-  const { chessOpen, trophyOpen } = useExperience();
-  const reduced = useReducedMotion();
+// Keep the terminal mounted after its first use so minimising preserves history.
+function OptionalTools() {
+  const { chessOpen, trophyOpen, terminalOpen } = useExperience();
+  const [usedTerminal, setUsedTerminal] = useState(false);
+  useEffect(() => { if (terminalOpen) setUsedTerminal(true); }, [terminalOpen]);
+  return <>
+    <Suspense fallback={null}>{(terminalOpen || usedTerminal) && <Terminal />}</Suspense>
+    <Suspense fallback={null}>
+      {chessOpen && <ChessPuzzle />}
+      {trophyOpen && <TrophyCase />}
+    </Suspense>
+  </>;
+}
+
+function Intro() {
   const [loading, setLoading] = useState(() =>
     typeof window === "undefined" || new URLSearchParams(window.location.search).get("skipIntro") !== "1"
   );
@@ -166,7 +182,12 @@ function Shell() {
     if (!loading) return undefined;
     const timer = setTimeout(() => setLoading(false), 400);
     return () => clearTimeout(timer);
-  }, [loading, reduced]);
+  }, [loading]);
+  return loading && <Loader visible />;
+}
+
+function Shell() {
+  const reduced = useReducedMotion();
 
   return (
     <MotionConfig reducedMotion={reduced ? "always" : "user"}>
@@ -174,7 +195,7 @@ function Shell() {
         Skip to content
       </a>
 
-      {loading && <Loader visible={loading} />}
+      <Intro />
 
       {/* The sky everything sits in */}
       <CosmicBackground />
@@ -184,11 +205,7 @@ function Shell() {
 
       {/* Overlays */}
       <CommandPalette />
-      <Terminal />
-      <Suspense fallback={null}>
-        {chessOpen && <ChessPuzzle />}
-        {trophyOpen && <TrophyCase />}
-      </Suspense>
+      <OptionalTools />
       <IdleNudge />
       <Confetti />
       <AchievementToast />
@@ -198,23 +215,24 @@ function Shell() {
       <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/studio/:lesson?" element={<Suspense fallback={<div className="section" role="status">Opening the systems studio…</div>}><Studio /><LearningHistory /></Suspense>} />
           <Route path="/learning" element={<Suspense fallback={<div className="section" role="status">Loading learning tools…</div>}><Learning /></Suspense>} />
           <Route path="/engineering" element={<Suspense fallback={<div className="section" role="status">Loading case study…</div>}><Engineering /></Suspense>} />
           <Route path="/java-project-guide" element={<Navigate to="/java/guide" replace />} />
-          <Route path="/gate/*" element={<Suspense fallback={<div className="section" role="status">Loading GATE CS learning tools…</div>}><GateArcade /></Suspense>} />
+          <Route path="/gate/*" element={<Suspense fallback={<div className="section" role="status">Loading GATE CS learning tools…</div>}><GateArcade /><LearningHistory /></Suspense>} />
           <Route
             path="/dsa/*"
             element={
-              <Suspense fallback={<div className="section" style={{ minHeight: "100vh" }} aria-busy="true" />}>
-                <DsaArcade />
+              <Suspense fallback={<div className="section" style={{ minHeight: "100vh" }} aria-busy="true" role="status">Loading lessons…</div>}>
+                <DsaArcade /><LearningHistory />
               </Suspense>
             }
           />
           <Route
             path="/java/*"
             element={
-              <Suspense fallback={<div className="section" style={{ minHeight: "100vh" }} aria-busy="true" />}>
-                <JavaArcade />
+              <Suspense fallback={<div className="section" style={{ minHeight: "100vh" }} aria-busy="true" role="status">Loading lessons…</div>}>
+                <JavaArcade /><LearningHistory />
               </Suspense>
             }
           />

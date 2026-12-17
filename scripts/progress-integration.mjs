@@ -73,8 +73,12 @@ try {
   assert.equal(gate.status,200);
   assert.equal(gate.data.fields.value.mapValue.fields.lessons.mapValue.fields.logic.booleanValue,true);
   await page.goto(origin + "/gate/test/mock-1?skipIntro=1");
+  await saved(page);
+  await page.getByRole("checkbox", {name:/I have read the instructions/}).check();
   await page.getByRole("button",{name:/Start Mock 01/}).click();
   await page.locator('.gate-options input[value="A"]').check();
+  await page.getByRole("button", {name:"Save & Next", exact:true}).click();
+  await expect(page.locator(".gate-cbt-question")).toHaveAttribute("aria-label", "Question 2");
   await saved(page);
   const draft = await document(page,"gate");
   assert.equal(draft.data.fields.value.mapValue.fields.exams.mapValue.fields["mock-1"].mapValue.fields.responses.mapValue.fields["mock-1-q1"].arrayValue.values[0].stringValue,"A");
@@ -110,6 +114,8 @@ try {
   await expect(returning.getByRole("progressbar",{name:"Walkthrough progress"})).toHaveAttribute("value","4");
   console.log("PASS new browser/device sign-in restores chapter, exact step and account progress");
   await returning.goto(origin + "/gate/test/mock-1?skipIntro=1");
+  await expect(returning.locator(".gate-cbt-question")).toHaveAttribute("aria-label", "Question 2");
+  await returning.getByRole("button", {name:"Previous", exact:true}).click();
   await expect(returning.locator('.gate-options input[value="A"]')).toBeChecked();
   await returning.goto(origin + "/gate/learn/logic?skipIntro=1");
   await expect(returning.getByRole("checkbox",{name:/I can explain/})).toBeChecked();

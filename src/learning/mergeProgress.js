@@ -4,7 +4,10 @@ const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const object = value => value !== null && typeof value === "object" && !Array.isArray(value);
 function mergeValue(remote, base, local) {
   if (equal(base, local)) return remote;
+  // A removed record has no fields to apply a partial update to.
+  if (remote == null) return local;
   if (Array.isArray(local)) {
+    if (!Array.isArray(remote)) return local;
     const previous = base || [], latest = remote || [];
     const removed = new Set(previous.filter(value => !local.includes(value)));
     return [...new Set([...latest.filter(value => !removed.has(value)), ...local.filter(value => !previous.includes(value))])];
@@ -22,7 +25,7 @@ function mergeValue(remote, base, local) {
 }
 export function mergeProgress(kind, remote, base, local) {
   if (equal(local, base)) return remote;
-  if (local === null) return null;
+  if (local === null || remote == null) return local;
   const merged = mergeValue(remote, base, local);
   if (kind === "gate") {
     // Never combine responses from a retake with an earlier timed session.
@@ -31,6 +34,13 @@ export function mergeProgress(kind, remote, base, local) {
       if (!other) continue;
       if (other.startedAt !== attempt.startedAt) merged.exams[id] = other.startedAt > attempt.startedAt ? other : attempt;
       else if (other.submittedAt || attempt.submittedAt) merged.exams[id] = other.submittedAt >= attempt.submittedAt ? other : attempt;
+      else {
+        // Treat each saved answer as a unit. Unioning choice arrays could
+        // fabricate a response that neither device selected.
+        for (const [question, answer] of Object.entries(attempt.responses)) {
+          if (!equal(answer, base?.exams?.[id]?.responses[question])) merged.exams[id].responses[question] = answer;
+        }
+      }
     }
   }
   if (kind === "activity") {

@@ -20,9 +20,9 @@ const MESSAGES = [
  * quiet in the arcades, where sitting still usually means thinking.
  */
 export function IdleNudge() {
-  const idle = useIdle(50000);
   const { unlock, setTerminalOpen } = useExperience();
   const { pathname } = useLocation();
+  const idle = useIdle(50000, pathname === "/");
   const [message, setMessage] = useState(MESSAGES[0]);
   const [dismissed, setDismissed] = useState(false);
 
@@ -34,7 +34,7 @@ export function IdleNudge() {
     }
   }, [idle, unlock]);
 
-  const show = idle && !dismissed && !pathname.startsWith("/dsa") && !pathname.startsWith("/java");
+  const show = idle && !dismissed;
 
   return (
     <AnimatePresence>

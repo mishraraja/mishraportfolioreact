@@ -15,6 +15,7 @@ function data(file) {
   return Object.fromEntries(ast.program.body.filter((n) => n.type === "ExportNamedDeclaration" && n.declaration?.type === "VariableDeclaration").flatMap((n) => n.declaration.declarations.map((d) => [d.id.name, literal(d.init)])));
 }
 const entries = [];
+const problems = [], concepts = [];
 function add(id, title, href, content) {
   const text = content.filter((s) => typeof s === "string" && s.trim()).join(" ").replace(/\s+/g, " ").trim();
   if (!text) throw new Error("Missing public text: " + id);
@@ -31,11 +32,17 @@ for (const p of projects) add("project:" + p.id, p.title, "/#projects", [p.descr
 for (const file of fs.readdirSync("src/dsa/data/problems").filter((f) => f.endsWith(".js")).sort()) {
   for (const values of Object.values(data(path.join("src/dsa/data/problems", file)))) {
     if (!Array.isArray(values)) continue;
-    for (const p of values.filter((p) => p?.slug)) add("dsa:" + p.slug, p.title, "/dsa/" + p.slug, [p.statement, p.insight, "Pattern: " + p.pattern, p.complexity && `Time: ${p.complexity.time}. Space: ${p.complexity.space}. ${p.complexity.why}`]);
+    for (const p of values.filter((p) => p?.slug)) {
+      problems.push({ slug: p.slug, title: p.title, world: p.world });
+      add("dsa:" + p.slug, p.title, "/dsa/" + p.slug, [p.statement, p.insight, "Pattern: " + p.pattern, p.complexity && `Time: ${p.complexity.time}. Space: ${p.complexity.space}. ${p.complexity.why}`]);
+    }
   }
 }
 for (const file of fs.readdirSync("src/java/data/topics").filter((f) => f.endsWith(".js")).sort()) {
-  for (const c of data(path.join("src/java/data/topics", file)).concepts || []) add("java:" + c.id, c.title, "/java/" + file.replace(/\.js$/, ""), [c.say, ...(c.points || [])]);
+  for (const c of data(path.join("src/java/data/topics", file)).concepts || []) {
+    concepts.push({ id: c.id, title: c.title, world: file.slice(0, -3) });
+    add("java:" + c.id, c.title, "/java/" + file.replace(/\.js$/, ""), [c.say, ...(c.points || [])]);
+  }
 }
 add("dsa", "DSA Arcade", "/dsa", ["DSA Arcade contains animated interview problems, Java and Python solutions, quizzes, a pattern playbook, an eight-week roadmap and browser-saved progress."]);
 add("java", "Java Backend Arcade", "/java", ["Java Backend Arcade includes topic worlds, concept cards, interactive labs, topic quizzes, games and a revision sheet. Labs are browser simulations, not a Java runtime."]);
@@ -64,9 +71,30 @@ for (const lesson of LESSONS) {
     lesson.exercise,
   ]);
 }
+for (const scene of require("../src/studio/scenes.json")) {
+  add("studio:" + scene.id, scene.track + " · " + scene.title, "/studio/" + scene.id,
+    [scene.summary, ...scene.nodes, ...scene.steps.map(step => step[2]), scene.quiz[3]]);
+}
 add("learning", "Progress, backups and offline learning", "/learning", ["Review missed questions, follow your revision schedule, download a progress backup and practise with downloaded lessons offline."]);
 add("engineering", "How this site works", "/engineering", ["Explore the design and engineering behind the Java simulators, algorithm playback, guided lessons and revision tools."]);
 if (new Set(entries.map((e) => e.id)).size !== entries.length) throw new Error("Duplicate chat source IDs");
 fs.mkdirSync("src/chat", { recursive: true });
 fs.writeFileSync("src/chat/site-index.json", JSON.stringify(entries, null, 2) + "\n");
 console.log(`Chat index: ${entries.length} public sources`);
+
+// The progress page only needs navigation metadata. Keep the full lesson
+// text, code and animations in their respective route chunks.
+function ordered(items, area) {
+  const order = data("src/" + area + "/data/worlds.js").WORLDS.map(w => w.id);
+  if (items.some(item => !order.includes(item.world))) throw new Error("Unknown " + area + " world");
+  return items.sort((a, b) => order.indexOf(a.world) - order.indexOf(b.world));
+}
+const summary = ({ id, title }) => ({ id, title });
+const catalog = {
+  PROBLEMS: ordered(problems, "dsa").map(({ slug, title }) => ({ slug, title })),
+  CONCEPTS: ordered(concepts, "java"),
+  GUIDE: LESSONS.map(summary),
+  SIMULATOR: simulatorLessons.map(summary),
+  GATE: gate.LESSONS.map(summary),
+};
+fs.writeFileSync("src/learning/catalog.json", JSON.stringify(catalog, null, 2) + "\n");

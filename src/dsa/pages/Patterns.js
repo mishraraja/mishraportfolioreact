@@ -39,7 +39,7 @@ export function Patterns() {
     const id = hash.slice(1);
     setOpen(id);
     const timer = setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById(id)?.scrollIntoView({ behavior: "auto", block: "start" });
     }, 90);
     return () => clearTimeout(timer);
   }, [hash]);

@@ -1,0 +1,1039 @@
+{
+  "PROBLEMS": [
+    {
+      "slug": "two-sum",
+      "title": "Two Sum"
+    },
+    {
+      "slug": "best-time-to-buy-and-sell-stock",
+      "title": "Best Time to Buy and Sell Stock"
+    },
+    {
+      "slug": "contains-duplicate",
+      "title": "Contains Duplicate"
+    },
+    {
+      "slug": "product-of-array-except-self",
+      "title": "Product of Array Except Self"
+    },
+    {
+      "slug": "maximum-subarray",
+      "title": "Maximum Subarray"
+    },
+    {
+      "slug": "maximum-product-subarray",
+      "title": "Maximum Product Subarray"
+    },
+    {
+      "slug": "find-minimum-in-rotated-sorted-array",
+      "title": "Find Minimum in Rotated Sorted Array"
+    },
+    {
+      "slug": "search-in-rotated-sorted-array",
+      "title": "Search in Rotated Sorted Array"
+    },
+    {
+      "slug": "3sum",
+      "title": "3Sum"
+    },
+    {
+      "slug": "container-with-most-water",
+      "title": "Container With Most Water"
+    },
+    {
+      "slug": "longest-substring-without-repeating-characters",
+      "title": "Longest Substring Without Repeating Characters"
+    },
+    {
+      "slug": "longest-repeating-character-replacement",
+      "title": "Longest Repeating Character Replacement"
+    },
+    {
+      "slug": "minimum-window-substring",
+      "title": "Minimum Window Substring"
+    },
+    {
+      "slug": "valid-anagram",
+      "title": "Valid Anagram"
+    },
+    {
+      "slug": "group-anagrams",
+      "title": "Group Anagrams"
+    },
+    {
+      "slug": "valid-parentheses",
+      "title": "Valid Parentheses"
+    },
+    {
+      "slug": "valid-palindrome",
+      "title": "Valid Palindrome"
+    },
+    {
+      "slug": "longest-palindromic-substring",
+      "title": "Longest Palindromic Substring"
+    },
+    {
+      "slug": "palindromic-substrings",
+      "title": "Palindromic Substrings"
+    },
+    {
+      "slug": "encode-and-decode-strings",
+      "title": "Encode and Decode Strings"
+    },
+    {
+      "slug": "reverse-linked-list",
+      "title": "Reverse Linked List"
+    },
+    {
+      "slug": "linked-list-cycle",
+      "title": "Linked List Cycle"
+    },
+    {
+      "slug": "merge-two-sorted-lists",
+      "title": "Merge Two Sorted Lists"
+    },
+    {
+      "slug": "remove-nth-node-from-end-of-list",
+      "title": "Remove Nth Node From End of List"
+    },
+    {
+      "slug": "reorder-list",
+      "title": "Reorder List"
+    },
+    {
+      "slug": "maximum-depth-of-binary-tree",
+      "title": "Maximum Depth of Binary Tree"
+    },
+    {
+      "slug": "same-tree",
+      "title": "Same Tree"
+    },
+    {
+      "slug": "invert-binary-tree",
+      "title": "Invert Binary Tree"
+    },
+    {
+      "slug": "binary-tree-maximum-path-sum",
+      "title": "Binary Tree Maximum Path Sum"
+    },
+    {
+      "slug": "binary-tree-level-order-traversal",
+      "title": "Binary Tree Level Order Traversal"
+    },
+    {
+      "slug": "serialize-and-deserialize-binary-tree",
+      "title": "Serialize and Deserialize Binary Tree"
+    },
+    {
+      "slug": "subtree-of-another-tree",
+      "title": "Subtree of Another Tree"
+    },
+    {
+      "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+      "title": "Construct Binary Tree from Preorder and Inorder Traversal"
+    },
+    {
+      "slug": "validate-binary-search-tree",
+      "title": "Validate Binary Search Tree"
+    },
+    {
+      "slug": "kth-smallest-element-in-a-bst",
+      "title": "Kth Smallest Element in a BST"
+    },
+    {
+      "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+      "title": "Lowest Common Ancestor of a BST"
+    },
+    {
+      "slug": "implement-trie-prefix-tree",
+      "title": "Implement Trie (Prefix Tree)"
+    },
+    {
+      "slug": "design-add-and-search-words-data-structure",
+      "title": "Design Add and Search Words Data Structure"
+    },
+    {
+      "slug": "word-search-ii",
+      "title": "Word Search II"
+    },
+    {
+      "slug": "clone-graph",
+      "title": "Clone Graph"
+    },
+    {
+      "slug": "course-schedule",
+      "title": "Course Schedule"
+    },
+    {
+      "slug": "pacific-atlantic-water-flow",
+      "title": "Pacific Atlantic Water Flow"
+    },
+    {
+      "slug": "number-of-islands",
+      "title": "Number of Islands"
+    },
+    {
+      "slug": "longest-consecutive-sequence",
+      "title": "Longest Consecutive Sequence"
+    },
+    {
+      "slug": "alien-dictionary",
+      "title": "Alien Dictionary"
+    },
+    {
+      "slug": "graph-valid-tree",
+      "title": "Graph Valid Tree"
+    },
+    {
+      "slug": "number-of-connected-components-in-an-undirected-graph",
+      "title": "Number of Connected Components in an Undirected Graph"
+    },
+    {
+      "slug": "set-matrix-zeroes",
+      "title": "Set Matrix Zeroes"
+    },
+    {
+      "slug": "spiral-matrix",
+      "title": "Spiral Matrix"
+    },
+    {
+      "slug": "rotate-image",
+      "title": "Rotate Image"
+    },
+    {
+      "slug": "word-search",
+      "title": "Word Search"
+    },
+    {
+      "slug": "insert-interval",
+      "title": "Insert Interval"
+    },
+    {
+      "slug": "merge-intervals",
+      "title": "Merge Intervals"
+    },
+    {
+      "slug": "non-overlapping-intervals",
+      "title": "Non-overlapping Intervals"
+    },
+    {
+      "slug": "meeting-rooms",
+      "title": "Meeting Rooms"
+    },
+    {
+      "slug": "meeting-rooms-ii",
+      "title": "Meeting Rooms II"
+    },
+    {
+      "slug": "merge-k-sorted-lists",
+      "title": "Merge k Sorted Lists"
+    },
+    {
+      "slug": "top-k-frequent-elements",
+      "title": "Top K Frequent Elements"
+    },
+    {
+      "slug": "find-median-from-data-stream",
+      "title": "Find Median from Data Stream"
+    },
+    {
+      "slug": "sum-of-two-integers",
+      "title": "Sum of Two Integers"
+    },
+    {
+      "slug": "number-of-1-bits",
+      "title": "Number of 1 Bits"
+    },
+    {
+      "slug": "counting-bits",
+      "title": "Counting Bits"
+    },
+    {
+      "slug": "missing-number",
+      "title": "Missing Number"
+    },
+    {
+      "slug": "reverse-bits",
+      "title": "Reverse Bits"
+    },
+    {
+      "slug": "climbing-stairs",
+      "title": "Climbing Stairs"
+    },
+    {
+      "slug": "coin-change",
+      "title": "Coin Change"
+    },
+    {
+      "slug": "longest-increasing-subsequence",
+      "title": "Longest Increasing Subsequence"
+    },
+    {
+      "slug": "longest-common-subsequence",
+      "title": "Longest Common Subsequence"
+    },
+    {
+      "slug": "word-break",
+      "title": "Word Break"
+    },
+    {
+      "slug": "combination-sum-iv",
+      "title": "Combination Sum IV"
+    },
+    {
+      "slug": "house-robber",
+      "title": "House Robber"
+    },
+    {
+      "slug": "house-robber-ii",
+      "title": "House Robber II"
+    },
+    {
+      "slug": "decode-ways",
+      "title": "Decode Ways"
+    },
+    {
+      "slug": "unique-paths",
+      "title": "Unique Paths"
+    },
+    {
+      "slug": "jump-game",
+      "title": "Jump Game"
+    }
+  ],
+  "CONCEPTS": [
+    {
+      "id": "jdk-jre-jvm",
+      "title": "JDK vs JRE vs JVM",
+      "world": "core-java"
+    },
+    {
+      "id": "jvm-memory",
+      "title": "Stack, heap and Metaspace",
+      "world": "core-java"
+    },
+    {
+      "id": "string-pool",
+      "title": "String pool & immutability",
+      "world": "core-java"
+    },
+    {
+      "id": "wrappers",
+      "title": "Wrappers, autoboxing & the Integer cache",
+      "world": "core-java"
+    },
+    {
+      "id": "exceptions",
+      "title": "Checked vs unchecked exceptions",
+      "world": "core-java"
+    },
+    {
+      "id": "static-final",
+      "title": "static, final, finally, finalize",
+      "world": "core-java"
+    },
+    {
+      "id": "garbage-collection",
+      "title": "Garbage collection",
+      "world": "core-java"
+    },
+    {
+      "id": "generics",
+      "title": "Generics, erasure & PECS",
+      "world": "core-java"
+    },
+    {
+      "id": "streams",
+      "title": "Lambdas & the Stream API",
+      "world": "core-java"
+    },
+    {
+      "id": "optional-time",
+      "title": "Optional & java.time",
+      "world": "core-java"
+    },
+    {
+      "id": "serialization",
+      "title": "Serialization & transient",
+      "world": "core-java"
+    },
+    {
+      "id": "modern-java",
+      "title": "Records, sealed types & virtual threads",
+      "world": "core-java"
+    },
+    {
+      "id": "four-pillars",
+      "title": "The four pillars",
+      "world": "oop"
+    },
+    {
+      "id": "overload-override",
+      "title": "Overloading vs overriding",
+      "world": "oop"
+    },
+    {
+      "id": "interface-abstract",
+      "title": "Interface vs abstract class",
+      "world": "oop"
+    },
+    {
+      "id": "equals-hashcode",
+      "title": "The equals & hashCode contract",
+      "world": "oop"
+    },
+    {
+      "id": "composition",
+      "title": "Composition over inheritance",
+      "world": "oop"
+    },
+    {
+      "id": "solid",
+      "title": "SOLID principles",
+      "world": "oop"
+    },
+    {
+      "id": "singleton",
+      "title": "Singleton, done safely",
+      "world": "oop"
+    },
+    {
+      "id": "factory-builder",
+      "title": "Factory & Builder",
+      "world": "oop"
+    },
+    {
+      "id": "spring-patterns",
+      "title": "Observer, Strategy & Proxy",
+      "world": "oop"
+    },
+    {
+      "id": "collection-map",
+      "title": "The collections family",
+      "world": "collections"
+    },
+    {
+      "id": "hashmap-internals",
+      "title": "How HashMap works inside",
+      "world": "collections"
+    },
+    {
+      "id": "arraylist-linkedlist",
+      "title": "ArrayList vs LinkedList",
+      "world": "collections"
+    },
+    {
+      "id": "sets-and-sorted",
+      "title": "HashSet, LinkedHashSet, TreeSet",
+      "world": "collections"
+    },
+    {
+      "id": "comparable-comparator",
+      "title": "Comparable vs Comparator",
+      "world": "collections"
+    },
+    {
+      "id": "fail-fast",
+      "title": "Fail-fast vs fail-safe iterators",
+      "world": "collections"
+    },
+    {
+      "id": "concurrenthashmap",
+      "title": "ConcurrentHashMap",
+      "world": "collections"
+    },
+    {
+      "id": "immutable-collections",
+      "title": "Immutable, unmodifiable, fixed-size",
+      "world": "collections"
+    },
+    {
+      "id": "collection-complexity",
+      "title": "Complexity cheat card",
+      "world": "collections"
+    },
+    {
+      "id": "creating-threads",
+      "title": "Thread, Runnable & Callable",
+      "world": "concurrency"
+    },
+    {
+      "id": "thread-lifecycle",
+      "title": "The thread lifecycle",
+      "world": "concurrency"
+    },
+    {
+      "id": "race-synchronized",
+      "title": "Race conditions & synchronized",
+      "world": "concurrency"
+    },
+    {
+      "id": "volatile",
+      "title": "volatile & visibility",
+      "world": "concurrency"
+    },
+    {
+      "id": "atomics-cas",
+      "title": "Atomics & compare-and-swap",
+      "world": "concurrency"
+    },
+    {
+      "id": "executors",
+      "title": "ExecutorService & thread pools",
+      "world": "concurrency"
+    },
+    {
+      "id": "locks-synchronizers",
+      "title": "Locks & synchronizers",
+      "world": "concurrency"
+    },
+    {
+      "id": "deadlock",
+      "title": "Deadlock",
+      "world": "concurrency"
+    },
+    {
+      "id": "completable-future",
+      "title": "CompletableFuture",
+      "world": "concurrency"
+    },
+    {
+      "id": "ioc-di",
+      "title": "IoC & dependency injection",
+      "world": "spring"
+    },
+    {
+      "id": "stereotypes",
+      "title": "@Component, @Service, @Repository, @Bean",
+      "world": "spring"
+    },
+    {
+      "id": "bean-lifecycle",
+      "title": "Bean scopes & lifecycle",
+      "world": "spring"
+    },
+    {
+      "id": "auto-configuration",
+      "title": "Auto-configuration & starters",
+      "world": "spring"
+    },
+    {
+      "id": "rest-controllers",
+      "title": "REST controllers & mappings",
+      "world": "spring"
+    },
+    {
+      "id": "controller-advice",
+      "title": "Global exception handling",
+      "world": "spring"
+    },
+    {
+      "id": "transactional",
+      "title": "@Transactional, really",
+      "world": "spring"
+    },
+    {
+      "id": "profiles-config",
+      "title": "Profiles & configuration",
+      "world": "spring"
+    },
+    {
+      "id": "filters-security",
+      "title": "Filters, interceptors & Spring Security",
+      "world": "spring"
+    },
+    {
+      "id": "monolith-vs-micro",
+      "title": "Monolith vs microservices",
+      "world": "microservices"
+    },
+    {
+      "id": "api-gateway",
+      "title": "API gateway",
+      "world": "microservices"
+    },
+    {
+      "id": "service-discovery",
+      "title": "Service discovery",
+      "world": "microservices"
+    },
+    {
+      "id": "circuit-breaker",
+      "title": "Circuit breaker & resilience",
+      "world": "microservices"
+    },
+    {
+      "id": "sync-async",
+      "title": "Sync vs async: REST & Kafka",
+      "world": "microservices"
+    },
+    {
+      "id": "saga-outbox",
+      "title": "Saga & transactional outbox",
+      "world": "microservices"
+    },
+    {
+      "id": "config-observability",
+      "title": "Config & observability",
+      "world": "microservices"
+    },
+    {
+      "id": "acid",
+      "title": "ACID transactions",
+      "world": "database"
+    },
+    {
+      "id": "isolation-levels",
+      "title": "Isolation levels & read anomalies",
+      "world": "database"
+    },
+    {
+      "id": "joins",
+      "title": "Joins, visualised",
+      "world": "database"
+    },
+    {
+      "id": "indexes",
+      "title": "Indexes",
+      "world": "database"
+    },
+    {
+      "id": "normalization",
+      "title": "Normalization (1NF → BCNF)",
+      "world": "database"
+    },
+    {
+      "id": "sql-essentials",
+      "title": "SQL essentials & classic queries",
+      "world": "database"
+    },
+    {
+      "id": "jdbc",
+      "title": "JDBC & PreparedStatement",
+      "world": "database"
+    },
+    {
+      "id": "jpa-lifecycle",
+      "title": "Entity states & dirty checking",
+      "world": "database"
+    },
+    {
+      "id": "n-plus-one",
+      "title": "The N+1 query problem",
+      "world": "database"
+    },
+    {
+      "id": "spring-data",
+      "title": "Spring Data JPA repositories",
+      "world": "database"
+    },
+    {
+      "id": "test-pyramid",
+      "title": "The test pyramid",
+      "world": "testing"
+    },
+    {
+      "id": "junit5",
+      "title": "JUnit 5 essentials",
+      "world": "testing"
+    },
+    {
+      "id": "mockito",
+      "title": "Mockito: mocks, spies & verify",
+      "world": "testing"
+    },
+    {
+      "id": "spring-test-slices",
+      "title": "@SpringBootTest vs test slices",
+      "world": "testing"
+    },
+    {
+      "id": "testcontainers",
+      "title": "Testcontainers",
+      "world": "testing"
+    },
+    {
+      "id": "tdd-coverage",
+      "title": "TDD & code coverage",
+      "world": "testing"
+    },
+    {
+      "id": "three-areas",
+      "title": "Working tree, index & commits",
+      "world": "git"
+    },
+    {
+      "id": "merge-rebase",
+      "title": "Merge vs rebase",
+      "world": "git"
+    },
+    {
+      "id": "reset-revert",
+      "title": "reset vs revert",
+      "world": "git"
+    },
+    {
+      "id": "stash",
+      "title": "git stash",
+      "world": "git"
+    },
+    {
+      "id": "conflicts",
+      "title": "Merge conflicts",
+      "world": "git"
+    },
+    {
+      "id": "branching-workflow",
+      "title": "Workflow, .gitignore & cherry-pick",
+      "world": "git"
+    },
+    {
+      "id": "agile-waterfall",
+      "title": "Agile vs Waterfall",
+      "world": "agile"
+    },
+    {
+      "id": "scrum",
+      "title": "Scrum: roles, events, artifacts",
+      "world": "agile"
+    },
+    {
+      "id": "stories-estimation",
+      "title": "User stories, points & velocity",
+      "world": "agile"
+    },
+    {
+      "id": "kanban",
+      "title": "Kanban",
+      "world": "agile"
+    },
+    {
+      "id": "jira-confluence",
+      "title": "Jira & Confluence",
+      "world": "agile"
+    },
+    {
+      "id": "devops-cicd",
+      "title": "DevOps & CI/CD",
+      "world": "agile"
+    }
+  ],
+  "GUIDE": [
+    {
+      "id": "source-to-process",
+      "title": "1. From source code to a running process"
+    },
+    {
+      "id": "core-java-contracts",
+      "title": "2. Core Java: values, objects, collections, and contracts"
+    },
+    {
+      "id": "class-loading",
+      "title": "3. Class loading, linking, and initialization"
+    },
+    {
+      "id": "bytecode-execution",
+      "title": "4. Bytecode execution, interpretation, and JIT"
+    },
+    {
+      "id": "memory-map",
+      "title": "5. JVM memory: the model and the implementation"
+    },
+    {
+      "id": "objects-references",
+      "title": "6. Objects, references, and reachability"
+    },
+    {
+      "id": "garbage-collection",
+      "title": "7. Garbage collection and memory pressure"
+    },
+    {
+      "id": "threads",
+      "title": "8. Threads, executors, and safe shared state"
+    },
+    {
+      "id": "spring-container",
+      "title": "9. Spring: the container, beans, and proxies"
+    },
+    {
+      "id": "request-lifecycle",
+      "title": "10. One HTTP request, from browser to response"
+    },
+    {
+      "id": "database-transactions",
+      "title": "11. JDBC, pools, ORM, and transactions"
+    },
+    {
+      "id": "deployment",
+      "title": "12. WAR, executable archives, containers, and versions"
+    },
+    {
+      "id": "quality-security",
+      "title": "13. Tests, security, configuration, and reliability"
+    },
+    {
+      "id": "diagnostics",
+      "title": "14. Diagnose symptoms instead of guessing"
+    }
+  ],
+  "SIMULATOR": [
+    {
+      "id": "runtime",
+      "title": "Java runtime"
+    },
+    {
+      "id": "startup",
+      "title": "Spring startup"
+    },
+    {
+      "id": "request",
+      "title": "Requests & transactions"
+    },
+    {
+      "id": "collections",
+      "title": "Collections & identity"
+    },
+    {
+      "id": "concurrency",
+      "title": "Threads & shared state"
+    },
+    {
+      "id": "database",
+      "title": "JPA & database queries"
+    },
+    {
+      "id": "resilience",
+      "title": "Service failures"
+    },
+    {
+      "id": "testing",
+      "title": "Testing behavior"
+    },
+    {
+      "id": "delivery",
+      "title": "Git & safe delivery"
+    }
+  ],
+  "GATE": [
+    {
+      "id": "logic",
+      "title": "Propositions, predicates and quantifiers"
+    },
+    {
+      "id": "sets-relations",
+      "title": "Sets, relations and functions"
+    },
+    {
+      "id": "orders-algebra",
+      "title": "Partial orders, lattices, monoids and groups"
+    },
+    {
+      "id": "graph-math",
+      "title": "Connectivity, matching and colouring"
+    },
+    {
+      "id": "counting",
+      "title": "Counting and inclusion–exclusion"
+    },
+    {
+      "id": "recurrences",
+      "title": "Recurrences and generating functions"
+    },
+    {
+      "id": "linear-systems",
+      "title": "Matrices, rank, determinants and linear systems"
+    },
+    {
+      "id": "eigen-lu",
+      "title": "Eigenvalues, eigenvectors and LU decomposition"
+    },
+    {
+      "id": "calculus",
+      "title": "Limits, continuity, derivatives and extrema"
+    },
+    {
+      "id": "integration",
+      "title": "Integration and area"
+    },
+    {
+      "id": "probability",
+      "title": "Conditional probability, independence and Bayes"
+    },
+    {
+      "id": "distributions",
+      "title": "Random variables, distributions and statistics"
+    },
+    {
+      "id": "boolean",
+      "title": "Boolean algebra and circuit minimization"
+    },
+    {
+      "id": "circuits",
+      "title": "Combinational and sequential circuits"
+    },
+    {
+      "id": "number-representation",
+      "title": "Fixed point, two's complement and floating point"
+    },
+    {
+      "id": "instructions",
+      "title": "Instructions, addressing modes and the ALU"
+    },
+    {
+      "id": "control-io",
+      "title": "Control units, memory interfaces, interrupts and DMA"
+    },
+    {
+      "id": "cache",
+      "title": "Memory hierarchy, cache mapping and performance"
+    },
+    {
+      "id": "pipeline",
+      "title": "Pipelining, hazards and speedup"
+    },
+    {
+      "id": "c-language",
+      "title": "C expressions, pointers and storage"
+    },
+    {
+      "id": "recursion",
+      "title": "Recursion and activation records"
+    },
+    {
+      "id": "linear-structures",
+      "title": "Arrays, lists, stacks and queues"
+    },
+    {
+      "id": "trees-heaps",
+      "title": "Trees, BSTs, binary heaps and graph storage"
+    },
+    {
+      "id": "complexity",
+      "title": "Asymptotic analysis and recurrences"
+    },
+    {
+      "id": "search-sort-hash",
+      "title": "Searching, sorting and hashing"
+    },
+    {
+      "id": "design",
+      "title": "Divide-and-conquer, greedy and dynamic programming"
+    },
+    {
+      "id": "graph-algorithms",
+      "title": "Traversals, MSTs and shortest paths"
+    },
+    {
+      "id": "automata",
+      "title": "Regular expressions, DFA and NFA"
+    },
+    {
+      "id": "cfg-pda",
+      "title": "Context-free grammars and pushdown automata"
+    },
+    {
+      "id": "pumping",
+      "title": "Pumping lemmas and closure proofs"
+    },
+    {
+      "id": "decidability",
+      "title": "Turing machines and undecidability"
+    },
+    {
+      "id": "lexing",
+      "title": "Lexical analysis and tokens"
+    },
+    {
+      "id": "parsing",
+      "title": "FIRST, FOLLOW, LL and LR parsing"
+    },
+    {
+      "id": "translation-runtime",
+      "title": "Syntax-directed translation, intermediate code and runtime"
+    },
+    {
+      "id": "dataflow",
+      "title": "Local optimization and data-flow analysis"
+    },
+    {
+      "id": "processes",
+      "title": "System calls, processes, threads and IPC"
+    },
+    {
+      "id": "synchronization",
+      "title": "Concurrency, semaphores and monitors"
+    },
+    {
+      "id": "deadlock",
+      "title": "Deadlock, resource graphs and safe states"
+    },
+    {
+      "id": "scheduling",
+      "title": "CPU and I/O scheduling"
+    },
+    {
+      "id": "virtual-memory",
+      "title": "Memory management, paging and virtual memory"
+    },
+    {
+      "id": "files",
+      "title": "File systems and allocation"
+    },
+    {
+      "id": "er-relational",
+      "title": "ER modelling, relations and integrity constraints"
+    },
+    {
+      "id": "query-languages",
+      "title": "Relational algebra, tuple calculus and SQL"
+    },
+    {
+      "id": "normalization",
+      "title": "Functional dependencies and normalization"
+    },
+    {
+      "id": "indexing",
+      "title": "File organization, B trees and B+ trees"
+    },
+    {
+      "id": "transactions",
+      "title": "Transactions, serializability and concurrency control"
+    },
+    {
+      "id": "layering-switching",
+      "title": "Layering, switching and performance"
+    },
+    {
+      "id": "link-layer",
+      "title": "Error detection, MAC and Ethernet"
+    },
+    {
+      "id": "routing",
+      "title": "Distance vector and link state routing"
+    },
+    {
+      "id": "ipv4",
+      "title": "IPv4, CIDR, fragmentation and NAT"
+    },
+    {
+      "id": "tcp-sockets",
+      "title": "TCP windows, congestion control and socket API"
+    },
+    {
+      "id": "dns-http",
+      "title": "DNS and HTTP"
+    },
+    {
+      "id": "verbal",
+      "title": "Verbal reasoning and reading comprehension"
+    },
+    {
+      "id": "quantitative",
+      "title": "Ratios, percentages, rates and data interpretation"
+    },
+    {
+      "id": "analytical-spatial",
+      "title": "Analytical and spatial reasoning"
+    }
+  ]
+}

@@ -29,11 +29,23 @@ test("the systems lab animates a complete request and supports manual exploratio
   expect(accessibility.violations).toEqual([]);
 });
 
+async function openTool(page, name) {
+  await expect(page.locator("header.nav")).toBeVisible();
+  const button = page.getByRole("button", { name, exact: true });
+  if (await button.isVisible()) {
+    await button.click();
+    return button;
+  }
+  const menu = page.getByRole("button", { name: "Open menu", exact: true });
+  await menu.click();
+  await page.getByRole("dialog", { name: "Mobile navigation" }).getByRole("button", { name, exact: true }).click();
+  return menu;
+}
+
 test("terminal follows every theme, stays readable and returns keyboard focus", async ({ page }, testInfo) => {
   test.setTimeout(120000);
   await page.goto("/");
-  const opener = page.getByRole("button", { name: "Open terminal", exact: true });
-  await opener.click();
+  const opener = await openTool(page, "Open terminal");
   const dialog = page.getByRole("dialog", { name: "Interactive terminal" });
   await expect(dialog.getByRole("heading", { name: "Raja Mishra", exact: true })).toBeVisible();
   await expect(dialog).toHaveCSS("opacity", "1");
@@ -65,7 +77,7 @@ test("terminal follows every theme, stays readable and returns keyboard focus", 
 test("window controls close, minimize, restore and expand without losing the session", async ({ page }, testInfo) => {
   test.setTimeout(90000);
   await page.goto("/");
-  await page.getByRole("button", { name: "Open terminal", exact: true }).click();
+  await openTool(page, "Open terminal");
   const terminal = page.getByRole("dialog", { name: "Interactive terminal" });
   const input = terminal.getByLabel("Terminal input");
   await input.fill("echo retained-session"); await input.press("Enter");
@@ -93,13 +105,13 @@ test("window controls close, minimize, restore and expand without losing the ses
   await expect(terminal).not.toBeVisible();
   await expect(page.locator(".term-minimized")).toHaveCount(0);
   await page.goto("/java");
-  await page.getByRole("button", { name: "Open terminal", exact: true }).click();
+  await openTool(page, "Open terminal");
   await terminal.getByLabel("Terminal input").fill("chess"); await terminal.getByLabel("Terminal input").press("Enter");
   const puzzle = page.getByRole("dialog", { name: "Chess puzzle studio" });
   await expect(puzzle).toBeVisible();
   await puzzle.getByRole("button", { name: "Close puzzle", exact: true }).click();
   await expect(puzzle).not.toBeVisible();
-  await page.getByRole("button", { name: /^Secrets found:/ }).click();
+  await openTool(page, /^Secrets found:/);
   const secrets = page.getByRole("dialog", { name: "Secrets found" });
   await expect(secrets).toBeVisible();
   await secrets.getByRole("button", { name: "Close secrets", exact: true }).click();

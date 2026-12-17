@@ -3,20 +3,11 @@
   <a href="https://rajamishra.me/" target="_blank">rajamishra.me</a>
 </h2>
 
-A React portfolio and learning site with DSA, Java Backend and GATE CS Arcades.
-
-A cosmic portfolio with a persistent technology universe and falling comets.
-JVM is the core; Java, Spring Boot, PostgreSQL, Kafka, AWS and React/Angular orbit it.
-The opening uses a modest name, an open orbital landscape and a clear path to the work.
-Cosmos is the default; eight additional
-palettes include light, warm normal, dark, extra dark, neon, rose, ocean and forest.
-A guided Java/Spring Boot simulator connects the concepts, with clear reading
-surfaces and controls that pause movement without hiding the planetary scenery.
-
-Chat is a compact logo in the header, with its label on hover or keyboard focus.
-Utilities share the header so floating controls do not cover the reading area.
-Every simulator chapter includes an interactive ray diagram, forward and return
-connections, motion controls, a memory cue and a clear route to the next chapter.
+Raja Mishra’s Java backend portfolio includes the [Systems studio](#systems-studio), [DSA Arcade](https://rajamishra.me/dsa),
+[Java Arcade](https://rajamishra.me/java), [GATE CS course](https://rajamishra.me/gate)
+and [shared learning dashboard](https://rajamishra.me/learning).
+The opening scene places the JVM at the centre of six orbiting technologies.
+Cosmos is the default palette. Visitors can switch themes or pause the animation.
 
 ## Project Overview
 
@@ -40,7 +31,7 @@ history and the live site separately for deployment and external-service status.
 The frontend works without a paid backend. Google sign-in stays unavailable
 until a Firebase project is configured. See
 [free hosting and authentication setup](docs/FREE_HOSTING.md) for activation,
-offline behavior, test commands and options for a later backend. Local files
+offline behavior and test commands. Local files
 describe implementation status, not proof that GitHub or the live deployment
 contains the same version.
 
@@ -57,7 +48,7 @@ Vercel's server environment, never in React variables. AI is off by default.
 - Plain CSS with design tokens (`src/styles/tokens.css`) — no CSS framework
 - Firebase Authentication for optional Google sign-in
 - Playwright and axe-core for production-browser checks
-- Canvas, SVG, WebAudio and the GitHub REST API, all hand-wired
+- Canvas, SVG, Web Audio and the GitHub REST API
 
 ## Getting Started
 
@@ -77,11 +68,14 @@ Append `?skipIntro=1` to skip the startup animation during development.
 | Command | What it does |
 | --- | --- |
 | `npm start` | Dev server |
-| `npm run build` | Production build, then writes `sitemap.xml` and `robots.txt` |
+| `npm run build` | Audit course content, regenerate indexes, build route HTML, validate SEO, prepare the offline release and check size limits |
 | `npm test` | Test suite (watch mode) |
 | `npm run test:ci` | Single run, for CI |
 | `npm run lint` | Check application, tests and build scripts |
 | `npm run check` | Run lint, unit, chat and offline tests, then the production build and SEO/bundle checks |
+| `npm run gate:content` | Check textbook coverage, official keys and solution records |
+| `npm run chat:index` | Refresh chat passages and the compact progress catalog |
+| `npm run search:index` | Refresh supplemental search entries |
 | `npm run test:seo` | Validate sitemap HTML, metadata, fallback links and referenced assets in an existing build |
 | `npm run test:browser -- --workers=1` | Run the production browser suite (build and installed Playwright browsers required) |
 | `npm run data:refresh` | Pull fresh GitHub stats into `public/data/github.json` |
@@ -146,7 +140,7 @@ The technology universe stays visible in the opening; the request-flow
 demonstration opens from the homepage disclosure.
 The About section has an optional engineering atlas. The terminal, chess, project
 details, API console and GitHub activity remain available. API and GitHub sections
-load near the viewport; chess and trophies load when opened. The main background
+load near the viewport. The terminal, chess and trophies load on first use. The main background
 uses a plain reading surface; Neon can show a restrained grid.
 
 After `npm run build`, use `npm run verify:live` to compare the deployed manifest,
@@ -173,8 +167,7 @@ Press <kbd>`</kbd> anywhere. Commands include `whoami`, `skills`, `projects`,
 `coffee`, `hire` and a `sudo` that refuses politely. History with arrow keys,
 tab completion, the lot.
 
-The terminal dispatches predefined app commands; it does not execute operating
-system commands. It also provides navigation into both arcades.
+The terminal runs predefined site commands and can navigate to Java and DSA pages. On smaller screens, open it through the mobile menu. Minimising preserves history.
 
 ### Twelve secrets
 
@@ -185,11 +178,11 @@ footer tells every visitor the hunt exists so nobody leaves without knowing.
 ### Technology universe
 
 The opening background is an orrery with JVM at its core and six technology
-bodies on tilted ellipses. Labels remain visible. Select a technology below the
-scene to highlight its orbit and connection, and read about its role. One body
-has prominent rings. Four staggered comet trails cross the sky; reduced motion,
-the site pause control and hidden tabs stop them. The scene is a visual metaphor
-for the stack, not a measurement of runtime dependencies or astronomical motion.
+bodies on tilted ellipses. Select a technology below the scene to highlight its
+orbit and read about its role. Labels fade as reading content reaches the scene.
+Orbit updates stop when the introduction leaves the viewport. Opening a modal,
+pausing motion, using reduced motion or hiding the tab stops the orbits, rays and
+comets while keeping the technology map in place.
 
 ### Readable skills and appearance
 
@@ -199,7 +192,7 @@ Appearance uses the shared registry in `src/data/themes.json`; palettes and the
 simplified layout are defined in `src/styles/reading.css`. Existing saved theme
 IDs remain compatible. The Konami-code retro mode remains an optional Easter egg.
 
-### Sound with no sound files
+### Sound
 
 Every tone — hovers, clicks, the achievement fanfare — is synthesised live with
 WebAudio oscillators in `src/lib/sound.js`. Off by default, opt in from the
@@ -207,14 +200,10 @@ control dock.
 
 ### Other things worth finding
 
-- An optional Spring Boot startup log at `?intro=1`
 - A chess studio with random puzzles, difficulty settings, legal moves,
   automatic opponent replies and three attempts per puzzle ([details](docs/CHESS_PUZZLES.md))
-- A theme-aware starfield and a gently breathing nebula, with no scroll redraws
-- A 30fps stack orbit and a connected engineering atlas
-- Spring button feedback and a staggered readable headline
-- A live clock in the author's timezone
-- A nudge if you stand still too long
+- A theme-aware starfield and an interactive engineering atlas
+- A home page hint after 50 seconds of inactivity
 - ASCII art and callable functions in the DevTools console
 - A Whitelabel Error Page parody on 404
 
@@ -228,6 +217,30 @@ control dock.
 | <kbd>?</kbd> | Trophy case |
 | Konami code | Retro CRT mode |
 | Type `chess` / `hire` | You will find out |
+
+## Systems studio
+
+Open `/studio` from the header or home page. Select a diagram component to
+jump to its first step, or use Play for a timed walkthrough. Switch the
+scenario to compare the first point of divergence, then answer a question
+to add the lesson to the shared revision schedule.
+
+| Lesson | Compare |
+| --- | --- |
+| `/studio/agent` | An authorized order lookup and an access denial |
+| `/studio/retrieval` | Policy answers with and without usable evidence |
+| `/studio/checkout` | Spring transaction commit and rollback |
+| `/studio/events` | Kafka redelivery and duplicate processing |
+| `/studio/pairs` | Hash table lookups for a target sum |
+| `/studio/cache` | GATE CS cache access times |
+
+These are scripted simulations. The captions work without an API key.
+Optional narration uses the browser's speech service and depends on available
+voices. To add a lesson, extend `src/studio/scenes.json` with five nodes,
+shared steps, both endings and a quiz. Map the icons in `Diagram.js`. Keep
+lesson IDs stable for saved reviews. Run `npm run build` to regenerate the
+search sources, offline assets and route metadata, then
+`npm run test:browser -- e2e/systems.spec.js`.
 
 ## DSA Arcade
 
@@ -283,7 +296,21 @@ separate. The learning dashboard can import previous guest progress into an
 account and export/import both the original backup format and the expanded
 version containing guide lessons, simulator checkpoints and activity.
 
-### Account progress setup and verification
+## GATE CS Arcade
+
+Start at `/gate/learn` for the 2027 syllabus, then use subject practice or the
+timed exam room. The eight CS paper companions cover 2022–2026. They link to the
+official question PDFs and answer keys. Original walkthroughs for all 520
+questions are available in the app. The ten original mocks vary 65 question
+families. Each paper has 65 questions, 100 marks and a 180-minute deadline.
+
+Read the instructions and select the acknowledgement to start. **Save & Next**
+commits a response. **Mark for Review & Next** saves and flags it. Moving via the
+palette discards unsaved edits. The clock continues after leaving or closing the
+tab. Returning after expiry submits the saved answers. Review a result before
+replacing it with a retake. See the [course maintenance guide](src/gate/README.md).
+
+## Account progress setup and verification
 
 Create the `(default)` Cloud Firestore database in Standard edition, production
 mode, in the existing Firebase project. Publish [`firestore.rules`](firestore.rules)
@@ -312,10 +339,20 @@ SDK through browser actions, database writes, a new-browser restore, daily strea
 rendering, and account switching. Emulator wiring is development-only and removed
 from production builds. Java 21 or later is required by the pinned emulator CLI.
 
-### Main routes
+## Main routes
 
 | Route | Page |
 | --- | --- |
+| `/` | Portfolio, projects, experience and contact |
+| `/learning` | Progress, suggested reviews, account, backup and offline tools |
+| `/engineering` | Technical case study |
+| `/gate/learn/:lessonId` | Textbook chapter, solved exercises and self-check |
+| `/gate/practice` | Untimed subject practice |
+| `/gate/papers/:paperId` | Official paper companion, with links such as `#q65` |
+| `/gate/mocks` | Ten timed practice sets |
+| `/gate/test/:paperId` | Instructions, exam, saved result and review |
+| `/gate/progress` | Chapter map, saved attempts and mistakes |
+| `/java/interview` | Interview questions and answers |
 | `/dsa/:slug` | Individual problem and animation player |
 | `/dsa/learn/patterns` | Pattern templates and related problems |
 | `/dsa/learn/roadmap` | Eight-week plan and reviews |
@@ -344,9 +381,9 @@ status is in GitHub Actions.
 | `browser.yml` | push, PR, manual | Production-browser tests on desktop Chromium, 320px mobile Chromium and mobile WebKit |
 | `dependabot.yml` | weekly | Grouped dependency updates |
 
-The GitHub section first uses the live API and falls back to browser cache or the
-snapshot in `public/data/github.json`. The snapshot is refreshed by the scheduled
-workflow and can be out of date; the page shows an offline state if no data loads.
+The GitHub section displays a recent session cache or the daily snapshot in
+`public/data/github.json` while it checks for live updates. The page shows an
+offline state when all sources are unavailable.
 
 ## Build, Tests and Deployment
 
@@ -354,11 +391,20 @@ Run the commands below to check the current source. Production build results
 and gzip budgets are printed by `npm run build`; GitHub Actions shows the latest
 CI and browser-check results.
 
-Browser verification and remaining security/deployment work are recorded in
-[the 9 December project review](docs/PROJECT_REVIEW_2026_12_09.md),
-[the end-to-end audit](docs/END_TO_END_AUDIT.md) and [the project review](docs/PROJECT_REVIEW.md). The old Create React App toolchain
-was replaced with Vite and standalone Jest. Run `npm audit` for the current
-dependency advisory status; package versions and advisories change over time.
+Run the local checks from a clean install. Playwright starts the production
+preview on port 4173 and closes it after the suite. Set `PORT` to change that
+port, or `PLAYWRIGHT_BASE_URL` to target an existing server.
+
+```sh
+npm run check
+npm audit --audit-level=moderate
+npx playwright install chromium webkit
+npm run test:browser -- --workers=3
+```
+
+The [earlier project review](docs/PROJECT_REVIEW_2026_12_09.md) and
+[end-to-end audit](docs/END_TO_END_AUDIT.md) record past checks. Use current
+command output for release decisions.
 
 `npm run test:ci -- --runInBand` runs the existing Jest/React Testing Library
 suite once. It covers app rendering, all DSA example traces and input round
@@ -372,7 +418,12 @@ configuration of those checks alone does not establish they have passed.
 
 `npm run build` writes the static app to `build/`, generates the sitemap and
 offline asset manifest, and enforces gzip bundle budgets. CI runs lint, dependency
-auditing and tests separately; failed build steps or exceeded budgets fail CI.
+auditing and tests separately. The gzip limits are 185 KiB for initial JavaScript,
+25 KiB for initial CSS, 210 KiB for the learning dashboard including its static
+imports, and 800 KiB for all JavaScript. The dashboard uses a generated list of
+titles and IDs so it can show next steps without loading entire courses.
+See [performance checks](docs/PERFORMANCE.md) for before-and-after measurements
+and the motion and interaction tests.
 
 Vercel configuration is in `vercel.json`. When hosting elsewhere, serve the generated
 route HTML at extensionless URLs and use `404.html` with HTTP 404 for unknown paths. The configured
@@ -386,8 +437,8 @@ See [SECURITY.md](SECURITY.md) for supported revisions and private reporting.
 ```
 src/
   components/   nav, footer, control dock, trophy case, command palette
-    background/ the cosmic sky: static starfield, nebula, grid
-    orbital/    the hero orrery
+    background/ starfield, nebula, technology orbits and comets
+    orbital/    request flow and engineering atlas
     easter/     terminal, chess puzzle, idle nudge
     fx/         confetti, achievement toast
     ui/         buttons, headings, reveal primitives
@@ -401,26 +452,34 @@ src/
     data/       worlds, concept cards + bosses per topic, games content
     labs/       Interactive labs and their registry
     pages/      hub, world, lab, This or That, Guess the Output, revision sheet
+  gate/         textbook, past papers, practice questions and timed exams
+  learning/     account sync, backups, offline mode and progress dashboard
+  java-guide/   Java project guide
+  chat/         chat UI and local source search
+  search/       command palette search index
   context/      global state — theme, sound, the secret hunt
   lib/          api, sound, achievements, console egg
   data/         personal content + the orbital system's bodies
   hooks/        reduced motion, scroll spy, konami, magnetic, scramble, idle
   styles/       design tokens, themes, global base
-scripts/        GitHub fetch + sitemap generation
+public/gate-content/  textbook expansions and worked paper solutions
+scripts/        content generators, checks, production preview and integration tests
+api/            optional chat endpoint
+e2e/            Playwright and axe tests
 ```
 
 ## Editing Content
 
 All personal content — bio, skills, experience, projects, social links, and the
-resume access request — lives in `src/data/`. Update those files; the UI and the API console both
-pick up the change. The sitemap generator also uses DSA and Java learning data
-to create page-specific metadata and static fallback content for crawlers.
+resume access request — lives in `src/data/`. The UI and API simulator use these
+files. After a curriculum edit, run `npm run chat:index` and `npm run search:index`
+before testing. Commit regenerated indexes and `src/learning/catalog.json` with
+the edit. A catalog test checks the IDs, titles and course order.
 
 ## Accessibility
 
-Everything decorative gets out of the way. `prefers-reduced-motion` disables the
-entry motion, the starfield, orbital motion, confetti and the boot log. Native system
-cursors remain visible across themes and respect operating-system pointer settings. The hero
-headline carries its complete text for screen readers while words enter visually.
-Focus states are never removed, every overlay is a labelled dialog, and the
-keyboard shortcuts ignore keystrokes aimed at inputs.
+Reduced motion and the pause control keep the static JVM, orbit paths and
+technology bodies visible. Section links respect the visitor's motion setting.
+The browser suite checks keyboard focus, contrast, motion controls, mobile
+layouts, a short landscape exam viewport and offline learning. Live account
+access and assistive technology testing require separate verification.

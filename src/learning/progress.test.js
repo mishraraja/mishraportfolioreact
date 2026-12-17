@@ -4,6 +4,7 @@ import { activityDay, cacheCloudProgress, getBaseline, getProgress, PROGRESS_KIN
 import { mergeProgress } from "./mergeProgress";
 import { startProgressSync } from "./progressSync";
 import { importPreviousProgress } from "./importPrevious";
+import { createBackup, restoreBackup } from "./storage";
 
 const empty = () => Object.fromEntries(PROGRESS_KINDS.map(kind => [kind, null]));
 const dsa = {xp:10,problems:{a:{seen:true,watched:true}},days:[],predict:{right:0,total:0},radarBest:0,last:"a"};
@@ -60,6 +61,23 @@ test("older checkpoints never overwrite a newer step on another device", () => {
   const newer={runtime:{position:4,settings,updatedAt:300}};
   const older={runtime:{position:2,settings,updatedAt:200}};
   expect(mergeProgress("simulator",newer,null,older)).toEqual(newer);
+});
+
+test("a changed local record stays complete when its cloud baseline has disappeared", () => {
+  const local = { ...dsa, xp: 30 };
+  expect(mergeProgress("dsa", null, dsa, local)).toEqual(local);
+});
+
+test("a backup includes pending in-memory work and a successful restore replaces it", () => {
+  setProgress("dsa", dsa);
+  const backup = createBackup();
+  const { result, unmount } = renderHook(() => useProgressState("dsa", dsa));
+  jest.spyOn(Storage.prototype, "setItem").mockImplementationOnce(() => { throw new Error("quota"); });
+  act(() => result.current[1]({ ...dsa, xp: 35 }));
+  expect(createBackup().data.dsa.xp).toBe(35);
+  act(() => restoreBackup(backup));
+  expect(result.current[0].xp).toBe(dsa.xp);
+  unmount();
 });
 
 test("a first failed quiz on another device cannot erase a passed quiz or completed lab", () => {

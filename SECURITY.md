@@ -11,9 +11,17 @@ privately before opening a public issue. Response times are not guaranteed.
 
 ## Deployment boundaries
 
-Learning progress stays in browser storage; Google sign-in does not isolate or
-sync it. Treat imported backups as untrusted data. The API console and Java labs
-are simulations, not backend services.
+Guests use a separate local progress store. With Firebase configured, Google
+sign-in selects a cache scoped to the user's UID. Cloud Firestore synchronises
+seven progress documents under `users/{uid}/learning/{kind}`. Deploy
+[`firestore.rules`](firestore.rules) to enforce ownership, document structure
+and collection size limits. The client also validates nested progress records.
+Scores and streaks are self-reported study data.
+
+Sign-out switches to guest progress. Cached account data may remain on the
+device, so use separate browser profiles on shared computers. Backup files
+contain learning activity and saved answers. Treat imports as untrusted and
+keep exports private. The API console and Java labs run in the browser.
 
 Gemini credentials belong only in server environment variables. AI replies are
 disabled by default. The chat endpoint's in-memory throttling is per function
