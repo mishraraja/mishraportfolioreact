@@ -232,7 +232,7 @@ function Shell() {
           <Route path="/learning/:slug" element={<Suspense fallback={<div className="section" role="status">Loading study tools...</div>}><StudyPage /></Suspense>} />
           <Route path="/learning" element={<Suspense fallback={<div className="section" role="status">Loading learning tools…</div>}><Learning /></Suspense>} />
           <Route path="/engineering" element={<Suspense fallback={<div className="section" role="status">Loading case study…</div>}><Engineering /></Suspense>} />
-          <Route path="/java/simulator" element={<Suspense fallback={<div className="section" role="status">Loading simulator...</div>}><SimulatorRoute /><LearningHistory /></Suspense>} />
+          <Route path="/java/simulator" element={<Suspense fallback={<div className="section" style={{ minHeight: "100vh" }} aria-busy="true" role="status">Loading simulator...</div>}><SimulatorRoute /><LearningHistory /></Suspense>} />
           <Route path="/java-project-guide" element={<Navigate to="/java/guide" replace />} />
           <Route path="/gate/*" element={<Suspense fallback={<div className="section" role="status">Loading GATE CS learning tools…</div>}><GateArcade /><LearningHistory /></Suspense>} />
           <Route
