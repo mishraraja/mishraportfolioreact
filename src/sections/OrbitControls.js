@@ -6,30 +6,45 @@ const wrap = degrees => ((Math.round(degrees) % 360) + 360) % 360;
 export function OrbitControls() {
   const {angle, setAngle} = useSolarScene();
   const drag = useRef(null);
-  const turn = delta => setAngle(current => wrap(current + delta));
-  return <>
-    <div className="orbit-drag" aria-hidden="true"
+  function handleKey(event) {
+    const keys = {
+      ArrowLeft: angle - 1, ArrowDown: angle - 1,
+      ArrowRight: angle + 1, ArrowUp: angle + 1,
+      PageDown: angle - 15, PageUp: angle + 15,
+      Home: 0, End: 359,
+    };
+    if (!Object.hasOwn(keys, event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    setAngle(wrap(keys[event.key]));
+  }
+
+  return (
+    <div className="orbit-drag" role="slider" tabIndex={0} aria-label="Rotate planets"
+      aria-valuemin={0} aria-valuemax={359} aria-valuenow={angle} aria-valuetext={angle + " degrees"}
+      onKeyDown={handleKey}
       onPointerDown={event => {
         if (!event.isPrimary || event.button !== 0) return;
         event.currentTarget.setPointerCapture(event.pointerId);
-        drag.current = { id: event.pointerId, start: event.clientX, angle };
+        drag.current = { id: event.pointerId, start: event.clientX, angle, moved: false };
       }}
       onPointerMove={event => {
         const start = drag.current;
         if (start?.id !== event.pointerId) return;
-        setAngle(wrap(start.angle + 360 * (event.clientX - start.start) / event.currentTarget.clientWidth));
+        const distance = event.clientX - start.start;
+        if (!start.moved && Math.abs(distance) < 4) return;
+        start.moved = true;
+        setAngle(wrap(start.angle + 360 * distance / event.currentTarget.clientWidth));
+      }}
+      onPointerUp={event => {
+        const start = drag.current;
+        if (start?.id !== event.pointerId) return;
+        drag.current = null;
+        if (start.moved) return;
+        const { left, width } = event.currentTarget.getBoundingClientRect();
+        setAngle(wrap(start.angle + (event.clientX < left + width / 2 ? -15 : 15)));
       }}
       onLostPointerCapture={() => { drag.current = null; }}
       onPointerCancel={() => { drag.current = null; }}
     />
-    <div className="orbit-tools" role="group" aria-label="Rotate planets">
-      <button type="button" aria-label="Rotate planets left" onClick={() => turn(-15)}>←</button>
-      <label>Rotate
-        <input type="range" min="0" max="359" value={angle} aria-label="Rotate planets" aria-valuetext={angle + " degrees"}
-          onChange={event => setAngle(Number(event.target.value))} />
-      </label>
-      <button type="button" aria-label="Rotate planets right" onClick={() => turn(15)}>→</button>
-      <button type="button" onClick={() => setAngle(0)}>Reset</button>
-    </div>
-  </>;
+  );
 }
