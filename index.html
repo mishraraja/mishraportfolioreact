@@ -9,7 +9,9 @@
     // Preserve explicit palette choices before paint; Cosmos is the default.
     try {
       const saved = JSON.parse(localStorage.getItem("rm.portfolio.state.v1") || "{}");
-      const themes = { cosmos: "#0b1023", observatory: "#fafbff", solar: "#f4f0e8", nebula: "#242733", deepfield: "#05070c", cyberpunk: "#080b18", supernova: "#fff5f7", ocean: "#eff9fc", forest: "#f0f7ee" };
+      const themes = { cosmos: "#0b1023", observatory: "#fafbff", deepfield: "#05070c", cyberpunk: "#080b18", forest: "#f0f7ee" };
+      const aliases = { solar: "forest", nebula: "deepfield", supernova: "observatory", ocean: "observatory" };
+      if (saved && Object.hasOwn(aliases, saved.theme)) saved.theme = aliases[saved.theme];
       if (saved && saved.themePreferenceVersion === 2 && saved.themeChosen === true && Object.hasOwn(themes, saved.theme)) {
         document.documentElement.dataset.theme = saved.theme;
         document.querySelector('meta[name="theme-color"]').content = themes[saved.theme];

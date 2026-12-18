@@ -50,7 +50,7 @@ test("terminal follows every theme, stays readable and returns keyboard focus", 
   await expect(dialog.getByRole("heading", { name: "Raja Mishra", exact: true })).toBeVisible();
   await expect(dialog).toHaveCSS("opacity", "1");
   const input = dialog.getByLabel("Terminal input");
-  for (const theme of ["cosmos", "observatory", "nebula", "supernova", "deepfield", "solar", "cyberpunk", "ocean", "forest"]) {
+  for (const theme of require("../src/data/themes.json").map(item => item.id)) {
     await input.fill("theme " + theme); await input.press("Enter");
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     const colours = await page.evaluate(() => {
@@ -157,21 +157,21 @@ test("atmosphere and motion preferences persist without delaying the portfolio",
   expect(brand.y).toBeGreaterThan(navigation.y + navigation.height);
   await page.screenshot({ path: testInfo.outputPath("hero-observatory.png") });
   await page.getByRole("button", { name: "Change colour theme" }).click();
-  await page.getByRole("button", { name: "Theme: Neon", exact: true }).click();
+  await page.getByRole("button", { name: "Theme: Developer OS", exact: true }).click();
   await page.getByRole("button", { name: "Change colour theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "cyberpunk");
   await page.getByRole("button", { name: "Pause ambient motion", exact: true }).click();
-  await expect(page.locator(".cosmos__stars")).toHaveCount(1);
+  await expect(page.locator(".workspace-art")).toHaveCount(1);
   await expect(page.locator("html")).toHaveAttribute("data-motion", "paused");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "cyberpunk");
   await expect(page.getByRole("button", { name: "Resume ambient motion" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".cosmos__stars")).toHaveCount(1);
+  await expect(page.locator(".workspace-art")).toHaveCount(1);
   await page.screenshot({ path: testInfo.outputPath("hero-cyberpunk.png") });
   await page.getByRole("button", { name: "Resume ambient motion" }).click();
-  await expect(page.locator(".cosmos__stars")).toHaveCount(1);
+  await expect(page.locator(".workspace-art")).toHaveCount(1);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator(".cosmos__stars")).toHaveCount(1);
+  await expect(page.locator(".workspace-art")).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
 

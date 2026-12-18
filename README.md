@@ -94,14 +94,14 @@ No environment variables are required to start the app. Optional script settings
 
 ### A calmer layout and a clear starting point
 
-Cosmos is the default on first paint. The appearance picker also offers Light,
-Normal (warm paper), Dark (charcoal), Extra dark, Neon, Rose, Ocean and Forest.
-Explicit choices persist, including Light. Unchosen defaults fall back to Cosmos.
-The JVM core, technology bodies and orbit paths remain visible in every palette
-and when motion is paused. Comet trails stop for paused/reduced motion and hidden
-tabs. See [design priorities](AGENTS.md) before changing the layout.
+Cosmos opens with the technology solar system. Apple Minimal uses a light tile layout,
+Developer OS uses a code workspace, Blueprint draws a request diagram and Japanese Zen
+shows a mountain landscape. The palette button also opens accessibility controls
+for text size, line spacing, contrast, extra cues, reading font, focus and motion.
+Choices persist on the device. Pausing Cosmos keeps the bodies and orbits visible.
+See [design priorities](AGENTS.md) before changing the layout.
 
-The homepage places the technology universe in the background without a card.
+The Cosmos homepage places the technology universe in the background without a card.
 An accessible technology selector highlights a body, its orbit and its connection
 to JVM, then explains its role. The request trace opens separately below the
 learning links. This is a conceptual stack map, not an astronomy lesson.
@@ -188,9 +188,8 @@ comets while keeping the technology map in place.
 
 Technology skills are grouped by responsibility: backend, frontend, data/cloud,
 architecture and tools. No hovering over a chart is required to read them.
-Appearance uses the shared registry in `src/data/themes.json`; palettes and the
-simplified layout are defined in `src/styles/reading.css`. Existing saved theme
-IDs remain compatible. The Konami-code retro mode remains an optional Easter egg.
+Appearance uses the shared registry in `src/data/themes.json` and component styles
+in `src/styles/appearance.css`. Older selections migrate to a matching light or dark design. The Konami-code retro mode remains an optional Easter egg.
 
 ### Sound
 

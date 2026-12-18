@@ -1,5 +1,5 @@
 /* A quiet reading surface, with genuinely different brightness choices. */
-:root, [data-theme="observatory"], [data-theme="solar"], [data-theme="supernova"], [data-theme="ocean"], [data-theme="forest"] {
+:root, [data-theme="observatory"], [data-theme="forest"] {
   color-scheme: light;
   --color-void: #e9ecf5; --color-bg: #fafbff; --color-bg-secondary: #f0f2f9;
   --color-surface: #ffffff; --color-surface-hover: #edf0fa; --color-surface-raised: #ffffff;
@@ -13,11 +13,8 @@
   --gradient-nebula: none; --gradient-text: linear-gradient(100deg,var(--color-fg),var(--color-accent-strong));
   --glow-accent: 0 0 0 1px var(--color-accent-border);
 }
-[data-theme="solar"] { --color-bg: #f4f0e8; --color-bg-secondary: #eae4d8; --color-surface: #fffdf8; --color-surface-raised: #fffdf8; --color-surface-hover: #eee7d9; --color-fg: #302c25; --color-fg-muted: #665e50; --color-fg-faint: #706656; --color-border: #dcd4c4; --color-border-strong: #bdb19c; --color-accent: #85530c; --color-accent-strong: #76480b; --color-accent-soft: #f0e2ca; --color-accent-border: #c5a36d; }
-[data-theme="supernova"] { --color-bg: #fff5f7; --color-bg-secondary: #f8e8ee; --color-surface: #fffdfd; --color-surface-hover: #f9e7ef; --color-fg: #392331; --color-fg-muted: #735569; --color-fg-faint: #795668; --color-border: #edd6e0; --color-border-strong: #c99cb1; --color-accent: #a63364; --color-accent-strong: #922653; --color-accent-soft: #f9dfeb; --color-accent-border: #cf8eab; }
-[data-theme="ocean"] { --color-bg: #eff9fc; --color-bg-secondary: #deeff5; --color-surface: #fcfeff; --color-surface-hover: #deeff5; --color-fg: #173d4b; --color-fg-muted: #486674; --color-fg-faint: #4e6975; --color-border: #cbe2ea; --color-border-strong: #91bac9; --color-accent: #006d89; --color-accent-strong: #005c75; --color-accent-soft: #d7edf5; --color-accent-border: #86b8cb; }
 [data-theme="forest"] { --color-bg: #f0f7ee; --color-bg-secondary: #e1eddd; --color-surface: #fcfefb; --color-surface-hover: #e1eddd; --color-fg: #253d2c; --color-fg-muted: #4d6754; --color-fg-faint: #526b58; --color-border: #d1e1cc; --color-border-strong: #9db796; --color-accent: #276541; --color-accent-strong: #205737; --color-accent-soft: #dcebd8; --color-accent-border: #8ab18c; }
-[data-theme="nebula"], [data-theme="deepfield"], [data-theme="cyberpunk"] {
+[data-theme="deepfield"], [data-theme="cyberpunk"] {
   color-scheme: dark; --color-bg: #242733; --color-bg-secondary: #2b303e; --color-surface: #303645; --color-surface-hover: #3a4253; --color-surface-raised: #343b4c;
   --color-void: #171a23; --color-fg: #f1f3fc; --color-fg-muted: #bec6da; --color-fg-faint: #afb9cf;
   --color-border: #454e64; --color-border-strong: #68748c; --color-border-glow: #887bbb;
@@ -112,7 +109,7 @@ html { background: var(--color-bg); }
 .arcade-lede { font-size: 1rem; line-height: 1.85; }
 body .hub__btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .7rem 1.1rem; border: 1px solid var(--color-border-strong); border-radius: 8px; color: var(--color-fg); background: var(--color-surface); font-size: .87rem; font-weight: 500; }
 body .hub__btn--primary { color: var(--color-surface); background: var(--color-accent-strong); border-color: var(--color-accent-strong); }
-[data-theme="nebula"] .hub__btn--primary, [data-theme="deepfield"] .hub__btn--primary, [data-theme="cyberpunk"] .hub__btn--primary { color: var(--color-bg); }
+[data-theme="deepfield"] .hub__btn--primary, [data-theme="cyberpunk"] .hub__btn--primary { color: var(--color-bg); }
 .learning-page { max-width: 1000px; }
 .contact__headline { font-size: clamp(2.5rem,5vw,4rem); }
 .beginner-hub__header { padding: 1.5rem 0 2.5rem; max-width: 750px; }

@@ -6,6 +6,9 @@ import themeOptions from "../data/themes.json";
 
 export const THEMES = themeOptions;
 
+const aliases = { solar: "forest", nebula: "deepfield", supernova: "observatory", ocean: "observatory" };
+const migrate = id => Object.hasOwn(aliases, id) ? aliases[id] : id;
+const defaults = { size: "normal", spacing: "normal", contrast: false, readable: false, focus: false, cues: false };
 const STORAGE_KEY = "rm.portfolio.state.v1";
 export const DEFAULT_THEME = "cosmos";
 
@@ -18,15 +21,21 @@ function readStored() {
     if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
     // Unchosen defaults follow the current art direction; deliberate palette
     // choices remain unchanged, including the light theme.
+    const reading = { ...defaults };
+    for (const key of Object.keys(defaults)) {
+      const value = saved.reading?.[key];
+      if (typeof defaults[key] === "boolean" ? value === true : ["large", "larger"].includes(value)) reading[key] = value;
+    }
+    saved.theme = migrate(saved.theme);
     const themeChosen = saved.themePreferenceVersion === 2 && saved.themeChosen === true;
     const theme = themeChosen && THEMES.some((item) => item.id === saved.theme) ? saved.theme : DEFAULT_THEME;
     return {
-      theme,
+      theme, reading,
       themeChosen,
       soundOn: saved.soundOn === true,
       motionPaused: saved.motionPaused === true,
       unlocked: Array.isArray(saved.unlocked) ? saved.unlocked.filter((id) => getAchievement(id)) : [],
-      seenThemes: Array.isArray(saved.seenThemes) ? saved.seenThemes.filter((id) => THEMES.some((item) => item.id === id)) : [theme],
+      seenThemes: Array.isArray(saved.seenThemes) ? saved.seenThemes.map(migrate).filter((id) => THEMES.some((item) => item.id === id)) : [theme],
     };
   } catch {
     // Private browsing, blocked storage, corrupted JSON — all non-fatal.
@@ -47,6 +56,10 @@ export function ExperienceProvider({ children }) {
 
   const [theme, setThemeState] = useState(stored.theme || DEFAULT_THEME);
   const [themeChosen, setThemeChosen] = useState(Boolean(stored.themeChosen));
+  const [reading, setReading] = useState(stored.reading || defaults);
+  useEffect(() => {
+    for (const [key, value] of Object.entries(reading)) document.documentElement.dataset[key] = value;
+  }, [reading]);
   const [soundOn, setSoundOn] = useState(Boolean(stored.soundOn));
   const [motionPaused, setMotionPaused] = useState(Boolean(stored.motionPaused));
   const toggleMotion = useCallback(() => setMotionPaused((value) => !value), []);
@@ -65,13 +78,13 @@ export function ExperienceProvider({ children }) {
     writeStored({
       theme,
       themeChosen,
-      themePreferenceVersion: 2,
+      themePreferenceVersion: 2, reading,
       soundOn,
       motionPaused,
       unlocked: [...unlocked],
       seenThemes: [...seenThemes],
     });
-  }, [theme, themeChosen, soundOn, motionPaused, unlocked, seenThemes]);
+  }, [theme, themeChosen, reading, soundOn, motionPaused, unlocked, seenThemes]);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-motion", motionPaused ? "paused" : "auto");
@@ -192,7 +205,7 @@ export function ExperienceProvider({ children }) {
       theme,
       setTheme,
       cycleTheme,
-      themes: THEMES,
+      themes: THEMES, reading, setReading,
       soundOn,
       toggleSound,
       motionPaused,
@@ -218,14 +231,14 @@ export function ExperienceProvider({ children }) {
       fireConfetti,
     }),
     [
-      theme, setTheme, cycleTheme, soundOn, toggleSound, motionPaused, toggleMotion, retro, toggleRetro, unlocked,
+      theme, setTheme, cycleTheme, reading, soundOn, toggleSound, motionPaused, toggleMotion, retro, toggleRetro, unlocked,
       unlock, hasUnlocked, resetProgress, terminalOpen, trophyOpen, chessOpen,
       confettiBurst, fireConfetti,
     ]
   );
 
   return (
-    <MotionPreferenceContext.Provider value={motionPaused}>
+    <MotionPreferenceContext.Provider value={motionPaused || reading.focus}>
       <ExperienceContext.Provider value={value}>{children}</ExperienceContext.Provider>
     </MotionPreferenceContext.Provider>
   );

@@ -1,3 +1,4 @@
+import { useExperience } from "../../context/ExperienceContext";
 import { useEffect, useRef, useState } from "react";
 import { useScrollLocked } from "../../hooks/useLockBodyScroll";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
@@ -8,6 +9,11 @@ import { useLocation } from "react-router-dom";
 
 /** The sky is painted on resize/theme change, never in a scrolling frame loop. */
 export function CosmicBackground() {
+  const { theme, reading } = useExperience();
+  return theme === "cosmos" && !reading.focus ? <Sky /> : <div className="theme-paper" aria-hidden="true" />;
+}
+
+function Sky() {
   const { pathname } = useLocation();
   const canvasRef = useRef(null);
   const locked = useScrollLocked();

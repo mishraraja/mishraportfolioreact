@@ -56,7 +56,7 @@ function IconPalette() {
  */
 export function ControlDock({ onAction }) {
   const {
-    themes, theme, setTheme, soundOn, toggleSound,
+    themes, theme, setTheme, reading, setReading, soundOn, toggleSound,
     setTerminalOpen, setTrophyOpen, unlockedCount, total, motionPaused, toggleMotion,
   } = useExperience();
 
@@ -69,9 +69,10 @@ export function ControlDock({ onAction }) {
     function onKey(event) {
       if (event.key === "Escape") { setPaletteOpen(false); paletteButton.current?.focus(); }
     }
+    document.addEventListener("focusin", outside);
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", onKey);
-    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", onKey); };
+    return () => { document.removeEventListener("focusin", outside); document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", onKey); };
   }, [paletteOpen]);
   const pct = Math.round((unlockedCount / total) * 100);
 
@@ -90,7 +91,7 @@ export function ControlDock({ onAction }) {
           onPointerEnter={sfx.hover}
           aria-expanded={paletteOpen}
           aria-label="Change colour theme"
-          data-tip="Theme"
+          data-tip="Themes & accessibility"
         >
           <IconPalette />
         </button>
@@ -98,13 +99,13 @@ export function ControlDock({ onAction }) {
         <AnimatePresence>
           {paletteOpen ? (
             <motion.div
-              className="dock__palette"
+              className="dock__palette" role="group" aria-label="Themes and accessibility"
               initial={{ opacity: 0, x: 10, scale: 0.95 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: 10, scale: 0.95 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             >
-              <p className="dock__palette-title">Appearance</p>
+              <p className="dock__palette-title">Choose your theme</p>
               {themes.map((t) => (
                 <button
                   key={t.id}
@@ -116,11 +117,17 @@ export function ControlDock({ onAction }) {
                   aria-label={"Theme: " + t.label}
                   aria-pressed={theme === t.id}
                 >
-                  <span className="dock__swatch-dot" aria-hidden="true" />
+                  <span className={"preview preview-" + t.id} aria-hidden="true" />
                   <span className="dock__swatch-label">{t.label}<small>{t.description}</small></span>
+                  {theme === t.id && <span aria-hidden="true">{"\u2713"}</span>}
                 </button>
               ))}
-              <p className="dock__palette-hint">Press T to cycle</p>
+              <details className="reading-settings"><summary>Accessibility</summary>
+                {Object.entries({size:"Text size", spacing:"Line spacing"}).map(([key, label]) => <label key={key}>{label}<select value={reading[key]} onChange={e => setReading({...reading, [key]: e.target.value})}>
+                  <option value="normal">Default</option><option value="large">Large</option><option value="larger">Larger</option></select></label>)}
+                {Object.entries({contrast:"High contrast", cues:"Extra visual cues", readable:"Easy reading font", focus:"Focus mode"}).map(([key, label]) => <label key={key}>{label}<input type="checkbox" checked={reading[key]} onChange={() => setReading({...reading, [key]: !reading[key]})} /></label>)}
+                <label>Pause motion<input type="checkbox" checked={motionPaused} onChange={toggleMotion} /></label>
+              </details>
             </motion.div>
           ) : null}
         </AnimatePresence>

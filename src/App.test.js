@@ -77,7 +77,7 @@ describe("terminal", () => {
     fireEvent.change(input, { target: { value: "theme cyberpunk" } });
     fireEvent.keyDown(input, { key: "Enter" });
     expect(document.documentElement).toHaveAttribute("data-theme", "cyberpunk");
-    expect(within(dialog).getByText("Neon")).toBeInTheDocument();
+    expect(within(dialog).getByText("Developer OS")).toBeInTheDocument();
     expect(within(dialog).getByText("Theme set to cyberpunk.")).toBeInTheDocument();
   });
 

@@ -21,12 +21,12 @@ test("the theme choices have distinct brightness, remain readable and persist", 
     expect(rect.x + rect.width).toBeLessThanOrEqual(page.viewportSize().width + 1);
   }
   expect(new Set(backgrounds).size).toBe(themes.length);
-  await page.getByRole("button", { name: "Theme: Ocean", exact: true }).click();
+  await page.getByRole("button", { name: "Theme: Japanese Zen", exact: true }).click();
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "ocean");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "forest");
   const report = await new AxeBuilder({ page }).include("main").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
   expect(report.violations).toEqual([]);
-  await page.screenshot({ path: testInfo.outputPath("new-home-ocean.png") });
+  await page.screenshot({ path: testInfo.outputPath("new-home-forest.png") });
   const konami = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
   for (const key of konami) await page.keyboard.press(key);
   await expect(page.locator("html")).toHaveAttribute("data-retro", "on");
