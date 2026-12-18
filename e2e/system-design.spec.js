@@ -3,7 +3,7 @@ const AxeBuilder = require("@axe-core/playwright").default;
 
 test("design lab accounts for load, failures, recovery and routing", async ({ page }) => {
   await page.goto("/java?skipIntro=1");
-  await page.locator(".design-entry").click();
+  await page.getByRole("link", { name: /^System design playground/i }).click();
   const lab = page.locator(".sd-lab");
   const choose = name => lab.getByRole("button", { name, exact: true }).click();
   const metrics = lab.getByRole("status").locator("b");
