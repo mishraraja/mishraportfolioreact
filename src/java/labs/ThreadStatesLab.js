@@ -161,7 +161,7 @@ export function ThreadStatesLab({ complete }) {
 
   return (
     <div className="lab tstate">
-      <Panel title={"getState() → " + sim.state} className="tstate__diagram">
+      <Panel title={"getState() → " + sim.state} className="tstate__diagram" tabIndex={0}>
         <svg viewBox="0 0 640 300" className="tstate__svg" role="img" aria-label={"Thread state diagram. Current state: " + sim.state}>
           <defs>
             <marker id="ts-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">

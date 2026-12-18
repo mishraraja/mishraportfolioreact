@@ -207,7 +207,7 @@ export default function JavaProjectGuide() {
             ))}
           </ol>
           <div className="jguide-stage-detail" ref={stageRef} tabIndex={0} aria-live="polite" aria-atomic="true">
-            <div className="jguide-stage-detail__body" data-reading-content>
+            <div className="jguide-stage-detail__body" data-reading-content tabIndex={0} role="region" aria-label="Java project stage">
             <span className="jguide-label">Stage {String(stepIndex + 1).padStart(2, "0")} · {step.lane}</span>
             <h3>{step.title}</h3>
             <p>{step.happens}</p>

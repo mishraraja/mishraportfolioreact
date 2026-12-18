@@ -191,7 +191,7 @@ export function RaceLab({ complete }) {
     return (
       <Panel key={name} title={"Thread " + name} className="race__thread">
         <span className={"lab-chip" + chip}>{label}</span>
-        <pre className="lab-code">
+        <pre className="lab-code" tabIndex={0} role="group" aria-label="Java source">
           {program.map((ins, i) => {
             let cls = "";
             if (t.status === "done") cls = " is-done";

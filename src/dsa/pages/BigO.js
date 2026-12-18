@@ -210,7 +210,7 @@ export function BigO() {
 
         <details className="bigo-table">
           <summary>Show these numbers as a table</summary>
-          <div className="ltable-wrap">
+          <div className="ltable-wrap" tabIndex={0} role="group" aria-label="Operation counts">
             <table className="ltable">
               <thead>
                 <tr>
@@ -240,7 +240,7 @@ export function BigO() {
           Read the constraints, know the target
         </h2>
         <p className="arcade-section__sub">The input limits in a problem statement quietly tell you which complexity the intended solution has.</p>
-        <div className="ltable-wrap">
+        <div className="ltable-wrap" tabIndex={0} role="group" aria-label="Input constraints">
           <table className="ltable">
             <thead>
               <tr>
@@ -269,7 +269,7 @@ export function BigO() {
           Data structure cheat sheet
         </h2>
         <p className="arcade-section__sub">What each operation costs — with the Java class you'd actually use.</p>
-        <div className="ltable-wrap">
+        <div className="ltable-wrap" tabIndex={0} role="group" aria-label="Data structures">
           <table className="ltable ltable--dense">
             <thead>
               <tr>

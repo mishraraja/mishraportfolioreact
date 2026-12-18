@@ -79,7 +79,7 @@ export function TreeView({ panel }) {
   });
 
   return (
-    <div className="tvw-scroll">
+    <div className="tvw-scroll" tabIndex={0} role="group" aria-label="Tree visualization">
       <svg className="tvw" viewBox={`0 0 ${svgW} ${svgH}`} width={svgW} height={svgH} role="img" aria-label={`Tree with ${nodes.length} nodes`}>
         <g>
           {nodes

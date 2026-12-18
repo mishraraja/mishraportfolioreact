@@ -41,3 +41,15 @@ test("header and simulator fit across breakpoints including landscape",async({pa
     expect(errors,String(width)).toEqual([]);
   }
 });
+
+test("keyboard scrolling reaches wide diagrams and Java tables",async({page},info)=>{
+  test.skip(info.project.name!=="chromium-small-mobile","Exercise the narrow keyboard layout once.");
+  for(const [route,selector] of [["/dsa/3sum",".av-scroll"],["/java/lab/isolation",".iso__matrix-wrap"],["/java/lab/thread-states",".tstate__diagram"],["/java/lab/equals-hashcode","pre.lab-code"]]){
+    await page.goto(route+"?skipIntro=1");
+    const target=page.locator(selector).first();
+    await expect(target).toHaveAttribute("tabindex","0");
+    await target.focus();
+    await target.press("ArrowRight");
+    await expect.poll(()=>target.evaluate(node=>node.scrollLeft)).toBeGreaterThan(0);
+  }
+});

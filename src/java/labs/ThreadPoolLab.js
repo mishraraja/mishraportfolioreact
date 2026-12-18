@@ -179,7 +179,7 @@ export function ThreadPoolLab({ complete }) {
   return (
     <div className="lab tpool">
       <Segmented label="Pool" options={Object.entries(PRESETS).map(([id, v]) => ({ id, label: v.label }))} value={preset} onChange={changePreset} />
-      <pre className="lab-code">
+      <pre className="lab-code" tabIndex={0} role="group" aria-label="Java source">
         <span className="lab-code__line">{"ExecutorService pool ="}</span>
         <span className="lab-code__line">{"    " + p.code + ";"}</span>
       </pre>

@@ -60,7 +60,7 @@ export function Patterns() {
           The signal decoder
         </h2>
         <p className="arcade-section__sub">Read the problem, find the phrase, reach for the pattern.</p>
-        <div className="ltable-wrap">
+        <div className="ltable-wrap" tabIndex={0} role="group" aria-label="Pattern guide">
           <table className="ltable">
             <thead>
               <tr>

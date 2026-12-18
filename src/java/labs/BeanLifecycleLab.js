@@ -184,7 +184,7 @@ export function BeanLifecycleLab({ complete }) {
       <Panel title="Part 2 · Singleton vs prototype">
         <div className="lab-grid">
           <div className="bean__card">
-            <pre className="lab-code">
+            <pre className="lab-code" tabIndex={0} role="group" aria-label="Java source">
               {CART_CODE.map((line, i) => (
                 <span key={i} className="lab-code__line">
                   {line}
@@ -196,7 +196,7 @@ export function BeanLifecycleLab({ complete }) {
             </Btn>
           </div>
           <div className="bean__card">
-            <pre className="lab-code">
+            <pre className="lab-code" tabIndex={0} role="group" aria-label="Java source">
               {REPORT_CODE.map((line, i) => (
                 <span key={i} className="lab-code__line">
                   {line}

@@ -22,7 +22,7 @@ export function IntervalView({ panel }) {
   const ticks = niceTicks(min, max);
 
   return (
-    <div className="ivw-scroll">
+    <div className="ivw-scroll" tabIndex={0} role="group" aria-label="Interval visualization">
       <div className="ivw">
         {hasLabels ? (
           <div className="ivw__labels" aria-hidden="true">

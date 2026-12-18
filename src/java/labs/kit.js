@@ -4,9 +4,9 @@ import "./Labs.css";
 
 /** The little building blocks every lab is made of. */
 
-export function Panel({ title, className = "", children }) {
+export function Panel({ title, className = "", children, tabIndex }) {
   return (
-    <section className={"lab-panel " + className}>
+    <section className={"lab-panel " + className} tabIndex={tabIndex} aria-label={tabIndex === 0 ? title : undefined}>
       {title ? <h3 className="lab-panel__title">{title}</h3> : null}
       {children}
     </section>

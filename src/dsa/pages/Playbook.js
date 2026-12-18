@@ -178,7 +178,7 @@ export function Playbook() {
           ))}
         </div>
         <div className="acard phase-detail" role="tabpanel" ref={readingRef} tabIndex={0}>
-          <div className="phase-detail__body" data-reading-content>
+          <div className="phase-detail__body" data-reading-content tabIndex={0} role="region" aria-label="Interview phase">
           <div>
             <h3>
               {current.icon} {current.title} <span className="phase__time">{current.time}</span>

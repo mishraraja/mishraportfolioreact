@@ -149,7 +149,7 @@ export function RequestJourneyLab({ complete }) {
     <div className="lab journey lab-workspace" data-reading-workspace>
       <div ref={readingRef} className="lab-workspace__scene" tabIndex={0} role="region" aria-label="Request journey">
       <Segmented label="Scenario" options={Object.entries(SCENARIOS).map(([id, v]) => ({ id, label: v.label }))} value={scenario} onChange={choose} />
-      <pre className="lab-code">
+      <pre className="lab-code" tabIndex={0} role="group" aria-label="Java source">
         <span className="lab-code__line">{s.request}</span>
       </pre>
 

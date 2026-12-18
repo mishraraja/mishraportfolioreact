@@ -155,7 +155,7 @@ export function EqualsHashCodeLab({ complete }) {
               override hashCode()
             </Toggle>
           </div>
-          <pre className="lab-code" aria-label="The Employee class">
+          <pre className="lab-code" tabIndex={0} role="group" aria-label="The Employee class">
             <span className="lab-code__line">{"class Employee {"}</span>
             <span className="lab-code__line">{"    final int id;  final String name;"}</span>
             <span className="lab-code__line"> </span>
