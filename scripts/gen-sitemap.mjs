@@ -322,6 +322,26 @@ function replaceMeta(html, attribute, key, content) {
   return html.replace(selector, `<meta ${attribute}="${key}" content="${escapeHtml(content)}" />`);
 }
 
+// Start the simulator's static dependencies alongside the application shell.
+// Dynamic imports (chapter labs and other arcades) remain on demand.
+async function simulatorHints() {
+  const vite = JSON.parse(await readFile(resolve(BUILD, ".vite/manifest.json"), "utf8"));
+  const visited = new Set();
+  const hints = new Set();
+  function visit(key) {
+    if (visited.has(key)) return;
+    visited.add(key);
+    const chunk = vite[key];
+    for (const dependency of chunk.imports || []) visit(dependency);
+    hints.add('<link rel="modulepreload" crossorigin href="/' + chunk.file + '" />');
+    for (const file of chunk.css || []) hints.add('<link rel="preload" as="style" crossorigin href="/' + file + '" />');
+  }
+  visit("index.html");
+  hints.clear();
+  visit("src/java/simulator/Simulator.js");
+  return [...hints].join("\n");
+}
+
 async function writeRouteDocuments(routes) {
   // Remove our prior fallback when `npm run sitemap` is used on an existing
   // build. Otherwise every regenerated route would inherit homepage content.
@@ -373,6 +393,7 @@ async function writeRouteDocuments(routes) {
     html = replaceMeta(html, "property", "og:description", description);
     html = replaceMeta(html, "name", "twitter:title", title);
     html = replaceMeta(html, "name", "twitter:description", description);
+    if (route.path === "/java/simulator") html = html.replace("</head>", (await simulatorHints()) + "\n</head>");
     html = withFallback(html, fallback);
 
     const output = resolve(BUILD, route.path.slice(1) + ".html");

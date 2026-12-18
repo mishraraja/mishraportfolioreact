@@ -27,7 +27,18 @@ export function useScrollSpy(ids, enabled = true) {
     );
 
     elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    // The homepage can commit its lower sections after the hero.
+    const main = document.getElementById("main");
+    const pending = new Set(ids.filter(id => !document.getElementById(id)));
+    const additions = new MutationObserver(() => {
+      for (const id of pending) {
+        const section = document.getElementById(id);
+        if (section) { observer.observe(section); pending.delete(id); }
+      }
+      if (!pending.size) additions.disconnect();
+    });
+    if (main && pending.size) additions.observe(main, {childList:true});
+    return () => { observer.disconnect(); additions.disconnect(); };
   }, [ids, enabled]);
 
   return activeId;

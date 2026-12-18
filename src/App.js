@@ -1,4 +1,4 @@
-import { useEffect, useState, lazy, Suspense } from "react";
+import { useDeferredValue, useEffect, useState, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { ExperienceProvider, useExperience } from "./context/ExperienceContext";
@@ -50,6 +50,7 @@ const DsaArcade = lazy(() => import("./dsa/DsaArcade"));
 
 // The Backend Arcade — Java, Spring, SQL, testing and Git as cards, labs and
 // games — loads the same way.
+const SimulatorRoute = lazy(() => import("./java/simulator/Simulator"));
 const JavaArcade = lazy(() => import("./java/JavaArcade"));
 const Studio = lazy(() => import("./studio/Studio"));
 const StudyPage = lazy(() => import("./learning/study/StudyPage"));
@@ -59,6 +60,10 @@ const GateArcade = lazy(() => import("./gate/GateArcade"));
 
 function Home() {
   const location = useLocation();
+  // Give the interactive opening scene its own first paint. Deep links need
+  // their target in the first commit, before the scroll effect runs.
+  const deferred = useDeferredValue(true, false);
+  const showSections = deferred || Boolean(location.hash || location.state?.scrollTo);
 
   // Section links followed from another page arrive with the section to land on.
   useEffect(() => {
@@ -76,6 +81,7 @@ function Home() {
   return (
     <>
       <Hero />
+      {showSections && <>
       <About />
       <Experience />
       <Projects />
@@ -87,6 +93,7 @@ function Home() {
         <GithubActivity />
       </DeferredSection>
       <Contact />
+      </>}
     </>
   );
 }
@@ -225,6 +232,7 @@ function Shell() {
           <Route path="/learning/:slug" element={<Suspense fallback={<div className="section" role="status">Loading study tools...</div>}><StudyPage /></Suspense>} />
           <Route path="/learning" element={<Suspense fallback={<div className="section" role="status">Loading learning tools…</div>}><Learning /></Suspense>} />
           <Route path="/engineering" element={<Suspense fallback={<div className="section" role="status">Loading case study…</div>}><Engineering /></Suspense>} />
+          <Route path="/java/simulator" element={<Suspense fallback={<div className="section" role="status">Loading simulator...</div>}><SimulatorRoute /><LearningHistory /></Suspense>} />
           <Route path="/java-project-guide" element={<Navigate to="/java/guide" replace />} />
           <Route path="/gate/*" element={<Suspense fallback={<div className="section" role="status">Loading GATE CS learning tools…</div>}><GateArcade /><LearningHistory /></Suspense>} />
           <Route

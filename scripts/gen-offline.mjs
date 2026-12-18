@@ -7,7 +7,7 @@ const manifest = JSON.parse(await readFile(resolve(build, "asset-manifest.json")
 // browsers cannot use that redirected response for an offline navigation.
 const contentFiles=[];
 for(const group of ["book","solutions"])for(const file of await readdir(resolve(build,"gate-content",group)))if(file.endsWith(".json"))contentFiles.push(`/gate-content/${group}/${file}`);
-const assets = [...new Set(["/", "/favicon.svg", "/gate-syllabus-2027.pdf", ...contentFiles, ...Object.values(manifest.files).filter((path) => /\.(js|css|json)$/.test(path))])].sort();
+const assets = [...new Set(["/", "/favicon.svg", "/fonts/inter-latin.woff2", "/fonts/space-grotesk-latin.woff2", "/gate-syllabus-2027.pdf", ...contentFiles, ...Object.values(manifest.files).filter((path) => /\.(js|css|json)$/.test(path))])].sort();
 const hash = createHash("sha256");
 let bytes = 0;
 for (const asset of assets) {

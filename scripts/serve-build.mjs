@@ -8,7 +8,7 @@ const root = path.resolve("build");
 const port = Number(process.env.PORT || 4173);
 const deployment = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
 const securityHeaders = Object.fromEntries(deployment.headers.find((rule) => rule.source === "/(.*)").headers.map(({ key, value }) => [key, value]));
-const types = { ".wasm": "application/wasm", ".bin": "application/octet-stream", ".txt": "text/plain", ".mp3": "audio/mpeg", ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".pdf": "application/pdf" };
+const types = { ".woff2": "font/woff2", ".wasm": "application/wasm", ".bin": "application/octet-stream", ".txt": "text/plain", ".mp3": "audio/mpeg", ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".pdf": "application/pdf" };
 async function serve(req, res) {
   for (const [key, value] of Object.entries(securityHeaders)) res.setHeader(key, value);
   try {

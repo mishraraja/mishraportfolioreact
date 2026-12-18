@@ -31,6 +31,17 @@ function parse(kind, value) {
 export function getProgress(kind, uid = owner) {
   try { return parse(kind, rawProgress(progressKey(kind, uid))); } catch { return null; }
 }
+// Subscribe to one stored value. Checkpoint updates must not invalidate
+// unrelated activity summaries and review lists.
+export function useProgressValue(kind) {
+  const read = useCallback(() => {
+    try { return rawProgress(progressKey(kind)); } catch { return null; }
+  }, [kind]);
+  const raw = useSyncExternalStore(subscribeProgress, read, () => null);
+  return useMemo(() => {
+    try { return parse(kind, raw); } catch { return null; }
+  }, [kind, raw]);
+}
 export function getBaseline(kind, uid = owner) {
   try { return parse(kind, rawProgress(baseKey(kind, uid))); } catch { return null; }
 }
