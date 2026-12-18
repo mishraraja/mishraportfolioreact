@@ -38,7 +38,7 @@ test("simulator keeps the selected content and playback together at normal zoom"
     await expect(page.locator(".simulator__readout")).toContainText("Compile");
     const diagram = page.getByRole("button", { name: "Diagram", exact: true });
     if (await diagram.isVisible()) await diagram.click();
-    await page.getByRole("button", { name: "Explore GC", exact: true }).click();
+    await page.getByRole("button", { name: /^GC\b/ }).click();
     await fits(page, page.locator(".simulator__controls"));
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   }

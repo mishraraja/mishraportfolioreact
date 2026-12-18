@@ -1,3 +1,4 @@
+import { OrbitControls } from "./OrbitControls";
 import { ThemeScene, sceneTitle } from "./ThemeScene";
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -82,8 +83,7 @@ export function Hero() {
           <div className="arrival__actions"><Link to="/java" className="arrival__primary">Explore Java Arcade <span aria-hidden="true">↗</span></Link><a href="#projects" className="arrival__secondary">View selected work <span aria-hidden="true">↗</span></a></div>
           <a className="arrival__about-link" href="#about">A little about me <span aria-hidden="true">↓</span></a>
         </div>
-        <div className="arrival__space" ref={sky} aria-hidden="true"><ThemeScene theme={theme}/><span className="arrival__sky-boundary" ref={skyBoundary} /></div>
-        {theme === "cosmos" && <div className="arrival__orbit-caption"><span className="arrival__crosshair" aria-hidden="true">+</span><span>From code to production.<br /><strong>Six tools orbit the JVM.</strong></span></div>}
+        <div className="arrival__space" ref={sky} aria-hidden={theme !== "cosmos"}>{theme === "cosmos" ? <OrbitControls /> : <ThemeScene theme={theme}/>}<span className="arrival__sky-boundary" ref={skyBoundary} /></div>
         <div className="arrival__scene-index"><span>01 / {sceneTitle(theme)}</span><span>Explore the stack below ↓</span></div>
       </div>
       <div className="arrival__reading">

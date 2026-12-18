@@ -8,7 +8,7 @@ test("the shared navigation and footer work on deep links and at home", async ({
   await expect(page.locator(".aws-course h1")).toBeVisible();
   const audit = await new AxeBuilder({ page })
     .include("header.nav").include("footer.footer").include(".site-chat-launch")
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   expect(audit.violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([]);
 
   const mobile = header.getByRole("button", { name: "Open menu" });

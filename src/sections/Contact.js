@@ -56,7 +56,7 @@ export function Contact() {
               className={"contact__email " + (copied ? "contact__email--copied" : "")}
               onClick={copyEmail}
               onPointerEnter={sfx.hover}
-              aria-label={"Copy email address " + email}
+              aria-live="polite"
             >
               <span className="contact__email-text">{email}</span>
               <span className="contact__email-action">
@@ -104,22 +104,6 @@ export function Contact() {
           ) : null}
         </Reveal>
 
-        <Reveal delay={0.32} className="contact__links">
-          {profile.social.github ? (
-            <a href={profile.social.github} target="_blank" rel="noreferrer" onPointerEnter={sfx.hover}>
-              GitHub
-            </a>
-          ) : null}
-          <a href={profile.social.linkedin} target="_blank" rel="noreferrer" onPointerEnter={sfx.hover}>
-            LinkedIn
-          </a>
-          <a href={profile.social.twitter} target="_blank" rel="noreferrer" onPointerEnter={sfx.hover}>
-            Twitter
-          </a>
-          <a href={profile.social.instagram} target="_blank" rel="noreferrer" onPointerEnter={sfx.hover}>
-            Instagram
-          </a>
-        </Reveal>
       </div>
     </section>
   );

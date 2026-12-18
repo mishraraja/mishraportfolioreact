@@ -33,6 +33,7 @@ import "./styles/base.css";
 import "./styles/interface.css";
 import "./styles/reading.css";
 import "./styles/appearance.css";
+import "./styles/shell.css";
 
 const Terminal = lazy(() => import("./components/easter/Terminal").then(m => ({ default: m.Terminal })));
 const TrophyCase = lazy(() => import("./components/TrophyCase").then((m) => ({ default: m.TrophyCase })));

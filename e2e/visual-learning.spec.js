@@ -62,9 +62,9 @@ test("ray diagrams explain connections, support keyboard exploration and pause m
   if (await page.getByRole("button",{name:"Close menu",exact:true}).isVisible()) await page.keyboard.press("Escape");
   await diagram.scrollIntoViewIfNeeded();
   await expect(diagram).toHaveAttribute("data-flowing","true");
-  await page.getByRole("button", { name: "Explore Source", exact: true }).focus();
+  await page.getByRole("button", { name: /^Source\b/ }).focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("button", { name: "Explore Bytecode", exact: true })).toBeFocused();
+  await expect(page.getByRole("button", { name: /^Bytecode\b/ })).toBeFocused();
   await expect(page.locator(".simulator__readout")).toContainText("Compile source to class files");
   await expect(page.getByRole("list", { name: "Selected component connections" })).toContainText("compile");
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -80,7 +80,7 @@ test("ray diagrams explain connections, support keyboard exploration and pause m
   await page.screenshot({ path: testInfo.outputPath("ray-diagram-runtime.png") });
   const chapters = page.getByRole("navigation", { name: "Simulator chapters" });
   await chapters.getByRole("button", { name: /Collections & identity/ }).click();
-  await page.getByRole("button", { name: "Explain Equality", exact: true }).click();
+  await page.getByRole("button", { name: /^Equality\b/ }).click();
   await expect(diagram.locator("figcaption")).toContainText("The map checks whether a key matches.");
   await expect(page.getByRole("complementary", { name: "Remember this" })).toContainText("Hash locates a bucket");
 });

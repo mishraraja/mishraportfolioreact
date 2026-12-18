@@ -46,6 +46,7 @@
     "test:seo": "node scripts/validate-seo-build.mjs",
     "check": "npm run lint && npm run test:ci -- --runInBand && npm run test:chat && npm run test:offline && npm run build",
     "test:browser": "playwright test",
+    "test:accessibility": "node scripts/audit-accessibility.mjs",
     "test:offline": "node --test scripts/offline-worker.test.cjs",
     "test": "jest --watch",
     "test:ci": "jest --ci --watch=false",

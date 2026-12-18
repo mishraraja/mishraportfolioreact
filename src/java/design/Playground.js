@@ -55,7 +55,7 @@ function Network({ config, result }) {
       const slot = order[id];
       const warning = [0, rejected, failure === "server", backlog, missed || failure === "database", 0][id];
       return <button key={name} type="button" data-alert={Boolean(warning)}
-        aria-label={name + ", " + labels[id] + ". Select to move to the next slot"}
+        aria-description="Select to move to the next slot"
         style={{ left: slots[slot][0] / 3.3 + "%", top: slots[slot][1] / 2 + "%" }}
         onPointerDown={event => {
           drag.current = { id };

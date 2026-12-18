@@ -517,6 +517,14 @@ the edit. A catalog test checks the IDs, titles and course order.
 
 ## Accessibility
 
+Drag horizontally over the Cosmos scene or use the rotation buttons, slider and Reset.
+The slider supports arrow keys. Vertical scrolling remains available on touch screens.
+
+After building, run `npm run test:accessibility` for automated axe checks on the sitemap.
+Pass paths after `--` to limit the scan and set AUDIT_WIDTH to test another viewport.
+The scan covers initial page states and WCAG A and AA rules through 2.2. Manually
+verify keyboard operation, zoom, screen readers, media alternatives and dynamic states.
+
 Reduced motion and the pause control keep the static JVM, orbit paths and
 technology bodies visible. Section links respect the visitor's motion setting.
 The browser suite checks keyboard focus, contrast, motion controls, mobile

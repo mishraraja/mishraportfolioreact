@@ -31,9 +31,9 @@ describe("page shell", () => {
     expect(document.documentElement.getAttribute("data-theme")).toBe("cosmos");
   });
 
-  test("exposes the site controls toolbar", () => {
+  test("groups independently tabbable site controls", () => {
     render(<App />);
-    expect(screen.getByRole("toolbar", { name: /site controls/i })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: /site controls/i })).toBeInTheDocument();
   });
 });
 

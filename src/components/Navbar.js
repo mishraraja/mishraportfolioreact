@@ -6,7 +6,6 @@ import { profile } from "../data/profile";
 import { useScrollSpy } from "../hooks/useScrollSpy";
 import { useLockBodyScroll } from "../hooks/useLockBodyScroll";
 import "./Navbar.css";
-import { WindowControls } from "./ui/WindowControls";
 import { ControlDock } from "./ControlDock";
 import AccountEntry from "./AccountEntry";
 import StreakIndicator from "../learning/StreakIndicator";
@@ -118,8 +117,8 @@ export function Navbar() {
         >
           <span /><span /><span />
         </button>
-        <Link to="/" className="nav__brand" aria-label={profile.name + " home"}>
-          {profile.initials}
+        <Link to="/" className="nav__brand" aria-label={profile.initials + " " + profile.name + " home"}>
+          <span className="nav__monogram">{profile.initials}</span>{" "}<span className="nav__name" aria-hidden="true">{profile.name}</span>
         </Link>
       </div>
 
@@ -133,7 +132,7 @@ export function Navbar() {
         <StreakIndicator />
         {profile.resumeRequestUrl ? (
           <a className="nav__resume" href={profile.resumeRequestUrl}>
-            🔒 Resume access
+            Resume access
           </a>
         ) : null}
         <AccountEntry />
@@ -141,9 +140,9 @@ export function Navbar() {
 
       {mobileOpen && createPortal(
         <div ref={menuRef} id="mobile-navigation" className="nav__mobile" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-          <div className="nav__mobile-window"><WindowControls title="menu" onClose={() => setMobileOpen(false)} /><span>NAVIGATION / RM</span></div>
-          <div className="nav__mobile-tools" aria-label="Site controls"><ControlDock onAction={() => setMobileOpen(false)} /></div>
+          <div className="nav__mobile-window"><span>Menu</span><button type="button" aria-label="Close menu" onClick={() => setMobileOpen(false)}>Close</button></div>
           <NavigationLinks mobile activeId={onHome ? activeId : null} onNavigate={() => setMobileOpen(false)} />
+          <div className="nav__mobile-tools"><ControlDock onAction={() => setMobileOpen(false)} /></div>
           {profile.resumeRequestUrl ? <a className="nav__mobile-link nav__mobile-resume" href={profile.resumeRequestUrl} onClick={() => setMobileOpen(false)}>Resume access <span aria-hidden="true">↗</span></a> : null}
         </div>,
         document.body

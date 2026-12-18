@@ -7,8 +7,8 @@ import "./Footer.css";
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const { unlockedCount, total, rank, setTrophyOpen } = useExperience();
-  const found = unlockedCount > 0;
+  const { unlockedCount, total, setTrophyOpen } = useExperience();
+
 
   return (
     <footer className="footer">
@@ -17,6 +17,7 @@ export function Footer() {
           <div className="footer__identity">
             <Link to="/" className="footer__brand">{profile.name}</Link>
             <p>{profile.headline}</p>
+            <Link className="footer__plan" to="/learning/tutor">Open lesson tutor <span aria-hidden="true">{"\u2197"}</span></Link>
           </div>
 
           <nav className="footer__nav" aria-label="Portfolio">
@@ -33,6 +34,8 @@ export function Footer() {
             <strong>Learning</strong>
             {arcadeLinks.map(({ to, label }) => <Link key={to} to={to}>{label}</Link>)}
             <Link to="/learning">Learning tools</Link>
+            <Link to="/java/simulator">Java simulator</Link>
+            <Link to="/learning/code">Java playground</Link>
           </nav>
 
           <div className="footer__socials">
@@ -48,43 +51,12 @@ export function Footer() {
             {profile.social.twitter && (
               <a href={profile.social.twitter} target="_blank" rel="noreferrer">X (Twitter)</a>
             )}
+            {profile.social.instagram && <a href={profile.social.instagram} target="_blank" rel="noreferrer">Instagram</a>}
           </div>
         </div>
 
-        {/* The scoreboard, stated plainly, so nobody leaves without knowing
-            there was something to find. */}
-        <button
-          type="button"
-          className="footer__hunt"
-          onClick={() => {
-            setTrophyOpen(true);
-            sfx.open();
-          }}
-          onPointerEnter={sfx.hover}
-        >
-          <span className="footer__hunt-bar" aria-hidden="true">
-            <span
-              className="footer__hunt-fill"
-              style={{ width: (unlockedCount / total) * 100 + "%" }}
-            />
-          </span>
-          <span className="footer__hunt-text">
-            {found ? (
-              <>
-                <strong>{rank}</strong> — you have found {unlockedCount} of {total} hidden things
-                on this site.
-              </>
-            ) : (
-              <>
-                There are <strong>{total} hidden things</strong> on this site. You have found none
-                of them yet.
-              </>
-            )}
-          </span>
-          <span className="footer__hunt-cta">Open the list</span>
-        </button>
-
         <div className="footer__bottom">
+          <button className="footer__discover" type="button" onClick={() => {setTrophyOpen(true);sfx.open();}}>Secrets found: {unlockedCount} of {total}</button>
           <span>
             © {year} {profile.name}. All rights reserved.
           </span>

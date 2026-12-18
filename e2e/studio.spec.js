@@ -64,7 +64,7 @@ test("request changes show rollback, partial writes and authentication failures"
   await explore(page, "Explore Response");
   await expect(value(page, "HTTP response")).toHaveText("401");
   await expect(value(page, "Illustrative SQL statements")).toHaveText("0");
-  await expect(page.locator('button[aria-label="Explore Service"]')).toBeDisabled();
+  await expect(page.getByRole("button", {name: /^Service\b/})).toBeDisabled();
   await page.getByRole("button", { name: "Successful order", exact: true }).click();
   await page.getByLabel("Quantity", { exact: true }).fill("0");
   await explore(page, "Explore Response");
@@ -88,7 +88,7 @@ test("missing beans stop startup and every focused chapter opens without errors"
   await page.getByLabel("Provide the required repository bean").uncheck();
   await explore(page, "Explore Repository");
   await expect(value(page, "Application")).toHaveText("Startup failed");
-  await expect(page.locator('button[aria-label="Explore Ready"]')).toBeDisabled();
+  await expect(page.getByRole("button", {name: /^Ready\b/})).toBeDisabled();
   await page.getByLabel("Provide the required repository bean").check();
   await explore(page, "Explore Ready");
   await expect(value(page, "Application")).toHaveText("Ready");
