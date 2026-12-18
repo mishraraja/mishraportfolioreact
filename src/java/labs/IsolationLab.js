@@ -198,7 +198,7 @@ export function IsolationLab({ complete }) {
       {finished && s.footnote ? <p className="lab-note">{s.footnote}</p> : null}
 
       <Panel title="What each level allows (SQL standard)">
-        <div className="iso__matrix-wrap">
+        <div className="iso__matrix-wrap" tabIndex={0} role="region" aria-label="Transaction isolation comparison">
           <table className="iso__matrix">
             <thead>
               <tr>
