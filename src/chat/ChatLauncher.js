@@ -1,8 +1,10 @@
 import { useRef, useState } from "react";
+import { loadEntries } from "./loadEntries";
 import "./Chat.css";
 
 export default function ChatLauncher() {
   const [Panel, setPanel] = useState(null);
+  const [entries, setEntries] = useState([]);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -11,7 +13,12 @@ export default function ChatLauncher() {
     setError("");
     if (Panel) { setOpen(true); return; }
     setLoading(true);
-    try { const module = await import("./SiteChat"); setPanel(() => module.default); setOpen(true); }
+    try {
+      const [module, data] = await Promise.all([import("./SiteChat"), loadEntries()]);
+      setEntries(data);
+      setPanel(() => module.default);
+      setOpen(true);
+    }
     catch { setError("Chat could not load. Check your connection and retry."); }
     finally { setLoading(false); }
   }
@@ -33,6 +40,6 @@ export default function ChatLauncher() {
       <span className="site-chat-launch-hint" role="tooltip">{loading ? "Opening chat..." : "Ask about this site"}</span>
     </button>
     {error && <p className="site-chat-load-error" role="status">{error}</p>}
-    {open && Panel && <Panel onClose={() => { setOpen(false); button.current?.focus(); }} />}
+    {open && Panel && <Panel entries={entries} onClose={() => { setOpen(false); button.current?.focus(); }} />}
   </>;
 }

@@ -24,6 +24,7 @@ export function JavaHub() {
   const resume = state.last?.startsWith("/java/interview") ? { to: state.last, label: "interview practice" } : state.last === "/java/simulator" ? { to: state.last, label: "the simulator" } : world ? { to: "/java/" + world.id, label: world.name } : lab ? { to: "/java/lab/" + lab.id, label: lab.title } : null;
   return <div className="jhub beginner-hub">
     <header className="beginner-hub__header"><span className="eyebrow">Java learning studio</span><h1 className="arcade-title">Java backend,<br />one step at a time.</h1><p className="arcade-lede">New to Java or Spring Boot? Start with the simulator. Then follow the path below and practise one concept at a time.</p><div className="welcome__actions"><Link className="hub__btn hub__btn--primary" to="/java/simulator">Start the guided simulator →</Link>{resume && <Link className="hub__btn" to={resume.to}>Continue {resume.label} →</Link>}</div></header>
+    <Link to="/learning/code" className="design-entry"><strong>Java playground</strong><span>Write Java, run programs and check your solutions.</span><b>Start coding</b></Link>
     <Link to="/java/system-design" className="design-entry"><strong>System design playground</strong><span>Scale Spring Boot, connect Redis and simulate outages.</span><b>Open playground →</b></Link>
     <Link to="/java/aws" className="aws-entry"><strong>AWS for Java developers</strong><span>Route a request, read a receipt, recover a database and process a queue.</span><b>Open simulator →</b></Link>
     <VisualPreview area="java"/>

@@ -1,5 +1,5 @@
 const ID = /^[a-z0-9][a-z0-9:-]{0,119}$/;
-const PATH = /^(?:\/studio\/[a-z-]+|\/gate\/papers\/20\d{2}-cs[12]?#q(?:[1-9]|[1-5]\d|6[0-5])|\/(dsa|java|gate)\/[a-z0-9/-]+|\/java\/simulator\?chapter=[a-z-]+)$/;
+const PATH = /^(?:\/learning\/(?:code|assessment|interview|tutor)(?:\?topic=[a-z-]+)?|\/studio\/[a-z-]+|\/gate\/papers\/20\d{2}-cs[12]?#q(?:[1-9]|[1-5]\d|6[0-5])|\/(dsa|java|gate)\/[a-z0-9/-]+|\/java\/simulator\?chapter=[a-z-]+)$/;
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 function requireValue(condition, message = "The backup contains invalid progress data.") {
   if (!condition) throw new Error(message);

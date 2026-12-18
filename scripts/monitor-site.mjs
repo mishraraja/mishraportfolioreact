@@ -16,7 +16,7 @@ const manifest = await (await get("/asset-manifest.json", "application/json")).j
 const entry = manifest.entrypoints.find(file => /index-.*\.js$/.test(file));
 if (!entry) throw new Error("Missing application entry point");
 await get("/" + entry, "javascript");
-for (const path of ["/", "/java", "/java/system-design", "/java/aws", "/dsa", "/gate", "/learning"]) {
+for (const path of ["/", "/java", "/java/system-design", "/java/aws", "/dsa", "/gate", "/learning", "/learning/code", "/learning/tutor", "/learning/interview", "/learning/assessment", "/learning/analytics"]) {
   const response = await get(path, "text/html");
   const html = await response.text();
   if (!html.includes(entry) || !html.includes('rel="canonical" href="' + CANONICAL_SITE_URL + path + '"')) {
@@ -27,6 +27,7 @@ for (const path of ["/", "/java", "/java/system-design", "/java/aws", "/dsa", "/
     throw new Error("Missing response protections: " + path);
   }
 }
+await get("/java-runtime/v1/worker-java.js", "javascript");
 const chat = await (await get("/api/chat", "application/json")).json();
 if (typeof chat.aiEnabled !== "boolean") throw new Error("Chat health check failed");
 const clip = await get("/narration/mary/agent-steps-1.mp3", "audio/mpeg");

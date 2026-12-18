@@ -528,6 +528,23 @@ access and assistive technology testing require separate verification.
 
 Open /java/system-design from Java Arcade or search for System design. Each control models one new second of independent reads. The calculation lives in src/java/design/model.js. Six narrated scenarios share their wording with guide.json. Dragging changes the layout. The Redis and Kafka checkboxes change the request path.
 
+## Study tools
+
+Start at /learning to choose a track and time budget. The plan uses saved
+progress and due reviews. Each tool also has a direct route.
+
+- /learning/code runs Main.java in a Web Worker using @live-codes/java-wasm.
+  The first run downloads the runtime. The browser supports a subset of Java.
+  npm run build prepares the assets and license notices. Keep the runtime
+  version path in sync with the worker when upgrading.
+- /learning/tutor offers five narrated topics in English, Hindi and Hinglish.
+  Audio needs a connection on first use. Lesson search works without a model.
+  Generative answers require a supported browser and an optional local model.
+- /learning/assessment records practice results for later review.
+- /learning/interview offers timed prompts and self-assessment. Only scores
+  and review metadata are saved. Answer drafts last for the current session.
+- /learning/analytics summarizes recorded practice and GATE subject results.
+
 ## Production checks
 
 Run npm run monitor to probe the public site, or set LIVE_SITE_URL to a staged deployment. GitHub Actions runs Production health twice an hour on the default branch. Failed runs are visible in Actions. Configure GitHub notification preferences to receive alerts.

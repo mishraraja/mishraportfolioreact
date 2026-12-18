@@ -47,6 +47,9 @@ const ROUTES = [
   ...JSON.parse(await readFile(resolve(__dirname, "../src/studio/scenes.json"), "utf8")).map(scene => ({
     path: "/" + scene.area + "/visual/" + scene.id, priority: "0.7", changefreq: "monthly", label: scene.title, description: scene.summary
   })),
+  ...JSON.parse(await readFile(resolve(__dirname, "../src/learning/study/tools.json"), "utf8")).map(tool => ({
+    path: "/learning/" + tool.slug, label: tool.title, description: tool.description, priority: "0.8", changefreq: "monthly"
+  })),
   { path: "/learning", priority: "0.7", changefreq: "monthly" },
   { path: "/engineering", priority: "0.7", changefreq: "monthly" },
   { path: "/java/system-design", priority: "0.8", changefreq: "monthly", label: "System Design Playground", description: "Simulate a Spring Boot service under load. Change caching, replicas and network delay to explore outages, database capacity and Kafka backlogs." },

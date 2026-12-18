@@ -1086,6 +1086,36 @@
     "text": "Additional exam preparation alongside the supplied CS syllabus. Supplementary preparation: verbal, quantitative, analytical and spatial reasoning. This is an additional track; the supplied PDF contains the ten CS sections only."
   },
   {
+    "id": "learning:code",
+    "title": "Java playground",
+    "href": "/learning/code",
+    "text": "Write and run Java in your browser. Try small coding challenges, supply your own input and check results against test cases."
+  },
+  {
+    "id": "learning:tutor",
+    "title": "Lesson tutor",
+    "href": "/learning/tutor",
+    "text": "Ask about a lesson, hear a short explanation in English, Hindi or Hinglish, and practise with a guided question."
+  },
+  {
+    "id": "learning:interview",
+    "title": "Mock interview",
+    "href": "/learning/interview",
+    "text": "Rehearse a Java, Spring Boot or system design interview under a time limit. Compare your answers against a scoring guide."
+  },
+  {
+    "id": "learning:assessment",
+    "title": "Skill checks",
+    "href": "/learning/assessment",
+    "text": "Practise Java, Spring Boot, AWS, algorithms and GATE CS with scored questions and explanations for each answer."
+  },
+  {
+    "id": "learning:analytics",
+    "title": "Practice analytics",
+    "href": "/learning/analytics",
+    "text": "Review accuracy, weak topics, interview scores and upcoming revision dates from your saved learning history."
+  },
+  {
     "id": "system-design",
     "title": "System design playground",
     "href": "/java/system-design",

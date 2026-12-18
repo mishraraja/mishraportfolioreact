@@ -3,6 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "dependencies": {
+    "@live-codes/java-wasm": "0.1.0",
     "chess.js": "1.4.0",
     "firebase": "^13.0.0",
     "framer-motion": "^14.6.0",
@@ -34,8 +35,8 @@
   "scripts": {
     "chat:index": "node scripts/gen-chat-index.cjs",
     "search:index": "node scripts/gen-search-index.cjs",
-    "prestart": "npm run chat:index && npm run search:index",
-    "prebuild": "npm run gate:content && npm run chat:index && npm run search:index",
+    "prestart": "node scripts/prepare-java.mjs && npm run chat:index && npm run search:index",
+    "prebuild": "node scripts/prepare-java.mjs && npm run gate:content && npm run chat:index && npm run search:index",
     "test:chat": "node --test scripts/chat-api.test.cjs scripts/client-error.test.cjs",
     "start": "vite --port 3000",
     "build": "vite build",

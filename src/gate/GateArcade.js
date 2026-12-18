@@ -1,3 +1,4 @@
+import { paperOf, subjectOf } from "./examCatalog";
 import { Derivation } from "./Derivation";
 import VisualPreview from "../studio/VisualPreview";
 import { useEffect, useMemo, useState } from "react";
@@ -19,8 +20,6 @@ import "./ExamRoom.css";
 
 const chapterOf = id => CHAPTERS.find(c=>c.id===id);
 const lessonOf = id => LESSONS.find(l=>l.id===id);
-const paperOf = id => makeMock(id) || PAPERS.find(p=>p.id===id);
-const subjectOf = (q,paperId) => lessonOf(q.lesson||solutionFor(paperId,q.number)?.lesson)?.chapter||q.chapter;
 const percent = (n,d) => d?Math.round(100*n/d):0;
 const clock = n => `${Math.floor(n/3600)}:${String(Math.floor(n/60)%60).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;
 const shownResponse = r => Array.isArray(r)?r.join(", ")||"Not answered":r||"Not answered";

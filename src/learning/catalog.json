@@ -1,4 +1,26 @@
 {
+  "AWS": [
+    {
+      "id": "compute",
+      "title": "How does a request reach Spring Boot?",
+      "href": "/java/aws"
+    },
+    {
+      "id": "storage",
+      "title": "Who can download a receipt?",
+      "href": "/java/aws/storage"
+    },
+    {
+      "id": "database",
+      "title": "What happens when the writer fails?",
+      "href": "/java/aws/database"
+    },
+    {
+      "id": "queue",
+      "title": "Why did one order reach two workers?",
+      "href": "/java/aws/queue"
+    }
+  ],
   "PROBLEMS": [
     {
       "slug": "two-sum",

@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLockBodyScroll } from "../hooks/useLockBodyScroll";
-import entries from "./site-index.json";
 import { fallback } from "./search.mjs";
 import { OrbitMark, SendArrow } from "./ChatIcons";
 import { WindowControls } from "../components/ui/WindowControls";
 
-export default function SiteChat({ onClose }) {
+export default function SiteChat({ onClose, entries }) {
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState([]);
   const [busy, setBusy] = useState(false);

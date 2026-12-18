@@ -50,6 +50,7 @@ const DsaArcade = lazy(() => import("./dsa/DsaArcade"));
 // games — loads the same way.
 const JavaArcade = lazy(() => import("./java/JavaArcade"));
 const Studio = lazy(() => import("./studio/Studio"));
+const StudyPage = lazy(() => import("./learning/study/StudyPage"));
 const Learning = lazy(() => import("./learning/Learning"));
 const Engineering = lazy(() => import("./learning/Engineering"));
 const GateArcade = lazy(() => import("./gate/GateArcade"));
@@ -219,6 +220,7 @@ function Shell() {
           <Route path="/" element={<Home />} />
           <Route path="/studio" element={<Navigate replace to="/java"/>}/>
           {["studio/:lesson","java/visual/:lesson","gate/visual/:lesson","dsa/visual/:lesson"].map(path=><Route key={path} path={"/"+path} element={<Suspense fallback={<div role="status">Opening walkthrough…</div>}><Studio/><LearningHistory/></Suspense>}/>)}
+          <Route path="/learning/:slug" element={<Suspense fallback={<div className="section" role="status">Loading study tools...</div>}><StudyPage /></Suspense>} />
           <Route path="/learning" element={<Suspense fallback={<div className="section" role="status">Loading learning tools…</div>}><Learning /></Suspense>} />
           <Route path="/engineering" element={<Suspense fallback={<div className="section" role="status">Loading case study…</div>}><Engineering /></Suspense>} />
           <Route path="/java-project-guide" element={<Navigate to="/java/guide" replace />} />
