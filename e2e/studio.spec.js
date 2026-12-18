@@ -1,4 +1,4 @@
-const { explore } = require("./learning-views.cjs");
+const { explore, diagramView } = require("./learning-views.cjs");
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 const themes = require("../src/data/themes.json");
@@ -64,6 +64,7 @@ test("request changes show rollback, partial writes and authentication failures"
   await explore(page, "Explore Response");
   await expect(value(page, "HTTP response")).toHaveText("401");
   await expect(value(page, "Illustrative SQL statements")).toHaveText("0");
+  await diagramView(page);
   await expect(page.getByRole("button", {name: /^Service\b/})).toBeDisabled();
   await page.getByRole("button", { name: "Successful order", exact: true }).click();
   await page.getByLabel("Quantity", { exact: true }).fill("0");
@@ -88,12 +89,15 @@ test("missing beans stop startup and every focused chapter opens without errors"
   await page.getByLabel("Provide the required repository bean").uncheck();
   await explore(page, "Explore Repository");
   await expect(value(page, "Application")).toHaveText("Startup failed");
+  await diagramView(page);
   await expect(page.getByRole("button", {name: /^Ready\b/})).toBeDisabled();
   await page.getByLabel("Provide the required repository bean").check();
   await explore(page, "Explore Ready");
   await expect(value(page, "Application")).toHaveText("Ready");
   for (const chapter of ["Collections & identity", "Threads & shared state", "JPA & database queries", "Service failures", "Testing behavior", "Git & safe delivery"]) {
-    await page.getByRole("navigation", { name: "Simulator chapters" }).getByRole("button", { name: chapter }).click();
+    const target = page.getByRole("navigation", { name: "Simulator chapters" }).getByRole("button", { name: chapter });
+    await target.evaluate(node => node.scrollIntoView({block:"center", inline:"center", behavior:"instant"}));
+    await target.click();
     await expect(page.getByRole("heading", { level: 2, name: chapter, exact: true })).toBeVisible();
     await expect(page.getByRole("region", { name: "Hands-on simulator" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);

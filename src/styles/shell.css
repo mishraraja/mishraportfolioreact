@@ -37,5 +37,8 @@
 }
 @media(max-width:380px) {.orbit-tools label {gap:4px}.orbit-tools button:last-child {padding-inline:6px}}
 .simulator__studio--trace .simulator__controls button,.simulator__studio--trace .simulator__views button {min-height:44px}
-@media(max-height:540px) {.simulator__studio.simulator__studio--trace {height:auto;min-height:440px;grid-template-rows:auto}.simulator__studio--trace .ray-diagram {min-height:335px}.simulator__studio--trace .simulator__readout {overflow:visible}}
+@media(max-height:600px) {
+  .simulator__studio--trace .ray-diagram {overflow-y:auto;overscroll-behavior:contain}
+  html .simulator__studio--trace .ray-diagram figcaption {flex-shrink:0;max-height:none}
+}
 @media(max-width:420px){.simulator__studio--trace .simulator__controls button {padding:.4rem .2rem;overflow-wrap:anywhere}}
