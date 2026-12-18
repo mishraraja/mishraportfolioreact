@@ -24,6 +24,7 @@ test("common questions retrieve useful sources and unknown topics stay unknown",
   assert.equal(search("Explain Two Sum", entries)[0].id, "dsa:two-sum");
   assert.equal(search("How do I contact Raja?", entries)[0].id, "contact");
   assert.deepEqual(search("Which technologies does Raja use?", entries).map((s) => s.id), ["skills"]);
+  assert.equal(search("Skill checks", entries)[0].id, "learning:assessment");
   assert.match(search("Explain stack", entries)[0].title, /stack/i);
   assert.ok(search("What projects has Raja built?", entries).some((s) => s.id === "projects"));
   assert.equal(search("What is Raja's salary?", entries).length, 0);

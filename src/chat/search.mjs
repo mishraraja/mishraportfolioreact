@@ -6,6 +6,10 @@ function search(question, entries) {
   let words = tokens(question);
   if (!words.length && /\b(who|about)\b/i.test(question) && /raja|you|developer|portfolio/i.test(question)) words = ["experience"];
   if (!words.length) return [];
+  if (words.length === 1 && words[0] === "skill") {
+    const profile = entries.find(entry => entry.id === "skills");
+    if (profile) return [profile];
+  }
   const ranked = entries.map((entry) => {
     const title = new Set(tokens(entry.title + " " + entry.id));
     const body = new Set(tokens(entry.text));
