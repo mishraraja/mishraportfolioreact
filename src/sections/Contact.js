@@ -10,10 +10,10 @@ import "./Contact.css";
 export function Contact() {
   const { unlock, fireConfetti } = useExperience();
   const [copied, setCopied] = useState(false);
-  const [topic,setTopic] = useState("Backend role");
+
 
   const email = profile.social.email;
-  const primaryHref = email ? "mailto:" + email + "?subject=" + encodeURIComponent(topic) : profile.social.linkedin;
+  const primaryHref = email ? "mailto:" + email : profile.social.linkedin;
   const primaryLabel = email ? "Send an Email" : "Message on LinkedIn";
 
   async function copyEmail() {
@@ -32,7 +32,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="contact section">
-      <div className="container contact__inner">
+      <div className="end-hold"><div className="container contact__inner">
         <Reveal>
           <span className="eyebrow">Contact</span>
         </Reveal>
@@ -43,14 +43,11 @@ export function Contact() {
         </Reveal>
         <Reveal delay={0.16}>
           <p className="contact__sub text-muted">
-            Choose a subject for your email or copy my address.
+            Get in touch about a backend role, a project or a Java question.
           </p>
         </Reveal>
 
-        <div className="contact-topics" role="group" aria-label="Email subject">
-          {["Backend role","Project enquiry","Java question"].map(label=>
-            <button key={label} aria-pressed={topic===label} onClick={()=>setTopic(label)}>{label}</button>)}
-        </div>
+
         {email ? (
           <Reveal delay={0.2}>
             <button
@@ -106,7 +103,7 @@ export function Contact() {
           ) : null}
         </Reveal>
 
-      </div>
+      </div></div>
     </section>
   );
 }

@@ -38,7 +38,7 @@ import "./styles/shell.css";
 const Terminal = lazy(() => import("./components/easter/Terminal").then(m => ({ default: m.Terminal })));
 const TrophyCase = lazy(() => import("./components/TrophyCase").then((m) => ({ default: m.TrophyCase })));
 const ChessPuzzle = lazy(() => import("./components/easter/ChessPuzzle").then((m) => ({ default: m.ChessPuzzle })));
-const ApiConsole = lazy(() => import("./sections/ApiConsole").then((m) => ({ default: m.ApiConsole })));
+const ApiConsole = lazy(() => import("./sections/ApiConsole").then((m) => ({ default: m.ApiStory })));
 
 const GithubActivity = lazy(() =>
   import("./sections/GithubActivity").then((m) => ({ default: m.GithubActivity }))

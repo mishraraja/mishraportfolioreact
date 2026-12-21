@@ -20,7 +20,7 @@ const chapters = [
 const xy = square => [square.charCodeAt(0)-97,8-Number(square[1])];
 
 export default function ChessStudy() {
-  const {ref,step,select,reduced} = useScrollStory();
+  const {ref,step,reduced} = useScrollStory();
   const {setChessOpen} = useExperience();
   return <div className="study-track" data-pin={!reduced}>
     <div className="study-layout" ref={ref} data-move={step}>
@@ -28,9 +28,10 @@ export default function ChessStudy() {
         <span className="eyebrow">Off the clock / Chess</span>
         <h3>{chapters[step][1]}</h3>
         <p>{chapters[step][2]}</p>
-        <div role="group" aria-label="Replay this position">
-          {chapters.map(([move],i)=><button key={move} aria-pressed={step===i} onClick={()=>select(i)}>{move}</button>)}
-        </div>
+        <ol className="story-steps" aria-label="Moves">
+          {chapters.map(([move],i)=><li key={move} aria-current={step===i?"step":undefined}>{move}</li>)}
+        </ol>
+        <ol className="story-transcript">{chapters.slice(0,2).map(([move,,text])=><li key={move}>{text}</li>)}</ol>
         <button className="study-play" onClick={()=>setChessOpen(true)}>Play a chess puzzle ↗</button>
       </div>
       <figure className="study-frame">

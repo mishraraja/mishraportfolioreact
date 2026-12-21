@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, Suspense } from "react";
 
-/** Load below-the-fold tools when approached, with an explicit fallback for
+/** Load below-the-fold tools when approached, with an eager fallback for
  * browsers without IntersectionObserver and visitors following anchor links.
  */
 export function DeferredSection({ id, label, children }) {
   const ref = useRef(null);
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    if (!("IntersectionObserver" in window)) return undefined;
+    if (!("IntersectionObserver" in window)) { setReady(true); return undefined; }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { setReady(true); observer.disconnect(); }
     }, { rootMargin: "600px" });
@@ -18,7 +18,7 @@ export function DeferredSection({ id, label, children }) {
     <section id={id} className="section deferred-section" aria-label={label}>
       <div className="container">
         <p className="eyebrow">{label}</p>
-        <button type="button" className="deferred-section__load" onClick={() => setReady(true)}>Load {label.toLowerCase()} <span aria-hidden="true">↗</span></button>
+        <p role="status">Loading {label.toLowerCase()}...</p>
       </div>
     </section>
   );

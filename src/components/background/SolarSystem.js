@@ -33,8 +33,8 @@ export function SolarSystem({ animated, home }) {
     // Apply the scroll angle independently of the manual drag angle.
     let scrollAngle = 0, targetAngle = 0;
     function updateAngle() {
-      const fraction = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight)));
-      targetAngle = fraction * Math.PI * .83;
+      const fraction = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight * 5)));
+      targetAngle = fraction * Math.PI * 1.35;
     }
     if (home) {
       updateAngle();

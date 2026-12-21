@@ -55,7 +55,7 @@ function useJourney(scene, steps, reduced) {
       const progress = Math.max(0, position);
       const index = Math.min(stops.length - 2, Math.floor(progress));
       const a = stops[index], b = stops[index + 1];
-      const mix = progress - index;
+      const mix = clamp((progress - index - .2) / .6);
       const x = a.x + (b.x - a.x) * mix;
       const y = a.y + (b.y - a.y) * mix;
       const zoom = .61 + intro * (.55 - .18 * Math.sin(Math.PI * mix));
@@ -63,7 +63,7 @@ function useJourney(scene, steps, reduced) {
       const cy = 395 + (y - 36 - 395) * intro;
       world.setAttribute("transform", `translate(380 275) scale(${zoom}) translate(${-cx} ${-cy})`);
       packet.setAttribute("transform", `translate(${x} ${y})`);
-      trail.style.strokeDashoffset = 1 - progress / (stops.length - 1);
+      trail.style.strokeDashoffset = 1 - (index + mix) / (stops.length - 1);
       const current = intro < .8 ? -1 : Math.round(progress);
       if (active !== current) {
         active = current;

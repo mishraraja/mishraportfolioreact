@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect } from "react";
 import { useScrollStory } from "../hooks/useScrollStory";
 import { CampusGate } from "./CampusGate";
 import { Sky } from "./Sky";
@@ -8,101 +8,31 @@ import "./Workflow.css";
 
 const scenes = {
   "gov-education-portal": {
-    name:"portal", Art:University, Demo:Admissions,
-    steps:[
-      ["Select", "Find a course", "A student searches the university directory. Choose a course to start a sample application."],
-      ["Validate", "Catch an incomplete form", "Try submitting without the student ID. Then include it and compare the response."],
-      ["Submit", "What gets saved?", "A valid submission gets a reference number. A rejected form stays editable. I maintain the portal’s Java and Spring Boot services."]
+    name:"portal", Art:University, header:"Admissions", steps:[
+      ["Draft", "A student starts an application", "The student chooses B.Sc. Physics. The draft has a course, but the university still needs a student ID.", "Draft", "Course","B.Sc. Physics","Student ID","Missing","No application saved"],
+      ["Validate","The form is incomplete", "The service rejects the draft and identifies the missing field. The student can correct it without retyping the course.", "Validation failed","Required field","Student ID","Course retained","B.Sc. Physics","Missing studentId · 0 rows saved"],
+      ["Save","One application, one reference", "The student adds the ID. The service validates the corrected form and returns a reference for the saved application.", "Submitted","Student ID","S-104","Course","B.Sc. Physics","APP-024 · 1 application saved"]
     ]
   },
   "office-management-system": {
-    name:"office", Art:Office, Demo:Meeting,
-    steps:[
-      ["Schedule", "Who owns the follow-up?", "In my desktop app, employee records, schedules and tasks share a MySQL database. Pick an employee for this meeting."],
-      ["Assign", "Turn notes into tasks", "A document alone doesn’t tell the team what is left to do. Check off a task and watch the count change."],
-      ["Review", "Find unfinished work", "The review shows only open tasks for the selected employee. Finish the list to close the meeting."]
+    name:"office", Art:Office, header:"Weekly review", steps:[
+      ["Schedule","A meeting needs an owner","The office manager schedules Monday’s review and links it to Asha’s employee record.", "Scheduled","Meeting","Monday · 10:00","Owner","Asha","3 tasks pending"],
+      ["Assign","Two tasks are complete","Asha reviews the employee records and files the notes. The system keeps the remaining action open.", "In progress","Review records","Complete","File meeting notes","Complete","1 open · Assign follow-up tasks"],
+      ["Review","The last task closes the meeting","Asha assigns the follow-up work. The review now has no unfinished items and the notes remain available.", "Closed","Assigned by","Asha","Meeting notes","Filed","3 of 3 complete · 0 open"]
     ]
   },
   "pathology-web-app": {
-    name:"appointment", Art:Laboratory, Demo:Lab,
-    steps:[
-      ["Book", "Pick an available time", "I led the front end for a team of three. The booking screen needs to distinguish a selected time from a confirmed visit."],
-      ["Confirm", "Check the appointment", "A selection is a draft until it is confirmed. Change the time to see the same booking update."],
-      ["History", "Keep previous results separate", "A new appointment has no result yet. The patient can still open a report from an earlier visit."]
+    name:"appointment", Art:Laboratory, header:"Patient P-018", steps:[
+      ["Request","A patient requests a time","The booking screen shows the preferred time. A request alone doesn’t reserve an appointment.", "Draft","Visit date","20 June","Requested time","10:30","Waiting for confirmation"],
+      ["Confirm","The appointment is reserved","The reservation has a reference. The patient can now tell it apart from an unconfirmed request.", "Confirmed","Appointment","A-021","Reserved for","20 June · 10:30","Upcoming visit · Result pending"],
+      ["History","An earlier report is available","The new visit has no result yet. The patient can still read a report from 12 June without confusing the two visits.", "History","12 June · R-012","Report ready","20 June · A-021","Pending","Previous report · Blood count"]
     ]
   }
 };
 
-function Admissions({step,select}) {
-  const [course,setCourse] = useState("B.Sc. Physics");
-  const [registered,setRegistered] = useState(false);
-  const [sent,setSent] = useState(false);
-  const [attempt,setAttempt] = useState(false);
-  const status = sent ? "Saved · APP-024" : registered ? "Ready to submit" : "Registration required";
-  return <>
-    <div className="desk-bar">Admissions <span>{sent ? "1 application" : "Draft"}</span></div>
-    <label className="desk-row">Course
-      <select value={course} disabled={sent} onChange={e=>setCourse(e.target.value)}>
-        <option>B.Sc. Physics</option><option>B.A. History</option><option>B.Com.</option>
-      </select>
-    </label>
-    {step===0 && !sent ? <>
-      <div className="desk-row">Student profile <strong>S-104</strong></div>
-      <button onClick={()=>select(1)}>Check this draft</button>
-    </> : <>
-    <label className="desk-check"><input type="checkbox" checked={registered} disabled={sent} onChange={e=>setRegistered(e.target.checked)}/>Include student ID S-104</label>
-    <div className="desk-result" role="status">{attempt && !registered ? "Missing student ID · nothing saved" : status}</div>
-    <button onClick={()=>{
-      if(sent){setSent(false);setRegistered(false);setAttempt(false);}
-      else {setAttempt(true);setSent(registered);if(registered) select(2);}
-    }}>{sent?"Reset example":"Submit application"}</button>
-    </>}
-    <code>{sent ? "APP-024  /  S-104  /  "+course : step===0 ? "Selected course · "+course : registered?"Validation passed":step===2?"Rejected / 0 rows saved":"Missing field / studentId"}</code>
-  </>;
-}
-
-const tasks = ["Review employee records","File meeting notes","Assign follow-up tasks"];
-function Meeting({step,select,done,setDone}) {
-  const [owner,setOwner] = useState("Asha");
-  const left = tasks.filter((task,i)=>!done[i]);
-  return <>
-    <div className="desk-bar">Team meeting <span>Mon · 10:00</span></div>
-    <label className="desk-row">Task owner
-      <select value={owner} onChange={e=>setOwner(e.target.value)}><option>Asha</option><option>Ravi</option></select>
-    </label>
-    {step===0 ? <>
-      <div className="desk-row">Agenda <strong>Weekly review</strong></div>
-      <button onClick={()=>select(1)}>Open tasks for {owner}</button>
-    </> : <div className="task-lines">{tasks.map((task,i)=>step===2 && done[i]?null:
-      <label className="desk-check" key={task}><input type="checkbox" checked={done[i]} onChange={()=>setDone(values=>values.map((v,j)=>i===j?!v:v))}/>{task}</label>)}
-      {step===2 && !left.length && <button onClick={()=>setDone([true,false,false])}>Reopen meeting</button>}
-    </div>}
-    <code role="status">{3-left.length} of 3 complete · {left.length?owner+" has "+left.length+" open":"Meeting closed"}</code>
-  </>;
-}
-
-function Lab({step,select,slot,setSlot,booked,setBooked}) {
-  const [report,setReport] = useState(false);
-  return <>
-    <div className="desk-bar">Patient P-018 <span>Demo only</span></div>
-    {step===2 ? <>
-      <div className="desk-row">Earlier visit <strong>12 June</strong></div>
-      <button aria-expanded={report} onClick={()=>setReport(v=>!v)}>{report?"Close report":"View previous report"}</button>
-      {report && <p>R-012 · Blood count<br/>12 June · Report released</p>}
-    </> : <>
-      <div className="desk-row">{step===0?"Next visit":booked?"Visit A-021":"Pending confirmation"} <strong>20 June</strong></div>
-      <div className="slot-options" role="group" aria-label="Example appointment slots">
-        {["09:00","10:30","11:15"].map(time=><button key={time} disabled={booked} aria-pressed={slot===time} onClick={()=>setSlot(time)}>{time}</button>)}
-      </div>
-      <button disabled={!slot} onClick={()=>{setBooked(!booked);select(booked?0:1);}}>{booked?"Change time":"Try booking"}</button>
-    </>}
-    <code role="status">{booked?"Reserved at "+slot+" · Result pending":slot?"Selected "+slot+" · Not booked":"No upcoming booking"}</code>
-  </>;
-}
-
 function Workflow({project,index,config}) {
-  const {name,steps,Art,Demo}=config;
-  const {ref,step,select}=useScrollStory();
+  const {name,steps,Art,header}=config;
+  const {ref,step}=useScrollStory(steps.length);
   useLayoutEffect(()=>{
     const svg = ref.current.querySelector(":scope > svg");
     const resize = () => {
@@ -114,41 +44,40 @@ function Workflow({project,index,config}) {
     observer?.observe(svg);
     return ()=>observer?.disconnect();
   },[ref]);
-  const [done,setDone]=useState([true,false,false]);
-  const [slot,setSlot]=useState(null);
-  const [booked,setBooked]=useState(false);
+  const [,title,copy,status,field,value,second,detail,result]=steps[step];
   return <div ref={ref} className={"project-stage workflow "+name+"-demo"} data-step={step}>
     <div className="case-layout">
       <div className="case-story">
         <span className="campus-label">0{index+1} / {project.stack.slice(0,2).join(" · ")}</span>
         <h3>{project.title}</h3>
-        <nav aria-label={project.title+" steps"}>{steps.map(([label],i)=>
-          <button key={label} aria-pressed={step===i} onClick={()=>select(i)}>0{i+1} <span>{label}</span></button>)}</nav>
-        <h4>{steps[step][1]}</h4>
-        <p>{steps[step][2]}</p>
+        <ol className="story-steps">{steps.map(([label],i)=>
+          <li key={label} aria-current={i===step?"step":undefined}>0{i+1} {label}</li>)}</ol>
+        <ol className="story-transcript">{steps.slice(0,-1).map(([label,heading,text])=><li key={label}><strong>{heading}</strong> {text}</li>)}</ol>
+        <div key={step} className="story-frame"><h4>{title}</h4><p>{copy}</p></div>
       </div>
-      <div className="case-desk" aria-label={project.title+" example"} role="group">
-        <Demo {...{step,select,done,setDone,slot,setSlot,booked,setBooked}} />
+      <div className="case-desk">
+        <div className="desk-bar">{header}<span>{status}</span></div>
+        <div className="story-frame" key={step}>
+          <div className="desk-row">{field}<strong>{value}</strong></div>
+          <div className="desk-row">{second}<strong>{detail}</strong></div>
+          <code>{result}</code>
+        </div>
       </div>
     </div>
     <Sky/>
     <svg viewBox="-160 0 920 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-      <Art done={done} slot={slot} booked={booked}/>
+      <Art done={[step>0,step>0,step===2]} slot={step===2?"09:00":"10:30"} step={step}/>
     </svg>
     <div className="campus-controls">
       <div className="campus-meter" aria-hidden="true"/>
-      <span className="trace-note">{{
-        portal:["Course selected","Check required fields","Write only if valid"],
-        office:["Employee directory","Task assignment","Filter open tasks"],
-        appointment:["Available times","Booking status","Previous visits"]
-      }[name][step]}</span>
-      {project.liveUrl?<a className="visit-portal" href={project.liveUrl} target="_blank" rel="noreferrer">Live portal ↗</a>:null}
-      <a href={"#"+project.id+"-details"}>Project details ↓</a>
+      <span>0{step+1} / 03 · {steps[step][0]}</span>
+      {project.liveUrl && <a className="visit-portal" href={project.liveUrl} target="_blank" rel="noreferrer">Live portal ↗</a>}
+      <a href={"#"+project.id+"-details"}>Details ↓</a>
     </div>
   </div>;
 }
 
 export default function ProjectDemos({ id, project, index }) {
-  if (id==="campus-vehicle-system") return <CampusGate project={project} index={index}/>;
-  return <Workflow config={scenes[id]} project={project} index={index}/>;
+  return id==="campus-vehicle-system" ? <CampusGate project={project} index={index}/> :
+    <Workflow config={scenes[id]} project={project} index={index}/>;
 }

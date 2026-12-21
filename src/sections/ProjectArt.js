@@ -21,7 +21,7 @@ function Skyline({lab=false}) {
   </g>;
 }
 
-export function University() {
+export function University({step}) {
   return <>
     <defs>
       <pattern id="uni-glass" width="28" height="42" patternUnits="userSpaceOnUse">
@@ -37,7 +37,7 @@ export function University() {
       <path d="M47 100H553v83H47z" fill="url(#uni-glass)"/>
       <path d="M38 98H562M47 128H553M47 169H553" stroke="#ffdca9" strokeWidth="6"/>
       <path d="M190 183V85h220v98" fill="#995339"/>
-      <path d="M273 184v-46a27 27 0 1 1 54 0v46Z" fill="#183c52"/>
+      <path d="M273 184v-46a27 27 0 1 1 54 0v46Z" fill={step===2?"#ffda79":"#183c52"}/>
       {[202,230,258,342,370,398].map(x=><g key={x} transform={"translate("+x+" 0)"}>
         <path d="M-8 89h16v94H-8Z" fill="#fff0d2"/><path d="M3 89h5v94H3Z" fill="#dfb985"/>
         <path d="M-11 97h22M-11 178h22" stroke="#f8daaa" strokeWidth="7"/>

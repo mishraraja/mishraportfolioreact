@@ -100,8 +100,11 @@ test("the technology universe and falling comets respect palettes, motion settin
   await expect(comets).toHaveAttribute('data-animated', 'true');
   expect(await page.locator('.arrival__byline').evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeLessThanOrEqual(24);
   await expect(page.locator('.welcome__universe')).toHaveCount(0);
-  await page.getByRole("button", { name: "Explore Kafka", exact: true }).focus();
-  await page.keyboard.press("Enter");
+  await page.locator(".orbit-passage").evaluate(el=>{
+    const track=el.parentElement;
+    const start=scrollY+track.getBoundingClientRect().top-parseFloat(getComputedStyle(el).top);
+    window.scrollTo({top:start+(track.offsetHeight-el.offsetHeight)*.58,behavior:"instant"});
+  });
   await expect(page.locator('.arrival__technology-info h2')).toContainText("Kafka");
   await expect(solar.locator('[data-technology="kafka"]')).toHaveAttribute("data-selected", "true");
   const before = await java.getAttribute("transform");

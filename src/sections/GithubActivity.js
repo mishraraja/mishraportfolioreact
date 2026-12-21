@@ -64,6 +64,7 @@ export function GithubActivity() {
   return (
     <section id="github" className="gh section">
       <div className="container">
+        <div className="proof-hold"><div className="proof-scene">
         <SectionHeading
           index="07"
           eyebrow="Proof of work"
@@ -95,6 +96,7 @@ export function GithubActivity() {
           ))}
         </div>
 
+        </div></div>
         {/* Language mix */}
         {data?.languages?.length ? (
           <Reveal className="gh__langs">

@@ -1,7 +1,7 @@
-import { useCallback, useState } from "react";
+
 import { experience } from "../data/experience";
 import { SectionHeading } from "../components/ui/SectionHeading";
-import { usePassage } from "../hooks/usePassage";
+import { useScrollStory } from "../hooks/useScrollStory";
 import "./Experience.css";
 
 const layers = [
@@ -10,45 +10,30 @@ const layers = [
   { name: "Storage", tools: "Hibernate / JPA · SQL", detail: "I map Java objects to tables and work with PostgreSQL and MySQL." },
 ];
 
-function drawStack(el, progress) {
-  el.style.setProperty("--spread", Math.round(25 * (1 - Math.abs(2 * progress - 1))) + "px");
-  el.style.setProperty("--signal", progress);
-}
-
 function Role({role}) {
-  const [manual, setManual] = useState(null);
-  const [current, setCurrent] = useState(0);
-  const [allowed, setAllowed] = useState(true);
-  const active = manual ?? current;
-  const paint = useCallback((el,p)=>{
-    drawStack(el,p);
-    setCurrent(Math.min(2,Math.floor(p*3)));
-  },[]);
-  const drawing = usePassage(paint, .5);
+  const {ref,step} = useScrollStory(4);
+  const active = [0,1,1,2][step];
   const example = [
-    ["Form submission","POST /applications", "The form sends a student ID and course."],
-    ["Access check",allowed?"Access granted":"403 Forbidden",allowed?"The service can pass the application to storage.":"Stop here. This request cannot save a record."],
-    ["Database",allowed?"1 application saved":"0 records written",allowed?"The service returns an application reference.":"The request was rejected before it reached the database."]
+    ["Form submission","POST /applications", "The browser sends a student ID and course."],
+    ["Access check","403 Forbidden","The request lacks permission. No row is written."],
+    ["Authorised retry","Access granted","With permission restored, the service forwards the validated form to storage."],
+    ["Database","1 application saved","The transaction commits and the service returns an application reference."]
   ];
-  return <article className="role">
+  return <div className="scroll-run"><article className="role scroll-scene" ref={ref} data-step={step}>
     <div className="role__notes">
       <span className="eyebrow">{role.period}</span>
       <h3>{role.role}</h3>
-      <p>{role.summary}</p>
-      <div role="group" aria-label="Explore my responsibilities" className="role__tabs">
-        {layers.map((layer,i)=><button key={layer.name} type="button" aria-pressed={i===active}
-          onClick={()=>setManual(i)}>{layer.name}</button>)}
-      </div>
+      <p>I build Java services, web forms and SQL queries. Here?s how a request can fail and recover.</p>
+      <ol className="story-steps">
+        {layers.map((layer,i)=><li key={layer.name} aria-current={active===i?"step":undefined}>{layer.name}</li>)}
+      </ol>
       <div className="role__detail" aria-live="polite">
         <strong>{layers[active].tools}</strong>
         <p>{layers[active].detail}</p>
       </div>
-      {manual!==null && <button className="resume-trace" onClick={()=>setManual(null)}>Follow scroll again</button>}
-      <div className="role__tasks"><h4>Full responsibilities</h4>
-        <ul>{role.highlights.map(text=><li key={text}>{text}</li>)}</ul>
-      </div>
+      <ol className="story-transcript">{example.map(([label,result,copy])=><li key={label}>{result} / {copy}</li>)}</ol>
     </div>
-    <div className="role__example" ref={drawing}>
+    <div className="role__example" style={{"--signal":active/2,"--spread":active===1?"24px":"12px"}}>
       <div className="role__drawing" aria-hidden="true">
       <svg viewBox="0 0 460 400" width="100%">
         <path d="M62 82V318" stroke="var(--color-border-strong)" strokeDasharray="3 5"/>
@@ -62,21 +47,20 @@ function Role({role}) {
         </g>)}
       </svg>
       </div>
-      <div className="role__trace">
-        <span>Example / {example[active][0]}</span>
-        <code>{example[active][1]}</code>
-        <p>{example[active][2]}</p>
-        <button aria-pressed={!allowed} onClick={()=>{setAllowed(v=>!v);setManual(1);}}>{allowed?"Try without permission":"Grant permission"}</button>
+      <div className="role__trace story-frame" key={step}>
+        <span>Example / {example[step][0]}</span>
+        <code>{example[step][1]}</code>
+        <p>{example[step][2]}</p>
       </div>
     </div>
-  </article>;
+  </article></div>;
 }
 
 export function Experience() {
   return <section id="experience" className="experience section">
     <div className="container">
       <SectionHeading index="02" eyebrow="Experience" title="What happens when a student clicks Apply?" />
-      {experience.map(role=><Role key={role.period} role={role}/>)}
+      {experience.map(role=><div key={role.period}><Role role={role}/><ul className="role-summary">{role.highlights.map(text=><li key={text}>{text}</li>)}</ul></div>)}
     </div>
   </section>;
 }

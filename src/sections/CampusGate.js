@@ -7,36 +7,37 @@ const steps = {
   approach: ["01", "At the gate", "The guard checks the arriving bus against the campus permit list."],
   verified: ["02", "Permit verified", "The permit matches. The barrier opens and the bus can enter."],
   entered: ["03", "Entry recorded", "The entry goes into the Oracle database. The guard can record the exit when the bus leaves."],
-  denied: ["02", "No permit found", "The barrier stays down. Show a valid permit to continue."]
+  closed: ["04", "Exit logged", "At the end of the day the guard matches the exit to the same token. The visit now has both timestamps."]
 };
 
 const clamp = x => Math.max(0, Math.min(1, x));
 const ease = x => x * x * (3 - 2 * x);
 
-function draw(stage, valid) {
+function draw(stage) {
   const track = stage.parentElement;
   const distance = track.offsetHeight - stage.offsetHeight;
   const p = distance > 0 ? clamp(stage.offsetTop / distance) : 1;
   const svg = stage.querySelector(":scope > svg");
   const width = svg.viewBox.baseVal.width;
-  const approach = 1 - (1 - clamp(p / .29)) ** 2;
-  const lift = valid ? ease(clamp((p - .31) / .13)) : 0;
-  const cross = valid ? ease(clamp((p - .44) / .52)) : 0;
+  const approach = 1 - (1 - clamp((p - .04) / .18)) ** 2;
+  const lift = ease(clamp((p - .26) / .12));
+  const cross = ease(clamp((p - .42) / .30));
   const start = Math.min(0, 340 - width / 2);
   const end = Math.max(430, 100 + width / 2);
-  const x = start + (100 - start) * approach + (end - 100) * cross;
+  const depart = ease(clamp((p - .82) / .14));
+  const x = start + (100 - start) * approach + (end - 100) * cross + depart * (width + 180);
   // Follow the shuttle more closely as the viewport narrows.
   const follow = .8 * clamp((750 - width) / 450);
-  const camera = 300 + (x + 102 - 300) * follow;
+  const camera = 300 + (Math.min(x,end) + 102 - 300) * follow;
   svg.viewBox.baseVal.x = camera - width / 2;
   svg.querySelector(".campus-hills").setAttribute("transform", "translate(" + ((camera - 300) * .55) + " 0)");
   svg.querySelector(".shuttle").setAttribute("transform", "translate(" + x + " 0)");
-  svg.querySelector(".barrier").setAttribute("transform", "rotate(" + lift * 86 + " 281 154)");
+  svg.querySelector(".barrier").setAttribute("transform", "rotate(" + lift * (1 - ease(clamp((p-.72)/.08))) * 86 + " 281 154)");
   svg.querySelectorAll(".wheel").forEach(wheel => {
     wheel.style.transform = "rotate(" + ((x - start) / 12) + "rad)";
   });
   stage.style.setProperty("--progress", p);
-  return approach < 1 ? "approach" : !valid ? "denied" : cross < .68 ? "verified" : "entered";
+  return p < .25 ? "approach" : p < .61 ? "verified" : p < .82 ? "entered" : "closed";
 }
 
 function CampusArt() {
@@ -110,11 +111,9 @@ function CampusArt() {
 }
 
 export function CampusGate({ project, index }) {
-  const [valid, setValid] = useState(true);
-  const [exited,setExited] = useState(false);
   const [phase, setPhase] = useState("approach");
   const reduced = useReducedMotion();
-  const drive = useCallback(stage => setPhase(draw(stage, valid)), [valid]);
+  const drive = useCallback(stage => setPhase(draw(stage)), []);
   const scene = usePassage(drive);
   useLayoutEffect(() => {
     const stage = scene.current;
@@ -128,8 +127,7 @@ export function CampusGate({ project, index }) {
     observer?.observe(svg);
     return () => observer?.disconnect();
   }, [scene, drive, reduced]);
-  const closed = phase==="entered" && exited;
-  const [number, title, copy] = closed ? ["03","Visit closed","The guard matches the exit to the open visit. The log keeps both timestamps under the same token."] : steps[phase];
+  const [number, title, copy] = steps[phase];
   return (
     <div className="project-stage gate-demo" ref={scene} data-phase={phase}>
       <div className="campus-sky">
@@ -138,7 +136,7 @@ export function CampusGate({ project, index }) {
           <h3>{project.title}</h3>
         </div>
         <div className="campus-chapter">
-          <strong><span>{number} / 03</span> {title}</strong>
+          <strong><span>{number} / 04</span> {title}</strong>
           <p>{copy}</p>
         </div>
       </div>
@@ -146,9 +144,7 @@ export function CampusGate({ project, index }) {
       <CampusArt />
       <div className="campus-controls">
         <div className="campus-meter" aria-hidden="true" />
-        <button type="button" onClick={()=>{setExited(false);setValid(v=>!v);}}>{valid ? "Try without permit" : "Show permit"}</button>
-        <span role="status">{!valid ? "Denied / No entry saved" : phase==="approach" ? "Checking permit P-17" : phase==="verified" ? "Token T-42 issued" : closed ? "T-42 / 08:15 in / 15:20 out" : "T-42 / 08:15 in / On campus"}</span>
-        {phase==="entered" && <button onClick={()=>setExited(v=>!v)}>{closed?"Reset exit":"Record exit"}</button>}
+        <span>{{approach:"Checking permit P-17",verified:"Token T-42 issued",entered:"T-42 / 08:15 in / On campus",closed:"T-42 / 08:15 in / 15:20 out"}[phase]}</span>
         <a href={"#"+project.id+"-details"}>Project details &darr;</a>
       </div>
     </div>
