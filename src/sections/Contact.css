@@ -107,13 +107,13 @@
   position: relative;
   display: grid;
   place-items: center;
-  overflow: hidden;
-  min-width: 220px;
+  min-width: 0;
   min-height: 54px;
-  border-radius: var(--radius-pill);
 }
 
 .contact__resume-preview {
+  overflow: hidden;
+  border-radius: inherit;
   position: absolute;
   inset: 0;
   display: flex;

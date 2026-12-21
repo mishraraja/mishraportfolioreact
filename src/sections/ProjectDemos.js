@@ -1,16 +1,57 @@
-import { useCallback, useState } from "react";
+import { useCallback, useLayoutEffect, useState } from "react";
 import { usePassage } from "../hooks/usePassage";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 import "./ProjectDemos.css";
 
 const clamp = value => Math.max(0, Math.min(1, value));
 
+// Center the whole card if it fits. On shorter screens the illustration
+// stays in view while the text above it can scroll under the header.
+function useCampusPin(scene) {
+  const reduced = useReducedMotion();
+  useLayoutEffect(() => {
+    if (reduced || !window.ResizeObserver || !window.IntersectionObserver) return;
+    const demo = scene.current;
+    const track = demo.closest(".campus-track");
+    if (!track) return;
+    const card = track.firstElementChild;
+    function measure() {
+      const height = window.innerHeight;
+      const available = height - 104;
+      const fits = demo.offsetHeight <= available;
+      const offset = demo.getBoundingClientRect().top - card.getBoundingClientRect().top;
+      const top = card.offsetHeight <= available
+        ? 84 + (available - card.offsetHeight) / 2
+        : 84 + (available - demo.offsetHeight) / 2 - offset;
+      track.style.setProperty("--pin-top", Math.round(top) + "px");
+      track.toggleAttribute("data-pinned", fits);
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(card);
+    observer.observe(demo);
+    window.addEventListener("resize", measure);
+    measure();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+      track.removeAttribute("data-pinned");
+    };
+  }, [reduced, scene]);
+}
+
 function CampusGate() {
   const [valid, setValid] = useState(true);
   const drive = useCallback((scene, progress) => {
-    const approach = 1 - (1 - clamp(progress / .34)) ** 2;
-    const lift = valid ? clamp((progress - .34) / .12) : 0;
-    const cross = valid ? clamp((progress - .46) / .46) : 0;
-    const x = 14 + approach * 86 + cross * cross * (2 - cross) * 326;
+    const track = scene.closest(".campus-track[data-pinned]");
+    if (track) {
+      const card = track.firstElementChild;
+      const distance = track.offsetHeight - card.offsetHeight;
+      if (distance > 0) progress = clamp(card.offsetTop / distance);
+    }
+    const approach = 1 - (1 - clamp(progress / .29)) ** 2;
+    const lift = valid ? clamp((progress - .31) / .13) : 0;
+    const cross = valid ? clamp((progress - .44) / .52) : 0;
+    const x = 14 + approach * 86 + cross * cross * (3 - 2 * cross) * 326;
     scene.querySelector(".shuttle").setAttribute("transform", "translate(" + x + " 0)");
     scene.querySelector(".barrier").setAttribute("transform", "rotate(" + (lift * 86) + " 281 154)");
     scene.querySelectorAll(".wheel").forEach(wheel => {
@@ -19,10 +60,11 @@ function CampusGate() {
     scene.dataset.phase = approach < 1 ? "approach" : !valid ? "denied" : cross < .65 ? "verified" : "entered";
   }, [valid]);
   const scene = usePassage(drive);
+  useCampusPin(scene);
   return <div className="project-blueprint gate-demo" ref={scene}>
     <div className="sample-label">Campus gate · example</div>
     <svg viewBox="0 0 600 232" width="100%" aria-hidden="true">
-      <g className="horizon"><path d="M-50 157V98L60 76l85 26 110-44 108 41 98-22 189 17v63Z" fill="#accbc8"/>
+      <g><path d="M-50 157V98L60 76l85 26 110-44 108 41 98-22 189 17v63Z" fill="#accbc8"/>
       <circle cx="102" cy="47" r="25" fill="#ffd48a"/></g>
       <path fill="#d79c75" d="M372 157V72h182v85Z"/><path d="M360 75l103-51 103 51Z" fill="#96543c"/>
       <path d="M376 80h174M376 119h174" stroke="#fff3dc" strokeWidth="5"/>

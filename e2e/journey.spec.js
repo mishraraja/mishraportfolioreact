@@ -42,11 +42,23 @@ test("portfolio demos work by scroll, touch and keyboard", async ({page})=>{
   await checkbox.check();
   await expect(page.locator(".office-demo")).toContainText("2 of 3 complete");
   const gate=page.locator(".gate-demo");
-  await center(".gate-demo", -190);
+  const track = page.locator(".campus-track");
+  await expect(track).toHaveAttribute("data-pinned","");
+  const drive = fraction => track.evaluate((el,f)=>{
+    const card=el.firstElementChild;
+    const top=scrollY+el.getBoundingClientRect().top-parseFloat(getComputedStyle(card).top);
+    window.scrollTo({top:top+f*(el.offsetHeight-card.offsetHeight),behavior:"instant"});
+  },fraction);
+  await drive(.05);
   await expect(gate).toHaveAttribute("data-phase","approach");
-  await center(".gate-demo",260);
+  const pinned = await gate.boundingBox();
+  expect(pinned.y).toBeGreaterThan(60);
+  expect(pinned.y+pinned.height).toBeLessThan(page.viewportSize().height);
+  await drive(.9);
   await expect(gate).toHaveAttribute("data-phase","entered");
-  await center(".gate-demo");
+  expect(Math.abs((await gate.boundingBox()).y-pinned.y)).toBeLessThan(2);
+  await drive(.5);
+  await expect(gate).toHaveAttribute("data-phase","verified");
   const permit=gate.getByRole("button");
   await permit.press("Space");
   await expect(gate).toHaveAttribute("data-phase","denied");
@@ -61,6 +73,7 @@ test("portfolio demos work by scroll, touch and keyboard", async ({page})=>{
   await page.getByRole("button",{name:"All tools",exact:true}).click();
   await expect(page.locator(".reading-skills")).toContainText("Angular");
   await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(track).not.toHaveAttribute("data-pinned","");
   await center(".gate-demo");
   await expect(gate).toHaveAttribute("data-phase","entered");
   await center(".gate-demo",-160);

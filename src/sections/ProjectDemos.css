@@ -5,7 +5,7 @@
 .sample-actions {justify-content:space-between;font-size:.78rem}
 .project-blueprint button {font-size:.8rem;background:var(--color-accent-soft);color:var(--color-accent-strong);border:1px solid var(--color-accent-border);padding:.45rem .7rem;min-height:44px}
 .project-blueprint button:disabled {cursor:default;opacity:.8}
-.gate-demo button,.project-blueprint button[aria-pressed=true],.appointment-demo .sample-actions button:enabled {background:var(--color-accent-strong);color:var(--color-bg)}
+.gate-demo button,.project-blueprint button[aria-pressed=true],.appointment-demo .sample-actions button:enabled {border-color:var(--color-accent-strong);background:var(--color-accent-strong);color:var(--color-bg)}
 .gate-demo {background:linear-gradient(165deg,var(--color-accent-soft),var(--color-surface) 70%);gap:.5rem}
 .gate-demo svg {background:#d6ebf0;border-radius:10px;min-height:105px;max-height:205px}
 .gate-light {fill:#ffc448}
@@ -20,10 +20,16 @@
 .office-demo small {color:var(--color-fg-muted);margin-top:.4rem}
 .slot-options button {flex:1;min-width:60px;padding-inline:.3rem}
 @media(max-width:700px){.project-card .project-card__media:has(.project-blueprint){height:auto;min-height:250px}.project-blueprint{min-height:250px}.sample-actions{font-size:.75rem}}
-.horizon {transform:translateX(calc(18px - var(--travel,1) * 36px))}
+.campus-track {position:relative}
+.campus-track[data-pinned]::after {content:"";display:block;height:clamp(900px,155svh,1600px)}
+.campus-track[data-pinned] .project-card {position:sticky;top:var(--pin-top)}
 .file-tray,.lab-dial {display:block;width:100%;height:clamp(76px,9vw,115px)}
 .file-page {transform-origin:180px 85px;transform:translate(calc(var(--side) * 66px * (1 - var(--travel,1))),calc(23px * var(--travel,1))) rotate(calc(var(--side) * 18deg * (1 - var(--travel,1))))}
 .lab-dial {--time:var(--minutes,calc(135 * var(--travel,1)))}
 .hour-hand,.minute-hand {transform-origin:180px 49px}
 .hour-hand {transform:rotate(calc(270deg + var(--time) * .5deg))}
 .minute-hand {transform:rotate(calc(var(--time) * 6deg))}
+@media (max-height:480px) {
+  .project-story .project-blueprint.gate-demo {min-height:0;padding:.65rem;gap:.3rem}
+  .project-story .gate-demo svg {min-height:0;max-height:30svh}
+}
