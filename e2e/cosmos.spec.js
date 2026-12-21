@@ -118,21 +118,21 @@ test("the technology universe and falling comets respect palettes, motion settin
   const report = await new AxeBuilder({ page }).include("#home").withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
   expect(report.violations).toEqual([]);
   await page.getByRole("button", { name: "Change colour theme" }).click();
-  await page.getByRole("button", { name: "Theme: Apple Minimal", exact: true }).click();
+  await page.getByRole("button", { name: "Theme: Light", exact: true }).click();
   await page.getByRole("button", { name: "Change colour theme" }).click();
-  await expect(solar).toHaveCount(0);
-  await expect(page.locator(".theme-scene")).toBeVisible();
+  await expect(solar).toHaveCount(1);
+  await expect(page.locator(".city-scene")).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("minimal.png") });
   const lightReport = await new AxeBuilder({ page }).include("#home").withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
   expect(lightReport.violations).toEqual([]);
   for (const route of ["/java/simulator", "/dsa", "/learning"]) {
     await page.goto(route + "?skipIntro=1");
-    await expect(page.locator(".theme-paper")).toBeAttached();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "observatory");
-    await expect(solar).toHaveCount(0);
+    await expect(page.locator(".cosmos")).toBeAttached();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(solar).toHaveCount(1);
   }
   await page.getByRole("button", { name: "Change colour theme" }).click();
-  await page.getByRole("button", { name: "Theme: Cosmos", exact: true }).click();
+  await page.getByRole("button", { name: "Theme: Dark", exact: true }).click();
   await page.getByRole("button", { name: "Change colour theme" }).click();
   await expect(solar).toHaveAttribute("data-animated", "false");
   await page.getByRole("button", { name: "Resume ambient motion" }).click();

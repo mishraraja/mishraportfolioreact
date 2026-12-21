@@ -14,7 +14,6 @@
 .nav .nav__resume:hover {background:var(--color-accent-soft)}
 .nav .nav__links .nav__link {min-height:40px;display:inline-flex;align-items:center}
 @media(min-width:961px){.nav .nav__actions {border-left:1px solid var(--color-border);padding-left:.65rem}}
-@media(min-width:1350px){[data-theme=cyberpunk] .nav .nav__links .nav__link {min-height:36px}}
 @media(min-width:961px) and (max-width:1240px),(max-width:600px) {.nav__name {display:none}}
 @media(max-width:480px) {
   .nav .nav__actions,.nav .nav__actions .dock {gap:1px}

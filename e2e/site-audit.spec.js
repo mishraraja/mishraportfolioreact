@@ -23,12 +23,12 @@ test("every sitemap page renders with valid internal links and assets", async ({
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://rajamishra.me" + path);
     await expect(page.locator("main")).not.toContainText("Whitelabel Error Page");
     if (path === "/" || path === "/dsa/two-sum") {
-      for (const theme of require("../src/data/themes.json").map(item => item.id)) {
+      for (const theme of ["dark","light"]) {
         await page.evaluate((value) => { document.documentElement.dataset.theme = value; }, theme);
         const accessibility = await new AxeBuilder({ page }).include("main").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
         expect(accessibility.violations, `${path} in ${theme}`).toEqual([]);
       }
-      await page.evaluate(() => { document.documentElement.dataset.theme = "cosmos"; });
+      await page.evaluate(() => { document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; });
     }
     const content = await page.evaluate(() => ({
       shell: {

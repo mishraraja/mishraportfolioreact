@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { Landscape } from "./ThemeScene";
 import "./CircuitCity.css";
 
 const stops = [
@@ -20,9 +21,8 @@ function useJourney(scene, steps, reduced) {
     const trail = panel.querySelector(".city-trail");
     const caption = panel.querySelector(".city-caption");
     const cards = Array.from(steps.current.children);
-    let frame, active;
-    function draw() {
-      frame = null;
+    let frame, active, previousTime, position, target, dirty;
+    function measure() {
       // Each milestone lines up with the paragraph the visitor is reading.
       const rect = panel.getBoundingClientRect();
       const mobile = window.matchMedia("(max-width:760px)").matches;
@@ -32,12 +32,28 @@ function useJourney(scene, steps, reduced) {
         return box.top + box.height / 2 - line;
       });
       const intro = mobile
-        ? clamp(1 - (rect.top - 64) / Math.max(1, window.scrollY + rect.top - 64))
+        ? clamp(1 - (rect.top - 64) / (window.innerHeight * .54))
         : clamp(1 - offsets[0] / (window.innerHeight * .78));
       let progress = 0;
       for (let i = 1; i < offsets.length; i++) {
         progress += clamp(-offsets[i-1] / Math.max(1, offsets[i] - offsets[i-1]));
       }
+      return intro - 1 + progress;
+    }
+    // Ease just the camera and packet. The browser owns scrolling and focus.
+    function draw(time) {
+      frame = null;
+      if (dirty) target = measure();
+      dirty = false;
+      const elapsed = previousTime == null ? 0 : Math.min(50, time - previousTime);
+      previousTime = time;
+      if (position == null || Math.abs(target - position) < .001) position = target;
+      else {
+        position += (target - position) * (1 - Math.exp(-elapsed / 74));
+        frame = requestAnimationFrame(draw);
+      }
+      const intro = clamp(position + 1);
+      const progress = Math.max(0, position);
       const index = Math.min(stops.length - 2, Math.floor(progress));
       const a = stops[index], b = stops[index + 1];
       const mix = progress - index;
@@ -58,23 +74,30 @@ function useJourney(scene, steps, reduced) {
       }
     }
     function schedule() {
+      dirty = true;
       if (frame == null) frame = requestAnimationFrame(draw);
     }
     const visibility = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         window.addEventListener("scroll", schedule, { passive: true });
         schedule();
-      } else window.removeEventListener("scroll", schedule);
+      } else {
+        window.removeEventListener("scroll", schedule);
+        cancelAnimationFrame(frame);
+        // Settle at the boundary even on a jump that skips the whole scene.
+        frame = previousTime = position = null;
+        schedule();
+      }
     });
     visibility.observe(panel);
-    const resize = new ResizeObserver(schedule);
-    resize.observe(steps.current);
+    const resize = window.ResizeObserver && new ResizeObserver(schedule);
+    resize?.observe(steps.current);
     window.addEventListener("resize", schedule);
-    draw();
+    schedule();
     return () => {
       cards.forEach(card => card.removeAttribute("data-current"));
       visibility.disconnect();
-      resize.disconnect();
+      resize?.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", schedule);
       window.removeEventListener("scroll", schedule);
@@ -163,7 +186,13 @@ export default function CircuitCity() {
   const reduced = useReducedMotion();
   const scene = useRef(null), steps = useRef(null);
   useJourney(scene, steps, reduced);
-  return <>
+  return <section className="city-story" aria-labelledby="journey-title">
+    <div className="city-intro">
+      <span className="eyebrow">Request walkthrough</span>
+      <h2 id="journey-title">What happens after you place an order?</h2>
+      <p>Follow one request from the first tap to the confirmation on your screen.</p>
+      <a href="#journey-end">Skip walkthrough <span aria-hidden="true">{"\u2193"}</span></a>
+    </div>
     <div className="city-scene" data-static={reduced} aria-hidden="true" ref={scene} key={String(reduced)}>
       <div className="city-legend">Circuit City <span>Order request</span></div>
       <CityMap />
@@ -172,10 +201,11 @@ export default function CircuitCity() {
     <ol className="city-steps" aria-label="How an order is processed" ref={steps}>
       {stops.map((stop,i)=><li key={stop.name}>
         <span>0{i+1} / {stop.name}</span>
-        <h2>{stop.title}</h2>
+        <h3>{stop.title}</h3>
         <p>{stop.text}</p>
         <code>{stop.code}</code>
       </li>)}
     </ol>
-  </>;
+    <div className="city-finish" id="journey-end" tabIndex={-1}><Landscape /><span>Order confirmed</span></div>
+  </section>;
 }

@@ -9,8 +9,8 @@ import { useLocation } from "react-router-dom";
 
 /** The sky is painted on resize/theme change, never in a scrolling frame loop. */
 export function CosmicBackground() {
-  const { theme, reading } = useExperience();
-  return theme === "cosmos" && !reading.focus ? <Sky /> : <div className="theme-paper" aria-hidden="true" />;
+  const { reading } = useExperience();
+  return !reading.focus ? <Sky /> : <div className="theme-paper" aria-hidden="true" />;
 }
 
 function Sky() {

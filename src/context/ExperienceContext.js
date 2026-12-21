@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useLayoutEffect, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ACHIEVEMENTS, TOTAL_ACHIEVEMENTS, getAchievement, rankFor } from "../lib/achievements";
 import { setSoundEnabled, sfx } from "../lib/sound";
 import { MotionPreferenceContext } from "./MotionPreferenceContext";
@@ -6,11 +6,12 @@ import themeOptions from "../data/themes.json";
 
 export const THEMES = themeOptions;
 
-const aliases = { solar: "forest", nebula: "deepfield", supernova: "observatory", ocean: "observatory" };
-const migrate = id => Object.hasOwn(aliases, id) ? aliases[id] : id;
+const legacyLight = ["forest", "observatory", "solar", "supernova", "ocean"];
+const legacyDark = ["cosmos", "deepfield", "cyberpunk", "circuit", "nebula"];
+const migrate = id => legacyLight.includes(id) ? "light" : legacyDark.includes(id) ? "dark" : id;
 const defaults = { size: "normal", spacing: "normal", contrast: false, readable: false, focus: false, cues: false };
 const STORAGE_KEY = "rm.portfolio.state.v1";
-export const DEFAULT_THEME = "cosmos";
+export const DEFAULT_THEME = "system";
 
 const ExperienceContext = createContext(null);
 
@@ -27,7 +28,7 @@ function readStored() {
       if (typeof defaults[key] === "boolean" ? value === true : ["large", "larger"].includes(value)) reading[key] = value;
     }
     saved.theme = migrate(saved.theme);
-    const themeChosen = saved.themePreferenceVersion === 2 && saved.themeChosen === true;
+    const themeChosen = [2, 3].includes(saved.themePreferenceVersion) && saved.themeChosen === true;
     const theme = themeChosen && THEMES.some((item) => item.id === saved.theme) ? saved.theme : DEFAULT_THEME;
     return {
       theme, reading,
@@ -78,7 +79,7 @@ export function ExperienceProvider({ children }) {
     writeStored({
       theme,
       themeChosen,
-      themePreferenceVersion: 2, reading,
+      themePreferenceVersion: 3, reading,
       soundOn,
       motionPaused,
       unlocked: [...unlocked],
@@ -90,14 +91,21 @@ export function ExperienceProvider({ children }) {
     document.documentElement.setAttribute("data-motion", motionPaused ? "paused" : "auto");
   }, [motionPaused]);
 
-  /* ---------------- theme -> DOM ---------------- */
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    const swatch = THEMES.find((t) => t.id === theme);
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta && swatch) {
-      meta.setAttribute("content", swatch.background);
-    }
+  // Keep the requested mode separate from the resolved palette.
+  useLayoutEffect(() => {
+    const preference = window.matchMedia("(prefers-color-scheme: dark)");
+    const root = document.documentElement;
+    const apply = () => {
+      const palette = theme === "system" ? (preference.matches ? "dark" : "light") : theme;
+      root.dataset.mode = theme;
+      root.dataset.theme = palette;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content",
+        THEMES.find(item => item.id === palette).background);
+    };
+    apply();
+    if (theme !== "system") return undefined;
+    preference.addEventListener("change", apply);
+    return () => preference.removeEventListener("change", apply);
   }, [theme]);
 
   useEffect(() => {

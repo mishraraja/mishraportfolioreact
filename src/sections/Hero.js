@@ -1,5 +1,4 @@
 import { OrbitControls } from "./OrbitControls";
-import { ThemeScene, sceneTitle } from "./ThemeScene";
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { profile } from "../data/profile";
@@ -12,8 +11,7 @@ const CircuitCity = lazy(() => import("./CircuitCity"));
 const RequestFlow = lazy(() => import("../components/orbital/RequestFlow").then(m => ({ default: m.RequestFlow })));
 
 export function Hero() {
-  const { unlock, theme, reading } = useExperience();
-  const city = theme === "circuit";
+  const { unlock, reading } = useExperience();
   const { selected, select } = useSolarScene();
   const [exploring, setExploring] = useState(false);
   const copy = useRef(null);
@@ -21,7 +19,6 @@ export function Hero() {
   const skyBoundary = useRef(null);
   const technology = technologyBodies.find(item => item.id === selected) || technologyBodies[1];
   useLayoutEffect(() => {
-    if (city) return undefined;
     let frame;
     let lastBounds = "";
     const updateStage = top => {
@@ -64,7 +61,7 @@ export function Hero() {
       window.removeEventListener("resize", sync);
       delete document.documentElement.dataset.solarStage;
     };
-  }, [city]);
+  }, []);
   useEffect(() => {
     const discover = () => {
       if (window.scrollY <= window.innerHeight / 2) return;
@@ -86,14 +83,12 @@ export function Hero() {
           <div className="arrival__actions"><Link to="/java" className="arrival__primary">Explore Java Arcade <span aria-hidden="true">↗</span></Link><a href="#projects" className="arrival__secondary">View selected work <span aria-hidden="true">↗</span></a></div>
           <a className="arrival__about-link" href="#about">A little about me <span aria-hidden="true">↓</span></a>
         </div>
-        {city ? (!reading.focus && <Suspense fallback={<div className="city-loading" />}><CircuitCity /></Suspense>) : <>
-        <div className="arrival__space" ref={sky} aria-hidden={theme !== "cosmos"}>{theme === "cosmos" ? <OrbitControls /> : <ThemeScene theme={theme}/>}<span className="arrival__sky-boundary" ref={skyBoundary} /></div>
-        <div className="arrival__scene-index"><span>01 / {sceneTitle(theme)}</span><span>Explore the stack below ↓</span></div>
-        </>}
+        <div className="arrival__space" ref={sky}><OrbitControls /><span className="arrival__sky-boundary" ref={skyBoundary} /></div>
+        <div className="arrival__scene-index"><span>01 / The technology universe</span><span>Explore the stack below ↓</span></div>
       </div>
       <div className="arrival__reading">
         <div className="arrival__stack">
-          <div className="arrival__stack-heading"><span>{theme === "cosmos" ? "In my orbit" : "My stack"}</span><p>Choose a tool.<br />See its role.</p></div>
+          <div className="arrival__stack-heading"><span>In my orbit</span><p>Choose a tool.<br />See its role.</p></div>
           <div className="arrival__stack-main">
             <div className="arrival__technology-picker" role="group" aria-label="Explore the technology stack">{technologyBodies.map(item => <button key={item.id} aria-label={`Explore ${item.name}`} aria-pressed={selected === item.id} onClick={() => select(item.id)}><span className="arrival__tech-dot" style={{ "--body-color": item.color }} />{item.name}</button>)}</div>
             <div className="arrival__technology-info" aria-live="polite" aria-atomic="true"><h2>{technology.name} <span>{technology.role}</span></h2><p>{technology.detail}</p></div>
@@ -105,6 +100,11 @@ export function Hero() {
           <Link to="/dsa"><span>Practise / 03</span><strong>Think in algorithms <span aria-hidden="true">↗</span></strong><small>Work through 75 problems visually.</small></Link>
           <Link to="/gate"><span>Prepare / 04</span><strong>Study for GATE CS <span aria-hidden="true">↗</span></strong><small>Read, practise and sit timed exams.</small></Link>
         </nav>
+        {!reading.focus && (
+          <Suspense fallback={<div className="city-loading" aria-busy="true" />}>
+            <CircuitCity />
+          </Suspense>
+        )}
         <details className="arrival__lab" onToggle={event => setExploring(event.currentTarget.open)}><summary>Follow a request through the system <span aria-hidden="true">+</span></summary>{exploring && <div className="hero__visual"><Suspense fallback={<p role="status">Loading the request explorer…</p>}><RequestFlow /></Suspense></div>}</details>
       </div>
     </div>

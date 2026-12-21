@@ -9,10 +9,6 @@ test("Circuit City follows scroll in both directions and respects motion prefere
   const world = scene.locator(".city-world");
   const scroll = top => page.evaluate(y => window.scrollTo({ top: y, behavior: "instant" }), top);
   await expect(page.locator(".cosmos-solar")).toBeAttached();
-  expect(await page.evaluate(() => performance.getEntriesByType("resource").some(r => r.name.includes("/CircuitCity-")))).toBe(false);
-  await page.getByRole("button", { name:"Change colour theme" }).click();
-  await page.getByRole("button", { name:"Theme: Circuit City" }).click();
-  await page.keyboard.press("Escape");
   await expect(scene).toHaveAttribute("data-stop", "-1");
   await expect(page.locator(".city-steps li")).toHaveCount(4);
   const initial = await world.getAttribute("transform");
@@ -20,11 +16,13 @@ test("Circuit City follows scroll in both directions and respects motion prefere
   await scroll(last);
   await expect(scene).toHaveAttribute("data-stop", "3");
   await expect(world).not.toHaveAttribute("transform", initial);
-  await scroll(last * .52);
+  const start = await page.locator(".city-story").evaluate(el => el.getBoundingClientRect().top + scrollY);
+  await scroll(start + (last - start) * .55);
   await expect(scene).toHaveAttribute("data-stop", /^(1|2)$/);
-  await scroll(0);
+  await scroll(start - 500);
   await expect(scene).toHaveAttribute("data-stop", "-1");
   await expect(world).toHaveAttribute("transform", initial);
+  await scroll(0);
   await page.getByRole("button", { name:"Pause ambient motion" }).click();
   await expect(scene).toHaveAttribute("data-static", "true");
   await page.getByRole("button", { name:"Resume ambient motion" }).click();

@@ -179,7 +179,7 @@ test("official sources, alternate accepted answers and solution links are preser
 test("an explicitly chosen light palette remains readable in the GATE study area",async({page},info)=>{
   await page.addInitScript(()=>localStorage.setItem("rm.portfolio.state.v1",JSON.stringify({theme:"observatory",themeChosen:true,themePreferenceVersion:2,motionPaused:true})));
   await page.goto("/gate/learn/cache?skipIntro=1");
-  await expect(page.locator("html")).toHaveAttribute("data-theme","observatory");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
   await expect(page.locator(".gate h1")).toHaveText("Memory hierarchy, cache mapping and performance");
   const report=await new AxeBuilder({page}).include(".gate").withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();expect(report.violations).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);

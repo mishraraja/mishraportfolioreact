@@ -1,3 +1,18 @@
+.city-story {display:grid;grid-template-columns:42% 58%;align-items:start;position:relative}
+.city-intro {min-height:56svh;display:grid;align-content:center;justify-items:start;padding-block:2rem}
+.city-intro h2 {font:600 clamp(2rem,3.5vw,3.6rem)/1.12 var(--font-display);letter-spacing:-.045em;margin:1rem 0}
+.city-intro p {line-height:1.7;color:var(--color-fg-muted);max-width:36ch}
+.city-intro a {font-size:.85rem;color:var(--color-accent-strong);padding:.9rem 0}
+.city-finish {grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:1rem;font:600 1.15rem var(--font-display);padding-block:2rem;scroll-margin-top:84px}
+.journey-landscape {width:clamp(90px,12vw,150px);height:auto}
+.city-story:has([data-static=true]) .city-intro {min-height:0}
+[data-theme=light] .city-scene svg {background:radial-gradient(ellipse,#e7effc,transparent 72%)}
+[data-theme=light] .city-trail {stroke:#01867f}
+.city-steps code::before {content:"> ";color:var(--color-accent)}
+@media(max-width:760px) {
+  .city-story {display:block}
+  .city-intro {min-height:0;padding-bottom:.6rem}
+}
 .city-scene {
   grid-area:1 / 2 / 3 / 3;
   position:sticky;
@@ -5,7 +20,7 @@
   height:calc(100svh - 108px);
   max-height:840px;
   pointer-events:none;
-  background:radial-gradient(ellipse,#13436366,transparent 68%);
+  background:radial-gradient(ellipse,var(--color-accent-soft),transparent 68%);
 }
 .city-scene svg {
   position:absolute;
@@ -33,9 +48,9 @@
 .city-legend span {color:var(--color-fg-muted);margin-left:1rem}
 .city-caption {bottom:6%}
 .city-steps {grid-area:2 / 1;list-style:none;margin:0;padding:0 1.25rem 0 0;min-width:0}
-.city-steps li {min-height:78svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:2rem 0}
+.city-steps li {min-height:72svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:2rem 0}
 .city-steps span,.city-steps code {font:600 .85rem/1.6 var(--font-mono);color:var(--color-accent)}
-.city-steps h2 {font:600 clamp(1.8rem,3.2vw,3.4rem)/1.1 var(--font-display);letter-spacing:-.04em;margin:1rem 0}
+.city-steps h3 {font:600 clamp(1.8rem,3.2vw,3.4rem)/1.1 var(--font-display);letter-spacing:-.04em;margin:1rem 0}
 .city-steps p {color:var(--color-fg-muted);max-width:41ch;margin:0 0 1.35rem;line-height:1.7}
 .city-steps code {color:var(--color-accent-2);background:var(--color-surface);padding:.55rem .85rem;border-left:3px solid currentColor;overflow-wrap:anywhere;max-width:100%}
 .city-steps li[data-current] span {text-decoration:underline;text-underline-offset:.4em}

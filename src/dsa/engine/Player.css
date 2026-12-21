@@ -103,7 +103,7 @@
   box-shadow: 0 8px 22px -10px var(--color-accent);
 }
 
-:is([data-theme="observatory"], [data-theme="solar"], [data-theme="supernova"], [data-theme="ocean"], [data-theme="forest"]) .player__cta {
+[data-theme="light"] .player__cta {
   color: #fff;
 }
 
@@ -134,7 +134,7 @@
   color: var(--color-accent-2-strong);
 }
 
-:is([data-theme="observatory"], [data-theme="solar"], [data-theme="supernova"], [data-theme="ocean"], [data-theme="forest"]) .player__say strong {
+[data-theme="light"] .player__say strong {
   color: var(--color-accent-2-strong);
 }
 
@@ -344,8 +344,8 @@
   background: linear-gradient(120deg, var(--color-accent-strong), var(--color-accent-3));
 }
 
-:is([data-theme="observatory"], [data-theme="solar"], [data-theme="supernova"], [data-theme="ocean"], [data-theme="forest"]) .pbtn--play,
-:is([data-theme="observatory"], [data-theme="solar"], [data-theme="supernova"], [data-theme="ocean"], [data-theme="forest"]) .pbtn--play:not(:disabled):hover {
+[data-theme="light"] .pbtn--play,
+[data-theme="light"] .pbtn--play:not(:disabled):hover {
   color: #fff;
 }
 

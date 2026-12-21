@@ -65,7 +65,7 @@ export function ControlDock({ onAction }) {
           onPointerEnter={sfx.hover}
           aria-expanded={paletteOpen}
           aria-label="Change colour theme" aria-description="Includes accessibility and sound settings"
-          data-tip="Themes & accessibility"
+          data-tip="Appearance & accessibility"
         >
           <IconPalette />
         </button>
@@ -79,13 +79,12 @@ export function ControlDock({ onAction }) {
               exit={{ opacity: 0, x: 10, scale: 0.95 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             >
-              <p className="dock__palette-title">Choose your theme</p>
+              <p className="dock__palette-title">Appearance</p>
               {themes.map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   className={"dock__swatch " + (theme === t.id ? "dock__swatch--on" : "")}
-                  style={{ "--swatch": t.swatch, "--swatch-bg": t.background }}
                   onClick={() => setTheme(t.id)}
                   onPointerEnter={sfx.hover}
                   aria-label={"Theme: " + t.label}

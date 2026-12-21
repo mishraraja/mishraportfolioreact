@@ -9,24 +9,26 @@ test("the theme choices have distinct brightness, remain readable and persist", 
   await page.goto("/?skipIntro=1");
   await expect(page.locator(".welcome__studio")).toBeVisible();
   await page.getByRole("button", { name: "Change colour theme" }).click();
+  await page.emulateMedia({colorScheme:"light"});
   const backgrounds = [];
   for (const theme of themes) {
     await page.getByRole("button", { name: "Theme: " + theme.label, exact: true }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", theme.id);
-    const expected = theme.background.match(/[a-f\d]{2}/gi).map((hex) => parseInt(hex, 16));
+    await expect(page.locator("html")).toHaveAttribute("data-mode", theme.id);
+    const palette = theme.id === "system" ? themes.find(t => t.id === "light") : theme;
+    const expected = palette.background.match(/[a-f\d]{2}/gi).map((hex) => parseInt(hex, 16));
     await expect(page.locator("body")).toHaveCSS("background-color", `rgb(${expected.join(", ")})`);
     backgrounds.push(await page.locator("body").evaluate((node) => getComputedStyle(node).backgroundColor));
     const rect = await page.locator(".dock__palette").boundingBox();
     expect(rect.x).toBeGreaterThanOrEqual(0);
     expect(rect.x + rect.width).toBeLessThanOrEqual(page.viewportSize().width + 1);
   }
-  expect(new Set(backgrounds).size).toBe(themes.length);
-  await page.getByRole("button", { name: "Theme: Japanese Zen", exact: true }).click();
+  expect(new Set(backgrounds).size).toBe(2);
+  await page.getByRole("button", { name: "Theme: Dark", exact: true }).click();
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "forest");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   const report = await new AxeBuilder({ page }).include("main").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
   expect(report.violations).toEqual([]);
-  await page.screenshot({ path: testInfo.outputPath("new-home-forest.png") });
+  await page.screenshot({ path: testInfo.outputPath("new-home-dark.png") });
   const konami = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
   for (const key of konami) await page.keyboard.press(key);
   await expect(page.locator("html")).toHaveAttribute("data-retro", "on");

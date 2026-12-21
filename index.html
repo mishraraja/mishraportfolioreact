@@ -1,23 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="cosmos">
+<html lang="en" data-mode="system" data-theme="light">
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b1023" />
   <script>
-    // Preserve explicit palette choices before paint; Cosmos is the default.
-    try {
-      const saved = JSON.parse(localStorage.getItem("rm.portfolio.state.v1") || "{}");
-      const themes = { cosmos: "#0b1023", observatory: "#fafbff", deepfield: "#05070c", cyberpunk: "#080b18", forest: "#f0f7ee", circuit: "#071325" };
-      const aliases = { solar: "forest", nebula: "deepfield", supernova: "observatory", ocean: "observatory" };
-      if (saved && Object.hasOwn(aliases, saved.theme)) saved.theme = aliases[saved.theme];
-      if (saved && saved.themePreferenceVersion === 2 && saved.themeChosen === true && Object.hasOwn(themes, saved.theme)) {
-        document.documentElement.dataset.theme = saved.theme;
-        document.querySelector('meta[name="theme-color"]').content = themes[saved.theme];
-      }
-      if (saved && saved.motionPaused === true) document.documentElement.dataset.motion = "paused";
-    } catch { /* Keep the default palette when preferences are unavailable. */ }
+    // Resolve the palette before the first paint, even with storage blocked.
+    (() => {
+      let mode = "system";
+      try {
+        const saved = JSON.parse(localStorage.getItem("rm.portfolio.state.v1") || "{}");
+        if (saved?.themeChosen === true && [2, 3].includes(saved.themePreferenceVersion)) {
+          if (["light","forest","observatory","solar","supernova","ocean"].includes(saved.theme)) mode = "light";
+          if (["dark","cosmos","deepfield","cyberpunk","circuit","nebula"].includes(saved.theme)) mode = "dark";
+        }
+        if (saved?.motionPaused === true) document.documentElement.dataset.motion = "paused";
+      } catch { /* System mode also works without storage. */ }
+      const dark = mode === "dark" || (mode === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.dataset.mode = mode;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      document.querySelector('meta[name="theme-color"]').content = dark ? "#0b1023" : "#fafbff";
+    })();
   </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
   <link rel="mask-icon" href="/favicon.svg" color="#111827" />

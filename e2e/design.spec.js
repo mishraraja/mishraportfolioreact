@@ -1,11 +1,12 @@
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 
-test("the first paint is Cosmos and unchosen preferences migrate", async ({ page }) => {
+test("the first paint follows the device and unchosen preferences migrate", async ({ page }) => {
+  await page.emulateMedia({colorScheme:"dark"});
   await page.addInitScript(() => localStorage.setItem("rm.portfolio.state.v1", JSON.stringify({ theme: "nebula" })));
   await page.route("**/assets/index-*.js", (route) => route.abort());
   await page.goto("/");
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "cosmos");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#0b1023");
 });
 
@@ -52,7 +53,7 @@ test("terminal follows every theme, stays readable and returns keyboard focus", 
   const input = dialog.getByLabel("Terminal input");
   for (const theme of require("../src/data/themes.json").map(item => item.id)) {
     await input.fill("theme " + theme); await input.press("Enter");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    await expect(page.locator("html")).toHaveAttribute("data-mode", theme);
     const colours = await page.evaluate(() => {
       const tokens = getComputedStyle(document.documentElement);
       const rgb = (name) => {
@@ -67,7 +68,7 @@ test("terminal follows every theme, stays readable and returns keyboard focus", 
     await expect(dialog.locator(".term__line--out").last()).toHaveCSS("color", colours.fg);
     const accessibility = await new AxeBuilder({ page }).include(".term").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
     expect(accessibility.violations, theme).toEqual([]);
-    if (theme === "observatory") await page.screenshot({ path: testInfo.outputPath("terminal-observatory.png") });
+    if (theme === "light") await page.screenshot({ path: testInfo.outputPath("terminal-light.png") });
   }
   await input.press("Tab"); await expect(dialog.getByRole("button", { name: "Close terminal" })).toBeFocused();
   await page.keyboard.press("Escape");
@@ -148,30 +149,30 @@ test("atmosphere and motion preferences persist without delaying the portfolio",
   await page.goto("/");
   await expect(page.locator("main h1")).toBeVisible();
   await expect(page.getByText("Inspector", { exact: true })).toHaveCount(0);
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "cosmos");
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "system");
   await expect(page.getByText("Choose your atmosphere")).toHaveCount(0);
   await expect(page.getByRole("group", { name: "Hero colour theme" })).toHaveCount(0);
   await expect(page.locator(".loader")).toHaveCount(0);
   const brand = await page.locator(".hero__name").boundingBox();
   const navigation = await page.locator("header.nav").boundingBox();
   expect(brand.y).toBeGreaterThan(navigation.y + navigation.height);
-  await page.screenshot({ path: testInfo.outputPath("hero-observatory.png") });
+  await page.screenshot({ path: testInfo.outputPath("hero-light.png") });
   await page.getByRole("button", { name: "Change colour theme" }).click();
-  await page.getByRole("button", { name: "Theme: Developer OS", exact: true }).click();
+  await page.getByRole("button", { name: "Theme: Dark", exact: true }).click();
   await page.getByRole("button", { name: "Change colour theme" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "cyberpunk");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.getByRole("button", { name: "Pause ambient motion", exact: true }).click();
-  await expect(page.locator(".workspace-art")).toHaveCount(1);
+  await expect(page.locator(".cosmos-solar")).toHaveCount(1);
   await expect(page.locator("html")).toHaveAttribute("data-motion", "paused");
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "cyberpunk");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("button", { name: "Resume ambient motion" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".workspace-art")).toHaveCount(1);
-  await page.screenshot({ path: testInfo.outputPath("hero-cyberpunk.png") });
+  await expect(page.locator(".cosmos-solar")).toHaveCount(1);
+  await page.screenshot({ path: testInfo.outputPath("hero-dark.png") });
   await page.getByRole("button", { name: "Resume ambient motion" }).click();
-  await expect(page.locator(".workspace-art")).toHaveCount(1);
+  await expect(page.locator(".cosmos-solar")).toHaveCount(1);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator(".workspace-art")).toHaveCount(1);
+  await expect(page.locator(".cosmos-solar")).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
 
