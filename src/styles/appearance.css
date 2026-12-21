@@ -1,4 +1,26 @@
 /* Shared component geometry and materials */
+:root[data-theme=circuit] {
+  --color-bg:#071325; --color-bg-secondary:#0a1d32; --color-void:#040e1d;
+  --color-surface:#10253e; --color-surface-hover:#193652; --color-surface-raised:#152e49;
+  --color-border:#294661; --color-border-strong:#517592;
+  --color-accent:#54edda; --color-accent-strong:#8cfff1; --color-accent-soft:#113c45; --color-accent-border:#327e86;
+  --color-accent-2:#ffc27b; --color-accent-2-strong:#ffdbab;
+  --panel-shape:6px 24px; --control-shape:12px 4px;
+  --material:linear-gradient(120deg,#39ccc00e,transparent 50%),var(--color-surface);
+  --lift:inset 0 1px #8ffff526,0 12px 36px #02091433;
+}
+[data-theme=circuit] .theme-paper {background:radial-gradient(ellipse at 75% 36%,#0a3046,transparent 62%)}
+[data-theme=circuit] .arrival__primary {box-shadow:0 4px #197e80}
+[data-theme=circuit] .nav {border-bottom:1px solid var(--color-accent-border)}
+[data-theme=circuit] .arrival__stage {display:grid;grid-template-columns:42% 58%;align-items:start}
+[data-theme=circuit] .arrival__stage .arrival__copy {width:100%;align-self:center;min-height:min(85svh,740px);display:grid;align-content:center}
+[data-theme=circuit] .arrival__about-link {justify-self:start}
+@media(max-width:760px) {
+  [data-theme=circuit] .arrival__stage {display:block}
+  [data-theme=circuit] .arrival__stage .arrival__copy {min-height:0;padding-bottom:1rem}
+}
+html[data-theme=circuit][data-focus=true] .arrival__stage {display:block;max-width:48rem;margin:auto}
+
 :root[data-theme=cosmos] {
   --panel-shape: 22px; --control-shape: 32px;
   --material: color-mix(in srgb,var(--color-surface) 94%,transparent);

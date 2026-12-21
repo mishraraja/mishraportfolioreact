@@ -6,7 +6,7 @@ test("reading controls persist and focus mode preserves access to themes", async
   await open.focus();
   await open.press("Enter");
   const settings = page.locator(".reading-settings");
-  await expect(page.locator(".dock__swatch")).toHaveCount(5);
+  await expect(page.locator(".dock__swatch")).toHaveCount(themes.length);
   await settings.locator("summary").click();
   await settings.getByLabel("Text size").selectOption("larger");
   await settings.getByLabel("Line spacing").selectOption("large");

@@ -8,10 +8,12 @@ import { useSolarScene } from "../context/SolarSceneContext";
 import { useExperience } from "../context/ExperienceContext";
 import "./Hero.css";
 
+const CircuitCity = lazy(() => import("./CircuitCity"));
 const RequestFlow = lazy(() => import("../components/orbital/RequestFlow").then(m => ({ default: m.RequestFlow })));
 
 export function Hero() {
-  const { unlock, theme } = useExperience();
+  const { unlock, theme, reading } = useExperience();
+  const city = theme === "circuit";
   const { selected, select } = useSolarScene();
   const [exploring, setExploring] = useState(false);
   const copy = useRef(null);
@@ -19,6 +21,7 @@ export function Hero() {
   const skyBoundary = useRef(null);
   const technology = technologyBodies.find(item => item.id === selected) || technologyBodies[1];
   useLayoutEffect(() => {
+    if (city) return undefined;
     let frame;
     let lastBounds = "";
     const updateStage = top => {
@@ -61,7 +64,7 @@ export function Hero() {
       window.removeEventListener("resize", sync);
       delete document.documentElement.dataset.solarStage;
     };
-  }, []);
+  }, [city]);
   useEffect(() => {
     const discover = () => {
       if (window.scrollY <= window.innerHeight / 2) return;
@@ -83,8 +86,10 @@ export function Hero() {
           <div className="arrival__actions"><Link to="/java" className="arrival__primary">Explore Java Arcade <span aria-hidden="true">↗</span></Link><a href="#projects" className="arrival__secondary">View selected work <span aria-hidden="true">↗</span></a></div>
           <a className="arrival__about-link" href="#about">A little about me <span aria-hidden="true">↓</span></a>
         </div>
+        {city ? (!reading.focus && <Suspense fallback={<div className="city-loading" />}><CircuitCity /></Suspense>) : <>
         <div className="arrival__space" ref={sky} aria-hidden={theme !== "cosmos"}>{theme === "cosmos" ? <OrbitControls /> : <ThemeScene theme={theme}/>}<span className="arrival__sky-boundary" ref={skyBoundary} /></div>
         <div className="arrival__scene-index"><span>01 / {sceneTitle(theme)}</span><span>Explore the stack below ↓</span></div>
+        </>}
       </div>
       <div className="arrival__reading">
         <div className="arrival__stack">

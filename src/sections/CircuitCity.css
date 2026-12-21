@@ -1,0 +1,56 @@
+.city-scene {
+  grid-area:1 / 2 / 3 / 3;
+  position:sticky;
+  top:80px;
+  height:calc(100svh - 108px);
+  max-height:840px;
+  pointer-events:none;
+  background:radial-gradient(ellipse,#13436366,transparent 68%);
+}
+.city-scene svg {
+  position:absolute;
+  inset:0;
+  mask-image:linear-gradient(to right,transparent,#000 10% 90%,transparent),linear-gradient(transparent,#000 14% 86%,transparent);
+  mask-composite:intersect;
+  overflow:visible;
+}
+.city-scene {overflow:clip}
+.city-legend,.city-caption {
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  white-space:pre;
+  font:600 .7rem/1.5 var(--font-mono);
+  letter-spacing:.075em;
+  color:var(--color-accent);
+  z-index:1;
+  background:var(--color-bg);
+  padding:.55rem .85rem;
+  border:1px solid var(--color-border);
+  border-radius:4px 12px;
+}
+.city-legend {top:6%;text-transform:uppercase}
+.city-legend span {color:var(--color-fg-muted);margin-left:1rem}
+.city-caption {bottom:6%}
+.city-steps {grid-area:2 / 1;list-style:none;margin:0;padding:0 1.25rem 0 0;min-width:0}
+.city-steps li {min-height:78svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:2rem 0}
+.city-steps span,.city-steps code {font:600 .85rem/1.6 var(--font-mono);color:var(--color-accent)}
+.city-steps h2 {font:600 clamp(1.8rem,3.2vw,3.4rem)/1.1 var(--font-display);letter-spacing:-.04em;margin:1rem 0}
+.city-steps p {color:var(--color-fg-muted);max-width:41ch;margin:0 0 1.35rem;line-height:1.7}
+.city-steps code {color:var(--color-accent-2);background:var(--color-surface);padding:.55rem .85rem;border-left:3px solid currentColor;overflow-wrap:anywhere;max-width:100%}
+.city-steps li[data-current] span {text-decoration:underline;text-underline-offset:.4em}
+.city-scene[data-static=true] + .city-steps li {min-height:0;padding:1.6rem 0}
+@media(max-width:760px) {
+  .city-scene {top:64px;height:clamp(155px,42svh,380px);z-index:2;background:var(--color-bg);margin:0 -10px}
+  .city-legend,.city-caption {font-size:clamp(.56rem,2.25vw,.7rem);padding:.25rem .6rem}
+  .city-legend {top:0}
+  .city-caption {bottom:0}
+  .city-steps {padding:0}
+  .city-scene:not([data-static=true]) + .city-steps {padding-top:6svh}
+  .city-steps li {min-height:51svh}
+  .city-scene[data-static=true] {position:relative;top:0}
+}
+@media(max-height:480px) and (max-width:760px) {
+  .city-scene {height:32svh;top:56px}
+  .city-legend,.city-caption {display:none}
+}

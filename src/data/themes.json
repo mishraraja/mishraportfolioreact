@@ -38,5 +38,13 @@
     "background": "#f0f7ee",
     "mode": "light",
     "description": "Misty mountains"
+  },
+  {
+    "id": "circuit",
+    "label": "Circuit City",
+    "swatch": "#54edda",
+    "background": "#071325",
+    "mode": "dark",
+    "description": "Scroll through a request"
   }
 ]
