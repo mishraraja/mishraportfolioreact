@@ -16,6 +16,12 @@ test("Circuit City follows scroll in both directions and respects motion prefere
   await scroll(last);
   await expect(scene).toHaveAttribute("data-stop", "3");
   await expect(world).not.toHaveAttribute("transform", initial);
+  await scroll(last + 140);
+  await expect.poll(() => page.evaluate(() => {
+    const rect = selector => document.querySelector(selector).getBoundingClientRect();
+    return rect(".city-scene").bottom <= rect("#journey-end").top + 1 &&
+      rect(".city-scene svg").bottom <= rect(".city-caption").top + 1;
+  })).toBe(true);
   const start = await page.locator(".city-story").evaluate(el => el.getBoundingClientRect().top + scrollY);
   await scroll(start + (last - start) * .55);
   await expect(scene).toHaveAttribute("data-stop", /^(1|2)$/);

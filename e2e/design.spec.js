@@ -182,7 +182,7 @@ test("project filters, diagrams and details work together", async ({ page }, tes
   await filters.getByRole("button", { name: /Desktop/ }).click();
   await expect(page.locator(".project-card")).toHaveCount(2);
   await expect(page.locator(".project-blueprint")).toHaveCount(2);
-  await expect(page.locator(".projects__count")).toHaveText("02 projects / selected work");
+  await expect(page.locator(".projects__count")).toHaveText("2 of 4 projects");
   await page.getByRole("button", { name: /^Project details/ }).first().click();
   await expect(page.locator(".project-story__details dd").first()).toBeVisible();
   await filters.getByRole("button", { name: /All work/ }).click();

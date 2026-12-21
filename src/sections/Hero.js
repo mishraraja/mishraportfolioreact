@@ -104,7 +104,7 @@ export function Hero() {
         <nav className="welcome__studio arrival__paths" aria-label="Explore this page">
           <a href="#about"><span>01 / About</span><strong>Off the clock</strong><small>Try a chess puzzle.</small></a>
           <a href="#experience"><span>02 / Experience</span><strong>How I work</strong><small>Explore the three layers of an application.</small></a>
-          <a href="#projects"><span>03 / Projects</span><strong>Selected projects</strong><small>Try a permit check or book a sample appointment.</small></a>
+          <a href="#projects"><span>03 / Projects</span><strong>All projects</strong><small>Try a permit check or book a sample appointment.</small></a>
           <a href="#walkthrough"><span>Interactive walkthrough</span><strong>Inside an order</strong><small>Follow a request through a service.</small></a>
         </nav>
       </div>

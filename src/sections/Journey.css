@@ -25,7 +25,7 @@
       animation:page-distance linear both;animation-timeline:scroll(root);
       pointer-events:none
     }
-    html[data-motion=auto] :is(.learning-doors>a,.reading-skills section,.gh__repo,.project-card__media img) {
+    html[data-motion=auto] :is(.learning-doors>a,.reading-skills section,.gh__repo) {
       animation:section-entry linear both;animation-timeline:view();animation-range:entry 0% entry 85%
     }
   }

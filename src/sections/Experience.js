@@ -11,7 +11,7 @@ const layers = [
 ];
 
 function drawStack(el, progress) {
-  el.style.setProperty("--spread", Math.round(28 * (1 - Math.abs(2 * progress - 1))) + "px");
+  el.style.setProperty("--spread", Math.round(25 * (1 - Math.abs(2 * progress - 1))) + "px");
   el.style.setProperty("--signal", progress);
 }
 
@@ -31,9 +31,9 @@ function Role({role}) {
         <strong>{layers[active].tools}</strong>
         <p>{layers[active].detail}</p>
       </div>
-      <details><summary>Full responsibilities</summary>
+      <div className="role__tasks"><h4>Full responsibilities</h4>
         <ul>{role.highlights.map(text=><li key={text}>{text}</li>)}</ul>
-      </details>
+      </div>
     </div>
     <div className="role__drawing" ref={drawing} aria-hidden="true">
       <svg viewBox="0 0 460 400" width="100%">

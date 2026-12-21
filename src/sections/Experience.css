@@ -7,7 +7,8 @@
 .role__detail {border-left:2px solid var(--color-accent);padding-left:1rem;min-height:8rem}
 .role__detail strong {font:600 .88rem/1.6 var(--font-mono);color:var(--color-accent-strong)}
 .role__detail p {margin-top:.45rem}
-.role summary {cursor:pointer;padding:.85rem 0;font-weight:600}
+.role__tasks h4 {padding:.85rem 0;font-weight:600}
+.role__tasks li {font-size:.88rem;margin-bottom:.45rem}
 .role ul {padding-left:1.2rem}
 .role__drawing {background:radial-gradient(var(--color-border-strong) .7px,transparent .85px) 0 0/20px 20px;mask-image:radial-gradient(ellipse,#000 63%,transparent 80%)}
 .role__slab {fill:var(--color-surface);stroke:var(--color-border-strong)}

@@ -1,11 +1,20 @@
 import { lazy, Suspense, useId, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { usePassage } from "../hooks/usePassage";
 import "./ProjectCard.css";
 
 const ProjectDemos = lazy(() => import("./ProjectDemos"));
 
+// Drive decorative layers only. Scrolling never changes a form selection.
+function paintProject(el, progress) {
+  const p = Math.max(0, Math.min(1, (progress - .12) / .76));
+  el.style.setProperty("--travel", p.toFixed(4));
+  el.dataset.step = Math.min(2, Math.floor(p * 3));
+}
+
 export function ProjectCard({ project, index, order = index }) {
+  const media = usePassage(paintProject);
   const reduced = useReducedMotion();
   const [expanded, setExpanded] = useState(false);
   const detailId = useId();
@@ -26,9 +35,17 @@ export function ProjectCard({ project, index, order = index }) {
     >
       <span className="project-card__index">{String(index + 1).padStart(2, "0")}</span>
 
-      <div className="project-card__media">
+      <div className="project-card__media" ref={media}>
         {project.image ? (
-          <img src={project.image} alt={project.imageAlt || project.title} loading="lazy" decoding="async" width="800" height="500" />
+          <div className="portal-preview">
+            <div className="portal-window">
+              <span>universities.jharkhand.gov.in</span>
+              <img src={project.image} alt={project.imageAlt || project.title} loading="lazy" decoding="async" width="1568" height="682" />
+            </div>
+            <div className="portal-path" aria-hidden="true">
+              <span>Universities</span><span>Register</span><span>Apply</span>
+            </div>
+          </div>
         ) : (
           <Suspense fallback={<span role="status">Loading example...</span>}><ProjectDemos id={project.id} /></Suspense>
         )}

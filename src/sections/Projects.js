@@ -19,8 +19,8 @@ export function Projects() {
       <div className="container">
         <SectionHeading
           index="03"
-          eyebrow="Selected Work"
-          title="Selected projects."
+          eyebrow="Portfolio"
+          title="All projects."
           description="The admissions portal is live. The other projects have interactive examples based on the original workflows."
         />
 
@@ -29,7 +29,8 @@ export function Projects() {
             options={[{ id: "all", label: "All work", count: projects.length }, ...projectCategories.map((cat) => ({
               ...cat, count: projects.filter((project) => project.category?.includes(cat.id)).length,
             }))]} />
-          <p className="projects__count" role="status">{String(filtered.length).padStart(2, "0")} projects / selected work</p>
+          <p className="projects__count" role="status">{filtered.length} of {projects.length} projects</p>
+          <a className="project-source" href="#github">Public repositories &#8595;</a>
         </div>
 
         {filtered.length > 0 ? (

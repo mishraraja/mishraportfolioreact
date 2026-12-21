@@ -21,6 +21,23 @@ test("portfolio demos work by scroll, touch and keyboard", async ({page})=>{
   await expect(page.locator(".knight")).toBeVisible();
   await page.getByRole("button",{name:"Storage",exact:true}).click();
   await expect(page.locator(".role__detail")).toContainText("PostgreSQL");
+  const centerMedia = (media,offset) => media.evaluate((node,y)=>{
+    const rect=node.getBoundingClientRect();
+    window.scrollTo({top:scrollY+rect.top+rect.height/2-innerHeight/2+y,behavior:"instant"});
+  },offset);
+  for (const selector of [".portal-window", ".file-page", ".minute-hand"]) {
+    const art = page.locator(selector).first();
+    const media = art.locator("xpath=ancestor::div[contains(@class, 'project-card__media')]");
+    const transform = () => art.evaluate(node=>getComputedStyle(node).transform);
+    await centerMedia(media, -210);
+    await expect(media).toHaveAttribute("data-step","0");
+    const start = await transform();
+    await centerMedia(media, 210);
+    await expect(media).toHaveAttribute("data-step","2");
+    expect(await transform()).not.toBe(start);
+    await centerMedia(media, -210);
+    await expect(media).toHaveAttribute("data-step","0");
+  }
   const checkbox=page.getByLabel("File meeting notes");
   await checkbox.check();
   await expect(page.locator(".office-demo")).toContainText("2 of 3 complete");

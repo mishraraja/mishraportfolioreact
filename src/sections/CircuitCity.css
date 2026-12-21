@@ -4,7 +4,7 @@
 .city-intro p {line-height:1.7;color:var(--color-fg-muted);max-width:36ch}
 .city-intro a {font-size:.85rem;color:var(--color-accent-strong);padding:.9rem 0}
 .city-finish {grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:1rem;font:600 1.15rem var(--font-display);padding-block:2rem;scroll-margin-top:84px}
-.journey-landscape {width:clamp(90px,12vw,150px);height:auto}
+.city-finish {border-top:1px solid var(--color-border);color:var(--color-accent-strong)}
 .city-story:has([data-static=true]) .city-intro {min-height:0}
 [data-theme=light] .city-scene svg {background:radial-gradient(ellipse,#e7effc,transparent 72%)}
 [data-theme=light] .city-trail {stroke:#01867f}
@@ -24,7 +24,8 @@
 }
 .city-scene svg {
   position:absolute;
-  inset:0;
+  inset:48px 0;
+  height:calc(100% - 96px);
   mask-image:linear-gradient(to right,transparent,#000 10% 90%,transparent),linear-gradient(transparent,#000 14% 86%,transparent);
   mask-composite:intersect;
   overflow:visible;
@@ -44,9 +45,9 @@
   border:1px solid var(--color-border);
   border-radius:4px 12px;
 }
-.city-legend {top:6%;text-transform:uppercase}
+.city-legend {top:4px;text-transform:uppercase}
 .city-legend span {color:var(--color-fg-muted);margin-left:1rem}
-.city-caption {bottom:6%}
+.city-caption {bottom:4px}
 .city-steps {grid-area:2 / 1;list-style:none;margin:0;padding:0 1.25rem 0 0;min-width:0}
 .city-steps li {min-height:72svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:2rem 0}
 .city-steps span,.city-steps code {font:600 .85rem/1.6 var(--font-mono);color:var(--color-accent)}
@@ -58,6 +59,7 @@
 @media(max-width:760px) {
   .city-scene {top:64px;height:clamp(155px,42svh,380px);z-index:2;background:var(--color-bg);margin:0 -10px}
   .city-legend,.city-caption {font-size:clamp(.56rem,2.25vw,.7rem);padding:.25rem .6rem}
+  .city-scene svg {inset:30px 0;height:calc(100% - 60px)}
   .city-legend {top:0}
   .city-caption {bottom:0}
   .city-steps {padding:0}
@@ -67,5 +69,12 @@
 }
 @media(max-height:480px) and (max-width:760px) {
   .city-scene {height:32svh;top:56px}
+  .city-scene svg {inset:0;height:100%}
   .city-legend,.city-caption {display:none}
 }
+/* Keep labels at the edge of the moving map from being cut in half. */
+.city-scene[data-stop]:not([data-stop="-1"]) .station-label {opacity:0}
+.city-scene[data-stop="0"] .station-label[data-index="0"],
+.city-scene[data-stop="1"] .station-label[data-index="1"],
+.city-scene[data-stop="2"] .station-label[data-index="2"],
+.city-scene[data-stop="3"] .station-label[data-index="3"] {opacity:1}

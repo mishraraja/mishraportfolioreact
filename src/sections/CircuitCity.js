@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
-import { Landscape } from "./ThemeScene";
 import "./CircuitCity.css";
 
 const stops = [
@@ -59,7 +58,7 @@ function useJourney(scene, steps, reduced) {
       const mix = progress - index;
       const x = a.x + (b.x - a.x) * mix;
       const y = a.y + (b.y - a.y) * mix;
-      const zoom = .61 + intro * (.75 - .18 * Math.sin(Math.PI * mix));
+      const zoom = .61 + intro * (.55 - .18 * Math.sin(Math.PI * mix));
       const cx = 600 + (x - 600) * intro;
       const cy = 395 + (y - 36 - 395) * intro;
       world.setAttribute("transform", `translate(380 275) scale(${zoom}) translate(${-cx} ${-cy})`);
@@ -137,7 +136,7 @@ function Station({ stop, index }) {
         <path d="M-23-48 -5-30 26-63" fill="none" stroke="#72ffe0" strokeWidth="9"/>
       </g>}
     </g>
-    <g transform="translate(0 101)">
+    <g className="station-label" data-index={index} transform="translate(0 101)">
       <rect x="-110" y="-24" width="220" height="48" rx="11" fill="#0c2037" stroke="#45738a" strokeWidth="2"/>
       <text textAnchor="middle" y="9" fontSize="26" fontWeight="600" fill="#e5ffff">{name}</text>
     </g>
@@ -186,26 +185,28 @@ export default function CircuitCity() {
   const reduced = useReducedMotion();
   const scene = useRef(null), steps = useRef(null);
   useJourney(scene, steps, reduced);
-  return <section className="city-story" aria-labelledby="journey-title">
-    <div className="city-intro">
-      <span className="eyebrow">Request walkthrough</span>
-      <h2 id="journey-title">What happens after you place an order?</h2>
-      <p>Follow one request from the first tap to the confirmation on your screen.</p>
-      <a href="#journey-end">Skip walkthrough <span aria-hidden="true">{"\u2193"}</span></a>
+  return <section aria-labelledby="journey-title">
+    <div className="city-story">
+      <div className="city-intro">
+        <span className="eyebrow">Request walkthrough</span>
+        <h2 id="journey-title">What happens after you place an order?</h2>
+        <p>Follow one request from the first tap to the confirmation on your screen.</p>
+        <a href="#journey-end">Skip walkthrough <span aria-hidden="true">{"\u2193"}</span></a>
+      </div>
+      <div className="city-scene" data-static={reduced} aria-hidden="true" ref={scene} key={String(reduced)}>
+        <div className="city-legend">Circuit City <span>Order request</span></div>
+        <CityMap />
+        <div className="city-caption">{reduced ? "Request path" : "Scroll to follow the request ↓"}</div>
+      </div>
+      <ol className="city-steps" aria-label="How an order is processed" ref={steps}>
+        {stops.map((stop,i)=><li key={stop.name}>
+          <span>0{i+1} / {stop.name}</span>
+          <h3>{stop.title}</h3>
+          <p>{stop.text}</p>
+          <code>{stop.code}</code>
+        </li>)}
+      </ol>
     </div>
-    <div className="city-scene" data-static={reduced} aria-hidden="true" ref={scene} key={String(reduced)}>
-      <div className="city-legend">Circuit City <span>Order request</span></div>
-      <CityMap />
-      <div className="city-caption">{reduced ? "Request path" : "Scroll to follow the request ↓"}</div>
-    </div>
-    <ol className="city-steps" aria-label="How an order is processed" ref={steps}>
-      {stops.map((stop,i)=><li key={stop.name}>
-        <span>0{i+1} / {stop.name}</span>
-        <h3>{stop.title}</h3>
-        <p>{stop.text}</p>
-        <code>{stop.code}</code>
-      </li>)}
-    </ol>
-    <div className="city-finish" id="journey-end" tabIndex={-1}><Landscape /><span>Order confirmed</span></div>
+    <div className="city-finish" id="journey-end" tabIndex={-1}><span aria-hidden="true">&#10003;</span> Order confirmed</div>
   </section>;
 }

@@ -20,3 +20,10 @@
 .office-demo small {color:var(--color-fg-muted);margin-top:.4rem}
 .slot-options button {flex:1;min-width:60px;padding-inline:.3rem}
 @media(max-width:700px){.project-card .project-card__media:has(.project-blueprint){height:auto;min-height:250px}.project-blueprint{min-height:250px}.sample-actions{font-size:.75rem}}
+.horizon {transform:translateX(calc(18px - var(--travel,1) * 36px))}
+.file-tray,.lab-dial {display:block;width:100%;height:clamp(76px,9vw,115px)}
+.file-page {transform-origin:180px 85px;transform:translate(calc(var(--side) * 66px * (1 - var(--travel,1))),calc(23px * var(--travel,1))) rotate(calc(var(--side) * 18deg * (1 - var(--travel,1))))}
+.lab-dial {--time:var(--minutes,calc(135 * var(--travel,1)))}
+.hour-hand,.minute-hand {transform-origin:180px 49px}
+.hour-hand {transform:rotate(calc(270deg + var(--time) * .5deg))}
+.minute-hand {transform:rotate(calc(var(--time) * 6deg))}
