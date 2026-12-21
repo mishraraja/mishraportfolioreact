@@ -132,7 +132,6 @@ export function GithubActivity() {
         <Reveal className="gh__locked">
           <div className="gh__locked-preview" aria-hidden="true">
             <div className="gh__locked-bars"><i /><i /><i /><i /><i /><i /><i /></div>
-            <span>Contribution activity preview</span>
           </div>
           <div className="gh__locked-content">
             <span className="gh__lock-icon" aria-hidden="true">🔒</span>
@@ -165,7 +164,7 @@ export function GithubActivity() {
                     <span className="gh__repo-time">{relativeTime(repo.pushedAt)}</span>
                   </span>
                   <span className="gh__repo-desc">
-                    {repo.description || "No description on this one."}
+                    {repo.description || (repo.language ? repo.language + " repository" : "Public repository")}
                   </span>
                   <span className="gh__repo-foot">
                     {repo.language ? (

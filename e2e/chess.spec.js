@@ -17,7 +17,7 @@ async function play(dialog, uci) {
 test("chess offers three attempts, random difficulty sets and complete multi-move play", async ({ page }, testInfo) => {
   test.setTimeout(120000);
   await page.goto("/");
-  await page.getByRole("button", { name: /Playing Chess/ }).click();
+  await page.getByRole("button", { name: /Play a chess puzzle/ }).click();
   const dialog = page.getByRole("dialog", { name: "Chess puzzle studio" });
   await expect(dialog).toBeVisible();
   await dialog.getByRole("gridcell").first().focus();
@@ -59,7 +59,7 @@ test("chess offers three attempts, random difficulty sets and complete multi-mov
   expect(access.violations).toEqual([]);
   await dialog.getByRole("button", { name: "Close puzzle", exact: true }).click();
   await expect(dialog).not.toBeVisible();
-  await page.getByRole("button", { name: /Playing Chess/ }).click();
+  await page.getByRole("button", { name: /Play a chess puzzle/ }).click();
   expect((await currentPuzzle(dialog)).id).not.toBe(initial.id);
   if (testInfo.project.name === "chromium-desktop") {
     await dialog.getByLabel("Difficulty", { exact: true }).selectOption("intermediate");

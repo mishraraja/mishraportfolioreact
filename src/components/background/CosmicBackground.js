@@ -27,9 +27,9 @@ function Sky() {
   }, []);
   const home = pathname === "/";
   useEffect(() => {
-    const hero = home && document.getElementById("home");
+    const hero = home && document.querySelector("#home .orbit-track");
     if (!hero || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver(([entry]) => setPastHero(!entry.isIntersecting));
+    const observer = new IntersectionObserver(([entry]) => setPastHero(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0));
     observer.observe(hero);
     return () => observer.disconnect();
   }, [home]);
@@ -73,5 +73,5 @@ function Sky() {
     <canvas className="cosmos__stars" ref={canvasRef} />
     <Comets animated={animate} />
     <div className="cosmos__vignette" />
-  </div><div className={"cosmos-orbits" + homeClass} aria-hidden="true"><div className="cosmos-orbits__anchor"><SolarSystem animated={animate && !(home && pastHero)} /></div></div></>;
+  </div><div className={"cosmos-orbits" + homeClass} data-past={home && pastHero} aria-hidden="true"><div className="cosmos-orbits__anchor"><SolarSystem home={home} animated={animate && !(home && pastHero)} /></div></div></>;
 }

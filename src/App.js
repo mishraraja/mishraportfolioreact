@@ -12,7 +12,7 @@ import { SolarSceneProvider } from "./context/SolarSceneContext";
 import { Confetti } from "./components/fx/Confetti";
 import { sfx } from "./lib/sound";
 import { IdleNudge } from "./components/easter/IdleNudge";
-import { Hero } from "./sections/Hero";
+import { Hero, Walkthrough } from "./sections/Hero";
 import LearningSync, { LearningHistory } from "./learning/LearningSync";
 import { MissionControl } from "./sections/MissionControl";
 import { About } from "./sections/About";
@@ -65,6 +65,37 @@ function Home() {
   const deferred = useDeferredValue(true, false);
   const showSections = deferred || Boolean(location.hash || location.state?.scrollTo);
 
+  // A native anchor can land before the API and GitHub panels finish loading.
+  // Keep its destination aligned only until the visitor takes control.
+  useEffect(() => {
+    if (!window.ResizeObserver) return;
+    let observer, timer;
+    const inputs = ["wheel", "touchstart", "pointerdown", "keydown"];
+    function stop() {
+      observer?.disconnect();
+      clearTimeout(timer);
+      inputs.forEach(type => window.removeEventListener(type, stop));
+    }
+    function follow() {
+      stop();
+      const id = window.location.hash.slice(1) || location.state?.scrollTo;
+      if (id !== "contact" && id !== "github") return;
+      const offset = () => document.getElementById(id)?.getBoundingClientRect().top + window.scrollY;
+      let previous = offset();
+      observer = new ResizeObserver(() => {
+        const next = offset();
+        if (Math.abs(next - previous) > 2) document.getElementById(id)?.scrollIntoView();
+        previous = next;
+      });
+      observer.observe(document.body);
+      inputs.forEach(type => window.addEventListener(type, stop, { passive: true }));
+      timer = setTimeout(stop, 6000);
+    }
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => { stop(); window.removeEventListener("hashchange", follow); };
+  }, [location.key, location.state]);
+
   // Section links followed from another page arrive with the section to land on.
   useEffect(() => {
     const target = location.hash.slice(1) || location.state?.scrollTo;
@@ -85,6 +116,7 @@ function Home() {
       <About />
       <Experience />
       <Projects />
+      <Walkthrough />
       <ArcadeTeaser />
       <Skills />
       <details className="optional-exploration container"><summary>More practice: backend demo and coding questions</summary><MissionControl /></details>

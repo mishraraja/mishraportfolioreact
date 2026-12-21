@@ -10,6 +10,7 @@
 .project-card__period { display: block; font: .6rem/1.6 var(--font-mono); margin-bottom: .75rem; }
 .project-card__body h3 { font-size: clamp(1.7rem, 3.2vw, 2.8rem); line-height: 1.12; letter-spacing: -.05em; max-width: 18ch; }
 .project-card__body p { font-size: .9rem; line-height: 1.8; margin-top: 1rem; max-width: 48ch; }
+.project-owner {font-weight:600;color:var(--color-accent-strong)}
 .project-card__stack { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: 1.4rem; }
 .project-card__stack .tag { font: .63rem/1.8 var(--font-mono); padding: 0; border: 0; border-radius: 0; background: none; color: var(--color-fg-muted); }
 .project-card__link { grid-column: 1; color: var(--color-accent-strong); font-size: .8rem; font-weight: 500; margin-top: -2rem; }
@@ -20,15 +21,7 @@
 .project-story__details dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin: 0; padding: 1.5rem 0 2rem; border-top: 1px solid var(--color-border); }
 .project-story__details dt { color: var(--color-accent-strong); font: .62rem/1.6 var(--font-mono); margin-bottom: .6rem; }
 .project-story__details dd { margin: 0; color: var(--color-fg-muted); font-size: .83rem; line-height: 1.8; overflow-wrap: anywhere; }
-.project-blueprint { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; padding: 1rem 0; background: radial-gradient(ellipse at 50% 50%, var(--color-accent-soft), transparent 70%); }
-.project-blueprint__caption { display: flex; justify-content: space-between; gap: .5rem; color: var(--color-fg-muted); font: .52rem/1.6 var(--font-mono); letter-spacing: .08em; }
-.project-blueprint__routes { position: absolute; inset: 12% 0; width: 100%; height: 76%; }
-.project-blueprint__nodes { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem 4rem; flex: 1; align-content: center; padding-block: 1rem; }
-.project-blueprint__nodes > div { padding: .5rem 0 .5rem .8rem; border-left: 1px solid var(--color-accent-border); background: color-mix(in srgb, var(--color-bg) 80%, transparent); }
-.project-blueprint__nodes span { display: block; color: var(--color-accent-3); font: .52rem var(--font-mono); margin-bottom: .35rem; }
-.project-blueprint__nodes b { display: block; color: var(--color-fg); font: 500 .6rem var(--font-mono); }
-.project-blueprint__title { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .5rem; color: var(--color-fg); font: 1rem var(--font-display); }
-.project-blueprint__title span { color: var(--color-fg-muted); font: .52rem var(--font-mono); }
+
 @media (min-width: 981px) {
   .project-story:nth-child(even) .project-card { grid-template-columns: 1.15fr 1fr; }
   .project-story:nth-child(even) .project-card__media { grid-column: 1; }
@@ -44,5 +37,5 @@
   .project-card__body h3 { font-size: 2rem; }
   .project-card__link { grid-row: 3; margin-top: 0; }
   .project-story__details dl { grid-template-columns: 1fr; gap: 1.5rem; }
-  .project-blueprint__nodes { gap: 2rem; }
+
 }

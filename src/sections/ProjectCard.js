@@ -1,32 +1,9 @@
-import { useId, useState } from "react";
+import { lazy, Suspense, useId, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import "./ProjectCard.css";
 
-const BLUEPRINTS = {
-  "office-management-system": { title: "Office operations", nodes: ["ACCESS & ROLES", "EMPLOYEE DATA", "TASKS & MEETINGS", "MYSQL STORAGE"] },
-  "campus-vehicle-system": { title: "Campus access", nodes: ["REGISTRATION", "PERMIT CHECK", "TOKEN ISSUANCE", "ENTRY / EXIT LOG"] },
-  "pathology-web-app": { title: "Patient experience", nodes: ["REGISTRATION", "APPOINTMENTS", "HEALTH RECORDS", "LAB WORKFLOW"] },
-};
-
-function ProjectBlueprint({ project }) {
-  const blueprint = BLUEPRINTS[project.id];
-  if (!blueprint) return null;
-  return (
-    <div className="project-blueprint" aria-hidden="true">
-      <div className="project-blueprint__caption"><span>SYSTEM MAP</span><span>{project.category.includes("desktop") ? "DESKTOP" : "WEB"} ↗</span></div>
-      <svg className="project-blueprint__routes" viewBox="0 0 400 220" preserveAspectRatio="none" fill="none">
-        <path d="M40 110H110C170 110 130 50 200 50S230 170 290 170H360M200 25V195" stroke="var(--color-border-strong)" strokeDasharray="3 6" />
-        <motion.path d="M40 110H110C170 110 130 50 200 50S230 170 290 170H360" stroke="var(--color-accent)" strokeWidth="1.5" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.5 }} />
-        {[40, 110, 200, 290, 360].map((x, i) => <circle key={x} cx={x} cy={[110, 110, 50, 170, 170][i]} r={i === 2 ? 7 : 3} fill="var(--color-accent-3)" />)}
-      </svg>
-      <div className="project-blueprint__nodes">{blueprint.nodes.map((node, i) => (
-        <div key={node}><span>{String(i + 1).padStart(2, "0")}</span><b>{node}</b></div>
-      ))}</div>
-      <div className="project-blueprint__title">{blueprint.title}<span>Architecture sketch</span></div>
-    </div>
-  );
-}
+const ProjectDemos = lazy(() => import("./ProjectDemos"));
 
 export function ProjectCard({ project, index, order = index }) {
   const reduced = useReducedMotion();
@@ -53,15 +30,16 @@ export function ProjectCard({ project, index, order = index }) {
         {project.image ? (
           <img src={project.image} alt={project.imageAlt || project.title} loading="lazy" decoding="async" width="800" height="500" />
         ) : (
-          <ProjectBlueprint project={project} />
+          <Suspense fallback={<span role="status">Loading example...</span>}><ProjectDemos id={project.id} /></Suspense>
         )}
       </div>
 
       <div className="project-card__body">
-        <span className="project-card__kind">{project.featured ? "FEATURED BUILD" : "PROJECT ARCHIVE"} <span aria-hidden="true">/</span> {project.category.includes("desktop") ? "DESKTOP SYSTEM" : "WEB APPLICATION"}</span>
+        <span className="project-card__kind">{project.liveUrl ? "LIVE PROJECT" : "PROJECT EXAMPLE"} <span aria-hidden="true">/</span> {project.category.includes("desktop") ? "DESKTOP SYSTEM" : "WEB APPLICATION"}</span>
         {project.period ? <span className="project-card__period text-muted">{project.period}</span> : null}
         <h3>{project.title}</h3>
         <p className="text-muted">{project.description}</p>
+        <p className="project-owner">{project.role}</p>
         <div className="project-card__stack">
           {project.stack?.map((tech) => (
             <span key={tech} className="tag">

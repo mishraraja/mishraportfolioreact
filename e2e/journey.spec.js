@@ -1,0 +1,59 @@
+const { test, expect } = require("@playwright/test");
+
+test("portfolio demos work by scroll, touch and keyboard", async ({page})=>{
+  test.setTimeout(120000);
+  await page.emulateMedia({ reducedMotion:"no-preference" });
+  await page.goto("/?skipIntro=1");
+  const center = (selector, offset=0) => page.locator(selector).first().evaluate((el,offset)=>{
+    const box=el.getBoundingClientRect();
+    window.scrollTo({top:scrollY+box.top+box.height/2-innerHeight/2+offset,behavior:"instant"});
+  },offset);
+  const planet=page.locator('.cosmos-solar [data-technology="aws"]');
+  await expect(planet).toBeAttached();
+  const first=await planet.getAttribute("transform");
+  await center(".orbit-passage");
+  await expect.poll(async()=>{
+    const coords = str=>str.match(/-?[0-9.]+/g).map(Number);
+    const [x,y]=coords(first),[a,b]=coords(await planet.getAttribute("transform"));
+    return Math.hypot(x-a,y-b);
+  }).toBeGreaterThan(150);
+  await center("#about");
+  await expect(page.locator(".knight")).toBeVisible();
+  await page.getByRole("button",{name:"Storage",exact:true}).click();
+  await expect(page.locator(".role__detail")).toContainText("PostgreSQL");
+  const checkbox=page.getByLabel("File meeting notes");
+  await checkbox.check();
+  await expect(page.locator(".office-demo")).toContainText("2 of 3 complete");
+  const gate=page.locator(".gate-demo");
+  await center(".gate-demo", -190);
+  await expect(gate).toHaveAttribute("data-phase","approach");
+  await center(".gate-demo",260);
+  await expect(gate).toHaveAttribute("data-phase","entered");
+  await center(".gate-demo");
+  const permit=gate.getByRole("button");
+  await permit.press("Space");
+  await expect(gate).toHaveAttribute("data-phase","denied");
+  await permit.click();
+  await expect(gate).toHaveAttribute("data-phase","verified");
+  await page.getByRole("button",{name:"10:30",exact:true}).click();
+  await page.getByRole("button",{name:"Try booking"}).click();
+  await expect(page.locator(".appointment-demo")).toContainText("Reserved at 10:30");
+  await page.getByRole("button",{name:"Process events"}).click();
+  await expect(page.locator(".reading-skills")).toContainText("Apache Kafka");
+  await expect(page.locator(".reading-skills")).not.toContainText("Angular");
+  await page.getByRole("button",{name:"All tools",exact:true}).click();
+  await expect(page.locator(".reading-skills")).toContainText("Angular");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await center(".gate-demo");
+  await expect(gate).toHaveAttribute("data-phase","entered");
+  await center(".gate-demo",-160);
+  await expect(gate).toHaveAttribute("data-phase","entered");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+});
+
+test("contact remains visible after loading nearby panels", async ({ page }) => {
+  await page.goto("/?skipIntro=1");
+  await page.evaluate(() => { window.location.hash = "contact"; });
+  await expect(page.locator("#github:not(.deferred-section)")).toBeAttached({ timeout: 15000 });
+  await expect(page.locator("#contact h2").first()).toBeInViewport({ ratio: 0.9 });
+});

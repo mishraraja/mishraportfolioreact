@@ -18,7 +18,7 @@ const ray = (body, time, offset) => {
   return `M720 470Q${(720 + x) / 2 + 20} ${(470 + y) / 2 - 35} ${x} ${y}`;
 };
 
-export function SolarSystem({ animated }) {
+export function SolarSystem({ animated, home }) {
   const { selected, angle } = useSolarScene();
   const offset = angle * Math.PI / 180;
   const id = useId().replaceAll(":", "");
@@ -29,24 +29,42 @@ export function SolarSystem({ animated }) {
     if (!animated) return undefined;
     // Keep a steady cadence on 60/90/120 Hz displays, carrying any fractional
     // frame forward instead of losing it at every tick.
-    const interval = 1000 / 24;
+    const interval = 1000 / 30;
+    // Apply the scroll angle independently of the manual drag angle.
+    let scrollAngle = 0, targetAngle = 0;
+    function updateAngle() {
+      const fraction = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight)));
+      targetAngle = fraction * Math.PI * .83;
+    }
+    if (home) {
+      updateAngle();
+      scrollAngle = targetAngle;
+      window.addEventListener("scroll", updateAngle, { passive: true });
+    }
     let frame, last = performance.now(), next = last + interval;
     function draw(now) {
       if (now >= next - 1) {
         next = Math.max(next + interval, now + 1);
-        time.current += Math.min((now - last) / 1000, .1); last = now;
+        const elapsed = Math.min((now - last) / 1000, .1);
+        time.current += elapsed;
+        last = now;
+        scrollAngle += (targetAngle - scrollAngle) * (1 - Math.exp(-elapsed * 12));
+        const phase = offset + scrollAngle;
         technologyBodies.forEach((body, index) => {
-          nodes.current[index]?.setAttribute("transform", transform(body, time.current, offset));
+          nodes.current[index]?.setAttribute("transform", transform(body, time.current, phase));
           // Only the selected connection is visible; skip five hidden path
           // recalculations on every animation tick, especially on phones.
-          if (body.id === active.current) rays.current[index]?.setAttribute("d", ray(body, time.current, offset));
+          if (body.id === active.current) rays.current[index]?.setAttribute("d", ray(body, time.current, phase));
         });
       }
       frame = requestAnimationFrame(draw);
     }
     frame = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(frame);
-  }, [animated, offset]);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateAngle);
+    };
+  }, [animated, home, offset]);
 
   return <svg className="cosmos-solar" viewBox="0 0 1440 940" preserveAspectRatio="xMidYMid meet" focusable="false" data-animated={animated}>
     <defs>

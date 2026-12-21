@@ -21,7 +21,7 @@ export function Projects() {
           index="03"
           eyebrow="Selected Work"
           title="Selected projects."
-          description="What each project does, what I worked on, and the tools it uses."
+          description="The admissions portal is live. The other projects have interactive examples based on the original workflows."
         />
 
         <div className="projects__toolbar">

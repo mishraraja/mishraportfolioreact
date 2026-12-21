@@ -1,0 +1,22 @@
+.project-blueprint {display:flex;flex-direction:column;justify-content:center;gap:.8rem;height:100%;padding:clamp(.8rem,2vw,1.8rem);background:var(--color-surface);border:1px solid var(--color-border);border-radius:18px}
+.project-blueprint strong {font:600 clamp(1rem,1.7vw,1.35rem)/1.2 var(--font-display)}
+.sample-label {color:var(--color-fg-muted);font:500 .72rem/1.4 var(--font-mono)}
+.sample-actions,.slot-options {display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.sample-actions {justify-content:space-between;font-size:.78rem}
+.project-blueprint button {font-size:.8rem;background:var(--color-accent-soft);color:var(--color-accent-strong);border:1px solid var(--color-accent-border);padding:.45rem .7rem;min-height:44px}
+.project-blueprint button:disabled {cursor:default;opacity:.8}
+.gate-demo button,.project-blueprint button[aria-pressed=true],.appointment-demo .sample-actions button:enabled {background:var(--color-accent-strong);color:var(--color-bg)}
+.gate-demo {background:linear-gradient(165deg,var(--color-accent-soft),var(--color-surface) 70%);gap:.5rem}
+.gate-demo svg {background:#d6ebf0;border-radius:10px;min-height:105px;max-height:205px}
+.gate-light {fill:#ffc448}
+.gate-demo:is([data-phase=verified],[data-phase=entered]) .gate-light {fill:#42ffaa}
+.gate-demo[data-phase=denied] .gate-light {fill:#ff6e58}
+.office-demo {gap:0}
+.office-demo strong,.appointment-demo strong {margin:.55rem 0}
+.office-demo progress {width:100%;height:8px;accent-color:var(--color-accent);margin-bottom:.25rem}
+.office-demo label {display:flex;gap:.75rem;align-items:center;min-height:44px;font-size:.86rem;cursor:pointer}
+.office-demo input {accent-color:var(--color-accent-strong);width:18px;height:18px}
+.office-demo input:checked+span {text-decoration:line-through;color:var(--color-fg-muted)}
+.office-demo small {color:var(--color-fg-muted);margin-top:.4rem}
+.slot-options button {flex:1;min-width:60px;padding-inline:.3rem}
+@media(max-width:700px){.project-card .project-card__media:has(.project-blueprint){height:auto;min-height:250px}.project-blueprint{min-height:250px}.sample-actions{font-size:.75rem}}

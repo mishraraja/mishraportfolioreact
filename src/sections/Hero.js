@@ -6,14 +6,14 @@ import { technologyBodies } from "../data/solar";
 import { useSolarScene } from "../context/SolarSceneContext";
 import { useExperience } from "../context/ExperienceContext";
 import "./Hero.css";
+import "./Journey.css";
 
 const CircuitCity = lazy(() => import("./CircuitCity"));
 const RequestFlow = lazy(() => import("../components/orbital/RequestFlow").then(m => ({ default: m.RequestFlow })));
 
 export function Hero() {
-  const { unlock, reading } = useExperience();
+  const { unlock } = useExperience();
   const { selected, select } = useSolarScene();
-  const [exploring, setExploring] = useState(false);
   const copy = useRef(null);
   const sky = useRef(null);
   const skyBoundary = useRef(null);
@@ -75,38 +75,52 @@ export function Hero() {
   return <section id="home" className="welcome section arrival">
     <div className="container arrival__inner">
       <div className="arrival__edition"><span className="arrival__status"><i />{profile.openToWork ? "Open to opportunities" : "Java & Spring Boot"}</span></div>
-      <div className="arrival__stage">
-        <div className="arrival__copy" ref={copy}>
-          <p className="arrival__byline">Raja Mishra <span>Java backend developer</span></p>
-          <h1 className="hero__name arrival__headline">Java systems.<br /><span>Inside out.</span></h1>
-          <p className="arrival__description">I build Spring Boot APIs and event-driven services. Explore my work, then trace the decisions behind a working system.</p>
-          <div className="arrival__actions"><Link to="/java" className="arrival__primary">Explore Java Arcade <span aria-hidden="true">↗</span></Link><a href="#projects" className="arrival__secondary">View selected work <span aria-hidden="true">↗</span></a></div>
-          <a className="arrival__about-link" href="#about">A little about me <span aria-hidden="true">↓</span></a>
+      <div className="orbit-track">
+        <div className="arrival__stage">
+          <div className="arrival__copy" ref={copy}>
+            <p className="arrival__byline">{profile.name}</p>
+            <h1 className="hero__name arrival__headline">Java backend<br /><span>developer.</span></h1>
+            <p className="arrival__description">I build Spring Boot services for a university admissions portal. Here you can try the kinds of problems I work on.</p>
+            <div className="arrival__actions">
+              <a href="#projects" className="arrival__primary">Try my projects <span aria-hidden="true">{"\u2193"}</span></a>
+              <Link to="/java" className="arrival__secondary">Explore Java Arcade <span aria-hidden="true">{"\u2197"}</span></Link>
+            </div>
+            <a className="arrival__about-link" href="#about">A little about me <span aria-hidden="true">↓</span></a>
+          </div>
+          <div className="arrival__space" ref={sky}><OrbitControls /><span className="arrival__sky-boundary" ref={skyBoundary} /></div>
+          <div className="arrival__scene-index"><span>01 / The technology universe</span><span>Scroll or drag the planets ↓</span></div>
         </div>
-        <div className="arrival__space" ref={sky}><OrbitControls /><span className="arrival__sky-boundary" ref={skyBoundary} /></div>
-        <div className="arrival__scene-index"><span>01 / The technology universe</span><span>Explore the stack below ↓</span></div>
-      </div>
-      <div className="arrival__reading">
-        <div className="arrival__stack">
-          <div className="arrival__stack-heading"><span>In my orbit</span><p>Choose a tool.<br />See its role.</p></div>
-          <div className="arrival__stack-main">
-            <div className="arrival__technology-picker" role="group" aria-label="Explore the technology stack">{technologyBodies.map(item => <button key={item.id} aria-label={`Explore ${item.name}`} aria-pressed={selected === item.id} onClick={() => select(item.id)}><span className="arrival__tech-dot" style={{ "--body-color": item.color }} />{item.name}</button>)}</div>
-            <div className="arrival__technology-info" aria-live="polite" aria-atomic="true"><h2>{technology.name} <span>{technology.role}</span></h2><p>{technology.detail}</p></div>
+        <div className="orbit-passage">
+          <div className="arrival__stack">
+            <div className="arrival__stack-heading"><span>In my orbit</span><p>What runs behind the screen?</p></div>
+            <div className="arrival__stack-main">
+              <div className="arrival__technology-picker" role="group" aria-label="Explore the technology stack">{technologyBodies.map(item => <button key={item.id} aria-label={`Explore ${item.name}`} aria-pressed={selected === item.id} onClick={() => select(item.id)}><span className="arrival__tech-dot" style={{ "--body-color": item.color }} />{item.name}</button>)}</div>
+              <div className="arrival__technology-info" aria-live="polite" aria-atomic="true"><h2>{technology.name} <span>{technology.role}</span></h2><p>{technology.detail}</p></div>
+            </div>
           </div>
         </div>
-        <nav className="welcome__studio arrival__paths" aria-label="Start learning">
-          <Link to="/java/simulator"><span>Explore / 01</span><strong>See the backend work <span aria-hidden="true">↗</span></strong><small>Follow Java & Spring Boot in the simulator.</small></Link>
-          <Link to="/java"><span>Understand / 02</span><strong>Build your foundations <span aria-hidden="true">↗</span></strong><small>A guided path through Java.</small></Link>
-          <Link to="/dsa"><span>Practise / 03</span><strong>Think in algorithms <span aria-hidden="true">↗</span></strong><small>Work through 75 problems visually.</small></Link>
-          <Link to="/gate"><span>Prepare / 04</span><strong>Study for GATE CS <span aria-hidden="true">↗</span></strong><small>Read, practise and sit timed exams.</small></Link>
+      </div>
+      <div className="arrival__reading">
+        <nav className="welcome__studio arrival__paths" aria-label="Explore this page">
+          <a href="#about"><span>01 / About</span><strong>Off the clock</strong><small>Try a chess puzzle.</small></a>
+          <a href="#experience"><span>02 / Experience</span><strong>How I work</strong><small>Explore the three layers of an application.</small></a>
+          <a href="#projects"><span>03 / Projects</span><strong>Selected projects</strong><small>Try a permit check or book a sample appointment.</small></a>
+          <a href="#walkthrough"><span>Interactive walkthrough</span><strong>Inside an order</strong><small>Follow a request through a service.</small></a>
         </nav>
+      </div>
+    </div>
+  </section>;
+}
+
+export function Walkthrough() {
+  const { reading } = useExperience();
+  const [exploring, setExploring] = useState(false);
+  return <div id="walkthrough" className="container walkthrough">
         {!reading.focus && (
           <Suspense fallback={<div className="city-loading" aria-busy="true" />}>
             <CircuitCity />
           </Suspense>
         )}
         <details className="arrival__lab" onToggle={event => setExploring(event.currentTarget.open)}><summary>Follow a request through the system <span aria-hidden="true">+</span></summary>{exploring && <div className="hero__visual"><Suspense fallback={<p role="status">Loading the request explorer…</p>}><RequestFlow /></Suspense></div>}</details>
-      </div>
-    </div>
-  </section>;
+  </div>;
 }
