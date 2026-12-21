@@ -6,15 +6,10 @@
 .orbit-passage .arrival__technology-info h2 span {margin-left:.35rem}
 .orbit-passage .arrival__technology-info p {font-size:.92rem}
 .walkthrough {position:relative;background:var(--color-bg);padding-block:2rem}
-.about .about__grid {grid-template-columns:minmax(14rem,33%) 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
-.about__label-col {position:sticky;top:100px}
-.about-board {display:block;width:min(95%,330px);height:auto;margin:2rem auto 0;filter:drop-shadow(0 15px 24px #08173110)}
-.about__body {line-height:1.7}
 .about .optional-exploration {margin:1.4rem 0}
 .tool-switch {display:flex;gap:.5rem;flex-wrap:wrap}
 .tool-example {max-width:64ch;margin:1rem 0 2rem;line-height:1.65;color:var(--color-fg-muted)}
 .reading-skills section {border-top:2px solid var(--color-accent-border);padding-top:1.2rem}
-.mail-route {display:block;width:min(90%,440px);height:auto;margin:0 auto 1.2rem}
 @media(prefers-reduced-motion:no-preference) {
   html[data-motion=auto] .arrival__sky-boundary {top:calc(100% + 20svh)}
   html[data-motion=auto] .cosmos--home .cosmos-solar {transition:opacity .45s ease}
@@ -32,11 +27,6 @@
 }
 @keyframes page-distance {from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes section-entry {from{translate:0 18px;opacity:.65}to{translate:0 0;opacity:1}}
-@media(max-width:900px) {
-  .about .about__grid {grid-template-columns:1fr}
-  .about__label-col {position:relative;top:auto;display:flex;align-items:center;justify-content:space-between}
-  .about-board {width:clamp(110px,36vw,200px);margin:0}
-}
 @media(max-width:700px) {
   .orbit-passage {padding:1rem 0;min-height:0}
   .orbit-passage .arrival__stack {width:100%}
@@ -44,17 +34,10 @@
   .orbit-passage .arrival__technology-info {min-height:0}
   .orbit-passage .arrival__technology-info p {font-size:.86rem}
   .tool-switch button {flex:1 0 42%}
-  .about .about__grid {gap:1.25rem}
-  .about .about__body {font-size:1rem}
-  .about .about__hobbies {margin-top:1.5rem}
-  .about .about__content-col {min-width:0}
   .arrival__reading .arrival__paths {padding-inline:0}
 }
-html[data-focus=true] :is(.about-board,.mail-route,.role__drawing,#home::before) {display:none}
-html[data-focus=true] :is(.role,.about .about__grid) {display:block}
 html[data-focus=true] .orbit-passage .arrival__stack {width:100%}
 html[data-focus=true] .orbit-passage {min-height:0;padding-bottom:0}
-html[data-focus=true] .about__label-col {position:static}
 
 
 /* Keep the reading column clear as the orbital stage leaves the viewport. */
@@ -66,9 +49,5 @@ html[data-theme] .arrival__reading .arrival__paths>a {padding:1.35rem}
 }
 @media(prefers-reduced-motion:reduce) {.orbit-passage{min-height:0;padding-bottom:1rem}}
 [data-motion=paused] .orbit-passage{min-height:0;padding-bottom:1rem}
-.board-launch {display:block;width:100%;text-align:left;color:var(--color-accent-strong)}
-.board-launch > span {display:block;text-align:center;font-size:.85rem;font-weight:600;padding:.8rem .15rem}
-.board-launch:hover > span {text-decoration:underline;text-underline-offset:4px}
-.board-launch:hover .about-board {filter:drop-shadow(0 12px 20px var(--color-accent-soft))}
 #walkthrough,#projects,#experience,#about {scroll-margin-top:80px}
-@media(max-width:900px) {.board-launch {width:auto}.board-launch > span {font-size:.74rem}}
+.stack-example {display:block;border-left:2px solid var(--color-accent-strong);padding:.55rem .85rem;margin-top:.65rem;font:500 .77rem/1.6 var(--font-mono);overflow-wrap:anywhere;color:var(--color-accent-strong)}

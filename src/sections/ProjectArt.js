@@ -52,12 +52,7 @@ export function University() {
       <rect x="-5" y="-54" width="10" height="54" fill="#663f2e"/>
       <path d="M0-105Q-58-22 0-23Q58-22 0-105" fill="#14574f"/><path d="M0-105Q-58-22 0-23Z" fill="#349276"/>
     </g>)}
-    <path d="M110 183Q300-46 490 183" stroke="#fff" opacity=".7" strokeWidth="2" strokeDasharray="5 7" fill="none"/>
-    <g className="moving-prop">
-      <rect x="-38" y="-25" width="76" height="50" rx="5" fill="#fff6dd" stroke="#824b25" strokeWidth="2"/>
-      <path d="M-37-24L0 6l37-30M-37 23l23-27M37 23L14-4" fill="none" stroke="#d49656" strokeWidth="2"/>
-      <circle r="10" fill="#b93f2e"/><path d="M-5 0l4 4 6-8" fill="none" stroke="#fff" strokeWidth="2"/>
-    </g>
+
   </>;
 }
 
@@ -86,18 +81,15 @@ export function Office({done}) {
       </g>)}
     </g>
     <path d="M424 206v-91h55l13 13h68v78Z" fill="#ad5824"/>
-    <g className="moving-prop">
-      <rect x="-37" y="-46" width="74" height="92" rx="4" fill="#fffdf5" stroke="#9bafbc"/>
-      <path d="M-26-32H3" stroke="#297877" strokeWidth="6"/>
-      <path d="M-26-17h52M-26-6h44M-26 5h50M-26 16h45" stroke="#7392a1" strokeWidth="3"/>
-    </g>
+
+    {done[1] && <rect x="443" y="129" width="94" height="64" rx="4" fill="#fffdf6"/>}
     <path d="M424 206l-7-59h149l-7 59Z" fill="#ffbc49"/>
     <rect x="463" y="165" width="55" height="20" rx="3" fill="#fff3d1"/>
     <text x="490" y="179" fontSize="11" textAnchor="middle" fill="#674320">NOTES</text>
   </>;
 }
 
-export function Laboratory({slot,booked}) {
+export function Laboratory({slot}) {
   const minutes = {"09:00":0,"10:30":90,"11:15":135}[slot];
   return <>
     <Skyline lab/>
@@ -125,16 +117,7 @@ export function Laboratory({slot,booked}) {
       <rect x="31" y="-5" width="53" height="20" rx="6" fill="#a9becb"/>
       <path d="M20 33h54M20 47h74M20 60h60" stroke="#7596a5" strokeWidth="4"/>
       <path d="M20 93h17l6-15 9 28 9-19 8 6h25" stroke="#188783" strokeWidth="3" fill="none"/>
-      {booked && <path d="M78 32l7 7 14-19" fill="none" stroke="#138259" strokeWidth="4"/>}
     </g>
-    <path d="M-2000 222H2600" stroke="#53728a" strokeWidth="12"/>
-    <g className="moving-prop">
-      {[-23,0,23].map((x,i)=><g key={x} transform={"translate("+x+" 0)"}>
-        <rect x="-8" y="-24" width="16" height="63" rx="8" fill="#e8ffff" stroke="#33667b"/>
-        <rect x="-6" y="-3" width="12" height="39" rx="5" fill={["#ea8c40","#c95364","#8a70d2"][i]}/>
-        <rect x="-10" y="-29" width="20" height="11" rx="2" fill="#28536e"/>
-      </g>)}
-      <path d="M-40 9h80M-40 42h80" stroke="#296e75" strokeWidth="9"/>
-    </g>
+
   </>;
 }

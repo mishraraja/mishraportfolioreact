@@ -12,11 +12,11 @@ const paths = [
 export function Skills() {
   const [path, setPath] = useState(paths[0]);
   return <section id="skills" className="section"><div className="container">
-    <SectionHeading index="05" eyebrow="Technology" title="The tools I work with." />
+    <SectionHeading index="05" eyebrow="Technology" title="Which tools fit the task?" />
     <div className="tool-switch" role="group" aria-label="Filter tools by task">
       {paths.map(item=><button type="button" key={item.label} aria-pressed={path===item} onClick={()=>setPath(item)}>{item.label}</button>)}
     </div>
-    <p className="tool-example" role="status">{path.example || "Pick a task to see which tools work together."}</p>
+    <p className="tool-example" role="status">{path.example || "Choose a task above to see how the pieces work together."}</p>
     <div className="reading-skills">{skillGroups.map(group=>{
       const skills = group.skills.filter(skill=>!path.tools || path.tools.includes(skill.name));
       return skills.length ? <section key={group.id}>

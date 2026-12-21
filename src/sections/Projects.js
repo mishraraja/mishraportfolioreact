@@ -20,8 +20,8 @@ export function Projects() {
         <SectionHeading
           index="03"
           eyebrow="Portfolio"
-          title="All projects."
-          description="The admissions portal is live. The other projects have interactive examples based on the original workflows."
+          title="Four decisions behind a screen."
+          description="Scroll through each workflow or choose a step. These examples use sample records in your browser. Only the portal link opens a live service."
         />
 
         <div className="projects__toolbar">

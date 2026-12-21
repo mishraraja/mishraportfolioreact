@@ -139,3 +139,6 @@
     font-size: 0.72rem;
   }
 }
+.contact-topics {display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1.25rem}
+.contact-topics button {border:1px solid var(--color-border-strong);padding:.5rem .9rem;min-height:44px;font-size:.86rem}
+.contact-topics [aria-pressed=true] {color:var(--color-bg);background:var(--color-accent-strong)}

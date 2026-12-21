@@ -111,6 +111,7 @@ function CampusArt() {
 
 export function CampusGate({ project, index }) {
   const [valid, setValid] = useState(true);
+  const [exited,setExited] = useState(false);
   const [phase, setPhase] = useState("approach");
   const reduced = useReducedMotion();
   const drive = useCallback(stage => setPhase(draw(stage, valid)), [valid]);
@@ -127,7 +128,8 @@ export function CampusGate({ project, index }) {
     observer?.observe(svg);
     return () => observer?.disconnect();
   }, [scene, drive, reduced]);
-  const [number, title, copy] = steps[phase];
+  const closed = phase==="entered" && exited;
+  const [number, title, copy] = closed ? ["03","Visit closed","The guard matches the exit to the open visit. The log keeps both timestamps under the same token."] : steps[phase];
   return (
     <div className="project-stage gate-demo" ref={scene} data-phase={phase}>
       <div className="campus-sky">
@@ -144,8 +146,9 @@ export function CampusGate({ project, index }) {
       <CampusArt />
       <div className="campus-controls">
         <div className="campus-meter" aria-hidden="true" />
-        <button type="button" onClick={()=>setValid(v=>!v)}>{valid ? "Try without permit" : "Show permit"}</button>
-        <span role="status">{valid ? "Valid permit" : "Entry denied"}</span>
+        <button type="button" onClick={()=>{setExited(false);setValid(v=>!v);}}>{valid ? "Try without permit" : "Show permit"}</button>
+        <span role="status">{!valid ? "Denied / No entry saved" : phase==="approach" ? "Checking permit P-17" : phase==="verified" ? "Token T-42 issued" : closed ? "T-42 / 08:15 in / 15:20 out" : "T-42 / 08:15 in / On campus"}</span>
+        {phase==="entered" && <button onClick={()=>setExited(v=>!v)}>{closed?"Reset exit":"Record exit"}</button>}
         <a href={"#"+project.id+"-details"}>Project details &darr;</a>
       </div>
     </div>

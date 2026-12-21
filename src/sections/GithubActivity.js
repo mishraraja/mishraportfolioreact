@@ -67,7 +67,7 @@ export function GithubActivity() {
         <SectionHeading
           index="07"
           eyebrow="Proof of work"
-          title="Still building, most days."
+          title="Recent work on GitHub."
           description="GitHub activity with a saved snapshot while live updates load or are unavailable."
         />
 

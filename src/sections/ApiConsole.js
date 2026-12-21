@@ -125,8 +125,8 @@ export function ApiConsole() {
         <SectionHeading
           index="06"
           eyebrow="Try it yourself"
-          title="This portfolio has an API."
-          description="A Spring-Boot-shaped service running entirely in your browser. Pick an endpoint, send the request, read the response. Everything it returns is the real content of this site."
+          title="Send a sample request."
+          description="Choose an endpoint to read portfolio data. This console simulates a REST service in your browser."
         />
 
         <div className="api__console">

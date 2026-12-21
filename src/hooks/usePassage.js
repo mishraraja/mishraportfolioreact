@@ -24,6 +24,7 @@ export function usePassage(paint, still = 1) {
       if (frame == null) frame = requestAnimationFrame(draw);
     }
     function detach() {
+      el.removeAttribute("data-visible");
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       cancelAnimationFrame(frame);
@@ -31,6 +32,7 @@ export function usePassage(paint, still = 1) {
     }
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return detach();
+      el.setAttribute("data-visible","");
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule);
       schedule();

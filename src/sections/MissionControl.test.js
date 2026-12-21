@@ -70,11 +70,11 @@ test("lab has an explicit load fallback when intersection has not fired", async 
   expect(await screen.findByRole("heading", { name: "How a backend handles a request" })).toBeInTheDocument();
 });
 
-test("project story keeps the original destination and places disclosure outside the link", () => {
+test("project story keeps the original destination and places disclosure outside the link", async () => {
   const { container } = render(<ProjectCard project={projects[0]} index={0} />);
   const details = container.querySelector(".project-story__details");
   expect(details.closest("a")).toBeNull();
-  expect(container.querySelector("a.project-card")).toHaveAttribute("href", projects[0].liveUrl);
+  expect(await screen.findByRole("link", { name: /Live portal/ })).toHaveAttribute("href", projects[0].liveUrl);
   fireEvent.click(within(details).getByRole("button", { name: /Project details/ }));
   expect(within(details).getByRole("button")).toHaveAttribute("aria-expanded", "true");
   expect(within(details).getByText(projects[0].problem)).toBeInTheDocument();

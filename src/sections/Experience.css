@@ -16,3 +16,9 @@
 .role__drawing .is-lit path:first-child {fill:var(--color-accent)}
 .is-lit .role__slab {fill:var(--color-accent-soft);stroke:var(--color-accent-strong);stroke-width:2}
 @media(max-width:730px){.role{display:flex;flex-direction:column;align-items:stretch}.role__drawing{order:-1;width:min(78%,320px);margin:auto}.role__tabs button{flex:1;padding-inline:.4rem}.role__detail{min-height:0}}
+.role__trace {padding:1rem 0;border-top:1px solid var(--color-border-strong)}
+.role__trace span {font:500 .78rem var(--font-mono);color:var(--color-fg-muted)}
+.role__trace code {display:block;color:var(--color-accent-strong);margin:.65rem 0;font-size:1.1rem}
+.role__trace button,.resume-trace {color:var(--color-accent-strong);font-weight:600;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.role__example {min-width:0}
+@media(max-width:730px){.role__example {display:grid;gap:1rem}.role__drawing {width:min(70%,280px)}}
