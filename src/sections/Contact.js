@@ -33,15 +33,15 @@ export function Contact() {
   return (
     <section id="contact" className="contact section">
       <div className="end-hold"><div className="container contact__inner">
-        <Reveal>
+        <Reveal y={0}>
           <span className="eyebrow">Contact</span>
         </Reveal>
-        <Reveal delay={0.08}>
+        <Reveal y={0} delay={0.08}>
           <h2 className="contact__headline">
             Let’s talk about <span className="text-gradient">Java.</span>
           </h2>
         </Reveal>
-        <Reveal delay={0.16}>
+        <Reveal y={0} delay={0.16}>
           <p className="contact__sub text-muted">
             Get in touch about a backend role, a project or a Java question.
           </p>
@@ -49,7 +49,7 @@ export function Contact() {
 
 
         {email ? (
-          <Reveal delay={0.2}>
+          <Reveal y={0} delay={0.2}>
             <button
               type="button"
               className={"contact__email " + (copied ? "contact__email--copied" : "")}
@@ -75,7 +75,7 @@ export function Contact() {
           </Reveal>
         ) : null}
 
-        <Reveal delay={0.26} className="contact__cta">
+        <Reveal y={0} delay={0.26} className="contact__cta">
           <span className="contact__magnet">
             <Button
               as="a"

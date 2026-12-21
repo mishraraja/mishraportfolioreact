@@ -33,7 +33,7 @@ test("orbit labels fade before reading content overlaps and return when scrollin
   expect(await page.locator('.arrival__space').evaluate(node => node.getBoundingClientRect().bottom)).toBeGreaterThan(96);
   // Stop at the reported problem area, rather than checking only far down-page.
   await page.evaluate(() => window.scrollTo({ top: window.scrollY + document.querySelector('.arrival__stack').getBoundingClientRect().top - 240, behavior: 'instant' }));
-  await expect(page.locator('.arrival__technology-info')).toBeVisible();
+  await expect(page.locator('.arrival__technology-info:visible')).toBeVisible();
   await expect(page.locator('.cosmos-solar__label').first()).toHaveCSS('opacity', '0');
   expect(await page.locator('.arrival__reading').evaluate(node => getComputedStyle(node).backgroundColor)).toMatch(/0\.96\)/);
   await page.screenshot({ path: testInfo.outputPath('readable-stack.png') });
@@ -105,7 +105,7 @@ test("the technology universe and falling comets respect palettes, motion settin
     const start=scrollY+track.getBoundingClientRect().top-parseFloat(getComputedStyle(el).top);
     window.scrollTo({top:start+(track.offsetHeight-el.offsetHeight)*.58,behavior:"instant"});
   });
-  await expect(page.locator('.arrival__technology-info h2')).toContainText("Kafka");
+  await expect(page.locator('.arrival__technology-info:visible h2')).toContainText("Kafka");
   await expect(solar.locator('[data-technology="kafka"]')).toHaveAttribute("data-selected", "true");
   const before = await java.getAttribute("transform");
   await expect.poll(() => java.getAttribute("transform")).not.toBe(before);

@@ -74,3 +74,29 @@ test("project skies switch and reduced motion leaves every outcome readable",asy
   await expect(page.locator(".study-frame")).toContainText("Checkmate");
   await expect(page.locator(".visit-portal")).toHaveAttribute("href","https://universities.jharkhand.gov.in/home");
 });
+
+test("short laptop keeps learning and skills in view as their examples change", async ({page},info)=>{
+  test.skip(info.project.name!=="chromium-desktop");
+  await page.setViewportSize({width:1024,height:620});
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/?skipIntro=1");
+  await expect(page.locator(".study-board")).toBeVisible();
+  await page.evaluate(()=>document.fonts.ready);
+  for (const id of ["arcade","skills"]) {
+    const scene=page.locator("#"+id+" .scroll-scene");
+    let heading;
+    for (const step of [0,1,2,0]) {
+      await scene.evaluate((el,i)=>{
+        const track=el.parentElement;
+        const start=scrollY+track.getBoundingClientRect().top-parseFloat(getComputedStyle(el).top);
+        scrollTo({top:start+(i+.5)/3*(track.offsetHeight-el.offsetHeight),behavior:"instant"});
+      },step);
+      await expect(scene).toHaveAttribute("data-step",String(step));
+      const box=await scene.boundingBox();
+      expect(box.y+box.height).toBeLessThanOrEqual(620);
+      const y=(await scene.locator("h2").boundingBox()).y;
+      heading ??= y;
+      expect(Math.abs(y-heading)).toBeLessThan(2);
+    }
+  }
+});

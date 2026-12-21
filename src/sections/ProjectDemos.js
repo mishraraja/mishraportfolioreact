@@ -44,7 +44,6 @@ function Workflow({project,index,config}) {
     observer?.observe(svg);
     return ()=>observer?.disconnect();
   },[ref]);
-  const [,title,copy,status,field,value,second,detail,result]=steps[step];
   return <div ref={ref} className={"project-stage workflow "+name+"-demo"} data-step={step}>
     <div className="case-layout">
       <div className="case-story">
@@ -53,15 +52,17 @@ function Workflow({project,index,config}) {
         <ol className="story-steps">{steps.map(([label],i)=>
           <li key={label} aria-current={i===step?"step":undefined}>0{i+1} {label}</li>)}</ol>
         <ol className="story-transcript">{steps.slice(0,-1).map(([label,heading,text])=><li key={label}><strong>{heading}</strong> {text}</li>)}</ol>
-        <div key={step} className="story-frame"><h4>{title}</h4><p>{copy}</p></div>
+        <div className="story-variants">{steps.map(([label,title,copy],i)=>
+          <div key={label} aria-hidden={i!==step} className="story-frame"><h4>{title}</h4><p>{copy}</p></div>)}</div>
       </div>
       <div className="case-desk">
-        <div className="desk-bar">{header}<span>{status}</span></div>
-        <div className="story-frame" key={step}>
+        <div className="desk-bar">{header}<span>{steps[step][3]}</span></div>
+        <div className="story-variants">{steps.map(([label,,,,field,value,second,detail,result],i)=>
+        <div className="story-frame" key={label} aria-hidden={i!==step}>
           <div className="desk-row">{field}<strong>{value}</strong></div>
           <div className="desk-row">{second}<strong>{detail}</strong></div>
           <code>{result}</code>
-        </div>
+        </div>)}</div>
       </div>
     </div>
     <Sky/>

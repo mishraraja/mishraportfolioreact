@@ -10,10 +10,11 @@ export function DeferredSection({ id, label, children }) {
     if (!("IntersectionObserver" in window)) { setReady(true); return undefined; }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { setReady(true); observer.disconnect(); }
-    }, { rootMargin: "600px" });
+    // Start the last panel during the API walkthrough, before Contact is visible.
+    }, { rootMargin: id === "github" ? "600px 0px " + (window.innerHeight * 4) + "px" : "600px" });
     observer.observe(ref.current);
     return () => observer.disconnect();
-  }, []);
+  }, [id]);
   const placeholder = (
     <section id={id} className="section deferred-section" aria-label={label}>
       <div className="container">

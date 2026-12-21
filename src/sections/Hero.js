@@ -10,7 +10,7 @@ import "./Journey.css";
 import { useScrollStory } from "../hooks/useScrollStory";
 import "./Scroll.css";
 
-const CircuitCity = lazy(() => import("./CircuitCity"));
+import CircuitCity from "./CircuitCity";
 const RequestFlow = lazy(() => import("../components/orbital/RequestFlow").then(m => ({ default: m.RequestFlow })));
 
 const examples = {
@@ -110,7 +110,7 @@ export function Hero() {
             <div className="arrival__stack-main">
               <ol className="story-steps orbit-steps">{technologyBodies.map(item=><li key={item.id} aria-current={technology.id===item.id?"step":undefined}>{item.name}</li>)}</ol>
               <ul className="story-transcript">{technologyBodies.map(item=><li key={item.id}>{item.name} / {item.detail}</li>)}</ul>
-              <div className="arrival__technology-info story-frame" key={step}><h2>{technology.name} <span>{technology.role}</span></h2><p>{technology.detail}</p><code className="stack-example">{examples[technology.id]}</code></div>
+              <div className="story-variants">{technologyBodies.map((technology,i)=><div aria-hidden={i!==step} className="arrival__technology-info story-frame" key={technology.id}><h2>{technology.name} <span>{technology.role}</span></h2><p>{technology.detail}</p><code className="stack-example">{examples[technology.id]}</code></div>)}</div>
             </div>
           </div>
         </div>
@@ -131,11 +131,7 @@ export function Walkthrough() {
   const { reading } = useExperience();
   const [exploring, setExploring] = useState(false);
   return <div id="walkthrough" className="container walkthrough">
-        {!reading.focus && (
-          <Suspense fallback={<div className="city-loading" aria-busy="true" />}>
-            <CircuitCity />
-          </Suspense>
-        )}
+        {!reading.focus && <CircuitCity />}
         <details className="arrival__lab" onToggle={event => setExploring(event.currentTarget.open)}><summary>Try the request simulator <span aria-hidden="true">+</span></summary>{exploring && <div className="hero__visual"><Suspense fallback={<p role="status">Loading the request explorer…</p>}><RequestFlow /></Suspense></div>}</details>
   </div>;
 }

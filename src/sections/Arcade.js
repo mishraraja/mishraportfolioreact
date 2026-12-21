@@ -4,7 +4,7 @@ import { SectionHeading } from "../components/ui/SectionHeading";
 export function ArcadeTeaser() {
   const {ref,step}=useScrollStory();
   return <section id="arcade" className="section"><div className="container scroll-run learn-story"><div className="scroll-scene" data-step={step} ref={ref}>
-    <SectionHeading index="04" eyebrow="Learning arcades" title="Practise what you just traced." description="Try a Spring Boot transaction, step through an algorithm or work through a GATE question." />
+    <SectionHeading pinned index="04" eyebrow="Learning arcades" title="Practise what you just traced." description="Try a Spring Boot transaction, step through an algorithm or work through a GATE question." />
     <p className="learn-caption story-frame" key={step}>{["01 / Trace a transaction in Java","02 / Inspect the data structure","03 / Apply the idea to a GATE question"][step]}</p>
     <div className="learning-doors">
       <Link aria-current={step===0?"step":undefined} to="/java/simulator"><span className="eyebrow">Start here · Java & Spring Boot</span><h3>Watch an application work.</h3><p>Follow startup, requests and transactions. Change an input, create a failure, and see why the result changes.</p><strong>Open the simulator →</strong></Link>

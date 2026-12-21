@@ -23,13 +23,14 @@ function Role({role}) {
     <div className="role__notes">
       <span className="eyebrow">{role.period}</span>
       <h3>{role.role}</h3>
-      <p>I build Java services, web forms and SQL queries. Here?s how a request can fail and recover.</p>
+      <p>I build Java services, web forms and SQL queries. Here's how a request can fail and recover.</p>
       <ol className="story-steps">
         {layers.map((layer,i)=><li key={layer.name} aria-current={active===i?"step":undefined}>{layer.name}</li>)}
       </ol>
       <div className="role__detail" aria-live="polite">
-        <strong>{layers[active].tools}</strong>
-        <p>{layers[active].detail}</p>
+        <div className="story-variants">{layers.map((layer,i)=>
+          <div key={layer.name} aria-hidden={active!==i}><strong>{layer.tools}</strong><p>{layer.detail}</p></div>
+        )}</div>
       </div>
       <ol className="story-transcript">{example.map(([label,result,copy])=><li key={label}>{result} / {copy}</li>)}</ol>
     </div>
@@ -47,11 +48,11 @@ function Role({role}) {
         </g>)}
       </svg>
       </div>
-      <div className="role__trace story-frame" key={step}>
-        <span>Example / {example[step][0]}</span>
-        <code>{example[step][1]}</code>
-        <p>{example[step][2]}</p>
-      </div>
+      <div className="story-variants">{example.map(([label,result,copy],i)=>
+        <div className="role__trace story-frame" key={label} aria-hidden={step!==i}>
+          <span>Example / {label}</span><code>{result}</code><p>{copy}</p>
+        </div>
+      )}</div>
     </div>
   </article></div>;
 }

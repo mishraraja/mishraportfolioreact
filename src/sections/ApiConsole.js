@@ -285,17 +285,17 @@ function excerpt(endpoint) {
 
 export function ApiStory() {
   const {ref,step}=useScrollStory();
-  const endpoint = reads[step];
+
   return <section id="api" className="section"><div className="container scroll-run">
     <div className="scroll-scene" ref={ref} data-step={step}>
-      <SectionHeading index="06" eyebrow="API walkthrough" title="The portfolio as data."
+      <SectionHeading pinned index="06" eyebrow="API walkthrough" title="The portfolio as data."
         description="Each scroll step reads a different resource from the in-browser simulator. These are excerpts from the responses." />
       <div className="trace-console">
         <ol className="story-steps">{reads.map((item,i)=><li key={item.id} aria-current={i===step?"step":undefined}>{item.id}</li>)}</ol>
-        <div className="story-frame" key={step}>
+        <div className="story-variants">{reads.map((endpoint,i)=><div className="story-frame" aria-hidden={i!==step} key={endpoint.id}>
           <strong>GET {endpoint.path} &nbsp; 200 OK</strong>
           <pre>{JSON.stringify(excerpt(endpoint),null,2)}</pre>
-        </div>
+        </div>)}</div>
         <ul className="story-transcript">{reads.slice(0,-1).map(ep=><li key={ep.id}>GET {ep.path}<pre>{JSON.stringify(excerpt(ep),null,2)}</pre></li>)}</ul>
       </div>
     </div>

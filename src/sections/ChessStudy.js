@@ -26,8 +26,11 @@ export default function ChessStudy() {
     <div className="study-layout" ref={ref} data-move={step}>
       <div className="study-text">
         <span className="eyebrow">Off the clock / Chess</span>
-        <h3>{chapters[step][1]}</h3>
-        <p>{chapters[step][2]}</p>
+        <div className="story-variants">
+          {chapters.map(([move,title,text],i)=><div key={move} aria-hidden={i!==step}>
+            <h3>{title}</h3><p>{text}</p>
+          </div>)}
+        </div>
         <ol className="story-steps" aria-label="Moves">
           {chapters.map(([move],i)=><li key={move} aria-current={step===i?"step":undefined}>{move}</li>)}
         </ol>

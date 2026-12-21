@@ -3,10 +3,6 @@
   --material:color-mix(in srgb,var(--color-surface) 96%,transparent);
   --lift:inset 0 1px #cdeeff18,0 8px 32px #0613320c;
 }
-.city-loading {min-height:365svh}
-@media(max-width:760px) {.city-loading {min-height:280svh}}
-@media(prefers-reduced-motion:reduce) {.city-loading {min-height:100svh}}
-[data-motion=paused] .city-loading {min-height:100svh}
 html[data-theme] body :is(.learning-card,.study-card,.arrival__lab,.design-entry,.aws-entry,.beginner-hub__start,.beginner-hub__tools>a,.learning-resume,.project-card,.gate-card,.hub__card,.jworld,.site-chat,.dock__palette,.arrival__paths>a,.cmdk,.learning-page>section,.arcade-card,.sd-lab,.arrival__stack,.study-path>section) {
   border-radius:var(--panel-shape); box-shadow:var(--lift); background:var(--material);border:1px solid var(--color-border);
 }

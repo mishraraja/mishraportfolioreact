@@ -13,10 +13,7 @@ const steps = {
 const clamp = x => Math.max(0, Math.min(1, x));
 const ease = x => x * x * (3 - 2 * x);
 
-function draw(stage) {
-  const track = stage.parentElement;
-  const distance = track.offsetHeight - stage.offsetHeight;
-  const p = distance > 0 ? clamp(stage.offsetTop / distance) : 1;
+function draw(stage,p) {
   const svg = stage.querySelector(":scope > svg");
   const width = svg.viewBox.baseVal.width;
   const approach = 1 - (1 - clamp((p - .04) / .18)) ** 2;
@@ -25,9 +22,10 @@ function draw(stage) {
   const start = Math.min(0, 340 - width / 2);
   const end = Math.max(430, 100 + width / 2);
   const depart = ease(clamp((p - .82) / .14));
-  const x = start + (100 - start) * approach + (end - 100) * cross + depart * (width + 180);
   // Follow the shuttle more closely as the viewport narrows.
   const follow = .8 * clamp((750 - width) / 450);
+  const exit = 300 + (end - 198) * follow + width / 2 + 16;
+  const x = start + (100 - start) * approach + (end - 100) * cross + depart * (exit - end);
   const camera = 300 + (Math.min(x,end) + 102 - 300) * follow;
   svg.viewBox.baseVal.x = camera - width / 2;
   svg.querySelector(".campus-hills").setAttribute("transform", "translate(" + ((camera - 300) * .55) + " 0)");
@@ -113,14 +111,14 @@ function CampusArt() {
 export function CampusGate({ project, index }) {
   const [phase, setPhase] = useState("approach");
   const reduced = useReducedMotion();
-  const drive = useCallback(stage => setPhase(draw(stage)), []);
+  const drive = useCallback((stage,p) => setPhase(draw(stage,p)), []);
   const scene = usePassage(drive);
   useLayoutEffect(() => {
     const stage = scene.current;
     const svg = stage.querySelector(":scope > svg");
     function resize() {
       svg.viewBox.baseVal.width = Math.max(300, 224 * svg.clientWidth / Math.max(1, svg.clientHeight));
-      drive(stage);
+      drive(stage, Number(stage.style.getPropertyValue("--progress")));
     }
     resize();
     const observer = window.ResizeObserver && new ResizeObserver(resize);
