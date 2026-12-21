@@ -1,3 +1,4 @@
+import { useReadingLine } from "../hooks/usePassage";
 import { OrbitControls } from "./OrbitControls";
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -23,9 +24,11 @@ const examples = {
 };
 
 export function Hero() {
+  const readingLine = useReadingLine();
   const { unlock } = useExperience();
   const { select } = useSolarScene();
   const { ref, step } = useScrollStory(technologyBodies.length);
+  const opening = useScrollStory(1);
   const copy = useRef(null);
   const sky = useRef(null);
   const skyBoundary = useRef(null);
@@ -89,7 +92,7 @@ export function Hero() {
     <div className="container arrival__inner">
       <div className="arrival__edition"><span className="arrival__status"><i />{profile.openToWork ? "Open to opportunities" : "Java & Spring Boot"}</span></div>
       <div className="orbit-track">
-        <div className="opening-hold"><div className="arrival__stage">
+        <div className="opening-hold"><div className="arrival__stage" ref={opening.ref}>
           <div className="arrival__copy" ref={copy}>
             <p className="arrival__byline">{profile.name}</p>
             <h1 className="hero__name arrival__headline">Java backend<br /><span>developer.</span></h1>
@@ -115,7 +118,7 @@ export function Hero() {
           </div>
         </div>
       </div></div>
-      <div className="arrival__reading">
+      <div className="arrival__reading" ref={readingLine}>
         <nav className="welcome__studio arrival__paths" aria-label="Explore this page">
           <a href="#about"><span>01 / About</span><strong>About me</strong><small>My background and a chess puzzle.</small></a>
           <a href="#experience"><span>02 / Experience</span><strong>How I work</strong><small>How the portal handles an application.</small></a>

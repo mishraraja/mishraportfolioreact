@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { useReducedMotion } from "./useReducedMotion";
 
 // Progress is local to the visible illustration. Never intercept scroll input.
-export function usePassage(paint) {
+export function usePassage(paint, throughView = false) {
   const ref = useRef(null);
   const reduced = useReducedMotion();
   useLayoutEffect(() => {
@@ -18,9 +18,15 @@ export function usePassage(paint) {
       frame = null;
       if (dirty) {
         dirty = false;
-        const distance = el.parentElement.offsetHeight - el.offsetHeight;
-        held = distance > 2 && getComputedStyle(el).position === "sticky";
-        target = held ? Math.max(0, Math.min(1, el.offsetTop / distance)) : 1;
+        if (throughView) {
+          const {top,height} = el.getBoundingClientRect();
+          const h = window.innerHeight;
+          target = Math.max(0, Math.min(1, (h*.84-top)/(h*.44+height*.45)));
+        } else {
+          const distance = el.parentElement.offsetHeight - el.offsetHeight;
+          held = distance > 2 && getComputedStyle(el).position === "sticky";
+          target = held ? Math.max(0, Math.min(1, el.offsetTop / distance)) : 1;
+        }
       }
       // Ease small wheel increments only. Anchor jumps must restore immediately.
       if (progress == null || !held || Math.abs(target - progress) > .18) {
@@ -64,6 +70,13 @@ export function usePassage(paint) {
     }, {rootMargin:"100px"});
     observer.observe(el);
     return () => { observer.disconnect(); size?.disconnect(); detach(); };
-  }, [paint, reduced]);
+  }, [paint, reduced, throughView]);
   return ref;
+}
+
+function traceSection(el,progress) {
+  el.style.setProperty("--reading",progress);
+}
+export function useReadingLine() {
+  return usePassage(traceSection,true);
 }

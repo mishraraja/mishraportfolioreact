@@ -1,3 +1,5 @@
+import { WalkArt } from "./WalkArt";
+import { useScrollStory } from "../hooks/useScrollStory";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { profile } from "../data/profile";
@@ -9,6 +11,7 @@ import "./Contact.css";
 
 export function Contact() {
   const { unlock, fireConfetti } = useExperience();
+  const {ref} = useScrollStory(1);
   const [copied, setCopied] = useState(false);
 
 
@@ -32,7 +35,8 @@ export function Contact() {
 
   return (
     <section id="contact" className="contact section">
-      <div className="end-hold"><div className="container contact__inner">
+      <div className="end-hold"><div className="container contact__inner" ref={ref}>
+        <WalkArt kind="contact"/>
         <Reveal y={0}>
           <span className="eyebrow">Contact</span>
         </Reveal>

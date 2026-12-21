@@ -1,7 +1,6 @@
 .scene-sky {grid-area:2/1;position:relative;min-height:0;overflow:hidden;pointer-events:none;container-type:size}
 .sun-disc,.moon-disc {position:absolute;top:3%;right:17%;width:clamp(26px,min(10vw,17cqh),100px);aspect-ratio:1;border-radius:50%}
 .sun-disc {background:#ffcd68;box-shadow:0 0 0 10px #fff3b638,0 0 50px 18px #fff2b9b3}
-.sky-birds {position:absolute;width:min(23%,29cqh,170px);left:8%;top:2%;transform:translate(calc(var(--progress,0)*55%),calc(var(--progress,0)*20%))}
 .night-stars,.moon-disc {display:none}
 [data-theme=dark] .sky-birds,[data-theme=dark] .sun-disc {display:none}
 [data-theme=dark] .moon-disc {display:block;background:#fff4cc;mask-image:radial-gradient(circle at 73% 31%,transparent 43%,black 44%)}

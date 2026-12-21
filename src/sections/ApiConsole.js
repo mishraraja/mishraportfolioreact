@@ -1,3 +1,4 @@
+import { WalkArt, followRoute } from "./WalkArt";
 import { useScrollStory } from "../hooks/useScrollStory";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -284,12 +285,13 @@ function excerpt(endpoint) {
 }
 
 export function ApiStory() {
-  const {ref,step}=useScrollStory();
+  const {ref,step}=useScrollStory(3,followRoute);
 
   return <section id="api" className="section"><div className="container scroll-run">
     <div className="scroll-scene" ref={ref} data-step={step}>
       <SectionHeading pinned index="06" eyebrow="API walkthrough" title="Portfolio API"
         description="Sample JSON responses for my profile, skills and projects." />
+      <WalkArt kind="api" step={step}/>
       <div className="trace-console">
         <ol className="story-steps">{reads.map((item,i)=><li key={item.id} aria-current={i===step?"step":undefined}>{item.id}</li>)}</ol>
         <div className="story-variants">{reads.map((endpoint,i)=><div className="story-frame" aria-hidden={i!==step} key={endpoint.id}>

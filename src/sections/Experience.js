@@ -10,8 +10,14 @@ const layers = [
   { name: "Storage", tools: "Hibernate / JPA · SQL", detail: "I map Java objects to tables and work with PostgreSQL and MySQL." },
 ];
 
+function carryRequest(el,p) {
+  const at = Math.max(0,Math.min(3,(p-.125)*4));
+  const y = at < 1 ? at : at < 2 ? 1-.35*Math.sin((at-1)*Math.PI) : at-1;
+  el.style.setProperty("--request-y", (12+94*y)+"px");
+}
+
 function Role({role}) {
-  const {ref,step} = useScrollStory(4);
+  const {ref,step} = useScrollStory(4,carryRequest);
   const active = [0,1,1,2][step];
   const example = [
     ["Form submission","POST /applications", "The browser sends a student ID and course."],
@@ -38,7 +44,7 @@ function Role({role}) {
       <div className="role__drawing" aria-hidden="true">
       <svg viewBox="0 0 460 400" width="100%">
         <path d="M62 82V318" stroke="var(--color-border-strong)" strokeDasharray="3 5"/>
-        <circle cx="62" cy="82" r="6" fill="var(--color-accent-strong)" style={{transform:"translateY(calc(var(--signal, .5) * 236px))"}}/>
+        <circle cx="62" cy="82" r="9" fill={step===1?"#e17634":"var(--color-accent-strong)"} style={{transform:"translateY(var(--request-y))"}}/>
         {[2,1,0].map(i=><g key={i} className={i===active?"is-lit":""} style={{transform:"translateY(calc("+(94+i*94)+"px + "+(i-1)+" * var(--spread, 0px)))"}}>
           <path d="M99 0v13l146 62 146-62V0" fill="var(--color-accent-soft)" stroke="var(--color-border-strong)" />
           <path className="role__slab" d="M99 0 245-62 391 0 245 62Z"/>

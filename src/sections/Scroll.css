@@ -45,6 +45,8 @@
   html[data-motion=auto] :is(.scroll-scene,.opening-hold>.arrival__stage,.intro-hold>.about-intro,.end-hold>.contact__inner,.proof-hold>.proof-scene) {position:sticky;top:84px}
   .intro-hold,.opening-hold,.end-hold,.proof-hold {--distance:56svh}
   .end-hold>.contact__inner,.intro-hold>.about-intro,.proof-scene {min-height:calc(100svh - 104px);align-content:center;justify-content:center}
+  .intro-hold {--distance:240svh}
+  .proof-hold,.end-hold {--distance:92svh}
   .experience .scroll-run {--distance:330svh}
   .learn-story,.stack-run {--distance:216svh}
   html[data-motion=auto] .campus-track[data-pinned]::after {height:310svh}
@@ -156,3 +158,7 @@ html[data-motion=paused] .scroll-scene {min-height:auto}
   .trace-console pre {line-height:1.4;margin-top:.6rem}
   .trace-console .story-steps {margin:.25rem 0 .6rem}
 }
+.walk-art {min-width:0;pointer-events:none}
+.walk-career {height:min(46svh,32vw)}
+.walk-contact {height:min(11svh,16vw);width:100%}
+.branch-line {display:block;width:100%;max-height:14svh;margin-bottom:1rem}

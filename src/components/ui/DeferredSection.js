@@ -12,8 +12,21 @@ export function DeferredSection({ id, label, children }) {
       if (entry.isIntersecting) { setReady(true); observer.disconnect(); }
     // Start the last panel during the API walkthrough, before Contact is visible.
     }, { rootMargin: id === "github" ? "600px 0px " + (window.innerHeight * 4) + "px" : "600px" });
+    function checkAnchor() {
+      const destination = window.location.hash.slice(1);
+      // A direct jump to Contact can skip both intersection regions entirely.
+      if (destination === id || destination === "contact" || destination === "github") {
+        setReady(true);
+        observer.disconnect();
+      }
+    }
     observer.observe(ref.current);
-    return () => observer.disconnect();
+    checkAnchor();
+    window.addEventListener("hashchange", checkAnchor);
+    return () => {
+      window.removeEventListener("hashchange", checkAnchor);
+      observer.disconnect();
+    };
   }, [id]);
   const placeholder = (
     <section id={id} className="section deferred-section" aria-label={label}>

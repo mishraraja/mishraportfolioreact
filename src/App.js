@@ -98,7 +98,7 @@ function Home() {
 
   // Section links followed from another page arrive with the section to land on.
   useEffect(() => {
-    const target = location.hash.slice(1) || location.state?.scrollTo;
+    const target = window.location.hash.slice(1) || location.hash.slice(1) || location.state?.scrollTo;
     if (!target) {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       return;
@@ -107,7 +107,7 @@ function Home() {
     const disclosure = element?.closest("details");
     if (disclosure) disclosure.open = true;
     element?.scrollIntoView();
-  }, [location.key, location.state, location.hash]);
+  }, [location.key, location.state, location.hash, showSections]);
 
   return (
     <>

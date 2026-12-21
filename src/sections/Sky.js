@@ -1,8 +1,13 @@
+import "./Flight.css";
+
+// A side view keeps the body level as the two wings bank at the shoulder.
 function Bird({x,y,size,delay}) {
   return <g transform={"translate("+x+" "+y+") scale("+size+")"} style={{"--beat":delay+"s"}}>
-    <path d="M-8 1Q-1-4 5-2L10-5 14-4 18-2 12-2Q8 3 2 4L-8 3 -16 7 -13 2 -18-1Z"/>
-    <path className="wing rear" d="M-5 2Q1-12 15-16L32-26 26-18 29-19 17-10 8 1Z"/>
-    <path className="wing" d="M5 2Q-5-14-19-15L-39-25 -30-15 -34-16 -23-9 -27-9 -10-2 -5 3Z"/>
+    <g className="glider">
+      <path className="wing far-wing" d="M-3 2Q0-11 12-17L26-22Q24-16 14-12L5 1Z"/>
+      <path d="M-21-2L-10-1Q-4-4 4-2L11-5Q15-6 17-3L22-2 16-1Q12 4 1 4L-10 2-21 6-17 2Z"/>
+      <path className="wing near-wing" d="M6 1Q-3-13-11-15L-33-23Q-32-20-24-16L-30-17Q-27-13-20-12L-23-11Q-18-8-14-8L-5 2Z"/>
+    </g>
   </g>;
 }
 
@@ -11,10 +16,10 @@ export function Sky() {
     <div className="night-stars" />
     <div className="sun-disc" />
     <div className="moon-disc" />
-    <svg className="sky-birds" viewBox="0 0 230 90" fill="#294454">
-      <Bird x={42} y={49} size={.77} delay={-.45}/>
-      <Bird x={125} y={31} size={1} delay={0}/>
-      <Bird x={197} y={59} size={.6} delay={-.85}/>
+    <svg className="sky-birds" viewBox="0 0 240 96" fill="#223d51">
+      <Bird x={42} y={61} size={.72} delay={-.45}/>
+      <Bird x={127} y={40} size={1} delay={0}/>
+      <Bird x={210} y={62} size={.58} delay={-1.1}/>
     </svg>
   </div>;
 }

@@ -30,14 +30,36 @@ const scenes = {
   }
 };
 
+// The camera lingers at each object, then travels while the next step comes into view.
+function frameProject(stage,p,held) {
+  const svg = stage.querySelector(":scope > svg");
+  const ratio = Number(svg.dataset.ratio);
+  if (!ratio) return;
+  const portal = stage.classList.contains("portal-demo");
+  const focus = stage.classList.contains("appointment-demo") ? [108,300,496]
+    : stage.classList.contains("office-demo") ? [195,352,300] : [248,300,300];
+  const leg = p < .5 ? 0 : 1;
+  const t = Math.min(1,Math.max(0,(p - leg/3 - .19)/.286));
+  const mix = t*t*(3-2*t);
+  const centre = focus[leg] + mix*(focus[leg+1]-focus[leg]);
+  const enter = Math.min(1,p/.18,(1-p)/.13);
+  const zoom = held ? 1 + enter*(.18 + .06*leg - .13*Math.sin(Math.PI*mix)) : 1;
+  // Keep the roofline low enough for a clear flight path, even on a narrow phone.
+  const width = Math.max(held ? 315 : 605, (portal ? 282 : 250)*ratio) / zoom;
+  const x = 300 + (centre-300)*enter;
+  const height = width/ratio;
+  const y = 250 - height - (zoom-1)*110;
+  svg.setAttribute("viewBox",[x-width/2,y,width,height].join(" "));
+}
+
 function Workflow({project,index,config}) {
   const {name,steps,Art,header}=config;
-  const {ref,step}=useScrollStory(steps.length);
+  const {ref,step}=useScrollStory(steps.length,frameProject);
   useLayoutEffect(()=>{
     const svg = ref.current.querySelector(":scope > svg");
     const resize = () => {
-      const width = Math.max(420,250*svg.clientWidth/Math.max(1,svg.clientHeight));
-      svg.setAttribute("viewBox", (300-width/2)+" 0 "+width+" 250");
+      svg.dataset.ratio = Math.max(1,svg.clientWidth)/Math.max(1,svg.clientHeight);
+      frameProject(ref.current, Number(ref.current.style.getPropertyValue("--progress")), !ref.current.hasAttribute("data-static"));
     };
     resize();
     const observer = window.ResizeObserver && new ResizeObserver(resize);
@@ -67,7 +89,7 @@ function Workflow({project,index,config}) {
     </div>
     <Sky/>
     <svg viewBox="-160 0 920 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-      <Art done={[step>0,step>0,step===2]} slot={step===2?"09:00":"10:30"} step={step}/>
+      <Art done={[step>0,step>0,step===2]} slot="10:30" step={step}/>
     </svg>
     <div className="campus-controls">
       <div className="campus-meter" aria-hidden="true"/>

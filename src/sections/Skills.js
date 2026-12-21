@@ -1,3 +1,4 @@
+import { WalkArt, followRoute } from "./WalkArt";
 import { useScrollStory } from "../hooks/useScrollStory";
 import { SectionHeading } from "../components/ui/SectionHeading";
 import { skillGroups } from "../data/skills";
@@ -9,10 +10,11 @@ const paths = [
 ];
 
 export function Skills() {
-  const {ref,step}=useScrollStory();
+  const {ref,step}=useScrollStory(3,followRoute);
   return <section id="skills" className="section"><div className="container scroll-run stack-run">
     <div className="scroll-scene stack-story" ref={ref} data-step={step}>
       <SectionHeading pinned index="05" eyebrow="Technology" title="The admissions stack" />
+      <WalkArt kind="tools" step={step}/>
       <ol className="story-steps">{paths.map(([label],i)=><li key={label} aria-current={i===step?"step":undefined}>{label}</li>)}</ol>
       <div className="story-variants">{paths.map(([label,text],i)=>
         <p key={label} aria-hidden={i!==step} className="tool-example story-frame">{text}</p>)}</div>

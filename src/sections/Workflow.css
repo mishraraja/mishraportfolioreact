@@ -1,10 +1,3 @@
-.scene-sky .sky-birds {width:min(28%,56cqh,216px);top:4%;left:5%;transform:translate(calc(var(--progress,0)*100%),calc(var(--progress,0)*-8%))}
-.sky-birds .rear {fill:#536b76}
-.sky-birds .wing {transform-origin:0 0;transform:scaleY(.65)}
-@keyframes wingbeat {0%,45%,100%{transform:scaleY(.72)}60%{transform:scaleY(-.52)}75%{transform:scaleY(1)}87%{transform:scaleY(-.35)}}
-@media(prefers-reduced-motion:no-preference) {
-  html[data-motion=auto] .project-stage[data-visible] .wing {animation:wingbeat 2.4s ease-in-out var(--beat) infinite}
-}
 .campus-track .workflow {--ink:#122d46;--line:#17334a44;--tint:#116052;color:var(--ink)}
 [data-theme=dark] .campus-track .workflow {--ink:#f6f9ff;--line:#fff5;--tint:#a3f5db;background:linear-gradient(#0e1b31,#233959 72%,#895d54)}
 .case-layout {grid-area:1/1;padding:clamp(1rem,4svh,3rem) var(--gutter) 1rem;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6vw}
@@ -80,4 +73,18 @@
   .case-desk {min-height:220px}
   .desk-bar {padding-block:.38rem}
   .case-story .campus-label {font-size:.57rem}
+}
+.admission-doors {fill:#28506a;stroke:#dda564;stroke-width:2}
+.admission-doors path,.report-ink {transform-box:fill-box}
+.admission-doors path {transform-origin:left;transform:scaleX(clamp(.08,calc(8 - var(--progress,0)*10),1))}
+.admission-doors path+path {transform-origin:right}
+.agenda {transform:translateY(clamp(0px,calc((var(--progress,0) - .2)*210px),46px))}
+.filed-notes {transform:translateY(clamp(0px,calc((.51 - var(--progress,0))*240px),40px))}
+.report-ink {stroke-dasharray:1;stroke-dashoffset:clamp(0,calc(5 - var(--progress,0)*6),1)}
+.appointment-demo .report {transform:translate(440px,clamp(63px,calc(150px - var(--progress,0)*110px),92px))}
+.applicant {transform:translate(302px,201px)}
+@media(prefers-reduced-motion:no-preference) {
+  html[data-motion=auto] .portal-demo:not([data-static]) .applicant {
+    transform:translate(302px,calc(201px - clamp(0px,(var(--progress,0) - .78)*95px,16px))) scale(clamp(.82,1.76 - var(--progress,0),1))
+  }
 }

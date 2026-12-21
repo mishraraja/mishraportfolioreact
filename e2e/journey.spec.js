@@ -35,6 +35,7 @@ test("scroll alone advances and reverses the whole homepage",async ({page})=>{
     }
   }
   await sequence(".orbit-passage",[[.06,"record Application"],[.58,"ApplicationSubmitted"],[.94,"Submit form"]]);
+  await sequence(".about-intro",[[.1,"Lab appointments"],[.5,"Desktop applications"],[.9,"University admissions"]]);
   await sequence(".study-layout",[[.12,"What is Black missing?"],[.51,"Black moves the rook."],[.92,"Why is this checkmate?"]]);
   await sequence(".role",[[.12,"POST /applications"],[.34,"403 Forbidden"],[.65,"Access granted"],[.93,"1 application saved"]]);
   await sequence(".portal-demo",[[.1,"No application saved"],[.5,"Validation failed"],[.9,"APP-024"]]);
@@ -99,4 +100,32 @@ test("short laptop keeps learning and skills in view as their examples change", 
       expect(Math.abs(y-heading)).toBeLessThan(2);
     }
   }
+});
+
+test("birds travel over the landscape and project cameras reverse with scroll",async ({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference",colorScheme:"light"});
+  await page.goto("/?skipIntro=1");
+  await expect(page.locator(".study-board")).toBeVisible();
+  const stage=page.locator(".appointment-demo");
+  const travel=async fraction=>{
+    await stage.evaluate((el,p)=>{
+      const track=el.parentElement;
+      const top=scrollY+track.getBoundingClientRect().top-parseFloat(getComputedStyle(el).top);
+      scrollTo({top:top+(track.offsetHeight-el.offsetHeight)*p,behavior:"instant"});
+    },fraction);
+    await expect.poll(()=>stage.evaluate(el=>Number(el.style.getPropertyValue("--progress")))).toBeCloseTo(fraction,2);
+  };
+  await travel(.16);
+  const flock=stage.locator(".sky-birds");
+  const x=(await flock.boundingBox()).x;
+  await expect.poll(async()=>Math.abs((await flock.boundingBox()).x-x)).toBeGreaterThan(6);
+  const view=()=>stage.locator(":scope > svg").evaluate(el=>el.viewBox.baseVal.x);
+  const left=await view();
+  await travel(.82);
+  expect(await view()).toBeGreaterThan(left+150);
+  await travel(.16);
+  expect(Math.abs(await view()-left)).toBeLessThan(2);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(flock).toHaveCSS("animation-name","none");
+  await expect(stage.locator(".story-transcript")).toBeVisible();
 });
