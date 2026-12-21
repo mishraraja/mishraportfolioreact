@@ -36,8 +36,8 @@ export function Projects() {
         {filtered.length > 0 ? (
           <LayoutGroup id="selected-work"><motion.div layout className="projects__list">
             <AnimatePresence initial={false}>
-            {filtered.map((project, i) => (
-              <ProjectCard key={project.id} project={project} index={projects.indexOf(project)} order={i} />
+            {filtered.map((project) => (
+              <ProjectCard key={project.id} project={project} index={projects.indexOf(project)} />
             ))}
             </AnimatePresence>
           </motion.div></LayoutGroup>

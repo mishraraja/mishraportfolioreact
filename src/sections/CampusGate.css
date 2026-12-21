@@ -7,36 +7,37 @@
   --gutter:clamp(1.25rem,6vw,9rem);
 }
 .campus-track[data-pinned]::after {content:"";display:block;height:clamp(1100px,205svh,2200px)}
-.campus-track[data-pinned] .gate-demo {position:sticky;top:var(--top)}
-.campus-loading,.campus-track .gate-demo {
+.campus-track[data-pinned] .project-stage {position:sticky;top:var(--top)}
+.campus-loading,.campus-track .project-stage {
   display:grid;
   grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr);
   position:relative;
   height:calc(100svh - var(--top) - 2px);
   min-height:490px;
   isolation:isolate;
-  background:radial-gradient(circle at 72% 53%,#ffdf95 0 4%,#ffe2a240 4.2%,transparent 19%),linear-gradient(#c0e1f3,#fef0d2 75%);
+  background:linear-gradient(#c0e1f3,#fef0d2 75%);
   color:#152e45;
 }
-.campus-sky {display:flex;justify-content:space-between;align-items:center;gap:4vw;padding:clamp(1rem,5svh,5rem) var(--gutter) 0}
+.campus-sky {grid-area:1/1;display:flex;justify-content:space-between;align-items:center;gap:4vw;padding:clamp(1rem,5svh,5rem) var(--gutter) 0}
 .campus-label,.campus-chapter strong span {font:600 clamp(.65rem,.88vw,.84rem)/1.6 var(--font-mono);text-transform:uppercase;letter-spacing:.06em}
 .campus-sky h3 {font:600 clamp(2rem,4.1vw,5.6rem)/1.03 var(--font-display);max-width:17ch;letter-spacing:-.05em;margin:.65rem 0 0;color:inherit}
 .campus-chapter {width:min(35vw,29rem);flex:none}
 .campus-chapter strong {font:600 clamp(1rem,1.55vw,1.75rem)/1.3 var(--font-display)}
 .campus-chapter strong span {margin-right:.75rem}
 .campus-chapter p {font-size:clamp(.9rem,1.14vw,1.2rem);line-height:1.55;margin:.6rem 0 0;min-height:4.65em}
-.campus-track .gate-demo svg {width:100%;height:100%;display:block;min-height:0;overflow:hidden}
+.campus-track .project-stage > svg {position:relative;grid-area:2/1;width:100%;height:100%;display:block;min-height:0;overflow:hidden}
 .gate-light {fill:#ffc448}
 .gate-demo:is([data-phase=verified],[data-phase=entered]) .gate-light {fill:#42ffaa}
 .gate-demo[data-phase=denied] .gate-light {fill:#ff6e58}
-.campus-controls {position:relative;display:flex;align-items:center;gap:1.4rem;padding:1.2rem max(5rem,var(--gutter)) 1.7rem var(--gutter);background:#202e43;color:#fff;font-size:.92rem}
+.campus-controls {grid-area:3/1;position:relative;display:flex;align-items:center;gap:1.4rem;padding:1.2rem max(5rem,var(--gutter)) 1.7rem var(--gutter);background:#202e43;color:#fff;font-size:.92rem}
 .campus-controls button {min-height:44px;font-weight:600;background:#ffd16b;color:#14253b;padding:.6rem 1.25rem;border-radius:12px}
 .campus-controls a {margin-left:auto;padding:.8rem 1rem;color:inherit}
 .campus-controls :focus-visible {outline:3px solid white;outline-offset:3px}
 .campus-meter {position:absolute;top:0;left:0;right:0;background:#ffffff2b;height:3px}
 .campus-meter::after {content:"";display:block;height:100%;background:#ffd16b;transform:scaleX(var(--progress,0));transform-origin:left}
 .campus-credit {padding-top:1rem;font:.83rem/1.6 var(--font-mono);color:var(--color-fg-muted)}
-[data-theme=dark] .campus-track .gate-demo {color:#f6f9ff;background:radial-gradient(circle at 72% 53%,#ffe4a4 0 4%,#ffbd5926 4.2%,transparent 19%),linear-gradient(#12233c,#304a6a 57%,#dc956c 85%)}
+[data-theme=dark] .campus-track .project-stage {color:#f6f9ff;background:linear-gradient(#12233c,#304a6a 57%,#dc956c 85%)}
 [data-theme=dark] .campus-buildings {filter:brightness(.76) saturate(.82)}
 [data-theme=dark] .campus-hills {filter:brightness(.55)}
 @media(max-width:760px) {
@@ -51,7 +52,7 @@
 }
 @media(max-height:550px) and (min-width:540px) {
   .campus-track {--top:65px}
-  .campus-loading,.campus-track .gate-demo {min-height:245px}
+  .campus-loading,.campus-track .project-stage {min-height:245px}
   .campus-sky {display:flex;padding-top:.5rem}
   .campus-sky h3 {font-size:clamp(1rem,2.8vw,1.8rem);max-width:23ch;margin:0}
   .campus-chapter {margin:0;width:auto}
@@ -65,6 +66,6 @@
   .campus-controls {padding-block:.35rem;gap:.1rem .7rem}
 }
 @media(max-height:560px) and (max-width:539px), (max-height:315px) {
-  .campus-track[data-pinned] .gate-demo {position:relative;top:0}
+  .campus-track[data-pinned] .project-stage {position:relative;top:0}
   .campus-track[data-pinned]::after {display:none}
 }

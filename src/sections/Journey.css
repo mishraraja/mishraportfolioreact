@@ -61,24 +61,8 @@ html[data-focus=true] .about__label-col {position:static}
 .cosmos-orbits.cosmos--home {transition:opacity .35s ease}
 .cosmos-orbits.cosmos--home[data-past=true] {opacity:0}
 html[data-theme] .arrival__reading .arrival__paths>a {padding:1.35rem}
-html[data-theme] body .project-story .project-card {padding:clamp(1rem,2.4vw,2rem);gap:clamp(1rem,3vw,3.5rem)}
-.project-story .project-card__index {top:1.35rem;left:clamp(1rem,2.4vw,2rem)}
-.project-story .project-card__media {border-radius:12px}
-.project-story .project-card__media:has(.project-blueprint) {height:auto;min-height:260px;overflow:visible}
-.project-story .project-blueprint {min-height:275px}
-@media(min-width:981px){.projects__list .project-story:nth-child(even) .project-card__index {left:auto;right:2rem}}
 @media(max-width:700px) {
   .arrival .arrival__scene-index {display:none}
-  .project-story .project-card__media img {object-fit:contain}
-  .project-story .project-card__media:has(img) {height:auto}
-  .project-story .project-card__media img {height:auto}
-  .project-story .project-card__media:has(.project-blueprint) {min-height:0}
-  .project-story .project-blueprint {min-height:0}
-  .project-story .project-card__body {padding:1.8rem 0 0}
-  .project-story .project-card__body h3 {font-size:clamp(1.45rem,6.7vw,1.9rem)}
-  .project-story .project-card__link {margin:0}
-  .project-story .project-card__index {top:.9rem}
-  .project-story .sample-actions {justify-content:flex-start}
 }
 @media(prefers-reduced-motion:reduce) {.orbit-passage{min-height:0;padding-bottom:1rem}}
 [data-motion=paused] .orbit-passage{min-height:0;padding-bottom:1rem}

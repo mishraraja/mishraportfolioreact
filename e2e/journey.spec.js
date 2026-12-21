@@ -21,28 +21,31 @@ test("portfolio demos work by scroll, touch and keyboard", async ({page})=>{
   await expect(page.locator(".knight")).toBeVisible();
   await page.getByRole("button",{name:"Storage",exact:true}).click();
   await expect(page.locator(".role__detail")).toContainText("PostgreSQL");
-  const centerMedia = (media,offset) => media.evaluate((node,y)=>{
-    const rect=node.getBoundingClientRect();
-    window.scrollTo({top:scrollY+rect.top+rect.height/2-innerHeight/2+y,behavior:"instant"});
-  },offset);
-  for (const selector of [".portal-window", ".file-page", ".minute-hand"]) {
-    const art = page.locator(selector).first();
-    const media = art.locator("xpath=ancestor::div[contains(@class, 'project-card__media')]");
-    const transform = () => art.evaluate(node=>getComputedStyle(node).transform);
-    await centerMedia(media, -210);
-    await expect(media).toHaveAttribute("data-step","0");
-    const start = await transform();
-    await centerMedia(media, 210);
-    await expect(media).toHaveAttribute("data-step","2");
-    expect(await transform()).not.toBe(start);
-    await centerMedia(media, -210);
-    await expect(media).toHaveAttribute("data-step","0");
+  for (const selector of [".portal-demo", ".office-demo", ".appointment-demo"]) {
+    const stage = page.locator(selector);
+    const move = fraction => stage.evaluate((el,f) => {
+      const parent = el.parentElement;
+      const start = scrollY + parent.getBoundingClientRect().top - parseFloat(getComputedStyle(el).top);
+      window.scrollTo({top:start + (parent.offsetHeight-el.offsetHeight)*f,behavior:"instant"});
+    },fraction);
+    await move(.04);
+    await expect(stage).toHaveAttribute("data-step","0");
+    const art = stage.locator(".moving-prop");
+    const initial = await art.getAttribute("transform");
+    const box = await stage.boundingBox();
+    expect(box.width).toBeGreaterThan(page.viewportSize().width - 20);
+    await move(.94);
+    await expect(stage).toHaveAttribute("data-step","2");
+    await expect(art).not.toHaveAttribute("transform",initial);
+    expect(Math.abs((await stage.boundingBox()).y - box.y)).toBeLessThan(2);
+    await move(.04);
+    await expect(stage).toHaveAttribute("data-step","0");
   }
   const checkbox=page.getByLabel("File meeting notes");
   await checkbox.check();
   await expect(page.locator(".office-demo")).toContainText("2 of 3 complete");
   const gate=page.locator(".gate-demo");
-  const track = page.locator(".campus-track");
+  const track = page.locator(".campus-track").filter({has:gate});
   await expect(track).toHaveAttribute("data-pinned","");
   const drive = fraction => track.evaluate((el,f)=>{
     const card=el.firstElementChild;
@@ -95,4 +98,20 @@ test("contact remains visible after loading nearby panels", async ({ page }) => 
   await page.evaluate(() => { window.location.hash = "contact"; });
   await expect(page.locator("#github:not(.deferred-section)")).toBeAttached({ timeout: 15000 });
   await expect(page.locator("#contact h2").first()).toBeInViewport({ ratio: 0.9 });
+});
+
+test("all project skies follow the system theme without resetting the controls", async ({page})=>{
+  await page.emulateMedia({colorScheme:"light",reducedMotion:"reduce"});
+  await page.goto("/?skipIntro=1");
+  await expect(page.locator(".project-stage")).toHaveCount(4);
+  await expect(page.locator(".sun-disc:visible")).toHaveCount(4);
+  await expect(page.locator(".sky-birds:visible")).toHaveCount(4);
+  await page.getByLabel("File meeting notes").check();
+  await page.emulateMedia({colorScheme:"dark",reducedMotion:"reduce"});
+  await expect(page.locator(".night-stars:visible")).toHaveCount(4);
+  await expect(page.locator(".moon-disc:visible")).toHaveCount(4);
+  await expect(page.locator(".sun-disc:visible")).toHaveCount(0);
+  await expect(page.getByLabel("File meeting notes")).toBeChecked();
+  await expect(page.locator(".shuttle")).toHaveCount(1);
+  await expect(page.locator(".visit-portal")).toHaveAttribute("href","https://universities.jharkhand.gov.in/home");
 });

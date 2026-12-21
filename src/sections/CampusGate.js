@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useState } from "react";
+import { Sky } from "./Sky";
 import { usePassage } from "../hooks/usePassage";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
@@ -16,7 +17,7 @@ function draw(stage, valid) {
   const track = stage.parentElement;
   const distance = track.offsetHeight - stage.offsetHeight;
   const p = distance > 0 ? clamp(stage.offsetTop / distance) : 1;
-  const svg = stage.querySelector("svg");
+  const svg = stage.querySelector(":scope > svg");
   const width = svg.viewBox.baseVal.width;
   const approach = 1 - (1 - clamp(p / .29)) ** 2;
   const lift = valid ? ease(clamp((p - .31) / .13)) : 0;
@@ -116,7 +117,7 @@ export function CampusGate({ project, index }) {
   const scene = usePassage(drive);
   useLayoutEffect(() => {
     const stage = scene.current;
-    const svg = stage.querySelector("svg");
+    const svg = stage.querySelector(":scope > svg");
     function resize() {
       svg.viewBox.baseVal.width = Math.max(300, 224 * svg.clientWidth / Math.max(1, svg.clientHeight));
       drive(stage);
@@ -128,7 +129,7 @@ export function CampusGate({ project, index }) {
   }, [scene, drive, reduced]);
   const [number, title, copy] = steps[phase];
   return (
-    <div className="gate-demo" ref={scene} data-phase={phase}>
+    <div className="project-stage gate-demo" ref={scene} data-phase={phase}>
       <div className="campus-sky">
         <div>
           <span className="campus-label">0{index+1} / Desktop project &middot; Interactive example</span>
@@ -139,6 +140,7 @@ export function CampusGate({ project, index }) {
           <p>{copy}</p>
         </div>
       </div>
+      <Sky />
       <CampusArt />
       <div className="campus-controls">
         <div className="campus-meter" aria-hidden="true" />
