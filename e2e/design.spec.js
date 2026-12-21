@@ -180,13 +180,13 @@ test("project filters, diagrams and details work together", async ({ page }, tes
   await page.goto("/?skipIntro=1");
   const filters = page.getByRole("group", { name: "Filter projects" });
   await filters.getByRole("button", { name: /Desktop/ }).click();
-  await expect(page.locator(".project-card")).toHaveCount(2);
-  await expect(page.locator(".project-blueprint")).toHaveCount(2);
+  await expect(page.locator(".project-story")).toHaveCount(2);
+  await expect(page.locator(".office-demo, .gate-demo")).toHaveCount(2);
   await expect(page.locator(".projects__count")).toHaveText("2 of 4 projects");
   await page.getByRole("button", { name: /^Project details/ }).first().click();
   await expect(page.locator(".project-story__details dd").first()).toBeVisible();
   await filters.getByRole("button", { name: /All work/ }).click();
-  await expect(page.locator(".project-card")).toHaveCount(4);
+  await expect(page.locator(".project-story")).toHaveCount(4);
   await page.locator("#projects").scrollIntoViewIfNeeded();
   await page.screenshot({ path: testInfo.outputPath("projects.png") });
 });

@@ -53,9 +53,18 @@ test("portfolio demos work by scroll, touch and keyboard", async ({page})=>{
   await expect(gate).toHaveAttribute("data-phase","approach");
   const pinned = await gate.boundingBox();
   expect(pinned.y).toBeGreaterThan(60);
+  expect(pinned.width).toBeGreaterThan(page.viewportSize().width - 20);
+  expect(pinned.height).toBeGreaterThan(page.viewportSize().height - 100);
+  const bus = gate.locator(".shuttle");
+  const arrival = await bus.boundingBox();
+  expect(arrival.x).toBeGreaterThanOrEqual(0);
   expect(pinned.y+pinned.height).toBeLessThan(page.viewportSize().height);
   await drive(.9);
   await expect(gate).toHaveAttribute("data-phase","entered");
+  const entry = await bus.boundingBox();
+  expect(entry.x).toBeGreaterThan(arrival.x);
+  expect(entry.x + entry.width).toBeLessThanOrEqual(page.viewportSize().width);
+  await expect(gate.locator(".campus-chapter")).toContainText("Entry recorded");
   expect(Math.abs((await gate.boundingBox()).y-pinned.y)).toBeLessThan(2);
   await drive(.5);
   await expect(gate).toHaveAttribute("data-phase","verified");

@@ -1,8 +1,9 @@
-import { Fragment, lazy, Suspense, useId, useState } from "react";
+import { lazy, Suspense, useId, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { usePassage } from "../hooks/usePassage";
 import "./ProjectCard.css";
+import "./CampusGate.css";
 
 const ProjectDemos = lazy(() => import("./ProjectDemos"));
 
@@ -13,10 +14,6 @@ function paintProject(el, progress) {
   el.dataset.step = Math.min(2, Math.floor(p * 3));
 }
 
-function CampusTrack({ children }) {
-  return <div className="campus-track">{children}</div>;
-}
-
 export function ProjectCard({ project, index, order = index }) {
   const media = usePassage(paintProject);
   const reduced = useReducedMotion();
@@ -24,17 +21,22 @@ export function ProjectCard({ project, index, order = index }) {
   const detailId = useId();
   const href = project.liveUrl || project.repoUrl;
   const campus = project.id === "campus-vehicle-system";
-  const Track = campus ? CampusTrack : Fragment;
   const Component = href ? motion.a : motion.div;
   const linkProps = href ? { href, target: "_blank", rel: "noreferrer" } : {};
 
   return (
     <motion.article className="project-story" layout={reduced ? false : "position"}
       exit={{ opacity: 0, scale: reduced ? 1 : .985 }} transition={{ duration: .18 }}>
-    <Track>
+    {campus ? (
+      <div className="campus-track" data-pinned={!reduced && typeof IntersectionObserver !== "undefined" ? "" : undefined}>
+        <Suspense fallback={<div className="campus-loading" aria-busy="true" />}>
+          <ProjectDemos id={project.id} project={project} index={index} />
+        </Suspense>
+      </div>
+    ) : (
     <Component
       className="project-card"
-      initial={reduced || campus ? false : { opacity: 0, y: 12 }}
+      initial={reduced ? false : { opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10% 0px" }}
       transition={{ duration: reduced ? 0 : 0.45, delay: order * 0.04, ease: [0.16, 1, 0.3, 1] }}
@@ -75,8 +77,9 @@ export function ProjectCard({ project, index, order = index }) {
 
       {href ? <span className="project-card__link">View Project →</span> : null}
     </Component>
-    </Track>
-    <div className="project-story__details">
+    )}
+    <div className="project-story__details" id={project.id+"-details"}>
+      {campus && <p className="campus-credit">{project.period} &middot; {project.role} &middot; {project.stack.join(" / ")}</p>}
       <button type="button" id={detailId + "-button"} aria-expanded={expanded} aria-controls={detailId}
         onClick={() => setExpanded((value) => !value)}>
         <span>Project details <span className="sr-only">— {project.title}</span></span>
