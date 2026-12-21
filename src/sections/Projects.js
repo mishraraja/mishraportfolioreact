@@ -6,8 +6,8 @@ import "./Projects.css";
 export function Projects() {
   return <section id="projects" className="projects section">
     <div className="container">
-      <SectionHeading index="03" eyebrow="Portfolio" title="Four projects, step by step."
-        description="Scroll to follow each example. The records are fictional and stay in this page. Scroll back to replay a step." />
+      <SectionHeading index="03" eyebrow="Portfolio" title="My projects"
+        description="These examples use sample data and don’t affect live records." />
       <div className="projects__list">
         {projects.map((project,index)=><ProjectCard key={project.id} project={project} index={index} />)}
       </div>

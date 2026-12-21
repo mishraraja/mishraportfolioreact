@@ -25,25 +25,25 @@ const TOOLKIT = [
     to: "/dsa/learn/patterns",
     emoji: "🧠",
     title: "Pattern Playbook",
-    desc: "24 patterns, the signals that give each one away, a Java template and the traps to avoid.",
+    desc: "24 patterns with examples, Java templates and common mistakes.",
   },
   {
     to: "/dsa/radar",
     emoji: "📡",
     title: "Pattern Radar",
-    desc: "Quick-fire game: read a problem, name its pattern before the timer runs out.",
+    desc: "Identify the pattern in each problem before time runs out.",
   },
   {
     to: "/dsa/learn/roadmap",
     emoji: "🗺️",
     title: "8-Week Roadmap",
-    desc: "All 75 in an order that builds, with spaced-review reminders so they actually stick.",
+    desc: "A weekly plan for all 75 problems, including time for revision.",
   },
   {
     to: "/dsa/learn/big-o",
     emoji: "⚡",
     title: "Big-O Lab",
-    desc: "Drag n and watch O(n²) fall off a cliff. Plus: read the constraints, know the target complexity.",
+    desc: "Compare how the number of operations grows as the input gets larger.",
   },
   {
     to: "/dsa/learn/interview",
@@ -71,7 +71,7 @@ function StatTile({ label, value, detail, meter, meterColor }) {
 }
 
 export function Hub() {
-  useTitle("DSA Arcade — 75 interview problems you can play", "Practice 75 data structures and algorithms interview problems with interactive walkthroughs and Java/Python solutions.");
+  useTitle("DSA Arcade — 75 coding interview problems", "Practice 75 data structures and algorithms interview problems with interactive walkthroughs and Java/Python solutions.");
   const progress = useProgress();
   const { statusOf, record, level, next, levelProgress, xp, streak, state } = progress;
   const navigate = useNavigate();
@@ -121,16 +121,12 @@ export function Hub() {
     <div className="hub">
       {/* ---------- hero ---------- */}
       <header className="hub__hero">
-        <span className="arcade-eyebrow">DSA Arcade · Learn by doing</span>
+        <span className="arcade-eyebrow">DSA Arcade</span>
         <h1 className="arcade-title">
-          75 interview problems.
-          <br />
-          Every one of them playable.
+          75 coding interview problems
         </h1>
         <p className="arcade-lede">
-          The problems product companies keep asking, turned into animations you can play, pause, rewind and{" "}
-          <strong>predict</strong>. Each one comes with a story that makes the trick stick, working Java and Python, and a
-          one-question check that tells you when you really get it.
+          Watch an algorithm run on an example. Pause to predict its next move or step back to see how a value changed. Each problem includes Java and Python solutions.
         </p>
         <VisualPreview area="dsa"/>
         <div className="hub__cta">
@@ -139,7 +135,7 @@ export function Hub() {
               {state.last ? "Continue" : "Start"}: {continueTo.title} →
             </Link>
           ) : (
-            <span className="hub__btn hub__btn--primary">All 75 mastered. Legend. 🏆</span>
+            <span className="hub__btn hub__btn--primary">You’ve mastered all 75 problems.</span>
           )}
           <button type="button" className="hub__btn" onClick={surprise}>
             🎲 Surprise me
@@ -172,7 +168,7 @@ export function Hub() {
       {due.length ? (
         <section className="hub__due" aria-label="Reviews due">
           <strong>↻ {due.length} review{due.length === 1 ? "" : "s"} due.</strong>
-          <span>Spaced reviews are what move a problem from “I've seen it” to “I can do it cold”.</span>
+          <span>Try solving these again before looking at the code.</span>
           <div className="hub__due-list">
             {due.slice(0, 6).map((p) => (
               <Link key={p.slug} to={"/dsa/" + p.slug} className="achip achip--on">
@@ -190,7 +186,7 @@ export function Hub() {
             <h2 id="toolkit-title" className="arcade-h2">
               Beyond the 75
             </h2>
-            <p className="arcade-section__sub">The problems teach you answers. These teach you how to find them.</p>
+            <p className="arcade-section__sub">Review common patterns, compare running times or plan a practice session.</p>
           </div>
         </div>
         <div className="hub__toolkit">

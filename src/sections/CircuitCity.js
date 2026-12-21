@@ -68,7 +68,7 @@ function useJourney(scene, steps, reduced) {
       if (active !== current) {
         active = current;
         panel.dataset.stop = current;
-        caption.textContent = current < 0 ? "Scroll to follow the request \u2193" : "0" + (current + 1) + " / 04    " + stops[current].code;
+        caption.textContent = current < 0 ? "Order request \u2193" : "0" + (current + 1) + " / 04    " + stops[current].code;
         cards.forEach((card, i) => card.toggleAttribute("data-current", i === current));
       }
     }
@@ -190,13 +190,13 @@ export default function CircuitCity() {
       <div className="city-intro">
         <span className="eyebrow">Request walkthrough</span>
         <h2 id="journey-title">What happens after you place an order?</h2>
-        <p>Follow one request from the first tap to the confirmation on your screen.</p>
+        <p>The store needs to check your order and save it before it can send a confirmation.</p>
         <a href="#journey-end">Skip walkthrough <span aria-hidden="true">{"\u2193"}</span></a>
       </div>
       <div className="city-scene" data-static={reduced} aria-hidden="true" ref={scene} key={String(reduced)}>
         <div className="city-legend">Circuit City <span>Order request</span></div>
         <CityMap />
-        <div className="city-caption">{reduced ? "Request path" : "Scroll to follow the request ↓"}</div>
+        <div className="city-caption">{reduced ? "Request path" : "Order request ↓"}</div>
       </div>
       <ol className="city-steps" aria-label="How an order is processed" ref={steps}>
         {stops.map((stop,i)=><li key={stop.name}>

@@ -194,14 +194,14 @@ describe("routing", () => {
   test("the Backend Arcade loads on its own route", async () => {
     window.history.pushState({}, "", "/java");
     render(<App />);
-    expect(await screen.findByRole("heading", { name: /java backend,.*one step at a time/i }, { timeout: 8000 })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /java and spring boot/i }, { timeout: 8000 })).toBeInTheDocument();
     window.history.pushState({}, "", "/");
   }, 15000);
 
   test("the DSA Arcade loads on its own route", async () => {
     window.history.pushState({}, "", "/dsa");
     render(<App />);
-    expect(await screen.findByText(/every one of them playable/i, {}, { timeout: 8000 })).toBeInTheDocument();
+    expect(await screen.findByText(/75 coding interview problems/i, {}, { timeout: 8000 })).toBeInTheDocument();
     window.history.pushState({}, "", "/");
   }, 15000);
 });

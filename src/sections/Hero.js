@@ -93,7 +93,7 @@ export function Hero() {
           <div className="arrival__copy" ref={copy}>
             <p className="arrival__byline">{profile.name}</p>
             <h1 className="hero__name arrival__headline">Java backend<br /><span>developer.</span></h1>
-            <p className="arrival__description">I build Java and Spring Boot services for university admissions. Follow a student application from the first click to a saved record.</p>
+            <p className="arrival__description">I write the Spring Boot services students use to register and apply for university admission.</p>
             <div className="arrival__actions">
               <a href="#projects" className="arrival__primary">Explore my work <span aria-hidden="true">{"\u2193"}</span></a>
               <Link to="/java" className="arrival__secondary">Explore Java Arcade <span aria-hidden="true">{"\u2197"}</span></Link>
@@ -101,12 +101,12 @@ export function Hero() {
             <a className="arrival__about-link" href="#about">A little about me <span aria-hidden="true">↓</span></a>
           </div>
           <div className="arrival__space" ref={sky}><OrbitControls /><span className="arrival__sky-boundary" ref={skyBoundary} /></div>
-          <div className="arrival__scene-index"><span>01 / The technology universe</span><span>Scroll to follow the stack ↓</span></div>
+          <div className="arrival__scene-index"><span>01 / Tools I use</span><span>Scroll for examples ↓</span></div>
         </div>
         </div>
         <div className="scroll-run orbit-run"><div className="orbit-passage scroll-scene" ref={ref} data-step={step}>
           <div className="arrival__stack">
-            <div className="arrival__stack-heading"><span>In my orbit</span><p>Where does each tool fit?</p></div>
+            <div className="arrival__stack-heading"><span>In my orbit</span><p>How I use them</p></div>
             <div className="arrival__stack-main">
               <ol className="story-steps orbit-steps">{technologyBodies.map(item=><li key={item.id} aria-current={technology.id===item.id?"step":undefined}>{item.name}</li>)}</ol>
               <ul className="story-transcript">{technologyBodies.map(item=><li key={item.id}>{item.name} / {item.detail}</li>)}</ul>
@@ -117,10 +117,10 @@ export function Hero() {
       </div></div>
       <div className="arrival__reading">
         <nav className="welcome__studio arrival__paths" aria-label="Explore this page">
-          <a href="#about"><span>01 / About</span><strong>My path into Java</strong><small>Replay a checkmate from my chess collection.</small></a>
-          <a href="#experience"><span>02 / Experience</span><strong>How I work</strong><small>Trace a form from the browser to SQL.</small></a>
-          <a href="#projects"><span>03 / Projects</span><strong>Four working examples</strong><small>Follow an application, a permit and a booking.</small></a>
-          <a href="#walkthrough"><span>Interactive walkthrough</span><strong>Inside an order</strong><small>Follow a request through a service.</small></a>
+          <a href="#about"><span>01 / About</span><strong>About me</strong><small>My background and a chess puzzle.</small></a>
+          <a href="#experience"><span>02 / Experience</span><strong>How I work</strong><small>How the portal handles an application.</small></a>
+          <a href="#projects"><span>03 / Projects</span><strong>Selected work</strong><small>Admissions, office tasks, campus security and lab bookings.</small></a>
+          <a href="#walkthrough"><span>Interactive walkthrough</span><strong>Inside an order</strong><small>What happens between checkout and confirmation.</small></a>
         </nav>
       </div>
     </div>

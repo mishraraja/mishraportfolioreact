@@ -3,16 +3,16 @@ import { SectionHeading } from "../components/ui/SectionHeading";
 import { skillGroups } from "../data/skills";
 
 const paths = [
-  ["Build a screen", "An Angular form collects the course and student ID, then sends both to an API.", ["Angular","JavaScript","HTML / CSS","REST APIs"]],
+  ["Build a screen", "An Angular form sends the student ID and course to the admissions API.", ["Angular","JavaScript","HTML / CSS","REST APIs"]],
   ["Handle the request","Spring Security checks access. The Java service validates the request before saving a record.", ["Java","Spring Boot","Spring Security","REST APIs","Hibernate / JPA","PostgreSQL"]],
-  ["Process events","A service can publish a Kafka event after saving. A separate consumer can then send a notification.", ["Java","Spring Boot","Apache Kafka","Microservices"]]
+  ["Process events","Once the application is saved, a Kafka event can trigger a confirmation message.", ["Java","Spring Boot","Apache Kafka","Microservices"]]
 ];
 
 export function Skills() {
   const {ref,step}=useScrollStory();
   return <section id="skills" className="section"><div className="container scroll-run stack-run">
     <div className="scroll-scene stack-story" ref={ref} data-step={step}>
-      <SectionHeading pinned index="05" eyebrow="Technology" title="How the tools work together." />
+      <SectionHeading pinned index="05" eyebrow="Technology" title="The admissions stack" />
       <ol className="story-steps">{paths.map(([label],i)=><li key={label} aria-current={i===step?"step":undefined}>{label}</li>)}</ol>
       <div className="story-variants">{paths.map(([label,text],i)=>
         <p key={label} aria-hidden={i!==step} className="tool-example story-frame">{text}</p>)}</div>

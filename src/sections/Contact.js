@@ -38,12 +38,12 @@ export function Contact() {
         </Reveal>
         <Reveal y={0} delay={0.08}>
           <h2 className="contact__headline">
-            Let’s talk about <span className="text-gradient">Java.</span>
+            Get in <span className="text-gradient">touch</span>
           </h2>
         </Reveal>
         <Reveal y={0} delay={0.16}>
           <p className="contact__sub text-muted">
-            Get in touch about a backend role, a project or a Java question.
+            I’m open to Java backend roles. You can also write to me about a project or a lesson on this site.
           </p>
         </Reveal>
 

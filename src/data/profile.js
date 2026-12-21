@@ -25,8 +25,8 @@ export const profile = {
   positioning:
     "Java backend developer working with Spring Boot, Spring Security, Hibernate/JPA, PostgreSQL, Kafka, and AWS.",
   bio: [
-    "I'm Raja. I work on Java and Spring Boot services for a higher education portal. Students use it to look up universities, register and apply for admission.",
-    "Earlier, I built desktop applications for campus security and office staff. Those projects took me from a screen someone clicks on to the records they need to find later.",
+    "I’m Raja. I started with the patient screens for a lab booking app. Later, I built desktop tools for office staff and campus security guards.",
+    "These days I work on Java and Spring Boot services for a higher education portal. Students use it to find universities, register and apply for admission.",
   ],
   hobbies: ["Reading", "Traveling", "Playing Chess"],
   openToWork: true,

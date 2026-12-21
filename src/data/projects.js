@@ -9,9 +9,9 @@ export const projects = [
     description:
       "A public portal for university information, student registration, and admissions in Jharkhand.",
     problem:
-      "University details and admission steps were spread across separate channels. The portal brings those services together online.",
+      "Students had to look in several places to find university details and application instructions.",
     solution:
-      "I build and maintain the portal's Java and Spring Boot backend services. The site is live, and the work continues as its services change.",
+      "I maintain the Java and Spring Boot services behind registration and admissions.",
     role: "Software Developer",
     stack: ["Java", "Spring Boot"],
     category: ["web"],
@@ -28,9 +28,9 @@ export const projects = [
     description:
       "A desktop app for employee records, task assignments, documents, and meeting schedules.",
     problem:
-      "Office records, tasks, documents, and meetings were handled separately, making it hard to see their status in one place.",
+      "Staff had to check separate records to see who owned a task and whether it was finished.",
     solution:
-      "I built the Java desktop app, including login and roles, employee records, task tracking, document storage, and meeting scheduling, with MySQL behind it.",
+      "I built the Java desktop app and its MySQL database. Staff sign in with different roles to manage records, assign tasks and schedule meetings.",
     role: "Solo developer",
     stack: ["Java", "Java Swing", "JavaFX", "MySQL"],
     category: ["desktop"],
@@ -47,7 +47,7 @@ export const projects = [
       "A Java Swing app for recording vehicle entry and exit at a campus.",
     problem: "Security staff needed to check campus permits and keep an entry and exit log.",
     solution:
-      "I built the app with Oracle storage, token issuance, permit checks, and entry and exit records.",
+      "I built the permit check and visit log in Java Swing. A token links each entry to its exit in Oracle.",
     role: "Solo developer",
     stack: ["Java", "Java Swing", "Oracle Database"],
     category: ["desktop"],

@@ -32,7 +32,7 @@ test("a landscape exam keeps questions readable and pauses covered motion", asyn
   await expect(content.locator("h2")).toBeInViewport();
 });
 
-for(const [route,heading] of [["/gate","One syllabus."],["/gate/learn","The GATE CS study book"],["/gate/papers","Learn from the real papers."],["/gate/mocks","Turn preparation into practice."],["/gate/progress","Build on what you know."]]){
+for(const [route,heading] of [["/gate","GATE CS preparation"],["/gate/learn","The GATE CS study book"],["/gate/papers","Past GATE CS papers"],["/gate/mocks","Timed GATE CS mock tests"],["/gate/progress","GATE CS progress"]]){
   test(`${route}: readable, accessible and within the viewport`,async({page},info)=>{
     const errors=[];page.on("pageerror",e=>errors.push(e.message));
     await page.goto(route+"?skipIntro=1");
@@ -95,7 +95,7 @@ test("timed mock supports each response type, review flags, reload and scored su
   const report=await new AxeBuilder({page}).include(".gate-exam").withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();expect(report.violations).toEqual([]);
   await page.getByRole("button",{name:"Review & submit"}).click();
   await page.getByRole("button",{name:"Submit test now"}).click();
-  await expect(page.locator(".gate h1")).toHaveText("Your test, explained.");
+  await expect(page.locator(".gate h1")).toHaveText("Test results and solutions");
   await expect(page.locator(".gate-metrics").first()).toContainText("4.00");
   await page.getByLabel("Question review").selectOption("correct");
   await expect(page.locator(".gate-review-list details")).toHaveCount(3);
@@ -112,7 +112,7 @@ test("an expired saved test is submitted automatically on reload",async({page})=
   await page.evaluate(()=>{const p=JSON.parse(localStorage.getItem("rm.gate.v1"));p.exams["mock-2"].startedAt=p.exams["mock-2"].deadline-10800000;localStorage.setItem("rm.gate.v1",JSON.stringify(p));});
   page.once("dialog",dialog=>dialog.accept());
   await page.reload();
-  await expect(page.locator(".gate h1")).toHaveText("Your test, explained.");
+  await expect(page.locator(".gate h1")).toHaveText("Test results and solutions");
   await expect(page.locator(".gate-metrics")).toContainText("0.00");
 });
 
@@ -162,7 +162,7 @@ test("exam tools, unsaved drafts, leave/resume and display modes work without ch
   await page.getByRole("button",{name:"Review & submit",exact:true}).click();
   await page.screenshot({path:info.outputPath("gate-submit-summary.png")});
   await page.getByRole("button",{name:"Submit test now",exact:true}).click();
-  await expect(page.locator(".gate h1")).toHaveText("Your test, explained.");
+  await expect(page.locator(".gate h1")).toHaveText("Test results and solutions");
 });
 
 test("official sources, alternate accepted answers and solution links are preserved",async({page})=>{

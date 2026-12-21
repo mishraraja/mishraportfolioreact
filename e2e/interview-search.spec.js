@@ -4,7 +4,7 @@ async function fits(page,locator){const box=await locator.boundingBox(),nav=awai
 test('interview path reads in order, saves understanding and keeps navigation visible',async({page},info)=>{
  await page.goto('/java');
  await page.getByRole('link',{name:'231 interview questions',exact:false}).click();
- await expect(page.getByRole('heading',{name:'Understand it. Then explain it.'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'Java interview questions'})).toBeVisible();
  const reader=page.locator('.interview-reader');
  await reader.getByRole('button',{name:'Next',exact:false}).click();
  await expect(reader.getByRole('heading',{name:'Why is Java platform independent?',exact:true})).toBeVisible();

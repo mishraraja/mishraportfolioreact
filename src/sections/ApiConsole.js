@@ -288,8 +288,8 @@ export function ApiStory() {
 
   return <section id="api" className="section"><div className="container scroll-run">
     <div className="scroll-scene" ref={ref} data-step={step}>
-      <SectionHeading pinned index="06" eyebrow="API walkthrough" title="The portfolio as data."
-        description="Each scroll step reads a different resource from the in-browser simulator. These are excerpts from the responses." />
+      <SectionHeading pinned index="06" eyebrow="API walkthrough" title="Portfolio API"
+        description="Sample JSON responses for my profile, skills and projects." />
       <div className="trace-console">
         <ol className="story-steps">{reads.map((item,i)=><li key={item.id} aria-current={i===step?"step":undefined}>{item.id}</li>)}</ol>
         <div className="story-variants">{reads.map((endpoint,i)=><div className="story-frame" aria-hidden={i!==step} key={endpoint.id}>

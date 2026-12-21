@@ -50,7 +50,7 @@ test("a mock saves answers and flags, resumes and requires a concrete submission
   fireEvent.click(screen.getByRole("button",{name:"Review & submit"}));
   expect(getProgress("gate").exams["mock-1"].submittedAt).toBe(0);
   fireEvent.click(screen.getByRole("button",{name:"Submit test now"}));
-  expect(screen.getByRole("heading",{level:1})).toHaveTextContent("Your test, explained");
+  expect(screen.getByRole("heading",{level:1})).toHaveTextContent("Test results and solutions");
   expect(getProgress("gate").exams["mock-1"].submittedAt).toBeGreaterThan(0);
   fireEvent.click(screen.getByRole("button",{name:"Retake this paper"}));
   expect(screen.getByRole("button",{name:"Replace attempt and start timer"})).toBeVisible();
@@ -63,10 +63,10 @@ test("expiry automatically submits the saved snapshot, including on an expired r
   const {unmount}=open("/gate/test/mock-1");
   expect(screen.getByRole("timer")).toHaveTextContent("0:00:01");
   act(()=>jest.advanceTimersByTime(1000));
-  expect(screen.getByRole("heading",{level:1})).toHaveTextContent("Your test, explained");
+  expect(screen.getByRole("heading",{level:1})).toHaveTextContent("Test results and solutions");
   unmount();setProgress("gate",{lessons:{},exams:{[paper.id]:attempt}});
   open("/gate/test/mock-1");
-  expect(screen.getByRole("heading",{level:1})).toHaveTextContent("Your test, explained");
+  expect(screen.getByRole("heading",{level:1})).toHaveTextContent("Test results and solutions");
 });
 
 test("expiry evaluates a saved answer and excludes a later unsaved draft",()=>{
@@ -80,7 +80,7 @@ test("expiry evaluates a saved answer and excludes a later unsaved draft",()=>{
   const saved=getProgress("gate").exams[paper.id];
   expect(saved.responses[paper.questions[0].id]).toEqual(["A"]);
   expect(saved.responses[paper.questions[1].id]).toBeUndefined();
-  expect(screen.getByRole("heading",{level:1})).toHaveTextContent("Your test, explained");
+  expect(screen.getByRole("heading",{level:1})).toHaveTextContent("Test results and solutions");
   expect(document.body.style.overflow).not.toBe("hidden");
 });
 

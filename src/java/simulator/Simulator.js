@@ -79,7 +79,7 @@ function Simulator() {
   }
 
   return <article className="simulator">
-    <header className="simulator__header"><span className="eyebrow">Guided learning · No setup needed</span><h1>Java & Spring Boot Simulator</h1><p>See the moving parts. Change one thing. Understand why the outcome changes.</p><p className="simulator__scope">A browser-based teaching model for Java and a servlet-based Spring MVC/JPA application. It does not execute Java or connect to a real database. The focused labs illustrate individual behaviors and their stated assumptions.</p></header>
+    <header className="simulator__header"><span className="eyebrow">Java Arcade</span><h1>Java & Spring Boot Simulator</h1><p>What happens if a bean is missing or an order arrives twice? Run both cases and compare the results.</p><p className="simulator__scope">This simulator models Java and a Spring MVC application with JPA. It doesn’t run Java code or connect to a database.</p></header>
     <div className="simulator__layout">
       <nav className="simulator__chapters" aria-label="Simulator chapters"><span className="eyebrow">Your learning path</span>{LESSONS.map((item, number) => <button key={item.id} type="button" onClick={() => chooseChapter(item.id)} aria-current={lesson.id === item.id ? "step" : undefined}><span>{String(number + 1).padStart(2, "0")}</span><span>{item.title}{reviews["java-simulator:" + item.id] && <small>Practised</small>}</span></button>)}</nav>
       <div className="simulator__workspace" key={lesson.id}>
@@ -100,7 +100,7 @@ function Simulator() {
         </>}
         </section>
         {trace && <>
-          {reduced && <p className="simulator__note">Motion is paused. Use Next step to explore at your own pace.</p>}
+          {reduced && <p className="simulator__note">Motion is paused. Select Next step to continue.</p>}
           <section className="simulator__state" aria-label="Current application state"><h3>State at this step</h3><dl>{Object.entries(frame.snapshot).map(([key, value]) => <div key={key}><dt>{LABELS[key] || key}</dt><dd>{String(value)}</dd></div>)}</dl></section>
           <details className="simulator__code"><summary>Show the illustrative code for this step</summary><pre><code>{frame.code}</code></pre></details>
           <details className="simulator__log"><summary>Review the trace so far ({index + 1} events)</summary><ol>{trace.frames.slice(0, index + 1).map((item, number) => <li key={number}><strong>{item.node}</strong> · {item.title}</li>)}</ol></details>

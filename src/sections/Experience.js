@@ -23,7 +23,7 @@ function Role({role}) {
     <div className="role__notes">
       <span className="eyebrow">{role.period}</span>
       <h3>{role.role}</h3>
-      <p>I build Java services, web forms and SQL queries. Here's how a request can fail and recover.</p>
+      <p>I work on the application form, the Java services behind it and the SQL queries that save each submission.</p>
       <ol className="story-steps">
         {layers.map((layer,i)=><li key={layer.name} aria-current={active===i?"step":undefined}>{layer.name}</li>)}
       </ol>

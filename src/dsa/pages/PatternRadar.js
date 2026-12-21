@@ -154,7 +154,7 @@ export function PatternRadar() {
       <div className="learn radar" ref={readingRef} tabIndex={-1}>
         <header className="learn__head">
           <span className="arcade-eyebrow">📡 Pattern Radar</span>
-          <h1 className="arcade-title">Name the pattern before the clock does.</h1>
+          <h1 className="arcade-title">Name the pattern</h1>
           <p className="arcade-lede">
             In a real interview, the hardest part is the first minute: working out what kind of problem you're looking at. This game trains exactly that.
           </p>

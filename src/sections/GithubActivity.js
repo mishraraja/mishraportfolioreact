@@ -67,9 +67,9 @@ export function GithubActivity() {
         <div className="proof-hold"><div className="proof-scene">
         <SectionHeading
           index="07"
-          eyebrow="Proof of work"
-          title="Recent work on GitHub."
-          description="GitHub activity with a saved snapshot while live updates load or are unavailable."
+          eyebrow="GitHub"
+          title="Recent activity"
+          description="My public repositories and the languages I use most."
         />
 
         {/* Live stat row */}
@@ -100,7 +100,7 @@ export function GithubActivity() {
         {/* Language mix */}
         {data?.languages?.length ? (
           <Reveal className="gh__langs">
-            <span className="gh__block-label">Languages across public work</span>
+            <span className="gh__block-label">Languages in public repositories</span>
             <div className="gh__lang-bar">
               {data.languages.map((lang, i) => {
                 const total = data.languages.reduce((n, l) => n + l.count, 0);
