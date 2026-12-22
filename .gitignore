@@ -35,3 +35,14 @@ yarn-error.log*
 .eslintcache
 
 /public/java-runtime/
+
+# Local tooling and generated artifacts
+/.vercel/
+/.github/modernize/.runtime/
+/.vite/
+/blob-report/
+/playwright/.cache/
+*.log
+*.tmp
+*.py[cod]
+Thumbs.db

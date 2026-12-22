@@ -7,7 +7,7 @@ Raja Mishra’s Java backend portfolio includes [interactive walkthroughs](#inte
 [Java Arcade](https://rajamishra.me/java), [GATE CS course](https://rajamishra.me/gate)
 and [shared learning dashboard](https://rajamishra.me/learning).
 The opening scene places the JVM at the centre of six orbiting technologies.
-Cosmos is the default palette. Visitors can switch themes or pause the animation.
+Visitors can choose System, Light or Dark, pause ambient motion, and adjust reading preferences.
 
 ## Project Overview
 
@@ -92,19 +92,16 @@ No environment variables are required to start the app. Optional script settings
 
 ## What Makes It Different
 
-### A calmer layout and a clear starting point
+### Scroll through the portfolio
 
-Cosmos opens with the technology solar system. Apple Minimal uses a light tile layout,
-Developer OS uses a code workspace, Blueprint draws a request diagram and Japanese Zen
-shows a mountain landscape. The palette button also opens accessibility controls
-for text size, line spacing, contrast, extra cues, reading font, focus and motion.
-Choices persist on the device. Pausing Cosmos keeps the bodies and orbits visible.
-See [design priorities](AGENTS.md) before changing the layout.
+Scroll to follow the technology stack, career timeline, chess position and
+project walkthroughs. Scrolling back replays each step. Select a planet or its
+label to read about the technology. The palette menu includes text size,
+spacing, contrast, reading font, extra cues and focus settings.
+Pausing motion keeps the solar system visible. Visitors who prefer reduced
+motion can read the steps without the pinned animations.
+See [design priorities](AGENTS.md) for the layout guidelines.
 
-The Cosmos homepage places the technology universe in the background without a card.
-An accessible technology selector highlights a body, its orbit and its connection
-to JVM, then explains its role. The request trace opens separately below the
-learning links. This is a conceptual stack map, not an astronomy lesson.
 The visual research reviewed [Shane Mielke's portfolio](https://www.shanemielke.com/)
 and [Tobias van Schneider's redesign rationale](https://vanschneider.com/blog/introducing-the-new-hovs-website/):
 one strong visual identity, an intentional hierarchy and a personal point of view.
@@ -426,6 +423,13 @@ offline state when all sources are unavailable.
 
 ## Build, Tests and Deployment
 
+Production follows `main` on GitHub. Push the tested commit to that branch
+before promoting a deployment. The scheduled GitHub activity refresh updates
+`public/data/github.json` on `main` and can trigger another Vercel build.
+After a release, compare the source commit in
+[deployment metadata](https://rajamishra.me/deployment.json) with the branch tip.
+
+
 Run the commands below to check the current source. Production build results
 and gzip budgets are printed by `npm run build`; GitHub Actions shows the latest
 CI and browser-check results.
@@ -517,7 +521,7 @@ the edit. A catalog test checks the IDs, titles and course order.
 
 ## Accessibility
 
-Drag horizontally over the Cosmos scene or use the rotation buttons, slider and Reset.
+Drag horizontally to rotate the solar system or focus its slider with Tab.
 The slider supports arrow keys. Vertical scrolling remains available on touch screens.
 
 After building, run `npm run test:accessibility` for automated axe checks on the sitemap.
