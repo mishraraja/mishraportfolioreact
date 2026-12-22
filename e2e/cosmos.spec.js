@@ -1,7 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const AxeBuilder = require("@axe-core/playwright").default;
 
-test("returning from an arcade reconnects section tracking and pauses distant orbits", async ({ page }) => {
+test("returning from an arcade reconnects section tracking and keeps a moving watermark", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/gate?skipIntro=1");
   await page.locator(".nav__brand").click();
@@ -9,37 +9,41 @@ test("returning from an arcade reconnects section tracking and pauses distant or
   await expect(page.locator("#home")).toBeVisible();
   await page.locator("#projects").evaluate(node => node.scrollIntoView({ behavior: "instant" }));
   await expect(page.locator('.nav__links [href="/#projects"]')).toHaveClass(/nav__link--active/);
-  await expect(sky).toHaveAttribute("data-animated", "false");
+  await expect(page.locator(".cosmos-orbits")).toHaveAttribute("data-past","true");
+  await expect(sky).toHaveAttribute("data-animated","true");
   await expect(sky.locator("[data-technology]")).toHaveCount(6);
   await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
   await expect(sky).toHaveAttribute("data-animated", "true");
 });
 
-test("orbit labels fade before reading content overlaps and return when scrolling back", async ({ page }, testInfo) => {
+test("selecting a planet opens its details and leaves the system visible", async ({page})=>{
+  await page.emulateMedia({reducedMotion:"no-preference"});
   await page.goto("/?skipIntro=1");
-  await expect(page.locator('.arrival__sky-boundary')).toBeAttached();
-  await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator('html')).toHaveAttribute('data-solar-stage', 'opening');
-  await expect(page.locator('.cosmos-solar__label').first()).toHaveCSS('opacity', '1');
-  // Just beyond the sticky boundary, while the original sky is still visible:
-  // the previous implementation did not fade until its bottom left the screen.
-  await page.evaluate(() => {
-    const marker = document.querySelector('.arrival__sky-boundary').getBoundingClientRect();
-    window.scrollTo({ top: window.scrollY + marker.top - 80, behavior: 'instant' });
-  });
-  await expect(page.locator('html')).toHaveAttribute('data-solar-stage', 'reading');
-  await expect(page.locator('.cosmos-solar__label').first()).toHaveCSS('opacity', '0');
-  await expect(page.locator('.cosmos-solar')).toHaveCSS('opacity', '0.18');
-  expect(await page.locator('.arrival__space').evaluate(node => node.getBoundingClientRect().bottom)).toBeGreaterThan(96);
-  // Stop at the reported problem area, rather than checking only far down-page.
-  await page.evaluate(() => window.scrollTo({ top: window.scrollY + document.querySelector('.arrival__stack').getBoundingClientRect().top - 240, behavior: 'instant' }));
-  await expect(page.locator('.arrival__technology-info:visible')).toBeVisible();
-  await expect(page.locator('.cosmos-solar__label').first()).toHaveCSS('opacity', '0');
-  expect(await page.locator('.arrival__reading').evaluate(node => getComputedStyle(node).backgroundColor)).toMatch(/0\.96\)/);
-  await page.screenshot({ path: testInfo.outputPath('readable-stack.png') });
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-  await expect(page.locator('html')).toHaveAttribute('data-solar-stage', 'opening');
-  await expect(page.locator('.cosmos-solar__label').first()).toHaveCSS('opacity', '1');
+  await expect(page.locator(".walk-career svg")).toBeVisible();
+  await page.evaluate(()=>document.fonts.ready);
+  const choose = async (id,name)=>{
+    const circle=page.locator('[data-technology="'+id+'"] .cosmos-solar__selection');
+    // Wait for the jump into the technology section to finish moving the camera.
+    let box=await circle.boundingBox();
+    await expect.poll(async()=>{
+      const previous=box;
+      await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+      box=await circle.boundingBox();
+      return Math.hypot(box.x-previous.x,box.y-previous.y);
+    }).toBeLessThan(4);
+    const x=box.x+box.width/2, y=box.y+box.height/2;
+    if (await page.evaluate(()=>navigator.maxTouchPoints>0)) await page.touchscreen.tap(x,y);
+    else await page.mouse.click(x,y);
+    await expect(page.locator('.arrival__technology-info:visible h2')).toContainText(name);
+    await expect(page.locator('.orbit-steps button[aria-pressed=true]')).toHaveText(name);
+  };
+  await choose("kafka","Kafka");
+  await expect(page.locator(".arrival__stack")).toBeInViewport();
+  await expect(page.locator(".cosmos-solar")).toHaveCSS("opacity","0.95");
+  await expect(page.locator(".cosmos-solar__label").first()).toHaveCSS("opacity","1");
+  await choose("postgres","PostgreSQL");
+  await page.getByRole("button",{name:"Spring Boot",exact:true}).press("Enter");
+  await expect(page.locator('.arrival__technology-info:visible h2')).toContainText("Spring Boot");
 });
 
 test("the solar background scrolls continuously without layout rewrites or size jumps", async ({ page }, testInfo) => {
@@ -56,14 +60,22 @@ test("the solar background scrolls continuously without layout rewrites or size 
     const solar = document.querySelector('.cosmos-solar');
     let rootWrites = 0, maxJump = 0, maxSizeChange = 0, pinnedTop;
     let last = solar.getBoundingClientRect();
+    const startTop = last.top + window.scrollY;
     const observer = new MutationObserver(records => { rootWrites += records.length; });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
     const positions = [...Array.from({length:71},(_,i) => i*20), ...Array.from({length:70},(_,i) => 1380-i*20)];
     for (const y of positions) {
       window.scrollTo({top:y,behavior:'instant'});
-      await new Promise(requestAnimationFrame);
-      await new Promise(requestAnimationFrame);
+      // Mobile WebKit may still be at the previous offset after a frame.
+      // Sample every requested 20px increment, including on the return trip.
+      for (let frame=0; frame<12; frame++) {
+        await new Promise(requestAnimationFrame);
+        if (Math.abs(window.scrollY-y)<1) break;
+      }
       const box = solar.getBoundingClientRect();
+      if (Math.abs(window.scrollY-y)>=1 || Math.abs(box.top-Math.max(72,startTop-y))>1) {
+        throw new Error("Solar anchor out of place " + JSON.stringify({y,actual:window.scrollY,top:box.top,startTop}));
+      }
       maxJump = Math.max(maxJump, Math.abs(box.top-last.top));
       maxSizeChange = Math.max(maxSizeChange, Math.abs(box.height-last.height));
       if (y === 1400) pinnedTop = box.top;
@@ -100,11 +112,14 @@ test("the technology universe and falling comets respect palettes, motion settin
   await expect(comets).toHaveAttribute('data-animated', 'true');
   expect(await page.locator('.arrival__byline').evaluate(node => parseFloat(getComputedStyle(node).fontSize))).toBeLessThanOrEqual(24);
   await expect(page.locator('.welcome__universe')).toHaveCount(0);
+  await expect(page.locator(".orbit-passage")).toHaveCSS("position", "sticky");
+  await page.evaluate(() => document.fonts.ready);
   await page.locator(".orbit-passage").evaluate(el=>{
     const track=el.parentElement;
     const start=scrollY+track.getBoundingClientRect().top-parseFloat(getComputedStyle(el).top);
     window.scrollTo({top:start+(track.offsetHeight-el.offsetHeight)*.58,behavior:"instant"});
   });
+  await expect(page.locator(".orbit-passage")).toHaveAttribute("data-step", "3");
   await expect(page.locator('.arrival__technology-info:visible h2')).toContainText("Kafka");
   await expect(solar.locator('[data-technology="kafka"]')).toHaveAttribute("data-selected", "true");
   const before = await java.getAttribute("transform");

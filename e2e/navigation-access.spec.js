@@ -9,7 +9,8 @@ test("planet rotation works by drag, keyboard and single taps while motion is pa
   await expect(page.locator(".arrival__space .orbit-tools")).toHaveCount(0);
   await slider.scrollIntoViewIfNeeded();
   const box=await slider.boundingBox();
-  const position={x:box.width*.65,y:box.height*.5};
+  // Tap open sky. A tap on a planet opens its details instead.
+  const position={x:box.width*.93,y:box.height*.09};
   if (await page.evaluate(()=>navigator.maxTouchPoints>0)) await slider.tap({position});
   else await slider.click({position});
   await expect(slider).toHaveAttribute("aria-valuenow","15");

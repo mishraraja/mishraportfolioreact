@@ -96,7 +96,8 @@ function Home() {
     return () => { stop(); window.removeEventListener("hashchange", follow); };
   }, [location.key, location.state]);
 
-  // Section links followed from another page arrive with the section to land on.
+  // Deep links mount their target immediately. Rendering deferred sections later
+  // must not reset a scroll or planet selection made during the first paint.
   useEffect(() => {
     const target = window.location.hash.slice(1) || location.hash.slice(1) || location.state?.scrollTo;
     if (!target) {
@@ -107,7 +108,7 @@ function Home() {
     const disclosure = element?.closest("details");
     if (disclosure) disclosure.open = true;
     element?.scrollIntoView();
-  }, [location.key, location.state, location.hash, showSections]);
+  }, [location.key, location.state, location.hash]);
 
   return (
     <>

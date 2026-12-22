@@ -98,5 +98,119 @@
   .stack-story .reading-skills h3 {font-size:.88rem}
   .stack-story .walk-tools {height:15svh}
 }
-[data-static] .walk-art {display:none}
+[data-static] .walk-art:not(.walk-contact) {height:min(46vw,340px)}
+[data-static].about-intro>div:first-child {display:flex;flex-direction:column}
+[data-static].about-intro .story-variants {order:2}
+@media(min-width:761px) and (max-height:640px) {
+  .opening-hold .arrival__stage {min-height:calc(100svh - 96px)}
+  .opening-hold .arrival__copy {padding-block:.25rem 1.6rem}
+  .opening-hold .arrival__actions {flex-direction:row}
+  .opening-hold .arrival__actions a {font-size:.73rem;min-height:38px}
+  .orbit-run .orbit-passage {padding-block:.45rem}
+  .orbit-run .orbit-passage .arrival__stack {padding:1rem;width:44%}
+  .orbit-run .arrival__technology-info {min-height:0}
+  .orbit-run .arrival__stack-heading,.orbit-run .orbit-steps {margin:.3rem 0}
+  .orbit-run .arrival__stack-heading p {margin-top:.2rem;font-size:1rem}
+  .orbit-run .arrival__technology-info p {font-size:.84rem;line-height:1.45}
+  .orbit-run .orbit-steps {gap:.3rem .8rem}
+  .orbit-run .arrival__technology-info h2 {font-size:1.1rem}
+  .intro-hold>.about-intro h2 {font-size:clamp(2rem,3.8vw,3.4rem)}
+  .intro-hold .walk-career {height:62svh}
+  .study-layout {padding-block:.5rem}
+  .study-text h3 {font-size:clamp(1.6rem,3.5vw,2.5rem)}
+  .study-text p {line-height:1.45}
+  .role.scroll-scene {gap:2rem}
+  .role .role__drawing {max-width:min(100%,56svh)}
+  .role .role__trace {min-height:0;padding-block:.25rem}
+  .role .role__trace code {margin:.3rem 0}
+  .role p {line-height:1.45;font-size:.91rem}
+  .role .story-steps {margin:.7rem 0}
+  .role .role__detail {min-height:0}
+  .stack-story:not([data-static]) .reading-skills {min-height:10rem}
+  .stack-story .reading-skills li {padding:.13rem 0}
+  .stack-story .reading-skills section {padding-top:.3rem}
+  .scroll-scene.stack-story .tool-example {margin:.3rem 0 .6rem}
+  .proof-scene .section-heading {margin-bottom:.65rem}
+  .proof-scene .section-heading__title,.contact__inner .contact__headline {font-size:2.4rem}
+  .proof-scene .gh__stats {margin-top:.65rem}
+  .contact__inner .contact__email {margin-top:1rem}
+  .contact__inner .walk-contact {height:10svh}
+}
+@media(max-width:760px) and (max-height:635px) {
+  .walk-lessons,.walk-api {height:18svh}
+  .scroll-scene .learn-caption {margin:.3rem 0;min-height:0}
+  .scroll-scene.stack-story .reading-skills {min-height:12.5rem}
+  .stack-story .walk-tools {height:12svh}
+  .role.scroll-scene .role__drawing {width:min(42%,22svh)}
+  .role.scroll-scene .role__trace {min-height:0;padding:.35rem 0}
+  .role.scroll-scene .role__trace code {margin:.25rem 0}
+  .role.scroll-scene .role__detail p {line-height:1.36}
+  .end-hold .contact__inner .contact__email {margin-top:.55rem}
+}
 [data-static] .story-transcript {order:0}
+@media(max-width:700px) and (max-height:635px) {
+  .arrival .arrival__stage {padding-top:0}
+  .arrival .arrival__space {height:clamp(160px,32svh,197px);margin-bottom:0}
+  .arrival .arrival__actions {gap:.1rem;margin-top:.4rem}
+  .arrival .arrival__actions a {min-height:36px;padding-block:.55rem}
+  .arrival .arrival__copy {padding-bottom:.2rem}
+  .arrival .arrival__about-link {margin-top:.25rem}
+}
+@media(max-height:479px) and (min-width:701px) {
+  .orbit-passage[data-static] .arrival__stack {padding:.8rem}
+  .orbit-passage[data-static] .arrival__stack-heading p {display:none}
+  .orbit-passage[data-static] .arrival__stack-heading {margin:0}
+  .orbit-passage[data-static] .orbit-steps {margin:.35rem 0;gap:.25rem .7rem}
+  .orbit-passage[data-static] .arrival__technology-info {min-height:0}
+}
+@media(min-width:701px) and (max-width:760px) {
+  .orbit-run .orbit-passage .arrival__stack {width:46%;padding:.7rem}
+  .orbit-run .orbit-passage:not([data-static]) {align-items:center}
+  .orbit-run .orbit-passage .orbit-drag {inset:0 0 0 46%}
+  .orbit-run .orbit-passage[data-static] {padding-top:1rem}
+  .campus-track .campus-controls {padding-right:4.5rem}
+}
+@media(min-width:761px) and (min-height:360px) and (max-height:479px) {
+  html[data-motion=auto] :is(.scroll-scene,.opening-hold>.arrival__stage,.intro-hold>.about-intro,.end-hold>.contact__inner,.proof-hold>.proof-scene,.study-track[data-pin=true] .study-layout) {top:62px;min-height:calc(100svh - 68px)}
+  .opening-hold .arrival__byline,.opening-hold .arrival__headline {margin-bottom:.4rem}
+  .opening-hold .arrival__copy {padding:0}
+  .opening-hold .arrival__actions {margin-top:.4rem;gap:.4rem}
+  .arrival .arrival__scene-index,.arrival .arrival__about-link {display:none}
+  .orbit-run .orbit-passage .arrival__stack {padding:.5rem}
+  .orbit-passage .arrival__stack-heading {display:none}
+  .orbit-passage .orbit-steps button {min-height:27px;padding:.1rem 0}
+  .orbit-run .orbit-passage .orbit-steps {gap:.25rem .6rem}
+  .intro-hold .about-intro p,.role .role__notes p,.role__example .role__trace p {font-size:.82rem;line-height:1.4}
+  .intro-hold .about-intro h2,.study-text h3 {font-size:1.6rem;margin:.5rem 0}
+  .intro-hold .career-date {margin:.75rem 0 .25rem}
+  .study-text .story-steps,.role .story-steps {margin:.3rem 0}
+  .study-text p {font-size:.8rem;margin:.25rem 0}
+  .study-frame {width:min(100%,58svh)}
+  .role .role__drawing {width:48svh}
+  .role .role__trace {font-size:.8rem}
+  .role .role__notes h3 {margin:.35rem 0}
+  .role__notes .role__detail p {margin:.25rem 0}
+  :is(#arcade,#api,#skills) .scroll-scene .section-heading__title,.proof-scene .section-heading__title {font-size:1.55rem;margin:.3rem 0}
+  :is(#arcade,#api,#skills) .scroll-scene .section-heading {margin:0}
+  .scroll-scene .learn-caption {font-size:.75rem;min-height:0}
+  html[data-theme] body #arcade .learn-story .scroll-scene:not([data-static]) .learning-doors>a {padding:.5rem 0;gap:.4rem;font-size:.8rem}
+  #arcade .learning-doors .eyebrow {display:none}
+  .stack-story .reading-skills li {font-size:.72rem;padding:0}
+  .stack-story .reading-skills section {padding:0}
+  .stack-story .reading-skills h3 {margin:.2rem 0}
+  .stack-story .reading-skills ul {margin:0}
+  .stack-story:not([data-static]) .reading-skills {min-height:7.4rem}
+  .stack-story .story-steps {gap:.7rem;font-size:.62rem;margin:0}
+  .scroll-scene.stack-story .tool-example {font-size:.75rem;line-height:1.3}
+  #api .trace-console {padding:.5rem .75rem}
+  #api .trace-console .story-steps {margin:0;gap:.7rem}
+  #api .trace-console pre {line-height:1.25;font-size:.65rem;margin:.25rem 0 0}
+  .contact .contact__inner .contact__sub {font-size:.9rem;margin:0}
+  .end-hold .contact__inner .contact__headline {font-size:2rem;margin:0}
+  .contact .contact__inner .contact__email,.contact .contact__inner .contact__cta {margin-top:.35rem}
+  .proof-scene .section-heading__desc {margin-top:0}
+  .proof-scene .gh__stats {grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+  .proof-scene .gh__stat {padding:.55rem}
+  .proof-scene .gh__stat-label {font-size:.68rem}
+  .proof-scene .gh__stat-value {font-size:1.8rem}
+}

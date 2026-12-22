@@ -11,7 +11,6 @@
 .tool-example {max-width:64ch;margin:1rem 0 2rem;line-height:1.65;color:var(--color-fg-muted)}
 .reading-skills section {border-top:2px solid var(--color-accent-border);padding-top:1.2rem}
 @media(prefers-reduced-motion:no-preference) {
-  html[data-motion=auto] .arrival__sky-boundary {top:calc(100% + 20svh)}
   html[data-motion=auto] .cosmos--home .cosmos-solar {transition:opacity .45s ease}
   @supports(animation-timeline:scroll()) {
     html[data-motion=auto] #home::before {
@@ -42,7 +41,18 @@ html[data-focus=true] .orbit-passage {min-height:0;padding-bottom:0}
 
 /* Keep the reading column clear as the orbital stage leaves the viewport. */
 .cosmos-orbits.cosmos--home {transition:opacity .35s ease}
-.cosmos-orbits.cosmos--home[data-past=true] {opacity:0}
+.cosmos-orbits.cosmos--home[data-past=true] {opacity:.15}
+.cosmos-orbits[data-past=true] .cosmos-solar__paths ellipse {opacity:.95;stroke:var(--color-accent-strong);stroke-width:2}
+.orbit-passage .orbit-drag {inset:0 0 0 42%}
+.orbit-passage .arrival__stack {position:relative;z-index:1}
+.orbit-steps button {padding:.3rem .15rem;color:inherit;font:inherit;min-height:32px;cursor:pointer}
+.orbit-steps li {padding:0}
+@media(max-width:760px) {
+  .orbit-passage .orbit-drag {inset:0 0 43%}
+  .cosmos-orbits.cosmos--home[data-past=true] {opacity:.095}
+  .orbit-run .orbit-passage[data-static] {padding-top:calc(var(--sky-height,220px) + 1rem)}
+  .orbit-run .orbit-passage .arrival__stack {width:100%}
+}
 html[data-theme] .arrival__reading .arrival__paths>a {padding:1.35rem}
 @media(max-width:700px) {
   .arrival .arrival__scene-index {display:none}

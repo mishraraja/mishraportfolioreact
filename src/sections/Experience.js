@@ -56,7 +56,7 @@ function Role({role}) {
       </div>
       <div className="story-variants">{example.map(([label,result,copy],i)=>
         <div className="role__trace story-frame" key={label} aria-hidden={step!==i}>
-          <span>Example / {label}</span><code>{result}</code><p>{copy}</p>
+          <span>Admissions API / {label}</span><code>{result}</code><p>{copy}</p>
         </div>
       )}</div>
     </div>
@@ -66,7 +66,7 @@ function Role({role}) {
 export function Experience() {
   return <section id="experience" className="experience section">
     <div className="container">
-      <SectionHeading index="02" eyebrow="Experience" title="What happens when a student clicks Apply?" />
+      <SectionHeading index="02" eyebrow="Experience" title="Backend development for university admissions" />
       {experience.map(role=><div key={role.period}><Role role={role}/><ul className="role-summary">{role.highlights.map(text=><li key={text}>{text}</li>)}</ul></div>)}
     </div>
   </section>;

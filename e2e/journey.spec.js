@@ -129,3 +129,22 @@ test("birds travel over the landscape and project cameras reverse with scroll",a
   await expect(flock).toHaveCSS("animation-name","none");
   await expect(stage.locator(".story-transcript")).toBeVisible();
 });
+
+test("zoomed desktop keeps artwork and a single chapter in view",async ({page},info)=>{
+  test.skip(info.project.name!=="chromium-desktop");
+  await page.setViewportSize({width:1268,height:550});
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/?skipIntro=1");
+  await expect(page.locator(".walk-career svg")).toBeVisible();
+  await expect(page.locator(".project-stage")).toHaveCount(4);
+  for (const selector of [".orbit-passage",".about-intro",".role",".portal-demo",".office-demo",".gate-demo",".appointment-demo"]) {
+    const stage=page.locator(selector);
+    await stage.evaluate(el=>el.parentElement.scrollIntoView({behavior:"instant"}));
+    await expect(stage).toHaveCSS("position","sticky");
+    await expect(stage.locator(".story-transcript:visible")).toHaveCount(0);
+    if(selector.endsWith("-demo")) {
+      const art=await stage.locator(":scope>svg").boundingBox();
+      expect(art.height).toBeGreaterThan(190);
+    }
+  }
+});

@@ -4,9 +4,9 @@ import { SectionHeading } from "../components/ui/SectionHeading";
 import { skillGroups } from "../data/skills";
 
 const paths = [
-  ["Build a screen", "An Angular form sends the student ID and course to the admissions API.", ["Angular","JavaScript","HTML / CSS","REST APIs"]],
-  ["Handle the request","Spring Security checks access. The Java service validates the request before saving a record.", ["Java","Spring Boot","Spring Security","REST APIs","Hibernate / JPA","PostgreSQL"]],
-  ["Process events","Once the application is saved, a Kafka event can trigger a confirmation message.", ["Java","Spring Boot","Apache Kafka","Microservices"]]
+  ["Student form", "An Angular form sends the student ID and course to the admissions API.", ["Angular","JavaScript","HTML / CSS","REST APIs"]],
+  ["API","Spring Security checks access. The Java service validates the request before saving a record.", ["Java","Spring Boot","Spring Security","REST APIs","Hibernate / JPA","PostgreSQL"]],
+  ["Confirmation","Once the application is saved, a Kafka event can trigger a confirmation message.", ["Java","Spring Boot","Apache Kafka","Microservices"]]
 ];
 
 export function Skills() {

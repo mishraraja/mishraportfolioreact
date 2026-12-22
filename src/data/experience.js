@@ -7,7 +7,7 @@ export const experience = [
     company: "",
     period: "Apr 2022 — Present",
     summary:
-      "Most of my work is in Java. I also build web interfaces and work on the SQL behind them. Select a layer to see what I do there.",
+      "Most of my work is in Java. I also build web interfaces and work on the SQL behind them.",
     highlights: [
       "Implemented backend features with Java, Spring MVC, Spring Boot, Spring Security, and REST APIs.",
       "Used Hibernate/JPA with MySQL and PostgreSQL.",

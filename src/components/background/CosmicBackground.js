@@ -73,5 +73,5 @@ function Sky() {
     <canvas className="cosmos__stars" ref={canvasRef} />
     <Comets animated={animate} />
     <div className="cosmos__vignette" />
-  </div><div className={"cosmos-orbits" + homeClass} data-past={home && pastHero} aria-hidden="true"><div className="cosmos-orbits__anchor"><SolarSystem home={home} animated={animate && !(home && pastHero)} /></div></div></>;
+  </div><div className={"cosmos-orbits" + homeClass} data-past={home && pastHero} aria-hidden="true"><div className="cosmos-orbits__anchor"><SolarSystem home={home} animated={animate} background={home && pastHero} /></div></div></>;
 }

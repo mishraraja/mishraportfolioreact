@@ -104,7 +104,7 @@ export function Office({done}) {
     <path d="M424 206v-91h55l13 13h68v78Z" fill="#ad5824"/>
 
     <g className="filed-notes">
-      <rect x="443" y="117" width="94" height="64" rx="4" fill="#fffdf6"/>
+      <rect x="443" y="117" width="94" height="46" rx="4" fill="#fffdf6"/>
       <path d="M454 126h29m-29 8h63" stroke="#6d879b" strokeWidth="3"/>
     </g>
     <path d="M424 206l-7-59h149l-7 59Z" fill="#ffbc49"/>

@@ -50,7 +50,7 @@
   .campus-controls button {padding-inline:.8rem}
   .campus-controls a {margin:0;padding:.65rem 0}
 }
-@media(max-height:550px) and (min-width:540px) {
+@media(max-height:479px) and (min-width:540px) {
   .campus-track {--top:65px}
   .campus-loading,.campus-track .project-stage {min-height:245px}
   .campus-sky {display:flex;padding-top:.5rem}
@@ -65,7 +65,7 @@
   .campus-chapter {margin-top:.6rem}
   .campus-controls {padding-block:.35rem;gap:.1rem .7rem}
 }
-@media(max-height:560px) and (max-width:539px), (max-height:315px) {
+@media(max-height:559px) and (max-width:539px), (max-height:315px) {
   .campus-track[data-pinned] .project-stage {position:relative;top:0}
   .campus-track[data-pinned]::after {display:none}
 }
