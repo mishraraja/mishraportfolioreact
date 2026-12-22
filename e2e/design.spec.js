@@ -134,7 +134,7 @@ test("window controls close, minimize, restore and expand without losing the ses
 
 test("the engineering atlas connects each discipline with keyboard controls", async ({ page }, testInfo) => {
   await page.goto("/");
-  await page.getByText("Explore how my engineering skills connect", { exact: true }).click();
+  await page.locator("#about summary").filter({hasText: /^My technical skills$/}).click();
   const layers = page.getByRole("group", { name: "Engineering disciplines" });
   await layers.getByRole("button", { name: /Data & Messaging/ }).click();
   await expect(layers.getByRole("button", { name: /Data & Messaging/ })).toHaveAttribute("aria-pressed", "true");

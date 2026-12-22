@@ -148,8 +148,9 @@
   .end-hold .contact__inner .contact__email {margin-top:.55rem}
 }
 [data-static] .story-transcript {order:0}
-@media(max-width:700px) and (max-height:635px) {
+@media(max-width:700px) and (max-height:635px), (max-width:360px) and (max-height:740px) {
   .arrival .arrival__stage {padding-top:0}
+  .arrival .arrival__byline,.arrival .arrival__headline {margin-bottom:.45rem}
   .arrival .arrival__space {height:clamp(160px,32svh,197px);margin-bottom:0}
   .arrival .arrival__actions {gap:.1rem;margin-top:.4rem}
   .arrival .arrival__actions a {min-height:36px;padding-block:.55rem}

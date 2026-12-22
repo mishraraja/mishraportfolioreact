@@ -58,7 +58,8 @@
   "overrides": {
     "@grpc/grpc-js": "^1.14.5",
     "glob": "^14.0.9",
-    "minimatch": "^11.0.12"
+    "minimatch": "^11.0.12",
+    "parse5": "^8.1.1"
   },
   "engines": {
     "node": "^22.18.0 || >=24.11.0"
