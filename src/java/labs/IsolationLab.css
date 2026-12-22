@@ -22,23 +22,23 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-2);
   border-radius: var(--radius-sm);
-  opacity: 0.45;
+  color: var(--color-fg-muted);
   transition: opacity var(--dur-base) var(--ease-out), background var(--dur-base) var(--ease-out);
 }
 
 .iso__row--head {
-  opacity: 1;
+  color: var(--color-fg);
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   color: var(--color-fg-muted);
 }
 
 .iso__row.is-done {
-  opacity: 1;
+  color: var(--color-fg);
 }
 
 .iso__row.is-next {
-  opacity: 1;
+  color: var(--color-fg);
   background: var(--color-accent-soft);
 }
 

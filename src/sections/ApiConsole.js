@@ -1,3 +1,5 @@
+import { WalkArt, followRoute } from "./WalkArt";
+import { useScrollStory } from "../hooks/useScrollStory";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ENDPOINTS, callEndpoint, statusClass, statusText } from "../lib/api";
@@ -125,8 +127,8 @@ export function ApiConsole() {
         <SectionHeading
           index="06"
           eyebrow="Try it yourself"
-          title="This portfolio has an API."
-          description="A Spring-Boot-shaped service running entirely in your browser. Pick an endpoint, send the request, read the response. Everything it returns is the real content of this site."
+          title="Send a sample request."
+          description="Choose an endpoint to read portfolio data. This console simulates a REST service in your browser."
         />
 
         <div className="api__console">
@@ -271,4 +273,33 @@ export function ApiConsole() {
       </div>
     </section>
   );
+}
+
+// This sequence reads local data only. Scrolling never issues a POST.
+const reads = ["profile","skills","projects"].map(id => ENDPOINTS.find(ep=>ep.id===id));
+function excerpt(endpoint) {
+  const body = endpoint.handler();
+  if (endpoint.id==="profile") return {name:body.name,title:body.title,openToWork:body.openToWork};
+  if (endpoint.id==="skills") return {totalSkills:body.totalSkills,groups:body.groups.map(group=>group.label)};
+  return {count:body.totalElements,projects:body.content.map(item=>item.title)};
+}
+
+export function ApiStory() {
+  const {ref,step}=useScrollStory(3,followRoute);
+
+  return <section id="api" className="section"><div className="container scroll-run">
+    <div className="scroll-scene" ref={ref} data-step={step}>
+      <SectionHeading pinned index="06" eyebrow="API walkthrough" title="Portfolio API"
+        description="Sample JSON responses for my profile, skills and projects." />
+      <WalkArt kind="api" step={step}/>
+      <div className="trace-console">
+        <ol className="story-steps">{reads.map((item,i)=><li key={item.id} aria-current={i===step?"step":undefined}>{item.id}</li>)}</ol>
+        <div className="story-variants">{reads.map((endpoint,i)=><div className="story-frame" aria-hidden={i!==step} key={endpoint.id}>
+          <strong>GET {endpoint.path} &nbsp; 200 OK</strong>
+          <pre>{JSON.stringify(excerpt(endpoint),null,2)}</pre>
+        </div>)}</div>
+        <ul className="story-transcript">{reads.slice(0,-1).map(ep=><li key={ep.id}>GET {ep.path}<pre>{JSON.stringify(excerpt(ep),null,2)}</pre></li>)}</ul>
+      </div>
+    </div>
+  </div></section>;
 }

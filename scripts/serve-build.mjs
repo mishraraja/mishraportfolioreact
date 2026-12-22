@@ -8,7 +8,7 @@ const root = path.resolve("build");
 const port = Number(process.env.PORT || 4173);
 const deployment = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
 const securityHeaders = Object.fromEntries(deployment.headers.find((rule) => rule.source === "/(.*)").headers.map(({ key, value }) => [key, value]));
-const types = { ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".pdf": "application/pdf" };
+const types = { ".woff2": "font/woff2", ".wasm": "application/wasm", ".bin": "application/octet-stream", ".txt": "text/plain", ".mp3": "audio/mpeg", ".html": "text/html", ".js": "application/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".pdf": "application/pdf" };
 async function serve(req, res) {
   for (const [key, value] of Object.entries(securityHeaders)) res.setHeader(key, value);
   try {
@@ -46,7 +46,23 @@ async function serve(req, res) {
       file = path.join(root, "404.html");
       status = 404;
     }
-    const body = await readFile(file);
+    let body = await readFile(file);
+    // WebKit probes an audio file with a byte range before starting playback.
+    if (path.extname(file) === ".mp3") {
+      res.setHeader("Accept-Ranges", "bytes");
+      const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
+      if (range) {
+        const start = Number(range[1]);
+        const end = Math.min(range[2] ? Number(range[2]) : body.length - 1, body.length - 1);
+        if (start > end) {
+          res.writeHead(416, { "Content-Range": "bytes */" + body.length }).end();
+          return;
+        }
+        status = 206;
+        res.setHeader("Content-Range", `bytes ${start}-${end}/${body.length}`);
+        body = body.subarray(start, end + 1);
+      }
+    }
     res.writeHead(status, { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store", "Content-Length": body.length });
     res.end(req.method === "HEAD" ? undefined : body);
   } catch { res.writeHead(500).end(); }

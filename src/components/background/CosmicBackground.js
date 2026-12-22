@@ -1,3 +1,4 @@
+import { useExperience } from "../../context/ExperienceContext";
 import { useEffect, useRef, useState } from "react";
 import { useScrollLocked } from "../../hooks/useLockBodyScroll";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
@@ -8,6 +9,11 @@ import { useLocation } from "react-router-dom";
 
 /** The sky is painted on resize/theme change, never in a scrolling frame loop. */
 export function CosmicBackground() {
+  const { reading } = useExperience();
+  return !reading.focus ? <Sky /> : <div className="theme-paper" aria-hidden="true" />;
+}
+
+function Sky() {
   const { pathname } = useLocation();
   const canvasRef = useRef(null);
   const locked = useScrollLocked();
@@ -21,9 +27,9 @@ export function CosmicBackground() {
   }, []);
   const home = pathname === "/";
   useEffect(() => {
-    const hero = home && document.getElementById("home");
+    const hero = home && document.querySelector("#home .orbit-track");
     if (!hero || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver(([entry]) => setPastHero(!entry.isIntersecting));
+    const observer = new IntersectionObserver(([entry]) => setPastHero(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0));
     observer.observe(hero);
     return () => observer.disconnect();
   }, [home]);
@@ -67,5 +73,5 @@ export function CosmicBackground() {
     <canvas className="cosmos__stars" ref={canvasRef} />
     <Comets animated={animate} />
     <div className="cosmos__vignette" />
-  </div><div className={"cosmos-orbits" + homeClass} aria-hidden="true"><div className="cosmos-orbits__anchor"><SolarSystem animated={animate && !(home && pastHero)} /></div></div></>;
+  </div><div className={"cosmos-orbits" + homeClass} data-past={home && pastHero} aria-hidden="true"><div className="cosmos-orbits__anchor"><SolarSystem home={home} animated={animate} background={home && pastHero} /></div></div></>;
 }

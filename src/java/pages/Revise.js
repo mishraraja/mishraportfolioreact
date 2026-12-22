@@ -42,9 +42,9 @@ export function Revise() {
     <div className="revise">
       <header className="learn__head">
         <span className="arcade-eyebrow">📜 Revision sheet · {CONCEPTS.length} concepts</span>
-        <h1 className="arcade-title">The night before.</h1>
+        <h1 className="arcade-title">Java revision notes</h1>
         <p className="arcade-lede">
-          Every concept as the one line to say out loud and the follow-up question that trips people up. Skim it, search it, or print it for the commute.
+          Each entry pairs a short answer with a follow-up question. Search by topic or print the notes.
         </p>
       </header>
 

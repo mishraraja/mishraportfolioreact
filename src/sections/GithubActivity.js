@@ -1,3 +1,4 @@
+import { useScrollStory } from "../hooks/useScrollStory";
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { SectionHeading } from "../components/ui/SectionHeading";
@@ -55,6 +56,7 @@ function relativeTime(iso) {
  * accurate without anyone editing a data file.
  */
 export function GithubActivity() {
+  const {ref,step} = useScrollStory(4);
   const { data, status, username } = useGithubData();
   if (!username) return null;
 
@@ -64,14 +66,19 @@ export function GithubActivity() {
   return (
     <section id="github" className="gh section">
       <div className="container">
+        <div className="proof-hold"><div className="proof-scene" ref={ref} data-step={step}>
         <SectionHeading
-          index="07"
-          eyebrow="Proof of work"
-          title="Still building, most days."
-          description="GitHub activity with a saved snapshot while live updates load or are unavailable."
+          pinned index="07"
+          eyebrow="GitHub"
+          title="Recent activity"
+          description={["All of my public repositories, including forks.","My public repositories, excluding forks and archives.","Stars on those repositories.","People who follow my work on GitHub."][step]}
         />
 
-        {/* Live stat row */}
+        <svg className="branch-line" viewBox="0 0 800 100" aria-hidden="true">
+          <path d="M0 65H800M100 65C190 65 180 23 260 23H505C615 23 613 65 700 65" stroke="var(--color-border-strong)" strokeWidth="3" fill="none"/>
+          <path d="M0 65H100C190 65 180 23 260 23H505C615 23 613 65 700 65H800" stroke="var(--color-accent-strong)" strokeWidth="4" fill="none" pathLength="1" strokeDasharray="1" strokeDashoffset="calc(1 - var(--progress,1))"/>
+          {[100,300,500,700].map((x,i)=><circle key={x} cx={x} cy={i===0||i===3?65:23} r={i===step?11:7} stroke="var(--color-accent-strong)" strokeWidth="4" fill={i===step?"var(--color-accent-strong)":"var(--color-bg)"}/>)}
+        </svg>
         <div className="gh__stats">
           {[
             { label: "Public repos", value: user?.publicRepos, suffix: "" },
@@ -81,7 +88,7 @@ export function GithubActivity() {
           ].map((stat, i) => (
             <motion.div
               key={stat.label}
-              className="gh__stat"
+              className="gh__stat" data-highlight={step===i}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
@@ -95,10 +102,11 @@ export function GithubActivity() {
           ))}
         </div>
 
+        </div></div>
         {/* Language mix */}
         {data?.languages?.length ? (
           <Reveal className="gh__langs">
-            <span className="gh__block-label">Languages across public work</span>
+            <span className="gh__block-label">Languages in public repositories</span>
             <div className="gh__lang-bar">
               {data.languages.map((lang, i) => {
                 const total = data.languages.reduce((n, l) => n + l.count, 0);
@@ -132,7 +140,6 @@ export function GithubActivity() {
         <Reveal className="gh__locked">
           <div className="gh__locked-preview" aria-hidden="true">
             <div className="gh__locked-bars"><i /><i /><i /><i /><i /><i /><i /></div>
-            <span>Contribution activity preview</span>
           </div>
           <div className="gh__locked-content">
             <span className="gh__lock-icon" aria-hidden="true">🔒</span>
@@ -165,7 +172,7 @@ export function GithubActivity() {
                     <span className="gh__repo-time">{relativeTime(repo.pushedAt)}</span>
                   </span>
                   <span className="gh__repo-desc">
-                    {repo.description || "No description on this one."}
+                    {repo.description || (repo.language ? repo.language + " repository" : "Public repository")}
                   </span>
                   <span className="gh__repo-foot">
                     {repo.language ? (

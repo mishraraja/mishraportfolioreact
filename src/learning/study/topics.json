@@ -1,0 +1,47 @@
+[
+  {
+    "id": "java",
+    "title": "Java references",
+    "href": "/java/simulator?chapter=runtime",
+    "en": "Copying a reference lets two variables point to the same object in memory.",
+    "hi": "रेफरेंस की नकल करने पर दोनों नाम एक ही ऑब्जेक्ट की ओर इशारा करते हैं।",
+    "mix": "Reference को copy करने पर दोनों variables एक ही object को देख सकते हैं।",
+    "example": "If two variables reference one list, adding a value through either variable changes the same list. Reassigning one variable leaves the other unchanged."
+  },
+  {
+    "id": "spring",
+    "title": "Spring Boot",
+    "href": "/java/simulator?chapter=startup",
+    "en": "Spring can supply the objects a service needs through its constructor.",
+    "hi": "स्प्रिंग किसी सेवा की ज़रूरी निर्भरताएँ उसके कंस्ट्रक्टर के ज़रिए दे सकता है।",
+    "mix": "Spring आपकी service को उसकी dependencies constructor के ज़रिए दे सकता है।",
+    "example": "A checkout service can receive a payment gateway through its constructor. A test can pass a fake gateway without starting the whole application."
+  },
+  {
+    "id": "aws",
+    "title": "AWS queues",
+    "href": "/java/aws/queue",
+    "en": "A message can arrive twice, so the worker must handle repeated deliveries safely.",
+    "hi": "एक संदेश दो बार आ सकता है। ध्यान रखें कि भुगतान दो बार न हो।",
+    "mix": "एक message दोबारा आ सकता है। ध्यान रखें कि payment सिर्फ एक बार हो।",
+    "example": "A worker may finish a payment and crash before deleting its queue message. A durable payment key lets a retry find the earlier result."
+  },
+  {
+    "id": "dsa",
+    "title": "Binary search",
+    "href": "/dsa/learn/big-o",
+    "en": "In a sorted list, each comparison can rule out half the remaining values.",
+    "hi": "क्रम में लगी सूची में हर तुलना से लगभग आधे विकल्प हट जाते हैं।",
+    "mix": "Sorted list में हर comparison से लगभग आधे विकल्प हट जाते हैं।",
+    "example": "Compare 7 with the middle of [1, 3, 5, 7, 9]. Since 7 is greater than 5, continue with [7, 9]."
+  },
+  {
+    "id": "gate",
+    "title": "GATE CS logic",
+    "href": "/gate/learn/logic",
+    "en": "An implication is false only when the condition is true and the conclusion is false.",
+    "hi": "जब शर्त सही हो और निष्कर्ष गलत हो, तभी यह कथन गलत होता है।",
+    "mix": "जब condition सही हो और conclusion गलत हो, तभी implication गलत होता है।",
+    "example": "Consider “If it rains, the road gets wet.” Rain and a dry road disprove it. With no rain, a wet road does not disprove it."
+  }
+]

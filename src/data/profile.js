@@ -25,8 +25,8 @@ export const profile = {
   positioning:
     "Java backend developer working with Spring Boot, Spring Security, Hibernate/JPA, PostgreSQL, Kafka, and AWS.",
   bio: [
-    "I work mainly on Java backend services. My day-to-day tools include Spring Boot, Spring Security, Hibernate/JPA, PostgreSQL, and MySQL. I also work with Kafka and AWS, and have built Angular features for web applications.",
-    "I like following a feature from its API through the database and into production, then making it easier for the next person to maintain. Away from work, I read, travel, and play chess.",
+    "I’m Raja. I started with the patient screens for a lab booking app. Later, I built desktop tools for office staff and campus security guards.",
+    "These days I work on Java and Spring Boot services for a higher education portal. Students use it to find universities, register and apply for admission.",
   ],
   hobbies: ["Reading", "Traveling", "Playing Chess"],
   openToWork: true,

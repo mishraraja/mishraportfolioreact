@@ -162,7 +162,7 @@
   padding: var(--space-2) var(--space-5);
   border-radius: var(--radius-pill);
   background: var(--color-accent);
-  color: #0b0b10;
+  color: var(--color-bg);
   font-weight: 650;
   font-size: var(--fs-small);
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out),
@@ -361,7 +361,10 @@
 .json__null { color: var(--color-fg-faint); font-style: italic; }
 .json__punc { color: var(--color-fg-faint); }
 
-[data-theme="daylight"] .json__str { color: #1f8b4c; }
+[data-theme="light"] .json__str,
+[data-theme="light"] .api__method--get { color: #135b38; }
+[data-theme="light"] .api__method--post { color: #803b07; }
+[data-theme="light"] .json__bool { color: #9b2254; }
 
 /* ---------- spinner ---------- */
 .api__spinner {

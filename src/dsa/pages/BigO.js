@@ -183,10 +183,9 @@ export function BigO() {
     <div className="learn">
       <header className="learn__head">
         <span className="arcade-eyebrow">⚡ Big-O Lab</span>
-        <h1 className="arcade-title">Feel the difference between O(n) and O(n²).</h1>
+        <h1 className="arcade-title">Comparing O(n) and O(n²)</h1>
         <p className="arcade-lede">
-          Complexity isn't an exam formality — it's whether your solution finishes before the judge gives up. Drag the input size and watch what each growth
-          rate costs.
+          Double the input size. A linear scan takes about twice as many operations. A loop over every pair takes about four times as many.
         </p>
       </header>
 
@@ -210,7 +209,7 @@ export function BigO() {
 
         <details className="bigo-table">
           <summary>Show these numbers as a table</summary>
-          <div className="ltable-wrap">
+          <div className="ltable-wrap" tabIndex={0} role="group" aria-label="Operation counts">
             <table className="ltable">
               <thead>
                 <tr>
@@ -240,7 +239,7 @@ export function BigO() {
           Read the constraints, know the target
         </h2>
         <p className="arcade-section__sub">The input limits in a problem statement quietly tell you which complexity the intended solution has.</p>
-        <div className="ltable-wrap">
+        <div className="ltable-wrap" tabIndex={0} role="group" aria-label="Input constraints">
           <table className="ltable">
             <thead>
               <tr>
@@ -268,8 +267,8 @@ export function BigO() {
         <h2 id="structures-title" className="arcade-h2">
           Data structure cheat sheet
         </h2>
-        <p className="arcade-section__sub">What each operation costs — with the Java class you'd actually use.</p>
-        <div className="ltable-wrap">
+        <p className="arcade-section__sub">Running times for common Java collection operations.</p>
+        <div className="ltable-wrap" tabIndex={0} role="group" aria-label="Data structures">
           <table className="ltable ltable--dense">
             <thead>
               <tr>

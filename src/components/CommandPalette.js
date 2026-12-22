@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { navItems } from "../data/nav";
@@ -17,13 +17,13 @@ const LEARN = [
   { id: "java-interview", label: "Java and Spring Boot interview questions", icon: "?", path: "/java/interview" },
   { id: "learning", label: "Progress, revision and backups", icon: "+", path: "/learning" },
   { id: "engineering", label: "Technical case study: this site", icon: "+", path: "/engineering" },
-  { id: "dsa", label: "Open the DSA Arcade — 75 playable interview problems", icon: "🕹", path: "/dsa" },
+  { id: "dsa", label: "DSA Arcade — 75 coding interview problems", icon: "🕹", path: "/dsa" },
   { id: "dsa-radar", label: "Play Pattern Radar", icon: "📡", path: "/dsa/radar" },
   { id: "dsa-roadmap", label: "DSA: the 8-week roadmap", icon: "🗺", path: "/dsa/learn/roadmap" },
   { id: "dsa-patterns", label: "DSA: the pattern playbook", icon: "🧠", path: "/dsa/learn/patterns" },
   { id: "dsa-bigo", label: "DSA: the Big-O lab", icon: "⚡", path: "/dsa/learn/big-o" },
   { id: "dsa-interview", label: "DSA: the interview playbook", icon: "🎤", path: "/dsa/learn/interview" },
-  { id: "java", label: "Open the Backend Arcade — Java, Spring, SQL and Git, playable", icon: "☕", path: "/java" },
+  { id: "java", label: "Java Arcade — Java, Spring, SQL and Git", icon: "☕", path: "/java" },
   { id: "java-simulator", label: "Java and Spring Boot: guided simulator", icon: "→", path: "/java/simulator" },
   { id: "java-labs", label: "Backend Arcade: hands-on labs", icon: "🧪", path: "/java/labs" },
   { id: "java-this-or-that", label: "Play This or That — Java trade-offs against the clock", icon: "⚖", path: "/java/play/this-or-that" },
@@ -38,7 +38,6 @@ export function CommandPalette() {
   const [scope, setScope] = useState("all");
   const [contentIndex, setContentIndex] = useState(null);
   const [searchError, setSearchError] = useState(false);
-  const deferredQuery = useDeferredValue(query);
   const listRef = useRef(null);
   const dialogRef = useRef(null);
   const openerRef = useRef(null);
@@ -220,13 +219,13 @@ export function CommandPalette() {
   }, [themes, theme, soundOn, retro, cycleTheme, setTheme, toggleSound, toggleRetro, pathname, navigate]);
 
   const filtered = useMemo(() => {
-    const q = deferredQuery.trim().toLowerCase();
+    const q = query.trim().toLowerCase();
     const matchingCommands = commands.filter(c => (scope === "all" || (scope === "page" ? c.path === pathname : c.path?.startsWith("/" + scope))) && (!q || c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q)));
     if (!contentIndex) return matchingCommands;
     const documents = q ? searchContent(contentIndex,q,{scope,pathname}) : scope === "all" ? [] : contentIndex.documents.filter(doc => scope === "page" ? doc.href.split(/[?#]/)[0] === pathname : doc.href.startsWith("/"+scope)).slice(0,24);
     const results = documents.map(doc => ({id:"content-"+doc.id,label:doc.title,description:doc.href.startsWith("/java/interview") ? "Java Arcade · Interview question" : doc.href.startsWith("/java") ? "Java Arcade" : doc.href.startsWith("/dsa") ? "DSA Arcade" : "Portfolio",group:doc.href.startsWith("/java/interview") ? "Interview questions" : doc.href.startsWith("/java") ? "Java" : doc.href.startsWith("/dsa") ? "DSA" : "Portfolio",icon:"↗",action:()=>{close();navigate(doc.href);}}));
     return [...results,...matchingCommands];
-  }, [commands, deferredQuery, scope, contentIndex, pathname, navigate]);
+  }, [commands, query, scope, contentIndex, pathname, navigate]);
 
   /* Group the filtered list while keeping a flat index for the cursor. */
   const grouped = useMemo(() => {
@@ -261,9 +260,7 @@ export function CommandPalette() {
     return () => { window.removeEventListener("keydown", onKeyDown); window.removeEventListener("portfolio:search", openSearch); };
   }, [unlock]);
 
-  useEffect(() => {
-    setCursor(0);
-  }, [query, scope]);
+  // Keep keyboard selection independent of hover as results move beneath the pointer.
 
   function onInputKey(e) {
     if (e.key === "ArrowDown") {
@@ -324,6 +321,7 @@ export function CommandPalette() {
                 placeholder="Search questions, Java topics, DSA problems…"
                 value={query}
                 onChange={(e) => {
+                  setCursor(0);
                   setQuery(e.target.value);
                   sfx.type();
                 }}
@@ -334,7 +332,7 @@ export function CommandPalette() {
               <span className="cmdk__count">{filtered.length}</span>
             </div>
 
-            <div className="cmdk__scopes" role="group" aria-label="Search scope">{[["all","All"],["page","This page"],["java","Java"],["dsa","DSA"]].map(([id,label])=><button key={id} type="button" aria-pressed={scope===id} onClick={()=>setScope(id)}>{label}</button>)}</div>
+            <div className="cmdk__scopes" role="group" aria-label="Search scope">{[["all","All"],["page","This page"],["java","Java"],["dsa","DSA"]].map(([id,label])=><button key={id} type="button" aria-pressed={scope===id} onClick={()=>{setCursor(0); setScope(id);}}>{label}</button>)}</div>
             {open && !contentIndex && !searchError && <p className="cmdk__status" role="status">Loading search…</p>}
             {searchError && <p className="cmdk__status" role="status">Content search could not load. Close and reopen search to retry. Page shortcuts are still available.</p>}
 
@@ -358,7 +356,6 @@ export function CommandPalette() {
                               sfx.click();
                               cmd.action();
                             }}
-                            onPointerEnter={() => setCursor(cmd.flatIndex)}
                           >
                             <span
                               className="cmdk__icon"

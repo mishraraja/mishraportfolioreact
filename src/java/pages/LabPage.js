@@ -150,7 +150,7 @@ export function LabsIndex() {
         <span className="arcade-eyebrow">
           🧪 {cleared} of {LABS.length} labs cleared
         </span>
-        <h1 className="arcade-title">Break it to understand it.</h1>
+        <h1 className="arcade-title">Java labs</h1>
         <p className="arcade-lede">
           {LABS.length} small machines for the ideas that never stick from reading alone. Each one has missions — clear them all for bonus XP.
         </p>

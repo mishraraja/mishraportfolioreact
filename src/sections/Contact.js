@@ -1,17 +1,19 @@
+import { WalkArt } from "./WalkArt";
+import { useScrollStory } from "../hooks/useScrollStory";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { profile } from "../data/profile";
 import { Button } from "../components/ui/Button";
 import { Reveal } from "../components/ui/Reveal";
-import { useMagnetic } from "../hooks/useMagnetic";
 import { useExperience } from "../context/ExperienceContext";
 import { sfx } from "../lib/sound";
 import "./Contact.css";
 
 export function Contact() {
   const { unlock, fireConfetti } = useExperience();
+  const {ref} = useScrollStory(1);
   const [copied, setCopied] = useState(false);
-  const primaryRef = useMagnetic(0.28, 70);
+
 
   const email = profile.social.email;
   const primaryHref = email ? "mailto:" + email : profile.social.linkedin;
@@ -33,30 +35,31 @@ export function Contact() {
 
   return (
     <section id="contact" className="contact section">
-      <div className="container contact__inner">
-        <Reveal>
+      <div className="end-hold"><div className="container contact__inner" ref={ref}>
+        <WalkArt kind="contact"/>
+        <Reveal y={0}>
           <span className="eyebrow">Contact</span>
         </Reveal>
-        <Reveal delay={0.08}>
+        <Reveal y={0} delay={0.08}>
           <h2 className="contact__headline">
-            Have a <span className="text-gradient">Java project?</span>
+            Get in <span className="text-gradient">touch</span>
           </h2>
         </Reveal>
-        <Reveal delay={0.16}>
+        <Reveal y={0} delay={0.16}>
           <p className="contact__sub text-muted">
-            Email me about a backend role, a project, or a question about Java and Spring.
+            I’m open to Java backend roles. You can also write to me about a project or a lesson on this site.
           </p>
         </Reveal>
 
-        {/* The email itself, as a button. One click, nothing to type. */}
+
         {email ? (
-          <Reveal delay={0.2}>
+          <Reveal y={0} delay={0.2}>
             <button
               type="button"
               className={"contact__email " + (copied ? "contact__email--copied" : "")}
               onClick={copyEmail}
               onPointerEnter={sfx.hover}
-              aria-label={"Copy email address " + email}
+              aria-live="polite"
             >
               <span className="contact__email-text">{email}</span>
               <span className="contact__email-action">
@@ -76,8 +79,8 @@ export function Contact() {
           </Reveal>
         ) : null}
 
-        <Reveal delay={0.26} className="contact__cta">
-          <span ref={primaryRef} className="contact__magnet">
+        <Reveal y={0} delay={0.26} className="contact__cta">
+          <span className="contact__magnet">
             <Button
               as="a"
               href={primaryHref}
@@ -104,23 +107,7 @@ export function Contact() {
           ) : null}
         </Reveal>
 
-        <Reveal delay={0.32} className="contact__links">
-          {profile.social.github ? (
-            <a href={profile.social.github} target="_blank" rel="noreferrer" onPointerEnter={sfx.hover}>
-              GitHub
-            </a>
-          ) : null}
-          <a href={profile.social.linkedin} target="_blank" rel="noreferrer" onPointerEnter={sfx.hover}>
-            LinkedIn
-          </a>
-          <a href={profile.social.twitter} target="_blank" rel="noreferrer" onPointerEnter={sfx.hover}>
-            Twitter
-          </a>
-          <a href={profile.social.instagram} target="_blank" rel="noreferrer" onPointerEnter={sfx.hover}>
-            Instagram
-          </a>
-        </Reveal>
-      </div>
+      </div></div>
     </section>
   );
 }

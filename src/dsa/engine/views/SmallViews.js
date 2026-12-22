@@ -63,7 +63,7 @@ export function TextView({ panel }) {
 /** Rows of bits, most significant on the left, decimal on the right. */
 export function BitsView({ panel }) {
   return (
-    <div className="bv">
+    <div className="bv" tabIndex={0} role="group" aria-label="Bit representation">
       {panel.rows.map((row) => {
         const width = row.width;
         const text = (row.value >>> 0).toString(2).padStart(width, "0").slice(-width);

@@ -107,13 +107,13 @@
   position: relative;
   display: grid;
   place-items: center;
-  overflow: hidden;
-  min-width: 220px;
+  min-width: 0;
   min-height: 54px;
-  border-radius: var(--radius-pill);
 }
 
 .contact__resume-preview {
+  overflow: hidden;
+  border-radius: inherit;
   position: absolute;
   inset: 0;
   display: flex;
@@ -139,3 +139,6 @@
     font-size: 0.72rem;
   }
 }
+.contact-topics {display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1.25rem}
+.contact-topics button {border:1px solid var(--color-border-strong);padding:.5rem .9rem;min-height:44px;font-size:.86rem}
+.contact-topics [aria-pressed=true] {color:var(--color-bg);background:var(--color-accent-strong)}

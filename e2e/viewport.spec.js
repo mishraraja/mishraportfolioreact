@@ -27,3 +27,25 @@ test("short screens keep the technology scene and learning shortcuts reachable",
     await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
   }
 });
+
+test("long code lines and topic names keep controls inside a narrow screen", async ({page})=>{
+  await page.setViewportSize({width:320,height:680});
+  for(const [route, selector] of [
+    ["/dsa/clone-graph", ".pp__code button, .quiz__opt, .pp__meta .achip"],
+    ["/java/lab/bean-lifecycle", ".bean__card .lab-btn"],
+    ["/java/lab/isolation", ".labpage__related .achip"],
+  ]) {
+    await page.goto(route+"?skipIntro=1");
+    const controls=page.locator(selector);
+    await expect(controls.first()).toBeVisible();
+    if(route.startsWith("/dsa")) {
+      await expect(page.locator(".quiz__opt").first()).toBeVisible();
+      await expect(page.locator(".pp__code button").first()).toBeVisible();
+    }
+    await page.evaluate(()=>document.fonts.ready);
+    expect(await controls.evaluateAll(nodes=>nodes.filter(el=>{
+      const r=el.getBoundingClientRect();
+      return r.left < -1 || r.right > innerWidth+1;
+    }).map(el=>el.textContent)),route).toEqual([]);
+  }
+});

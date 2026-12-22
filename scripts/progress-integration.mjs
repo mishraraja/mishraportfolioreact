@@ -109,6 +109,7 @@ try {
   await returning.goto(origin + "/?skipIntro=1");
   await login(returning,"alice-learning@example.test");
   await saved(returning);
+  await returning.getByRole("button", {name:/Learning reminders and progress/}).click();
   await expect(returning.getByRole("complementary",{name:"Resume learning"})).toContainText("Java runtime");
   await returning.goto(origin + "/java/simulator?chapter=runtime&skipIntro=1");
   await expect(returning.getByRole("progressbar",{name:"Walkthrough progress"})).toHaveAttribute("value","4");

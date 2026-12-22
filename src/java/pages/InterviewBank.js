@@ -60,7 +60,7 @@ export default function InterviewBank() {
   }
 
   return <article className="interview-bank">
-    <header className="learn__head"><span className="eyebrow">Java Arcade · Interview practice</span><h1 className="arcade-title">Understand it. Then explain it.</h1><p className="arcade-lede">{questions.length} questions in learning order. Start with Java fundamentals, then work through Spring Boot, APIs, persistence and production scenarios.</p><p className="interview-bank__progress">{completed} / {questions.length} understood · {catalog.chapters.length} chapters</p></header>
+    <header className="learn__head"><span className="eyebrow">Java Arcade · Interview practice</span><h1 className="arcade-title">Java interview questions</h1><p className="arcade-lede">{questions.length} questions on Java fundamentals, Spring Boot, APIs, persistence and production issues.</p><p className="interview-bank__progress">{completed} / {questions.length} understood · {catalog.chapters.length} chapters</p></header>
     <div className="interview-bank__filters">
       <label>Search interview questions<input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Try constructor, transactions, JWT…" /></label>
       <label>Chapter<select value={chapter} onChange={e => chooseChapter(e.target.value)}><option value="all">All chapters, in learning order</option>{catalog.chapters.map(c => <option key={c.id} value={c.id}>{String(c.order).padStart(2,"0")} · {c.title}</option>)}</select></label>

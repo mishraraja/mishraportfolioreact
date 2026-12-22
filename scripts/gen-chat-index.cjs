@@ -49,6 +49,13 @@ add("java", "Java Backend Arcade", "/java", ["Java Backend Arcade includes topic
 const gate = data("src/gate/curriculum.js");
 add("gate", "GATE CS Arcade", "/gate", ["GATE 2027 Computer Science preparation: 55 textbook lessons covering all ten supplied CS sections plus aptitude, 110 worked lesson examples, 110 additional solved exercises, recall sheets and 520 original explanations for every question in eight official 2022–2026 CS papers. Read original wording and diagrams in the official linked PDFs. Ten 65-question, 100-mark, 180-minute mocks use ten parameter sets of 65 original question families with fully worked answers; these are recurring-skill practice rather than ten independent calibrated papers. Saved lessons, timed drafts, scoring, mistake notebooks, account sync, backups and downloaded offline textbook/solutions support the full study workflow. Visit /gate/learn, /gate/papers, /gate/practice and /gate/mocks."]);
 for (const chapter of gate.CHAPTERS) add("gate-chapter:"+chapter.id,"GATE CS: "+chapter.title,"/gate/learn#"+chapter.id,[chapter.summary,chapter.syllabus]);
+for (const tool of require("../src/learning/study/tools.json")) {
+  add("learning:" + tool.slug, tool.title, "/learning/" + tool.slug, [tool.description]);
+}
+add("system-design", "System design playground", "/java/system-design", ["Simulate traffic, scale Spring Boot servers, route reads through Redis and PostgreSQL, and explore Kafka backlogs and network latency."]);
+for (const item of require("../src/java/aws/lessons.json")) {
+  add("aws:"+item.id, "AWS simulator · "+item.track, item.href, [item.title,item.summary,item.change,item.note,...item.nodes]);
+}
 const simulatorLessons = data("src/java/simulator/lessons.js").LESSONS;
 add("java-simulator", "Java and Spring Boot Simulator", "/java/simulator", ["A guided, beginner-friendly simulator covering Java runtime, Spring startup, request flow, database transactions, collections, concurrency, JPA queries, service failures, testing and Git. Each chapter has an interactive ray diagram with forward and return connections, selectable components, motion controls and memory cues. Change authentication, quantity, duplicate references and transaction boundaries to compare outcomes. Check your understanding and save questions for spaced review. Runs in the browser without executing Java."]);
 for (const lesson of simulatorLessons) add("simulator:" + lesson.id, lesson.title + " simulator", "/java/simulator?chapter=" + lesson.id, [lesson.goal, lesson.question, lesson.explanation]);
@@ -91,6 +98,7 @@ function ordered(items, area) {
 }
 const summary = ({ id, title }) => ({ id, title });
 const catalog = {
+  AWS: require("../src/java/aws/lessons.json").map(({ id, title, href }) => ({ id, title, href })),
   PROBLEMS: ordered(problems, "dsa").map(({ slug, title }) => ({ slug, title })),
   CONCEPTS: ordered(concepts, "java"),
   GUIDE: LESSONS.map(summary),

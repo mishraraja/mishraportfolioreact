@@ -33,7 +33,7 @@ export function ArrayView({ panel }) {
   const columns = { gridTemplateColumns: `repeat(${n}, ${cell}px)`, columnGap: gap };
 
   return (
-    <div className="av-scroll">
+    <div className="av-scroll" tabIndex={0} role="group" aria-label="Array visualization">
       <div className={"av" + (compact ? " av--compact" : "")} style={{ width: slots * step - gap }}>
         <div className={"av__cells" + (bars ? " av__cells--bars" : "")} style={columns}>
           {win && win[0] <= win[1] ? (

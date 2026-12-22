@@ -33,7 +33,7 @@ describe("hub", () => {
 
   test("shows every problem on the map", () => {
     const { container } = renderAt("/dsa");
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/every one of them playable/i);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/75 coding interview problems/i);
     expect(container.querySelectorAll("a.pcard")).toHaveLength(75);
   });
 
@@ -113,8 +113,8 @@ describe("learn pages", () => {
   test.each([
     ["/dsa/learn/patterns", /recognise patterns/i],
     ["/dsa/learn/roadmap", /eight weeks/i],
-    ["/dsa/learn/big-o", /feel the difference/i],
-    ["/dsa/learn/interview", /this is the other half/i],
+    ["/dsa/learn/big-o", /Comparing O\(n\) and O\(n²\)/i],
+    ["/dsa/learn/interview", /45-minute coding interview/i],
     ["/dsa/radar", /name the pattern/i],
   ])("%s renders", (path, title) => {
     renderAt(path);

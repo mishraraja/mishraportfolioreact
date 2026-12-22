@@ -1,0 +1,33 @@
+.nav .nav__brand {display:flex;align-items:center;gap:.65rem;text-decoration:none}
+.nav__monogram {display:grid;place-items:center;width:36px;height:36px;background:var(--color-accent-soft);color:var(--color-accent-strong);border:1px solid var(--color-accent-border);border-radius:var(--input-shape,10px);font:700 .92rem var(--font-display);letter-spacing:-.04em}
+.nav__name {font:600 .96rem var(--font-display);letter-spacing:-.025em;white-space:nowrap}
+.nav__mobile .nav__mobile-window {display:flex;justify-content:space-between;border-bottom:1px solid var(--color-border);font:600 1rem var(--font-display);color:var(--color-fg)}
+.nav__mobile-window button,.nav__mobile-tools .dock button.dock__btn {display:flex;gap:.5rem;width:auto;height:auto;min-height:44px;align-items:center;padding:.5rem 1rem;border-radius:var(--control-shape);background:var(--color-accent-soft);color:var(--color-accent-strong);font:500 .9rem var(--font-display)}
+.nav__mobile-tools .dock button:after {display:none}
+.nav__mobile .nav__mobile-tools {display:block}
+.nav__mobile .nav__mobile-tools .dock {border:0;background:transparent;box-shadow:none;padding:0;margin:0}
+.nav__mobile .nav__mobile-link {border-radius:0;font-size:1.15rem;min-height:48px}
+.nav .nav__actions {align-items:center;gap:5px}
+.nav .nav__actions .dock {gap:3px}
+.nav .nav__actions .dock__btn,.nav .nav__search {min-height:40px}
+.nav .nav__resume {background:transparent;color:var(--color-fg);border:1px solid var(--color-border-strong);border-radius:var(--control-shape);font-size:.8rem}
+.nav .nav__resume:hover {background:var(--color-accent-soft)}
+.nav .nav__links .nav__link {min-height:40px;display:inline-flex;align-items:center}
+@media(min-width:961px){.nav .nav__actions {border-left:1px solid var(--color-border);padding-left:.65rem}}
+@media(min-width:961px) and (max-width:1240px),(max-width:600px) {.nav__name {display:none}}
+@media(max-width:480px) {
+  .nav .nav__actions,.nav .nav__actions .dock {gap:1px}
+  .nav__monogram {width:30px;height:32px;font-size:.78rem}
+  .nav .nav__identity {gap:.2rem}
+}
+@media(max-width:350px){.nav .nav__monogram {width:auto;background:none;border:0}}
+.orbit-drag {position:absolute;inset:0 0 14% 6%;pointer-events:auto;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none}
+.orbit-drag:active {cursor:grabbing}
+.orbit-drag:focus-visible {outline:3px solid var(--color-accent);outline-offset:-5px;border-radius:1rem}
+@media(max-width:700px) {.orbit-drag {inset:0 0 8%}}
+.simulator__studio--trace .simulator__controls button,.simulator__studio--trace .simulator__views button {min-height:44px}
+@media(max-height:600px) {
+  .simulator__studio--trace .ray-diagram {overflow-y:auto;overscroll-behavior:contain}
+  html .simulator__studio--trace .ray-diagram figcaption {flex-shrink:0;max-height:none}
+}
+@media(max-width:420px){.simulator__studio--trace .simulator__controls button {padding:.4rem .2rem;overflow-wrap:anywhere}}

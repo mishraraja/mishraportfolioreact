@@ -3,3 +3,6 @@
 
 # Public JSON is copied directly into builds on both Windows and Linux.
 public/**/*.json text eol=lf
+
+# The GATE audit compares the generated catalogue byte for byte.
+src/gate/solution-catalog.json text eol=lf

@@ -1,18 +1,44 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { navItems } from "../data/nav";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { arcadeLinks, navItems } from "../data/nav";
 import { profile } from "../data/profile";
 import { useScrollSpy } from "../hooks/useScrollSpy";
 import { useLockBodyScroll } from "../hooks/useLockBodyScroll";
 import "./Navbar.css";
-import { WindowControls } from "./ui/WindowControls";
 import { ControlDock } from "./ControlDock";
-import ChatLauncher from "../chat/ChatLauncher";
 import AccountEntry from "./AccountEntry";
 import StreakIndicator from "../learning/StreakIndicator";
 import SearchEntry from "./SearchEntry";
 const SECTION_IDS = ["home", ...navItems.map((item) => item.id)];
+
+function NavigationLinks({ activeId, mobile = false, onNavigate }) {
+  const base = mobile ? "nav__mobile-link" : "nav__link";
+  const active = base + "--active";
+  return <>
+    {navItems.map(({ id, label }) => (
+      <Link
+        key={id}
+        to={"/#" + id}
+        className={activeId === id ? base + " " + active : base}
+        aria-current={activeId === id ? "location" : undefined}
+        onClick={onNavigate}
+      >
+        {label}
+      </Link>
+    ))}
+    {arcadeLinks.map(({ to, label }) => (
+      <NavLink
+        key={to}
+        to={to}
+        onClick={onNavigate}
+        className={({ isActive }) => [base, base + "--arcade", isActive && active].filter(Boolean).join(" ")}
+      >
+        {label}
+      </NavLink>
+    ))}
+  </>;
+}
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -20,12 +46,8 @@ export function Navbar() {
   const menuRef = useRef(null);
   const toggleRef = useRef(null);
   const { pathname } = useLocation();
-  const navigate = useNavigate();
   const onHome = pathname === "/";
   const activeId = useScrollSpy(SECTION_IDS, onHome);
-  const inArcade = pathname.startsWith("/dsa");
-  const inJava = pathname.startsWith("/java");
-  const inGate = pathname.startsWith("/gate");
 
   useLockBodyScroll(mobileOpen);
 
@@ -81,16 +103,6 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Section links scroll on the home page; anywhere else they go home first.
-  function go(id) {
-    setMobileOpen(false);
-    if (!onHome) {
-      navigate("/", { state: { scrollTo: id } });
-      return;
-    }
-    document.getElementById(id)?.scrollIntoView();
-  }
-
   return (
     <header className={`nav ${scrolled ? "nav--scrolled" : ""}`} inert={mobileOpen}>
       <div className="nav__identity">
@@ -105,50 +117,22 @@ export function Navbar() {
         >
           <span /><span /><span />
         </button>
-        <a href="/" className="nav__brand" onClick={(e) => { e.preventDefault(); go("home"); }}>
-          {profile.initials}
-        </a>
+        <Link to="/" className="nav__brand" aria-label={profile.initials + " " + profile.name + " home"}>
+          <span className="nav__monogram">{profile.initials}</span>{" "}<span className="nav__name" aria-hidden="true">{profile.name}</span>
+        </Link>
       </div>
 
       <nav className="nav__links" aria-label="Primary">
-        {navItems.map((item) => (
-          <a
-            key={item.id}
-            href={`/#${item.id}`}
-            className={`nav__link ${onHome && activeId === item.id ? "nav__link--active" : ""}`}
-            onClick={(e) => {
-              e.preventDefault();
-              go(item.id);
-            }}
-          >
-            {item.label}
-          </a>
-        ))}
-        <Link
-          to="/dsa"
-          className={`nav__link nav__link--arcade ${inArcade ? "nav__link--active" : ""}`}
-          aria-current={inArcade ? "page" : undefined}
-        >
-          DSA Arcade
-        </Link>
-        <Link
-          to="/java"
-          className={`nav__link nav__link--arcade ${inJava ? "nav__link--active" : ""}`}
-          aria-current={inJava ? "page" : undefined}
-        >
-          Java Arcade
-        </Link>
-        <Link to="/gate" className={`nav__link nav__link--arcade ${inGate ? "nav__link--active" : ""}`} aria-current={inGate ? "page" : undefined}>GATE CS</Link>
+        <NavigationLinks activeId={onHome ? activeId : null} />
       </nav>
 
       <div className="nav__actions">
         <SearchEntry />
         <ControlDock />
-        <ChatLauncher />
         <StreakIndicator />
         {profile.resumeRequestUrl ? (
           <a className="nav__resume" href={profile.resumeRequestUrl}>
-            🔒 Resume access
+            Resume access
           </a>
         ) : null}
         <AccountEntry />
@@ -156,36 +140,9 @@ export function Navbar() {
 
       {mobileOpen && createPortal(
         <div ref={menuRef} id="mobile-navigation" className="nav__mobile" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-          <div className="nav__mobile-window"><WindowControls title="menu" onClose={() => setMobileOpen(false)} /><span>NAVIGATION / RM</span></div>
-          <div className="nav__mobile-tools" aria-label="Site controls"><ControlDock onAction={() => setMobileOpen(false)} /></div>
-          {navItems.map((item) => (
-            <a
-              key={item.id}
-              href={`/#${item.id}`}
-              className={`nav__mobile-link ${onHome && activeId === item.id ? "nav__mobile-link--active" : ""}`}
-              onClick={(e) => {
-                e.preventDefault();
-                go(item.id);
-              }}
-            >
-              {item.label}
-            </a>
-          ))}
-          <Link
-            to="/dsa"
-            className={`nav__mobile-link nav__mobile-link--arcade ${inArcade ? "nav__mobile-link--active" : ""}`}
-            onClick={() => setMobileOpen(false)}
-          >
-            🕹️ DSA Arcade
-          </Link>
-          <Link
-            to="/java"
-            className={`nav__mobile-link nav__mobile-link--arcade ${inJava ? "nav__mobile-link--active" : ""}`}
-            onClick={() => setMobileOpen(false)}
-          >
-            ☕ Java Arcade
-          </Link>
-          <Link to="/gate" className={`nav__mobile-link nav__mobile-link--arcade ${inGate ? "nav__mobile-link--active" : ""}`} onClick={() => setMobileOpen(false)}>GATE CS Arcade</Link>
+          <div className="nav__mobile-window"><span>Menu</span><button type="button" aria-label="Close menu" onClick={() => setMobileOpen(false)}>Close</button></div>
+          <NavigationLinks mobile activeId={onHome ? activeId : null} onNavigate={() => setMobileOpen(false)} />
+          <div className="nav__mobile-tools"><ControlDock onAction={() => setMobileOpen(false)} /></div>
           {profile.resumeRequestUrl ? <a className="nav__mobile-link nav__mobile-resume" href={profile.resumeRequestUrl} onClick={() => setMobileOpen(false)}>Resume access <span aria-hidden="true">↗</span></a> : null}
         </div>,
         document.body

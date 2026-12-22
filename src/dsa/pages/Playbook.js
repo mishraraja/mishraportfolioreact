@@ -144,10 +144,9 @@ export function Playbook() {
     <div className="learn">
       <header className="learn__head">
         <span className="arcade-eyebrow">🎤 Interview Playbook</span>
-        <h1 className="arcade-title">Solving it is half the interview. This is the other half.</h1>
+        <h1 className="arcade-title">The 45-minute coding interview</h1>
         <p className="arcade-lede">
-          Interviewers score how you think, not just what you submit. Here's how to use 45 minutes, what to say out loud, and the checklists that catch bugs
-          before they catch you.
+          How much time should you leave for testing? This sample interview covers clarifying the question, explaining your approach and checking edge cases.
         </p>
       </header>
 
@@ -178,7 +177,7 @@ export function Playbook() {
           ))}
         </div>
         <div className="acard phase-detail" role="tabpanel" ref={readingRef} tabIndex={0}>
-          <div className="phase-detail__body" data-reading-content>
+          <div className="phase-detail__body" data-reading-content tabIndex={0} role="region" aria-label="Interview phase">
           <div>
             <h3>
               {current.icon} {current.title} <span className="phase__time">{current.time}</span>

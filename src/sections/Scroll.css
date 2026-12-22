@@ -1,0 +1,163 @@
+/* The space after each scene is its reading distance. No wheel or touch trapping. */
+.scroll-run,.opening-hold,.intro-hold,.end-hold,.proof-hold {position:relative}
+.scroll-scene {min-height:calc(100svh - 94px);display:flex;flex-direction:column;justify-content:center}
+.story-steps {display:flex;flex-wrap:wrap;list-style:none;margin:1.2rem 0;padding:0;gap:.65rem 1.1rem;color:var(--color-fg-muted);font:500 .78rem/1.45 var(--font-mono)}
+.story-steps li {border-bottom:2px solid var(--color-border-strong);padding:.4rem .05rem}
+.story-steps [aria-current] {color:var(--color-accent-strong);border-color:currentColor}
+.workflow .story-steps {color:inherit;margin:.7rem 0;gap:.6rem 1rem}
+.workflow .story-steps li {border-color:var(--line)}
+.workflow .story-steps [aria-current] {color:var(--tint);border-color:currentColor;font-weight:700}
+.case-desk .desk-row {font-weight:400;border-bottom:1px solid #8495a54a;padding-block:.85rem}
+.case-desk .story-frame code {display:block;margin-top:1.25rem;padding:.85rem;background:#16796214;border-left:3px solid #38ab94}
+.workflow[data-step="1"].portal-demo code {border-color:#d99840;background:#d9984018}
+.story-transcript {display:none;margin:1rem 0;padding-left:1rem;line-height:1.6}
+[data-static] .story-transcript {display:block}
+[data-static] .case-story {display:flex;flex-direction:column}
+[data-static] .case-story .story-frame {order:2}
+.role.scroll-scene {display:grid}
+.role__drawing {max-width:min(100%,65svh);margin:auto}
+.role-summary {padding-left:1.2rem;display:grid;gap:.5rem;color:var(--color-fg-muted);line-height:1.6}
+.role__trace {min-height:9rem}
+.orbit-run .orbit-passage {flex-direction:row;justify-content:flex-start}
+.orbit-run .arrival__technology-info {min-height:12rem}
+.orbit-steps {max-width:36rem}
+.orbit-run {--distance:390svh}
+.stack-story .reading-skills [data-lit=true] {color:var(--color-accent-strong);text-shadow:.35px 0 currentColor}
+.reading-skills li {transition:color .3s}
+.learn-story .learning-doors>a {transition:background .3s,border-color .3s}
+.learn-story .learning-doors>a[aria-current] {border-color:var(--color-accent-strong);background:var(--color-accent-soft)}
+.learn-caption {margin:1rem 0;color:var(--color-accent-strong);font:500 .83rem/1.55 var(--font-mono)}
+.trace-console {padding:clamp(1rem,3vw,2.5rem);border-radius:16px;color:#e2edef;background:#142535;overflow-wrap:anywhere}
+.trace-console pre {white-space:pre-wrap;font:500 clamp(.76rem,1.25vw,1rem)/1.6 var(--font-mono);margin:1rem 0 0}
+.trace-console strong {color:#72ebc9}
+.trace-console .story-steps {color:#d4e1ed}
+.trace-console .story-steps [aria-current] {color:#72ebc9}
+.gh .proof-hold {margin-bottom:2rem}
+.end-hold {padding-block:1rem}
+@keyframes chapter-arrive {from {opacity:.82} to {opacity:1}}
+@media(prefers-reduced-motion:no-preference) {
+  html[data-motion=auto] .story-frame {animation:chapter-arrive .24s ease-out both}
+  html[data-motion=auto] .city-scene[data-static=false]+.city-steps li {min-height:96svh}
+  html[data-motion=auto] .city-steps li[data-current] h3 {color:var(--color-accent-strong)}
+}
+@media(prefers-reduced-motion:no-preference) and (((min-width:761px) and (min-height:360px)) or (min-height:560px)) {
+  html[data-motion=auto] :is(.scroll-run,.intro-hold,.opening-hold,.end-hold,.proof-hold)::after {content:"";display:block;height:var(--distance,275svh)}
+  html[data-motion=auto] :is(.scroll-scene,.opening-hold>.arrival__stage,.intro-hold>.about-intro,.end-hold>.contact__inner,.proof-hold>.proof-scene) {position:sticky;top:84px}
+  .intro-hold,.opening-hold,.end-hold,.proof-hold {--distance:56svh}
+  .end-hold>.contact__inner,.intro-hold>.about-intro,.proof-scene {min-height:calc(100svh - 104px);align-content:center;justify-content:center}
+  .intro-hold {--distance:240svh}
+  .proof-hold,.end-hold {--distance:92svh}
+  .experience .scroll-run {--distance:330svh}
+  .learn-story,.stack-run {--distance:216svh}
+  html[data-motion=auto] .campus-track[data-pinned]::after {height:310svh}
+  html[data-motion=auto] #campus-vehicle-system .campus-track[data-pinned]::after {height:385svh}
+  html[data-motion=auto] .study-track[data-pin=true]::after {height:270svh}
+}
+@media(max-width:760px) {
+  .story-steps,.workflow .story-steps {font-size:.67rem;gap:.35rem .65rem;margin:.55rem 0}
+  .scroll-scene {min-height:calc(100svh - 82px)}
+  html[data-motion=auto] :is(.scroll-scene,.opening-hold>.arrival__stage,.intro-hold>.about-intro,.end-hold>.contact__inner,.proof-hold>.proof-scene) {top:64px}
+  .role.scroll-scene {display:flex;gap:.35rem}
+  .role.scroll-scene .role__example {width:100%;gap:.2rem}
+  .role.scroll-scene .role__drawing {width:min(56%,27svh)}
+  .role__notes>p {display:none}
+  .role.scroll-scene .role__drawing {max-width:100%}
+  .role__notes,.role__trace {font-size:.86rem}
+  .role__detail {min-height:0}
+  .role__notes h3 {margin:.4rem 0}
+  .stack-story .reading-skills {grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .stack-story .reading-skills section {padding-top:.35rem}
+  .stack-story .reading-skills li {font-size:.76rem}
+  .stack-story .reading-skills ul {margin:.3rem 0}
+  .workflow .case-desk {min-height:0}
+  .case-desk .desk-row {padding:.4rem 0;min-height:36px}
+  .case-desk .story-frame code {margin-top:.5rem;padding:.5rem}
+  .workflow .campus-controls {justify-content:space-between}
+  .workflow .campus-controls a {margin:0}
+}
+@media(prefers-reduced-motion:reduce),(max-height:359px),(max-width:760px) and (max-height:559px) {
+  .scroll-scene {min-height:auto}
+  .study-track[data-pin=true]::after,.campus-track[data-pinned]::after {display:none}
+  .study-track[data-pin=true] .study-layout,.campus-track[data-pinned] .project-stage {position:relative;top:0}
+}
+html .campus-track .workflow[data-static] {height:auto;grid-template-rows:auto clamp(180px,32svh,380px) auto}
+html[data-motion=paused] .scroll-scene {min-height:auto}
+@media(max-width:1100px), (max-height:700px) {
+  html[data-motion=auto] .learn-story .learning-doors {grid-template-columns:1fr;gap:.5rem}
+  html[data-motion=auto] .learn-story .scroll-scene:not([data-static]) .learning-doors>a {grid-area:1/1}
+  html[data-motion=auto] .learn-story .scroll-scene:not([data-static]) .learning-doors>a:not([aria-current]) {visibility:hidden}
+  html[data-theme] body .learn-story .learning-doors>a {min-height:0;padding:1.1rem;gap:.65rem}
+  .learn-story .learning-doors h3 {font-size:1.32rem;margin:0}
+  .learn-story .learning-doors p {font-size:.86rem;margin:0;line-height:1.5}
+  .learn-story .learning-doors strong {padding-top:.6rem}
+  .learn-caption {margin:.5rem 0 1.15rem}
+  .scroll-scene .section-heading {margin-bottom:.75rem}
+  .scroll-scene .section-heading__title {font-size:clamp(1.6rem,5vw,2.35rem);margin-block:.5rem}
+  .scroll-scene .section-heading__desc {font-size:.9rem;margin-top:.5rem}
+  .stack-story:not([data-static]) .reading-skills section:not(:has([data-lit=true])),
+  .stack-story:not([data-static]) .reading-skills [data-lit=false] {display:none}
+  .stack-story .reading-skills {grid-template-columns:1fr 1fr}
+  .stack-story .reading-skills h3 {font-size:1rem}
+  .case-layout .case-desk {min-height:0}
+  .scroll-scene .tool-example {margin:.4rem 0 .9rem;font-size:.91rem}
+  .trace-console {font-size:.83rem}
+  .trace-console pre {font-size:.69rem}
+}
+@media(max-width:760px) {
+  .intro-hold .about-intro {font-size:.9rem;gap:.6rem}
+  .intro-hold .about-intro p {margin:.55rem 0;line-height:1.5}
+  .intro-hold .about-intro h2 {font-size:1.7rem}
+  .intro-hold .about-intro .optional-exploration {margin:0}
+  .intro-hold .about-notes h3 {padding-top:.55rem}
+  .orbit-run .orbit-passage:not([data-static]) {align-items:flex-end;padding-bottom:clamp(1rem,6svh,4.5rem)}
+  .orbit-run .orbit-passage .arrival__stack {padding:1rem}
+  .orbit-run .arrival__technology-info {min-height:0}
+  .orbit-run .stack-example {font-size:.68rem}
+  .orbit-run .arrival__technology-info p {line-height:1.4}
+  .orbit-run .arrival__stack-heading p {display:none}
+  .campus-track .workflow .case-desk {min-height:0}
+  .study-track .study-frame figcaption {padding-right:1rem}
+}
+@media(max-height:670px) and (max-width:760px) {
+  .orbit-run .orbit-passage:not([data-static]) {padding-bottom:0}
+  .orbit-run .arrival__stack-heading {display:none}
+  .intro-hold .about-intro {font-size:.82rem}
+  .scroll-scene .section-heading__desc {font-size:.83rem}
+}
+@media(((min-width:761px) and (min-height:360px)) or (min-height:560px)) and (prefers-reduced-motion:no-preference) {
+  html[data-motion=auto] .scroll-scene:not([data-static])::after {content:"";position:absolute;bottom:4px;left:0;width:100%;height:2px;background:var(--color-accent);transform:scaleX(var(--progress,0));transform-origin:left}
+  html[data-motion=auto] .study-track[aria-busy] {min-height:calc(370svh - 84px)}
+}
+/* Reserve the reading distance even while the two data sections load. */
+@media(((min-width:761px) and (min-height:360px)) or (min-height:560px)) and (prefers-reduced-motion:no-preference) {
+  html[data-motion=auto] #api.deferred-section {min-height:375svh}
+  html[data-motion=auto] #github.deferred-section {min-height:200svh}
+}
+@media(max-width:380px){
+  .intro-hold .about-intro p {font-size:.84rem}
+  .intro-hold .about-intro h2 {margin-block:.65rem}
+}
+/* Reserve the tallest variation so a new step cannot move the illustration. */
+.story-variants {display:grid;grid-template-columns:minmax(0,1fr)}
+.story-variants>* {grid-area:1/1}
+.story-variants>[aria-hidden=true] {visibility:hidden;animation:none}
+.scroll-scene .learn-caption {min-height:2lh}
+.stack-story:not([data-static]) .reading-skills {align-content:start}
+@media(max-width:1100px),(max-height:700px) {
+  .stack-story:not([data-static]) .reading-skills {min-height:16rem;gap:.65rem}
+  @media(min-width:761px) {
+    .stack-story:not([data-static]) .reading-skills {grid-template-columns:repeat(3,minmax(0,1fr));min-height:13rem}
+  }
+  .stack-story .reading-skills li {padding-block:.3rem}
+  .stack-story .reading-skills h3 {margin-bottom:.35rem}
+}
+@media(((min-width:761px) and (min-height:360px)) or (min-height:560px)) and (max-height:730px) {
+  #api .scroll-scene .section-heading {margin-bottom:.55rem}
+  .trace-console {padding:.8rem 1rem}
+  .trace-console pre {line-height:1.4;margin-top:.6rem}
+  .trace-console .story-steps {margin:.25rem 0 .6rem}
+}
+.walk-art {min-width:0;pointer-events:none}
+.walk-career {height:min(46svh,32vw)}
+.walk-contact {height:min(11svh,16vw);width:100%}
+.branch-line {display:block;width:100%;max-height:14svh;margin-bottom:1rem}

@@ -3,7 +3,9 @@
   grid-template-columns: minmax(0,1fr);
   gap: var(--space-6);
 }
-.pp__play { min-width: 0; }
+.pp__play, .pp__title-text { min-width: 0; }
+.pp__title, .pp__side { overflow-wrap: anywhere; }
+.pp__meta .achip { white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
 
 .pp__crumbs {
   display: flex;
@@ -105,11 +107,13 @@
 
 .pp__side {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 
 .pp__cx {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-6);
   margin: 0 0 var(--space-3);
 }
@@ -247,7 +251,7 @@
 @media (max-width: 900px) {
   .pp__intro,
   .pp__learn {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

@@ -63,7 +63,7 @@ test("NAT keypad, calculator and submission save warning work together",()=>{
   expect(state().responses[paper.questions[10].id]).toBe("-2.5");
   fireEvent.click(screen.getByRole("button",{name:"Submit test now"}));
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-  expect(screen.getByRole("heading",{level:1})).toHaveTextContent("Your test, explained");
+  expect(screen.getByRole("heading",{level:1})).toHaveTextContent("Test results and solutions");
 });
 
 test("the final question can be saved and old attempts without visited metadata still load",()=>{

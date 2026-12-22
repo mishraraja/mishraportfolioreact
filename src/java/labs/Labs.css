@@ -99,7 +99,7 @@
   box-shadow: 0 8px 22px -12px var(--color-accent);
 }
 
-:is([data-theme="observatory"], [data-theme="solar"], [data-theme="supernova"], [data-theme="ocean"], [data-theme="forest"]) .lab-btn--primary {
+[data-theme="light"] .lab-btn--primary {
   color: #fff;
 }
 

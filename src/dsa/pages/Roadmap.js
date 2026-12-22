@@ -42,10 +42,9 @@ export function Roadmap() {
     <div className="learn">
       <header className="learn__head">
         <span className="arcade-eyebrow">🗺️ 8-Week Roadmap</span>
-        <h1 className="arcade-title">Eight weeks. Seventy-five problems. One at a time.</h1>
+        <h1 className="arcade-title">75 problems in eight weeks</h1>
         <p className="arcade-lede">
-          About an hour a day, in an order where every week makes the next one easier. Your progress fills in as you master problems, and the plan tells you
-          what's due for review.
+          Allow about an hour a day. Each week lists the problems to solve and the ones due for review.
         </p>
         <div className="roadmap__overall">
           <span>

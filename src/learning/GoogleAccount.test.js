@@ -3,7 +3,7 @@ import * as firebaseAuth from "firebase/auth";
 
 jest.mock("firebase/app", () => ({ getApps: () => [], initializeApp: jest.fn(() => ({})) }));
 jest.mock("firebase/auth", () => ({
-  getAuth: jest.fn(), onAuthStateChanged: jest.fn(), setPersistence: jest.fn(),
+  initializeAuth: jest.fn(), onAuthStateChanged: jest.fn(), browserPopupRedirectResolver: "popup",
   browserLocalPersistence: "local", GoogleAuthProvider: jest.fn(),
   signInWithPopup: jest.fn(), signOut: jest.fn(), deleteUser: jest.fn(),
   reauthenticateWithPopup: jest.fn(),
@@ -27,10 +27,9 @@ const visitor = { uid: "visitor", displayName: "Test visitor", email: "visitor@e
 beforeEach(() => {
   instance.currentUser = null;
   observers.clear();
-  firebaseAuth.getAuth.mockReturnValue(instance);
+  firebaseAuth.initializeAuth.mockReturnValue(instance);
   firebaseAuth.onAuthStateChanged.mockImplementation((auth, callback) => { observers.add(callback); callback(instance.currentUser); return () => observers.delete(callback); });
   firebaseAuth.GoogleAuthProvider.mockImplementation(() => ({ setCustomParameters }));
-  firebaseAuth.setPersistence.mockResolvedValue();
   firebaseAuth.signInWithPopup.mockImplementation(async () => {
     instance.currentUser = visitor;
     emitUser();
@@ -47,7 +46,8 @@ test("Google login survives reopening the browser and sign-out keeps guest progr
   await screen.findByRole("heading", { name: "Test visitor" });
   expect(screen.getByText("visitor@example.com")).toBeInTheDocument();
   expect(screen.queryByText(/Sign-in is optional|Google and Firebase|browser tab/)).not.toBeInTheDocument();
-  expect(firebaseAuth.setPersistence).toHaveBeenCalledWith(instance, "local");
+  expect(firebaseAuth.initializeAuth).toHaveBeenCalledWith(expect.anything(), { persistence: "local" });
+  expect(firebaseAuth.signInWithPopup).toHaveBeenCalledWith(instance, expect.anything(), "popup");
   expect(setCustomParameters).toHaveBeenCalledWith({ prompt: "select_account" });
   fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
   await screen.findByRole("button", { name: "Sign in with Google" });

@@ -3,7 +3,7 @@
     "id": "profile",
     "title": "About Raja",
     "href": "/#about",
-    "text": "Java backend developer working with Spring Boot, Spring Security, Hibernate/JPA, PostgreSQL, Kafka, and AWS. I work mainly on Java backend services. My day-to-day tools include Spring Boot, Spring Security, Hibernate/JPA, PostgreSQL, and MySQL. I also work with Kafka and AWS, and have built Angular features for web applications. I like following a feature from its API through the database and into production, then making it easier for the next person to maintain. Away from work, I read, travel, and play chess. Master of Computer Applications (MCA), Computer Science Education: 2018 – 2021 Interests: Reading, Traveling, Playing Chess"
+    "text": "Java backend developer working with Spring Boot, Spring Security, Hibernate/JPA, PostgreSQL, Kafka, and AWS. I’m Raja. I started with the patient screens for a lab booking app. Later, I built desktop tools for office staff and campus security guards. These days I work on Java and Spring Boot services for a higher education portal. Students use it to find universities, register and apply for admission. Master of Computer Applications (MCA), Computer Science Education: 2018 – 2021 Interests: Reading, Traveling, Playing Chess"
   },
   {
     "id": "skills",
@@ -33,19 +33,19 @@
     "id": "project:gov-education-portal",
     "title": "Higher Education Portal",
     "href": "/#projects",
-    "text": "A public portal for university information, student registration, and admissions in Jharkhand. University details and admission steps were spread across separate channels. The portal brings those services together online. I build and maintain the portal's Java and Spring Boot backend services. The site is live, and the work continues as its services change. Role: Software Developer Stack: Java, Spring Boot Mar 2022 – Present"
+    "text": "A public portal for university information, student registration, and admissions in Jharkhand. Students had to look in several places to find university details and application instructions. I maintain the Java and Spring Boot services behind registration and admissions. Role: Software Developer Stack: Java, Spring Boot Mar 2022 – Present"
   },
   {
     "id": "project:office-management-system",
     "title": "Office Management System",
     "href": "/#projects",
-    "text": "A desktop app for employee records, task assignments, documents, and meeting schedules. Office records, tasks, documents, and meetings were handled separately, making it hard to see their status in one place. I built the Java desktop app, including login and roles, employee records, task tracking, document storage, and meeting scheduling, with MySQL behind it. Role: Solo developer Stack: Java, Java Swing, JavaFX, MySQL Jan 2021 – May 2021"
+    "text": "A desktop app for employee records, task assignments, documents, and meeting schedules. Staff had to check separate records to see who owned a task and whether it was finished. I built the Java desktop app and its MySQL database. Staff sign in with different roles to manage records, assign tasks and schedule meetings. Role: Solo developer Stack: Java, Java Swing, JavaFX, MySQL Jan 2021 – May 2021"
   },
   {
     "id": "project:campus-vehicle-system",
     "title": "Campus Vehicle Entry & Exit System",
     "href": "/#projects",
-    "text": "A Java Swing app for recording vehicle entry and exit at a campus. Security staff needed to check campus permits and keep an entry and exit log. I built the app with Oracle storage, token issuance, permit checks, and entry and exit records. Role: Solo developer Stack: Java, Java Swing, Oracle Database Jan 2020 – Jun 2020"
+    "text": "A Java Swing app for recording vehicle entry and exit at a campus. Security staff needed to check campus permits and keep an entry and exit log. I built the permit check and visit log in Java Swing. A token links each entry to its exit in Oracle. Role: Solo developer Stack: Java, Java Swing, Oracle Database Jan 2020 – Jun 2020"
   },
   {
     "id": "project:pathology-web-app",
@@ -1084,6 +1084,66 @@
     "title": "GATE CS: General Aptitude",
     "href": "/gate/learn#aptitude",
     "text": "Additional exam preparation alongside the supplied CS syllabus. Supplementary preparation: verbal, quantitative, analytical and spatial reasoning. This is an additional track; the supplied PDF contains the ten CS sections only."
+  },
+  {
+    "id": "learning:code",
+    "title": "Java playground",
+    "href": "/learning/code",
+    "text": "Write and run Java in your browser. Try small coding challenges, supply your own input and check results against test cases."
+  },
+  {
+    "id": "learning:tutor",
+    "title": "Lesson tutor",
+    "href": "/learning/tutor",
+    "text": "Ask about a lesson, hear a short explanation in English, Hindi or Hinglish, and practise with a guided question."
+  },
+  {
+    "id": "learning:interview",
+    "title": "Mock interview",
+    "href": "/learning/interview",
+    "text": "Rehearse a Java, Spring Boot or system design interview under a time limit. Compare your answers against a scoring guide."
+  },
+  {
+    "id": "learning:assessment",
+    "title": "Skill checks",
+    "href": "/learning/assessment",
+    "text": "Practise Java, Spring Boot, AWS, algorithms and GATE CS with scored questions and explanations for each answer."
+  },
+  {
+    "id": "learning:analytics",
+    "title": "Practice analytics",
+    "href": "/learning/analytics",
+    "text": "Review accuracy, weak topics, interview scores and upcoming revision dates from your saved learning history."
+  },
+  {
+    "id": "system-design",
+    "title": "System design playground",
+    "href": "/java/system-design",
+    "text": "Simulate traffic, scale Spring Boot servers, route reads through Redis and PostgreSQL, and explore Kafka backlogs and network latency."
+  },
+  {
+    "id": "aws:compute",
+    "title": "AWS simulator · EC2 & routing",
+    "href": "/java/aws",
+    "text": "How does a request reach Spring Boot? Deploy two Java servers across Availability Zones and follow a request through an Application Load Balancer. Fail health check A Assume acceptingTraffic is an AtomicBoolean maintained by the application. Configure the target group to expect 200. A failed check is a signal, not an immediate shutdown. Browser ALB EC2 · A EC2 · B Orders DB"
+  },
+  {
+    "id": "aws:storage",
+    "title": "AWS simulator · IAM & S3",
+    "href": "/java/aws/storage",
+    "text": "Who can download a receipt? Trace a signed request from the AWS SDK for Java to an object in Amazon S3. Compare missing permissions with missing credentials. Remove read grant Here s3 is a reusable AWS SDK for Java 2.x S3Client. The method handles or declares IOException. Missing credentials can prevent signing before any S3 request is sent. Customer Java API IAM role Amazon S3 Receipt"
+  },
+  {
+    "id": "aws:database",
+    "title": "AWS simulator · RDS failover",
+    "href": "/java/aws/database",
+    "text": "What happens when the writer fails? Explore an Amazon RDS Multi-AZ DB instance with one standby and a Spring connection pool. Lose primary This method declares SQLException. A failed query is different from an empty result. Let connection errors reach the retry boundary instead of treating them as missing rows. Client Spring API Pool Primary Standby"
+  },
+  {
+    "id": "aws:queue",
+    "title": "AWS simulator · SQS workers",
+    "href": "/java/aws/queue",
+    "text": "Why did one order reach two workers? Use a standard Amazon SQS queue to decouple checkout from rewards processing. Explore visibility timeouts and duplicate deliveries. Slow worker A Assume applyOnce returns only after commit or confirmation of an earlier commit. If it throws, skip deletion. The receipt handle belongs to this receive operation and is separate from the business event ID. Orders SQS Worker A Worker B Ledger"
   },
   {
     "id": "java-simulator",

@@ -87,7 +87,7 @@ export function ListView({ panel }) {
   };
 
   return (
-    <div className="lvw-scroll">
+    <div className="lvw-scroll" tabIndex={0} role="group" aria-label="List visualization">
       <svg className="lvw" viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label={`Linked list with ${nodes.length} nodes`}>
         <defs>
           <marker id={"la" + uid} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">

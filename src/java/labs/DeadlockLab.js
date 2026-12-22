@@ -214,7 +214,7 @@ export function DeadlockLab({ complete }) {
             </span>
           ))}
         </div>
-        <pre className="lab-code">
+        <pre className="lab-code" tabIndex={0} role="group" aria-label="Java source">
           {program.map((ins, i) => {
             let cls = "";
             if (t.status === "done") cls = " is-done";

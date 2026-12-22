@@ -30,6 +30,7 @@ export default function Diagram({ scene, step, onPick, visible = true, repeat = 
     document.addEventListener("visibilitychange",sync);
     return ()=>document.removeEventListener("visibilitychange",sync);
   },[]);
+  const nodeIcons = scene.icons || symbols[scene.id];
   const [from,to] = step;
   const links = new Set([...scene.steps,...scene.normal,...scene.alternate].map(([a,b])=>[a,b].sort().join("-")));
   const [x,y] = points[from], [tx,ty] = points[to];
@@ -60,7 +61,7 @@ export default function Diagram({ scene, step, onPick, visible = true, repeat = 
         <ellipse className="orbit-focus" cy="17" rx="72" ry="42" stroke={color} strokeWidth="2" strokeDasharray="5 5" fill="none" opacity={active?1:0}/>
         <ellipse cy="28" rx="53" ry="25" fill="#070d23" opacity=".2"/>
         <g className="flow-body">
-        {symbols[scene.id][i]==="data" ? <g stroke="#18233c" strokeWidth="2.5" fill={color}>
+        {nodeIcons[i]==="data" ? <g stroke="#18233c" strokeWidth="2.5" fill={color}>
           <path d="M-45 -14V21A45 22 0 0 0 45 21V-14Z"/>
           <path d="M-45 -14V21A45 22 0 0 0 45 21V-14Z" fill="#172844" fillOpacity=".16"/>
           <path d="M-45 9A45 22 0 0 0 45 9M-45 -2A45 22 0 0 0 45 -2" fill="none"/>
@@ -72,7 +73,7 @@ export default function Diagram({ scene, step, onPick, visible = true, repeat = 
           <path d="M0 18L54 -10V20L0 49Z" fill="#172844" fillOpacity=".25"/>
           <path d="M-54 -10L0 -39L54 -10L0 18Z"/>
           <path d="M-54 -10L0 -39L54 -10L0 18Z" fill="white" fillOpacity=".32" stroke="none"/>
-          <path d={icons[symbols[scene.id][i]]} transform="translate(0 -10) scale(1 .8)" strokeWidth="3" strokeLinecap="round" fill="none"/>
+          <path d={icons[nodeIcons[i]]} transform="translate(0 -10) scale(1 .8)" strokeWidth="3" strokeLinecap="round" fill="none"/>
           <path d="M-43 6L-19 19M-43 13L-25 23" opacity=".65"/>
           <circle cx="39" cy="12" r="3.4" fill={active?"#fff":"#18233c"}/>
         </g>}

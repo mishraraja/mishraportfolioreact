@@ -13,7 +13,7 @@ describe("page shell", () => {
     localStorage.setItem("rm.portfolio.state.v1", JSON.stringify({ theme: "missing", unlocked: {}, seenThemes: 123, soundOn: "false" }));
     render(<App />);
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
-    expect(document.documentElement.getAttribute("data-theme")).toBe("cosmos");
+    expect(document.documentElement.getAttribute("data-mode")).toBe("system");
   });
 
   test("renders the hero headline", () => {
@@ -28,32 +28,32 @@ describe("page shell", () => {
 
   test("applies a theme to the document root", () => {
     render(<App />);
-    expect(document.documentElement.getAttribute("data-theme")).toBe("cosmos");
+    expect(document.documentElement.getAttribute("data-mode")).toBe("system");
   });
 
-  test("exposes the site controls toolbar", () => {
+  test("groups independently tabbable site controls", () => {
     render(<App />);
-    expect(screen.getByRole("toolbar", { name: /site controls/i })).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: /site controls/i })).toBeInTheDocument();
   });
 });
 
 describe("theme switching", () => {
-  test("unchosen defaults migrate to Cosmos", () => {
+  test("unchosen defaults use the system mode", () => {
     localStorage.setItem("rm.portfolio.state.v1", JSON.stringify({ theme: "nebula" }));
     render(<App />);
-    expect(document.documentElement).toHaveAttribute("data-theme", "cosmos");
+    expect(document.documentElement).toHaveAttribute("data-mode", "system");
   });
 
-  test.each(["cyberpunk", "observatory"])("a deliberate %s theme choice is preserved", (theme) => {
+  test.each([["cyberpunk","dark"], ["observatory","light"], ["forest","light"], ["circuit","dark"], ["deepfield","dark"], ["cosmos","dark"]])("a deliberate %s theme choice is preserved", (theme, expected) => {
     localStorage.setItem("rm.portfolio.state.v1", JSON.stringify({ theme, themeChosen: true, themePreferenceVersion: 2 }));
     render(<App />);
-    expect(document.documentElement).toHaveAttribute("data-theme", theme);
+    expect(document.documentElement).toHaveAttribute("data-theme", expected);
   });
 
   test("pressing T moves to the next theme", () => {
     render(<App />);
     fireEvent.keyDown(window, { key: "t" });
-    expect(document.documentElement.getAttribute("data-theme")).toBe("observatory");
+    expect(document.documentElement.getAttribute("data-mode")).toBe("dark");
   });
 
   test.each(["input", "textarea", "select"])("typing in a %s does not trigger the theme shortcut", (tag) => {
@@ -61,7 +61,7 @@ describe("theme switching", () => {
     const input = document.createElement(tag);
     document.body.appendChild(input);
     fireEvent.keyDown(input, { key: "t" });
-    expect(document.documentElement.getAttribute("data-theme")).toBe("cosmos");
+    expect(document.documentElement.getAttribute("data-mode")).toBe("system");
     document.body.removeChild(input);
   });
 });
@@ -72,13 +72,13 @@ describe("terminal", () => {
     fireEvent.keyDown(window, { key: "`" });
     const dialog = await screen.findByRole("dialog", { name: /interactive terminal/i }, { timeout: 3000 });
     expect(within(dialog).getByRole("heading", { name: "Raja Mishra" })).toBeInTheDocument();
-    expect(within(dialog).getByText("Cosmos")).toBeInTheDocument();
+    expect(within(dialog).getByText("System")).toBeInTheDocument();
     const input = within(dialog).getByLabelText("Terminal input");
-    fireEvent.change(input, { target: { value: "theme cyberpunk" } });
+    fireEvent.change(input, { target: { value: "theme dark" } });
     fireEvent.keyDown(input, { key: "Enter" });
-    expect(document.documentElement).toHaveAttribute("data-theme", "cyberpunk");
-    expect(within(dialog).getByText("Neon")).toBeInTheDocument();
-    expect(within(dialog).getByText("Theme set to cyberpunk.")).toBeInTheDocument();
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    expect(within(dialog).getByText("Dark")).toBeInTheDocument();
+    expect(within(dialog).getByText("Theme set to dark.")).toBeInTheDocument();
   });
 
   test("backtick opens the shell", async () => {
@@ -194,14 +194,14 @@ describe("routing", () => {
   test("the Backend Arcade loads on its own route", async () => {
     window.history.pushState({}, "", "/java");
     render(<App />);
-    expect(await screen.findByRole("heading", { name: /java backend,.*one step at a time/i }, { timeout: 8000 })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /java and spring boot/i }, { timeout: 8000 })).toBeInTheDocument();
     window.history.pushState({}, "", "/");
   }, 15000);
 
   test("the DSA Arcade loads on its own route", async () => {
     window.history.pushState({}, "", "/dsa");
     render(<App />);
-    expect(await screen.findByText(/every one of them playable/i, {}, { timeout: 8000 })).toBeInTheDocument();
+    expect(await screen.findByText(/75 coding interview problems/i, {}, { timeout: 8000 })).toBeInTheDocument();
     window.history.pushState({}, "", "/");
   }, 15000);
 });

@@ -16,7 +16,7 @@ export function GraphView({ panel }) {
   const directedKeys = new Set(edges.filter((e) => e.directed).map((e) => e.a + ">" + e.b));
 
   return (
-    <div className="gw-scroll">
+    <div className="gw-scroll" tabIndex={0} role="group" aria-label="Graph visualization">
       <svg className="gw" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Graph with ${nodes.length} nodes and ${edges.length} edges`}>
         <defs>
           <marker id={"ga" + uid} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">

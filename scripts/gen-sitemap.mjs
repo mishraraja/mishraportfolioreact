@@ -47,9 +47,16 @@ const ROUTES = [
   ...JSON.parse(await readFile(resolve(__dirname, "../src/studio/scenes.json"), "utf8")).map(scene => ({
     path: "/" + scene.area + "/visual/" + scene.id, priority: "0.7", changefreq: "monthly", label: scene.title, description: scene.summary
   })),
+  ...JSON.parse(await readFile(resolve(__dirname, "../src/learning/study/tools.json"), "utf8")).map(tool => ({
+    path: "/learning/" + tool.slug, label: tool.title, description: tool.description, priority: "0.8", changefreq: "monthly"
+  })),
   { path: "/learning", priority: "0.7", changefreq: "monthly" },
   { path: "/engineering", priority: "0.7", changefreq: "monthly" },
+  { path: "/java/system-design", priority: "0.8", changefreq: "monthly", label: "System Design Playground", description: "Simulate a Spring Boot service under load. Change caching, replicas and network delay to explore outages, database capacity and Kafka backlogs." },
   { path: "/java/guide", priority: "0.8", changefreq: "monthly" },
+  ...JSON.parse(await readFile(resolve(JAVA, "aws/lessons.json"), "utf8")).map(item => ({
+    path:item.href, label:"AWS simulator · "+item.title, description:item.summary, priority:"0.7", changefreq:"monthly"
+  })),
   { path: "/java/simulator", priority: "0.8", changefreq: "monthly", label: "Java & Spring Boot Simulator", description: "Understand Java runtime, Spring startup, HTTP requests and transactions with step-by-step simulations and focused backend labs." },
   { path: "/", priority: "1.0", changefreq: "weekly" },
   { path: "/dsa", priority: "0.9", changefreq: "weekly" },
@@ -315,6 +322,26 @@ function replaceMeta(html, attribute, key, content) {
   return html.replace(selector, `<meta ${attribute}="${key}" content="${escapeHtml(content)}" />`);
 }
 
+// Start the simulator's static dependencies alongside the application shell.
+// Dynamic imports (chapter labs and other arcades) remain on demand.
+async function simulatorHints() {
+  const vite = JSON.parse(await readFile(resolve(BUILD, ".vite/manifest.json"), "utf8"));
+  const visited = new Set();
+  const hints = new Set();
+  function visit(key) {
+    if (visited.has(key)) return;
+    visited.add(key);
+    const chunk = vite[key];
+    for (const dependency of chunk.imports || []) visit(dependency);
+    hints.add('<link rel="modulepreload" crossorigin href="/' + chunk.file + '" />');
+    for (const file of chunk.css || []) hints.add('<link rel="preload" as="style" crossorigin href="/' + file + '" />');
+  }
+  visit("index.html");
+  hints.clear();
+  visit("src/java/simulator/Simulator.js");
+  return [...hints].join("\n");
+}
+
 async function writeRouteDocuments(routes) {
   // Remove our prior fallback when `npm run sitemap` is used on an existing
   // build. Otherwise every regenerated route would inherit homepage content.
@@ -366,6 +393,7 @@ async function writeRouteDocuments(routes) {
     html = replaceMeta(html, "property", "og:description", description);
     html = replaceMeta(html, "name", "twitter:title", title);
     html = replaceMeta(html, "name", "twitter:description", description);
+    if (route.path === "/java/simulator") html = html.replace("</head>", (await simulatorHints()) + "\n</head>");
     html = withFallback(html, fallback);
 
     const output = resolve(BUILD, route.path.slice(1) + ".html");

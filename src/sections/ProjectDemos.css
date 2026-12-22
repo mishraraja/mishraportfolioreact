@@ -1,0 +1,12 @@
+.scene-sky {grid-area:2/1;position:relative;min-height:0;overflow:hidden;pointer-events:none;container-type:size}
+.sun-disc,.moon-disc {position:absolute;top:3%;right:17%;width:clamp(26px,min(10vw,17cqh),100px);aspect-ratio:1;border-radius:50%}
+.sun-disc {background:#ffcd68;box-shadow:0 0 0 10px #fff3b638,0 0 50px 18px #fff2b9b3}
+.night-stars,.moon-disc {display:none}
+[data-theme=dark] .sky-birds,[data-theme=dark] .sun-disc {display:none}
+[data-theme=dark] .moon-disc {display:block;background:#fff4cc;mask-image:radial-gradient(circle at 73% 31%,transparent 43%,black 44%)}
+[data-theme=dark] .night-stars {display:block;position:absolute;inset:0;background-image:radial-gradient(circle at 20% 15%,#fff 1.3px,transparent 2px),radial-gradient(circle at 62% 74%,#d2eeff 1px,transparent 1.6px),radial-gradient(circle at 85% 42%,#fff 1.1px,transparent 2px);background-size:111px 93px,73px 117px,177px 87px}
+.project-stage {--window-light:#b5d6e1;--arch-glass:#375269}
+[data-theme=dark] .project-stage {--window-light:#f5ce84;--arch-glass:#ffcf89}
+[data-theme=dark] .city-silhouette {filter:brightness(.78)}
+.campus-track .office-demo {background:linear-gradient(#f6e5cc,#ffce97)}
+.campus-track .appointment-demo {background:linear-gradient(#d0f2ed,#e4f1fa)}

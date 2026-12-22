@@ -12,12 +12,12 @@ let service;
 export async function authService() {
   if (!service) service = Promise.all([import("firebase/app"), import("firebase/auth")]).then(async ([app, auth]) => {
     const instance = app.getApps().length ? app.getApp() : app.initializeApp(config);
-    const account = auth.getAuth(instance);
+    // Restore accounts immediately. Only open the provider iframe for popup actions.
+    const account = auth.initializeAuth(instance, { persistence: auth.browserLocalPersistence });
     if (process.env.REACT_APP_FIREBASE_EMULATORS === "true") {
       if (!["127.0.0.1", "localhost"].includes(window.location.hostname)) throw new Error("Emulators require localhost");
       auth.connectAuthEmulator(account, "http://127.0.0.1:9199", { disableWarnings: true });
     }
-    await auth.setPersistence(account, auth.browserLocalPersistence);
     return { ...auth, instance: account };
   }).catch((error) => { service = null; throw error; });
   return service;

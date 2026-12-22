@@ -48,10 +48,9 @@ export function Patterns() {
     <div className="learn">
       <header className="learn__head">
         <span className="arcade-eyebrow">🧠 Pattern Playbook</span>
-        <h1 className="arcade-title">Stop memorising problems. Recognise patterns.</h1>
+        <h1 className="arcade-title">How to recognise patterns</h1>
         <p className="arcade-lede">
-          There are thousands of interview questions but only a couple of dozen ideas behind them. Learn to spot the signals in a problem statement, and you'll
-          know which tool to reach for before you've written a line.
+          A sorted array might suggest two pointers or binary search. The question is what you need to find. Compare the examples below to see when each approach fits.
         </p>
       </header>
 
@@ -60,7 +59,7 @@ export function Patterns() {
           The signal decoder
         </h2>
         <p className="arcade-section__sub">Read the problem, find the phrase, reach for the pattern.</p>
-        <div className="ltable-wrap">
+        <div className="ltable-wrap" tabIndex={0} role="group" aria-label="Pattern guide">
           <table className="ltable">
             <thead>
               <tr>

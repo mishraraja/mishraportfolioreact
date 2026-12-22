@@ -1,0 +1,63 @@
+.orbit-passage {display:flex;align-items:center;position:relative;z-index:1;min-height:56svh;padding:1.5rem 0 5rem}
+.orbit-passage .arrival__stack {width:42%;display:block}
+.orbit-passage .arrival__stack-heading {margin-bottom:1.25rem}
+.orbit-passage .arrival__stack-heading p {display:block;font-size:clamp(1.2rem,2vw,2rem);line-height:1.2}
+.orbit-passage .arrival__technology-picker button {min-height:44px}
+.orbit-passage .arrival__technology-info h2 span {margin-left:.35rem}
+.orbit-passage .arrival__technology-info p {font-size:.92rem}
+.walkthrough {position:relative;background:var(--color-bg);padding-block:2rem}
+.about .optional-exploration {margin:1.4rem 0}
+.tool-switch {display:flex;gap:.5rem;flex-wrap:wrap}
+.tool-example {max-width:64ch;margin:1rem 0 2rem;line-height:1.65;color:var(--color-fg-muted)}
+.reading-skills section {border-top:2px solid var(--color-accent-border);padding-top:1.2rem}
+@media(prefers-reduced-motion:no-preference) {
+  html[data-motion=auto] .cosmos--home .cosmos-solar {transition:opacity .45s ease}
+  @supports(animation-timeline:scroll()) {
+    html[data-motion=auto] #home::before {
+      content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:100;
+      transform-origin:left;background:linear-gradient(90deg,var(--color-accent),var(--color-accent-3));
+      animation:page-distance linear both;animation-timeline:scroll(root);
+      pointer-events:none
+    }
+    html[data-motion=auto] :is(.learning-doors>a,.reading-skills section,.gh__repo) {
+      animation:section-entry linear both;animation-timeline:view();animation-range:entry 0% entry 85%
+    }
+  }
+}
+@keyframes page-distance {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes section-entry {from{translate:0 18px;opacity:.65}to{translate:0 0;opacity:1}}
+@media(max-width:700px) {
+  .orbit-passage {padding:1rem 0;min-height:0}
+  .orbit-passage .arrival__stack {width:100%}
+  .orbit-passage .arrival__stack-heading {margin-bottom:.5rem}
+  .orbit-passage .arrival__technology-info {min-height:0}
+  .orbit-passage .arrival__technology-info p {font-size:.86rem}
+  .tool-switch button {flex:1 0 42%}
+  .arrival__reading .arrival__paths {padding-inline:0}
+}
+html[data-focus=true] .orbit-passage .arrival__stack {width:100%}
+html[data-focus=true] .orbit-passage {min-height:0;padding-bottom:0}
+
+
+/* Keep the reading column clear as the orbital stage leaves the viewport. */
+.cosmos-orbits.cosmos--home {transition:opacity .35s ease}
+.cosmos-orbits.cosmos--home[data-past=true] {opacity:.15}
+.cosmos-orbits[data-past=true] .cosmos-solar__paths ellipse {opacity:.95;stroke:var(--color-accent-strong);stroke-width:2}
+.orbit-passage .orbit-drag {inset:0 0 0 42%}
+.orbit-passage .arrival__stack {position:relative;z-index:1}
+.orbit-steps button {padding:.3rem .15rem;color:inherit;font:inherit;min-height:32px;cursor:pointer}
+.orbit-steps li {padding:0}
+@media(max-width:760px) {
+  .orbit-passage .orbit-drag {inset:0 0 43%}
+  .cosmos-orbits.cosmos--home[data-past=true] {opacity:.095}
+  .orbit-run .orbit-passage[data-static] {padding-top:calc(var(--sky-height,220px) + 1rem)}
+  .orbit-run .orbit-passage .arrival__stack {width:100%}
+}
+html[data-theme] .arrival__reading .arrival__paths>a {padding:1.35rem}
+@media(max-width:700px) {
+  .arrival .arrival__scene-index {display:none}
+}
+@media(prefers-reduced-motion:reduce) {.orbit-passage{min-height:0;padding-bottom:1rem}}
+[data-motion=paused] .orbit-passage{min-height:0;padding-bottom:1rem}
+#walkthrough,#projects,#experience,#about {scroll-margin-top:80px}
+.stack-example {display:block;border-left:2px solid var(--color-accent-strong);padding:.55rem .85rem;margin-top:.65rem;font:500 .77rem/1.6 var(--font-mono);overflow-wrap:anywhere;color:var(--color-accent-strong)}

@@ -15,7 +15,7 @@ export function GridView({ panel }) {
   const cLabels = colLabels || Array.from({ length: cols }, (_, i) => i);
 
   return (
-    <div className="gv-scroll">
+    <div className="gv-scroll" tabIndex={0} role="group" aria-label="Grid visualization">
       <div className="gv" style={{ gridTemplateColumns: `auto repeat(${cols}, ${size}px)`, "--gsize": size + "px" }}>
         <span className="gv__corner" aria-hidden="true" />
         {cLabels.map((label, j) => (

@@ -13,13 +13,12 @@ export function useAccountActions() {
       if (!authConfigured) throw new Error("unavailable");
       const auth = await authService();
       if (action === "signIn") {
-        await auth.setPersistence(auth.instance, auth.browserLocalPersistence);
         const provider = new auth.GoogleAuthProvider();
         provider.setCustomParameters({ prompt: "select_account" });
-        await auth.signInWithPopup(auth.instance, provider);
+        await auth.signInWithPopup(auth.instance, provider, auth.browserPopupRedirectResolver);
       } else if (action === "delete") {
         const user = auth.instance.currentUser;
-        await auth.reauthenticateWithPopup(user, new auth.GoogleAuthProvider());
+        await auth.reauthenticateWithPopup(user, new auth.GoogleAuthProvider(), auth.browserPopupRedirectResolver);
         const { cloudProgressService } = await import("./cloudProgress");
         const cloud = await cloudProgressService();
         await cloud.remove(user.uid);

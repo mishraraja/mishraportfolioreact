@@ -5,16 +5,15 @@ import { getAchievement } from "../lib/achievements";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { activityStats, previousDay } from "./activity";
-import { defaultActivity, getProgress, useLearningRevision } from "./progressStore";
+import { defaultActivity, useProgressValue } from "./progressStore";
 import "./StreakIndicator.css";
 
 export default function StreakIndicator() {
-  useLearningRevision();
   const [now, setNow] = useState(Date.now);
   const [open, setOpen] = useState(false);
   const root = useRef(null);
   const trigger = useRef(null);
-  const activity = getProgress("activity") || defaultActivity();
+  const activity = useProgressValue("activity") || defaultActivity();
   const { unlocked } = useExperience();
   const notice = useLatestNotice();
   const latest = getAchievement(Array.from(unlocked).at(-1));

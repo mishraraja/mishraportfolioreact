@@ -1,93 +1,45 @@
+import { useReadingLine } from "../hooks/usePassage";
+import { WalkArt, followRoute } from "./WalkArt";
+import { useScrollStory } from "../hooks/useScrollStory";
+import { lazy, Suspense } from "react";
 import { profile } from "../data/profile";
-import { Reveal } from "../components/ui/Reveal";
 import { EngineeringAtlas } from "../components/orbital/EngineeringAtlas";
-import { useExperience } from "../context/ExperienceContext";
-import { sfx } from "../lib/sound";
 import "./About.css";
 
-/**
- * Hobbies are not decoration here. Each one does something: chess opens a real
- * puzzle, and the others respond rather than sitting there as static text.
- */
-function HobbyChip({ hobby }) {
-  const { setChessOpen } = useExperience();
-  const isChess = hobby.toLowerCase().includes("chess");
+const ChessStudy = lazy(()=>import("./ChessStudy"));
 
-  const reactions = {
-    Reading: "I enjoy reading about software and distributed systems.",
-    Traveling: "Window seat, every time.",
-  };
-
-  if (isChess) {
-    return (
-      <button
-        type="button"
-        className="tag tag--interactive tag--chess"
-        onClick={() => {
-          setChessOpen(true);
-          sfx.open();
-        }}
-        onPointerEnter={sfx.hover}
-        title="Play a random chess puzzle"
-      >
-        <span aria-hidden="true" className="tag__glyph">
-          {"♞"}
-        </span>
-        {hobby}
-        <span className="tag__cta">play</span>
-      </button>
-    );
-  }
-
-  return (
-    <span className="tag tag--interactive" title={reactions[hobby] || ""}>
-      {hobby}
-    </span>
-  );
-}
+const career = [
+  ["2017", "Lab appointments", "I started with the booking screens for a pathology lab. Patients could choose an appointment and look up results from earlier visits."],
+  ["2020 / 2021", "Desktop applications", "I built a campus gate log in Java Swing, then an office app for assigning tasks and recording meeting notes."],
+  ["2022 onwards", "University admissions", profile.bio[1]]
+];
 
 export function About() {
-  return (
-    <section id="about" className="about section">
-      <div className="container about__grid">
-        <Reveal as="div" className="about__label-col">
-          <span className="eyebrow">
-            <span className="section-heading__index">01</span>About
-          </span>
-        </Reveal>
-
-        <div className="about__content-col">
-          <Reveal>
-            <h2 className="about__statement">Java services, databases, and the web apps around them.</h2>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <p className="about__body text-muted">{profile.bio[0]}</p>
-            <p className="about__body text-muted">{profile.bio[1]}</p>
-          </Reveal>
-
-          <details className="optional-exploration"><summary>Explore how my engineering skills connect</summary><EngineeringAtlas /></details>
-
-          <Reveal delay={0.15} className="about__hobbies">
-            <span className="about__hobbies-label text-muted">Outside of engineering</span>
-            <div className="about__hobbies-list">
-              {profile.hobbies.map((hobby) => (
-                <HobbyChip key={hobby} hobby={hobby} />
-              ))}
-            </div>
-          </Reveal>
-
-          {profile.education ? (
-            <Reveal delay={0.2} className="about__hobbies">
-              <span className="about__hobbies-label text-muted">Education</span>
-              <p>
-                {profile.education.degree}{" "}
-                <span className="text-muted">· {profile.education.period}</span>
-              </p>
-            </Reveal>
-          ) : null}
+  const readingLine = useReadingLine();
+  const {ref,step}=useScrollStory(3,followRoute);
+  return <section id="about" className="about section">
+    <div className="container">
+      <div className="intro-hold"><div className="about-intro" ref={ref} data-step={step}>
+        <div>
+          <span className="eyebrow">01 / About Raja</span>
+          <h2>How I got into backend work</h2>
+          <div className="story-variants">{career.map(([year,title,detail],i)=>
+            <div key={year} className="story-frame" aria-hidden={step!==i}>
+              <span className="career-date">{year}</span><h3>{title}</h3><p>{detail}</p>
+            </div>)}</div>
+          <ol className="story-transcript">{career.slice(0,-1).map(([year,title,text])=>
+            <li key={year}><strong>{year} / {title}</strong> {text}</li>)}</ol>
         </div>
-      </div>
-    </section>
-  );
+        <WalkArt kind="career" step={step}/>
+      </div></div>
+        <div className="about-notes" ref={readingLine}>
+          <h3>Education</h3>
+          <p>{profile.education.degree} · {profile.education.period}</p>
+          <h3>Outside work</h3>
+          <p>I like reading, travelling and playing chess. Here’s a position from a Lichess puzzle.</p>
+          <details className="optional-exploration"><summary>My technical skills</summary><EngineeringAtlas /></details>
+        </div>
+      <Suspense fallback={<div className="study-track" aria-busy="true">Loading chess position…</div>}><ChessStudy /></Suspense>
+    </div>
+  </section>;
 }

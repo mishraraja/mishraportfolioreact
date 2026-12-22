@@ -4,37 +4,11 @@ import { useExperience } from "../context/ExperienceContext";
 import { sfx } from "../lib/sound";
 import "./ControlDock.css";
 
-function IconSound({ on }) {
-  return (
-    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M11 5 6 9H3v6h3l5 4V5z" />
-      {on ? (
-        <>
-          <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-          <path d="M18.5 5.5a9 9 0 0 1 0 13" />
-        </>
-      ) : (
-        <path d="M22 9l-6 6M16 9l6 6" />
-      )}
-    </svg>
-  );
-}
-
 function IconTerminal() {
   return (
     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
       <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
       <path d="M7 9.5l3 2.5-3 2.5M12.5 15h4.5" />
-    </svg>
-  );
-}
-
-function IconTrophy() {
-  return (
-    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M7 4h10v5a5 5 0 0 1-10 0V4z" />
-      <path d="M7 6H4.5v1A3.5 3.5 0 0 0 8 10.5M17 6h2.5v1a3.5 3.5 0 0 1-3.5 3.5" />
-      <path d="M12 14v3M9 20h6M10 17h4v3h-4z" />
     </svg>
   );
 }
@@ -56,8 +30,8 @@ function IconPalette() {
  */
 export function ControlDock({ onAction }) {
   const {
-    themes, theme, setTheme, soundOn, toggleSound,
-    setTerminalOpen, setTrophyOpen, unlockedCount, total, motionPaused, toggleMotion,
+    themes, theme, setTheme, reading, setReading, soundOn, toggleSound,
+    setTerminalOpen, motionPaused, toggleMotion,
   } = useExperience();
 
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -69,15 +43,16 @@ export function ControlDock({ onAction }) {
     function onKey(event) {
       if (event.key === "Escape") { setPaletteOpen(false); paletteButton.current?.focus(); }
     }
+    document.addEventListener("focusin", outside);
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", onKey);
-    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", onKey); };
+    return () => { document.removeEventListener("focusin", outside); document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", onKey); };
   }, [paletteOpen]);
-  const pct = Math.round((unlockedCount / total) * 100);
+
 
   return (
-    <div className="dock" role="toolbar" aria-label="Site controls">
-      {/* Theme picker */}
+    <div className="dock" role="group" aria-label="Site controls">
+      {!onAction && <>
       <div className="dock__group" ref={paletteGroup}>
         <button
           ref={paletteButton}
@@ -89,8 +64,8 @@ export function ControlDock({ onAction }) {
           }}
           onPointerEnter={sfx.hover}
           aria-expanded={paletteOpen}
-          aria-label="Change colour theme"
-          data-tip="Theme"
+          aria-label="Change colour theme" aria-description="Includes accessibility and sound settings"
+          data-tip="Appearance & accessibility"
         >
           <IconPalette />
         </button>
@@ -98,7 +73,7 @@ export function ControlDock({ onAction }) {
         <AnimatePresence>
           {paletteOpen ? (
             <motion.div
-              className="dock__palette"
+              className="dock__palette" role="group" aria-label="Themes and accessibility"
               initial={{ opacity: 0, x: 10, scale: 0.95 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: 10, scale: 0.95 }}
@@ -110,17 +85,22 @@ export function ControlDock({ onAction }) {
                   key={t.id}
                   type="button"
                   className={"dock__swatch " + (theme === t.id ? "dock__swatch--on" : "")}
-                  style={{ "--swatch": t.swatch, "--swatch-bg": t.background }}
                   onClick={() => setTheme(t.id)}
                   onPointerEnter={sfx.hover}
                   aria-label={"Theme: " + t.label}
                   aria-pressed={theme === t.id}
                 >
-                  <span className="dock__swatch-dot" aria-hidden="true" />
+                  <span className={"preview preview-" + t.id} aria-hidden="true" />
                   <span className="dock__swatch-label">{t.label}<small>{t.description}</small></span>
+                  {theme === t.id && <span aria-hidden="true">{"\u2713"}</span>}
                 </button>
               ))}
-              <p className="dock__palette-hint">Press T to cycle</p>
+              <details className="reading-settings"><summary>Accessibility</summary>
+                {Object.entries({size:"Text size", spacing:"Line spacing"}).map(([key, label]) => <label key={key}>{label}<select value={reading[key]} onChange={e => setReading({...reading, [key]: e.target.value})}>
+                  <option value="normal">Default</option><option value="large">Large</option><option value="larger">Larger</option></select></label>)}
+                {Object.entries({contrast:"High contrast", cues:"Extra visual cues", readable:"Easy reading font", focus:"Focus mode"}).map(([key, label]) => <label key={key}>{label}<input type="checkbox" checked={reading[key]} onChange={() => setReading({...reading, [key]: !reading[key]})} /></label>)}
+                <label>Sound effects<input type="checkbox" checked={soundOn} onChange={toggleSound} /></label>
+              </details>
             </motion.div>
           ) : null}
         </AnimatePresence>
@@ -135,17 +115,7 @@ export function ControlDock({ onAction }) {
         </svg>
       </button>
 
-      <button
-        type="button"
-        className={"dock__btn " + (soundOn ? "dock__btn--active" : "")}
-        onClick={toggleSound}
-        onPointerEnter={sfx.hover}
-        aria-pressed={soundOn}
-        aria-label={soundOn ? "Turn sound off" : "Turn sound on"}
-        data-tip={soundOn ? "Sound on" : "Sound off"}
-      >
-        <IconSound on={soundOn} />
-      </button>
+      </>}
 
       <button
         type="button"
@@ -160,34 +130,10 @@ export function ControlDock({ onAction }) {
         aria-label="Open terminal"
         data-tip="Terminal ( ` )"
       >
-        <IconTerminal />
+        <IconTerminal />{onAction && <span>Terminal</span>}
       </button>
 
-      <button
-        type="button"
-        className="dock__btn dock__btn--trophy"
-        onClick={() => {
-          onAction?.();
-          setTrophyOpen(true);
-          sfx.open();
-        }}
-        onPointerEnter={sfx.hover}
-        aria-label={"Secrets found: " + unlockedCount + " of " + total}
-        data-tip="Secrets"
-      >
-        <IconTrophy />
-        {unlockedCount > 0 ? <span className="dock__badge">{unlockedCount}</span> : null}
-        <svg className="dock__ring" viewBox="0 0 40 40" aria-hidden="true">
-          <circle className="dock__ring-track" cx="20" cy="20" r="18" />
-          <circle
-            className="dock__ring-fill"
-            cx="20"
-            cy="20"
-            r="18"
-            style={{ strokeDasharray: 113, strokeDashoffset: 113 - (113 * pct) / 100 }}
-          />
-        </svg>
-      </button>
+
     </div>
   );
 }

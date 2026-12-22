@@ -11,6 +11,19 @@ if (new Set(locations).size !== locations.length) throw new Error("Sitemap conta
 const titles = new Set();
 const descriptions = new Set();
 const routePaths = new Set(locations.map((location) => new URL(location).pathname));
+for (const file of ["src/chat/site-index.json", "src/search/extras.json"]) {
+  const ids = new Set();
+  const entries = JSON.parse(await readFile(file, "utf8"));
+  for (const { id, title, href, text } of entries) {
+    const url = new URL(href, CANONICAL_SITE_URL);
+    if (!id || ids.has(id) || !title?.trim() || !text?.trim() ||
+        url.origin !== CANONICAL_SITE_URL || !routePaths.has(url.pathname)) {
+      throw new Error("Invalid or duplicate content in " + file + ": " + id + " " + href);
+    }
+    ids.add(id);
+  }
+  if (!entries.some(item => item.href === "/java/system-design")) throw new Error("Playground missing in " + file);
+}
 const checkedAssets = new Set();
 for (const location of locations) {
   const url = new URL(location);

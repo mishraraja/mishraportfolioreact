@@ -4,8 +4,10 @@ import { useTitle } from "../dsa/useTitle";
 import { createBackup, parseBackup, restoreBackup, readProgress, recommendations, MAX_BACKUP_BYTES } from "./storage";
 import { prepareOffline, removeOffline, hasOfflineCopy } from "./offline";
 import GoogleAccount from "./GoogleAccount";
+import { StudyNav } from "./study/StudyUI";
 import ProgressOverview from "./ProgressOverview";
-import { useLearningRevision } from "./progressStore";
+import Plan from "./study/DailyPlan";
+import { progressOwner, useLearningRevision } from "./progressStore";
 import "./Learning.css";
 
 const titleOf = (slug) => slug.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
@@ -59,7 +61,9 @@ export default function Learning() {
   }
   return (
     <div className="learning-page container" data-revision={revision}>
-      <header><span className="eyebrow">Learning tools</span><h1>Progress and revision</h1><p>Pick up where you left off, revisit tricky topics, and plan your next practice session.</p></header>
+      <header><span className="eyebrow">Learning tools</span><h1>Progress and revision</h1><p>Your recent lessons and questions due for review.</p></header>
+      <StudyNav />
+      <Plan key={progressOwner()} />
       <nav className="learning-actions" aria-label="Learning shortcuts"><Link to="/gate">GATE CS Arcade</Link><Link to="/dsa">DSA problems</Link><Link to="/java">Java topics</Link><Link to="/java/guide">How Java projects work</Link><Link to="/engineering">How this site is built</Link></nav>
       <ProgressOverview />
       <section className="learning-card" aria-labelledby="review-title">

@@ -197,6 +197,8 @@ export function Player({ problem, onFinish, onPredict }) {
 
   function onKeyDown(e) {
     const tag = e.target.tagName;
+    // Leave arrow keys to the browser when the diagram itself needs scrolling.
+    if (e.target.matches('[role="group"][tabindex="0"]') && e.target.scrollWidth > e.target.clientWidth) return;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (e.key === "ArrowRight") {
       e.preventDefault();

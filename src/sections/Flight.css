@@ -1,0 +1,36 @@
+.sky-birds {
+  position:absolute; width:clamp(94px,min(24cqw,58cqh),225px);
+  left:7%;top:1%;overflow:visible;
+  translate:calc(var(--progress,0) * 12cqw) 0;
+}
+.sky-birds .far-wing {fill:#506778}
+.sky-birds .wing {transform-origin:0 0}
+.office-demo {--flight-delay:-5s}
+.gate-demo {--flight-delay:-8s}
+.appointment-demo {--flight-delay:-2s}
+@keyframes fly-across {
+  from {transform:translateX(calc(-100% - 22cqw))}
+  to {transform:translateX(100cqw)}
+}
+@keyframes glide {
+  0%,100% {transform:translateY(0) rotate(2deg)}
+  45% {transform:translateY(-8px) rotate(-5deg)}
+  74% {transform:translateY(4px) rotate(3deg)}
+}
+@keyframes near-stroke {
+  0%,56%,82%,100% {transform:rotate(10deg)}
+  69%,94% {transform:rotate(-56deg)}
+}
+@keyframes far-stroke {
+  0%,56%,82%,100% {transform:rotate(-8deg)}
+  69%,94% {transform:rotate(49deg)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html[data-motion=auto] .sky-birds {animation:fly-across 17s linear var(--flight-delay,-6s) infinite}
+  html[data-motion=auto] .glider {animation:glide 4.7s ease-in-out var(--beat) infinite}
+  html[data-motion=auto] .near-wing {animation:near-stroke 3.6s ease-in-out var(--beat) infinite}
+  html[data-motion=auto] .far-wing {animation:far-stroke 3.6s ease-in-out var(--beat) infinite}
+  html[data-motion=auto] .project-stage:not([data-visible]) :is(.sky-birds,.glider,.wing) {animation-play-state:paused}
+}
+.scene-sky :is(.sun-disc,.moon-disc) {transform:translate(calc(var(--progress,0)*-7cqw),calc(var(--progress,0)*9cqh))}
+.night-stars {transform:translateX(calc(var(--progress,0)*4cqw));left:-5%}

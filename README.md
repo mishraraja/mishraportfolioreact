@@ -94,14 +94,14 @@ No environment variables are required to start the app. Optional script settings
 
 ### A calmer layout and a clear starting point
 
-Cosmos is the default on first paint. The appearance picker also offers Light,
-Normal (warm paper), Dark (charcoal), Extra dark, Neon, Rose, Ocean and Forest.
-Explicit choices persist, including Light. Unchosen defaults fall back to Cosmos.
-The JVM core, technology bodies and orbit paths remain visible in every palette
-and when motion is paused. Comet trails stop for paused/reduced motion and hidden
-tabs. See [design priorities](AGENTS.md) before changing the layout.
+Cosmos opens with the technology solar system. Apple Minimal uses a light tile layout,
+Developer OS uses a code workspace, Blueprint draws a request diagram and Japanese Zen
+shows a mountain landscape. The palette button also opens accessibility controls
+for text size, line spacing, contrast, extra cues, reading font, focus and motion.
+Choices persist on the device. Pausing Cosmos keeps the bodies and orbits visible.
+See [design priorities](AGENTS.md) before changing the layout.
 
-The homepage places the technology universe in the background without a card.
+The Cosmos homepage places the technology universe in the background without a card.
 An accessible technology selector highlights a body, its orbit and its connection
 to JVM, then explains its role. The request trace opens separately below the
 learning links. This is a conceptual stack map, not an astronomy lesson.
@@ -188,9 +188,8 @@ comets while keeping the technology map in place.
 
 Technology skills are grouped by responsibility: backend, frontend, data/cloud,
 architecture and tools. No hovering over a chart is required to read them.
-Appearance uses the shared registry in `src/data/themes.json`; palettes and the
-simplified layout are defined in `src/styles/reading.css`. Existing saved theme
-IDs remain compatible. The Konami-code retro mode remains an optional Easter egg.
+Appearance uses the shared registry in `src/data/themes.json` and component styles
+in `src/styles/appearance.css`. Older selections migrate to a matching light or dark design. The Konami-code retro mode remains an optional Easter egg.
 
 ### Sound
 
@@ -217,6 +216,24 @@ control dock.
 | <kbd>?</kbd> | Trophy case |
 | Konami code | Retro CRT mode |
 | Type `chess` / `hire` | You will find out |
+
+## AWS for Java developers
+
+Choose AWS in Java Arcade or open `/java/aws`. The course uses a simulated
+Spring Boot order service and requires no credentials. Each diagram supports
+component selection, playback, optional narration, a failure switch and a
+review question. Java snippets illustrate individual methods and assume the
+surrounding application supplies the clients and dependencies.
+
+| Lesson | Experiment |
+| --- | --- |
+| `/java/aws` | Take an EC2 target out of rotation using ALB health checks |
+| `/java/aws/storage` | Remove permission to read a private S3 receipt |
+| `/java/aws/database` | Follow an RDS failover and a new JDBC connection |
+| `/java/aws/queue` | Compare SQS visibility and worker duration, then trace a duplicate |
+
+Lessons live in `src/java/aws/lessons.json`. Run `npm run build` and
+`npm run test:browser -- e2e/aws.spec.js` to verify the production pages.
 
 ## Interactive walkthroughs
 
@@ -245,8 +262,19 @@ to add the lesson to the shared revision schedule.
 | `/gate/visual/cache` | GATE CS cache access times |
 
 These are scripted simulations. The captions work without an API key.
-Optional narration uses the browser's speech service and depends on available
-voices. To add a lesson, extend `src/studio/scenes.json` with five nodes,
+Press Play to hear Mary, an Indian English voice generated with
+[Indic Parler-TTS](https://huggingface.co/ai4bharat/indic-parler-tts).
+Her short explanations run at about 152 words per minute at 1×. The full
+step descriptions stay visible. Turn off **Narrate on play** to use captions
+only. Audio loads on demand and falls back to captions if unavailable.
+
+The Studio and AWS player share `public/narration/mary/`. Each MP3 covers
+one step. Use the lesson ID, path (`steps`, `normal` or `alternate`) and
+one-based position within that path, for example `agent-steps-1.mp3`.
+Update the matching recording and transcript in `transcripts.json` when
+changing the lesson or reordering steps.
+
+To add a lesson, extend `src/studio/scenes.json` with five nodes,
 shared steps, both endings and a quiz. Map the icons in `Diagram.js`. Keep
 lesson IDs stable for saved reviews. Run `npm run build` to regenerate the
 search sources, offline assets and route metadata, then
@@ -466,7 +494,7 @@ src/
   gate/         textbook, past papers, practice questions and timed exams
   learning/     account sync, backups, offline mode and progress dashboard
   java-guide/   Java project guide
-  chat/         chat UI and local source search
+  chat/         shared bottom-right help button, chat UI and local source search
   search/       command palette search index
   context/      global state — theme, sound, the secret hunt
   lib/          api, sound, achievements, console egg
@@ -489,8 +517,43 @@ the edit. A catalog test checks the IDs, titles and course order.
 
 ## Accessibility
 
+Drag horizontally over the Cosmos scene or use the rotation buttons, slider and Reset.
+The slider supports arrow keys. Vertical scrolling remains available on touch screens.
+
+After building, run `npm run test:accessibility` for automated axe checks on the sitemap.
+Pass paths after `--` to limit the scan and set AUDIT_WIDTH to test another viewport.
+The scan covers initial page states and WCAG A and AA rules through 2.2. Manually
+verify keyboard operation, zoom, screen readers, media alternatives and dynamic states.
+
 Reduced motion and the pause control keep the static JVM, orbit paths and
 technology bodies visible. Section links respect the visitor's motion setting.
 The browser suite checks keyboard focus, contrast, motion controls, mobile
 layouts, a short landscape exam viewport and offline learning. Live account
 access and assistive technology testing require separate verification.
+
+## System design playground
+
+Open /java/system-design from Java Arcade or search for System design. Each control models one new second of independent reads. The calculation lives in src/java/design/model.js. Six narrated scenarios share their wording with guide.json. Dragging changes the layout. The Redis and Kafka checkboxes change the request path.
+
+## Study tools
+
+Start at /learning to choose a track and time budget. The plan uses saved
+progress and due reviews. Each tool also has a direct route.
+
+- /learning/code runs Main.java in a Web Worker using @live-codes/java-wasm.
+  The first run downloads the runtime. The browser supports a subset of Java.
+  npm run build prepares the assets and license notices. Keep the runtime
+  version path in sync with the worker when upgrading.
+- /learning/tutor offers five narrated topics in English, Hindi and Hinglish.
+  Audio needs a connection on first use. Lesson search works without a model.
+  Generative answers require a supported browser and an optional local model.
+- /learning/assessment records practice results for later review.
+- /learning/interview offers timed prompts and self-assessment. Only scores
+  and review metadata are saved. Answer drafts last for the current session.
+- /learning/analytics summarizes recorded practice and GATE subject results.
+
+## Production checks
+
+Run npm run monitor to probe the public site, or set LIVE_SITE_URL to a staged deployment. GitHub Actions runs Production health twice an hour on the default branch. Failed runs are visible in Actions. Configure GitHub notification preferences to receive alerts.
+
+Filter Vercel function logs for client-error to find browser reports. The client sends only a fixed event category and broad site area, once per category per page load. The platform can retain standard request metadata. The reporting endpoint limits logs per warm instance. Treat client reports as unverified signals.

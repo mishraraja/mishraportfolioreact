@@ -11,6 +11,6 @@ async function explanationView(page) {
 }
 async function explore(page,name) {
   await diagramView(page);
-  await page.getByRole("button",{name,exact:true}).click();
+  await page.locator(".ray-node").filter({has:page.getByText(name.replace(/^(Explore|Explain) /,""),{exact:true})}).click();
 }
 module.exports={diagramView,explanationView,explore};

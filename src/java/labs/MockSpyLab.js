@@ -129,7 +129,7 @@ export function MockSpyLab({ complete }) {
     <div className="lab mspy">
       <div className="lab-grid">
         <Panel title="The real class">
-          <pre className="lab-code">
+          <pre className="lab-code" role="region" aria-label="Real class source" tabIndex={0}>
             {CLASS_CODE.map((line, i) => (
               <span key={i} className={"lab-code__line" + (line.includes("database") ? " mspy__db-line" : "")}>
                 {line || " "}
@@ -145,7 +145,7 @@ export function MockSpyLab({ complete }) {
           <div className="lab-row">
             <Segmented label="Stubbing" options={STUBS} value={stub} onChange={(v) => configure(double, v)} />
           </div>
-          <pre className="lab-code">
+          <pre className="lab-code" role="region" aria-label="Test setup source" tabIndex={0}>
             {test.setup.map((line, i) => (
               <span key={i} className="lab-code__line">
                 {line}

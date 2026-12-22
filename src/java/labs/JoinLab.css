@@ -53,7 +53,8 @@
 }
 
 .join__table tr.is-dropped td {
-  opacity: 0.4;
+  color: var(--color-fg-muted);
+  text-decoration: line-through;
 }
 
 .join__null {
@@ -81,5 +82,5 @@
 }
 
 .join__key.is-dropped {
-  opacity: 0.4;
+  background: linear-gradient(transparent 42%, var(--color-fg-muted) 42% 58%, transparent 58%);
 }

@@ -42,3 +42,22 @@ test("pointer movement and exam ticks avoid unrelated work", async ({ page, brow
   await expect(timer).not.toHaveText(initial);
   expect(await page.evaluate(() => window.examReads)).toBe(0);
 });
+
+test("slow simulator loading keeps the footer below the viewport", async ({ page }) => {
+  let resume;
+  const ready = new Promise(resolve => { resume = resolve; });
+  await page.route("**/assets/Simulator-*.js", async route => {
+    await ready;
+    await route.continue();
+  });
+  try {
+    await page.goto("/java/simulator", { waitUntil: "commit" });
+    await expect(page.getByText("Loading simulator...", { exact: true })).toBeVisible();
+    const footer = page.locator("footer.footer");
+    await expect(footer).toBeAttached();
+    await expect(footer).not.toBeInViewport();
+  } finally {
+    resume();
+  }
+  await expect(page.getByRole("button", { name: "Restart walkthrough" })).toBeVisible();
+});

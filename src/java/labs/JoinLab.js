@@ -175,7 +175,7 @@ export function JoinLab({ complete }) {
             </thead>
             <tbody>
               {rows.map((r) => (
-                <motion.tr key={(r.e ? "e" + r.e.id : "") + (r.d ? "d" + r.d.id : "")} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                <motion.tr key={(r.e ? "e" + r.e.id : "") + (r.d ? "d" + r.d.id : "")} layout initial={false}>
                   <td className={r.e ? "" : "join__null"}>{r.e ? r.e.name : "NULL"}</td>
                   <td className={r.d ? "" : "join__null"}>{r.d ? r.d.name : "NULL"}</td>
                 </motion.tr>

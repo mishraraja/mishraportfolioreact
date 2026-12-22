@@ -2,9 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTitle } from "../../dsa/useTitle";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
-import { readProgress, recordAnswer } from "../../learning/storage";
-import { rememberLearning, useProgressState } from "../../learning/progressStore";
-import { getLab } from "../labs";
+import { recordAnswer } from "../../learning/storage";
+import { rememberLearning, useProgressValue, useProgressState } from "../../learning/progressStore";
+import { lazy, Suspense } from "react";
+import { JavaFrame } from "../JavaFrame";
 import { useJavaProgress } from "../progress";
 import { LESSONS } from "./lessons";
 import { requestTrace, runtimeTrace, startupTrace } from "./model.mjs";
@@ -17,11 +18,17 @@ const DEFAULTS = { authenticated: true, quantity: 2, duplicate: false, transacti
 const EMPTY = {};
 const LABELS = { stock: "Durable stock", orders: "Durable orders", pendingStock: "Uncommitted stock", transaction: "Transaction", sql: "Illustrative SQL statements", status: "HTTP response", artifact: "Artifact", process: "Process", stack: "Thread stack", heap: "Heap model", application: "Application", beans: "Example beans created", dependencies: "Dependencies", listener: "Readiness" };
 
-export default function Simulator() {
+const ChapterLab = lazy(() => import("./ChapterLab"));
+
+export default function SimulatorRoute() {
+  return <JavaFrame><Simulator /></JavaFrame>;
+}
+
+function Simulator() {
   useTitle("Java & Spring Boot Simulator", "Understand Java runtime, Spring startup, HTTP requests, transactions and backend behavior through guided simulations and practical labs.");
   const [search, setSearch] = useSearchParams();
   const lesson = LESSONS.find((item) => item.id === search.get("chapter")) || LESSONS[0];
-  const { visit, mission, labRecord } = useJavaProgress();
+  const { visit } = useJavaProgress();
   const reduced = useReducedMotion();
   const [checkpoints, setCheckpoints] = useProgressState("simulator", EMPTY);
   const settings = checkpoints[lesson.id]?.settings || DEFAULTS;
@@ -36,11 +43,9 @@ export default function Simulator() {
   const [studioRef, revealStudio] = useReadingFocus({ focus: false, always: false });
   const [studioView, setStudioView] = useState("explanation");
   const [readoutRef, revealReadout] = useReadingFocus({ always: false });
-  const reviews = readProgress("reviews") || {};
+  const reviews = useProgressValue("reviews") || {};
   const lessonHeading = useRef(null);
   const changingChapter = useRef(false);
-  const lab = lesson.lab ? getLab(lesson.lab) : null;
-  const missions = lab ? labRecord(lab.id).missions : [];
   const trace = useMemo(() => lesson.id === "runtime" ? runtimeTrace() : lesson.id === "startup" ? startupTrace(settings) : lesson.id === "request" ? requestTrace(settings) : null, [lesson.id, settings]);
   const last = trace ? trace.frames.length - 1 : 0;
   const index = Math.min(position, last);
@@ -62,11 +67,6 @@ export default function Simulator() {
     return () => clearTimeout(timer);
   }, [playing, reduced, trace, index, last, setPosition]);
 
-  const complete = useCallback((id) => {
-    if (!lab?.missions.some((item) => item.id === id)) return;
-    mission(lab.id, id, lab.missions.length);
-  }, [lab, mission]);
-
   function configure(patch) { setCheckpoints(previous => ({ ...previous, [lesson.id]: { position: 0, settings: { ...(previous[lesson.id]?.settings || DEFAULTS), ...patch }, updatedAt: Date.now() } })); setPlaying(false); }
   function chooseChapter(id) { if (id === lesson.id) return; changingChapter.current = true; setSearch({ chapter: id }); }
   function toggleWalkthrough() { revealStudio(); setPlaying(value => !value); }
@@ -79,7 +79,7 @@ export default function Simulator() {
   }
 
   return <article className="simulator">
-    <header className="simulator__header"><span className="eyebrow">Guided learning · No setup needed</span><h1>Java & Spring Boot Simulator</h1><p>See the moving parts. Change one thing. Understand why the outcome changes.</p><p className="simulator__scope">A browser-based teaching model for Java and a servlet-based Spring MVC/JPA application. It does not execute Java or connect to a real database. The focused labs illustrate individual behaviors and their stated assumptions.</p></header>
+    <header className="simulator__header"><span className="eyebrow">Java Arcade</span><h1>Java & Spring Boot Simulator</h1><p>What happens if a bean is missing or an order arrives twice? Run both cases and compare the results.</p><p className="simulator__scope">This simulator models Java and a Spring MVC application with JPA. It doesn’t run Java code or connect to a database.</p></header>
     <div className="simulator__layout">
       <nav className="simulator__chapters" aria-label="Simulator chapters"><span className="eyebrow">Your learning path</span>{LESSONS.map((item, number) => <button key={item.id} type="button" onClick={() => chooseChapter(item.id)} aria-current={lesson.id === item.id ? "step" : undefined}><span>{String(number + 1).padStart(2, "0")}</span><span>{item.title}{reviews["java-simulator:" + item.id] && <small>Practised</small>}</span></button>)}</nav>
       <div className="simulator__workspace" key={lesson.id}>
@@ -100,12 +100,12 @@ export default function Simulator() {
         </>}
         </section>
         {trace && <>
-          {reduced && <p className="simulator__note">Motion is paused. Use Next step to explore at your own pace.</p>}
+          {reduced && <p className="simulator__note">Motion is paused. Select Next step to continue.</p>}
           <section className="simulator__state" aria-label="Current application state"><h3>State at this step</h3><dl>{Object.entries(frame.snapshot).map(([key, value]) => <div key={key}><dt>{LABELS[key] || key}</dt><dd>{String(value)}</dd></div>)}</dl></section>
           <details className="simulator__code"><summary>Show the illustrative code for this step</summary><pre><code>{frame.code}</code></pre></details>
           <details className="simulator__log"><summary>Review the trace so far ({index + 1} events)</summary><ol>{trace.frames.slice(0, index + 1).map((item, number) => <li key={number}><strong>{item.node}</strong> · {item.title}</li>)}</ol></details>
         </>}
-        {lab && <section className="simulator__lab" aria-label="Hands-on simulator"><div className="simulator__lab-intro"><h3>Try it yourself</h3><p>{lab.blurb}</p><p>Use the controls below. Lab missions also count toward your existing Java progress.</p></div><lab.Component complete={complete} /><details className="simulator__missions"><summary>Lab goals ({missions.length} completed)</summary><ul>{lab.missions.map((item) => <li key={item.id}>{missions.includes(item.id) ? "✓ " : "○ "}{item.text}</li>)}</ul></details></section>}
+        {lesson.lab && <Suspense fallback={<p role="status">Loading lab...</p>}><ChapterLab id={lesson.lab} /></Suspense>}
         <aside className="simulator__memory" aria-label="Remember this"><span className="eyebrow">Remember this</span><h3>{VISUALS[lesson.id].memory}</h3><p>{VISUALS[lesson.id].analogy}</p><Link to="/learning">Revisit your saved questions →</Link></aside>
         {finished && <section className="simulator__quiz" aria-labelledby="sim-quiz"><h3 id="sim-quiz">Check your understanding</h3><p className="simulator__recall">Look away from the diagram. Explain the idea in your own words, then choose an answer.</p><fieldset><legend>{lesson.question}</legend>{lesson.choices.map((text, number) => <label key={text}><input type="radio" name="sim-answer" checked={choice === number} onChange={() => { setChoice(number); setFeedback(""); }} />{text}</label>)}</fieldset><button className="simulator__primary" disabled={choice === null || Boolean(feedback)} onClick={check}>Check answer</button>{feedback && <p role="status">{feedback}</p>}</section>}
         <nav className="simulator__related" aria-label="Continue this topic"><h3>Go a little deeper</h3>{lesson.links.map(([to, label]) => <Link key={to} to={to}>{label} →</Link>)}{LESSONS.indexOf(lesson) < LESSONS.length - 1 && <button className="simulator__primary" onClick={() => chooseChapter(LESSONS[LESSONS.indexOf(lesson) + 1].id)}>Next chapter →</button>}</nav>
