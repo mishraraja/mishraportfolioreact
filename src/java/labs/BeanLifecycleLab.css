@@ -79,10 +79,13 @@
 
 .bean__card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   justify-items: start;
   min-width: 0;
 }
+
+.bean__card .lab-btn { overflow-wrap: anywhere; }
 
 .bean__card .lab-code {
   width: 100%;

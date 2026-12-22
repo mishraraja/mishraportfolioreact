@@ -566,6 +566,8 @@
   margin-bottom: var(--space-2);
 }
 
+.labpage__related .achip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+
 .labpage__related {
   display: flex;
   flex-wrap: wrap;
