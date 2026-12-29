@@ -66,7 +66,7 @@ body .arrival.section { padding: 0 0 2rem; }
   .arrival__actions { margin-top: 1.2rem; gap: .8rem; }
   .arrival__actions a { font-size: .7rem; gap: .4rem; }
   .arrival__about-link { display: none; }
-  .arrival__space { position: relative; inset: auto; width: calc(100% + 40px); margin: 0 0 2.5rem -20px; height: clamp(215px,34svh,300px); }
+  .arrival__space { position: relative; inset: auto; width: calc(100% + 40px); margin: 0 0 0 -20px; height: var(--mobile-sky); z-index: 2; }
   .arrival__sky-boundary { top: 0; }
   .arrival__orbit-caption { display: none; }
   .arrival__scene-index { bottom: 1.1rem; font-size: .5rem; }
@@ -101,5 +101,6 @@ body .arrival.section { padding: 0 0 2rem; }
   .arrival__byline,.arrival .arrival__headline {margin-bottom:.8rem}
   .arrival .arrival__headline {font-size:clamp(2rem,9.6vw,3.3rem)}
   .arrival__actions {margin-top:.8rem}
-  .arrival__space {margin-bottom:1.4rem}
+  .orbit-track {--mobile-sky:clamp(215px,34svh,300px)}
+  html[data-focus=true] .orbit-track {--mobile-sky:0px}
 }

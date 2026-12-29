@@ -48,14 +48,25 @@ html[data-focus=true] .orbit-passage {min-height:0;padding-bottom:0}
 .orbit-steps button {padding:.3rem .15rem;color:inherit;font:inherit;min-height:32px;cursor:pointer}
 .orbit-steps li {padding:0}
 @media(max-width:760px) {
-  .orbit-passage .orbit-drag {inset:0 0 43%}
   .cosmos-orbits.cosmos--home[data-past=true] {opacity:.095}
-  .orbit-run .orbit-passage[data-static] {padding-top:calc(var(--sky-height,220px) + 1rem)}
   .orbit-run .orbit-passage .arrival__stack {width:100%}
 }
 html[data-theme] .arrival__reading .arrival__paths>a {padding:1.35rem}
 @media(max-width:700px) {
   .arrival .arrival__scene-index {display:none}
+  /* The introduction scrolls away with the sky. Reserve the same space
+     once for the visible planets and the technology walkthrough. */
+  .orbit-track .orbit-run {margin-top:calc(-1 * var(--mobile-sky))}
+  .orbit-track .orbit-run .orbit-passage {
+    min-height:0;
+    padding-block:var(--mobile-sky) 1rem;
+  }
+  .arrival__space .orbit-drag {inset:0}
+  .orbit-passage .orbit-drag {inset:0 -20px auto;height:var(--mobile-sky)}
+  html[data-motion=auto] .orbit-track .orbit-run .orbit-passage {top:0}
+  @media(min-height:560px) and (prefers-reduced-motion:no-preference) {
+    html[data-motion=auto] .orbit-track .orbit-run .orbit-passage {top:72px}
+  }
 }
 @media(prefers-reduced-motion:reduce) {.orbit-passage{min-height:0;padding-bottom:1rem}}
 [data-motion=paused] .orbit-passage{min-height:0;padding-bottom:1rem}

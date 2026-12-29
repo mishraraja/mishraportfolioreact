@@ -71,7 +71,7 @@
 }
 @media(prefers-reduced-motion:no-preference) {
   html[data-motion=auto] .walk-model {transition:transform .32s ease-out}
-  html[data-motion=auto] .opening-hold .arrival__headline span {display:inline-block;transform:translateX(calc(var(--progress,0)*.22em))}
+  @media(min-width:701px) {html[data-motion=auto] .opening-hold .arrival__headline span {display:inline-block;transform:translateX(calc(var(--progress,0)*.22em))}}
   html[data-motion=auto] .opening-hold .arrival__scene-index::before {content:"";position:absolute;top:-10px;left:0;height:2px;width:100%;transform-origin:left;transform:scaleX(var(--progress,0));background:var(--color-accent-strong)}
   @supports (animation-timeline:view()) {
     html[data-motion=auto] :is(.project-story__details dl>div,.arrival__paths>a,.role-summary li,.gh__repo,.about-notes>p,.gh__locked-content) {
@@ -151,7 +151,7 @@
 @media(max-width:700px) and (max-height:635px), (max-width:360px) and (max-height:740px) {
   .arrival .arrival__stage {padding-top:0}
   .arrival .arrival__byline,.arrival .arrival__headline {margin-bottom:.45rem}
-  .arrival .arrival__space {height:clamp(160px,32svh,197px);margin-bottom:0}
+  .arrival .orbit-track {--mobile-sky:clamp(160px,32svh,197px)}
   .arrival .arrival__actions {gap:.1rem;margin-top:.4rem}
   .arrival .arrival__actions a {min-height:36px;padding-block:.55rem}
   .arrival .arrival__copy {padding-bottom:.2rem}

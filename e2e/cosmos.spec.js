@@ -46,6 +46,36 @@ test("selecting a planet opens its details and leaves the system visible", async
   await expect(page.locator('.arrival__technology-info:visible h2')).toContainText("Spring Boot");
 });
 
+test("the mobile introduction clears the planets without an empty scroll gap", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "The desktop introduction uses two columns.");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/?skipIntro=1");
+  await expect(page.locator(".arrival__stack")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+
+  const initial = page.viewportSize();
+  for (const size of [initial, { width: 320, height: 568 }, { width: 430, height: 932 }]) {
+    await page.setViewportSize(size);
+    const intro = page.locator(".arrival__copy");
+    const sky = page.locator(".cosmos-solar");
+    const details = page.locator(".arrival__stack");
+    const start = await intro.boundingBox();
+    const half = Math.round(start.height / 2);
+    for (const y of [0, half, size.height, half, 0]) {
+      await page.evaluate(top => window.scrollTo({ top, behavior: "instant" }), y);
+      await expect.poll(async () => {
+        const [copy, planets, stack] = await Promise.all([intro.boundingBox(), sky.boundingBox(), details.boundingBox()]);
+        return Math.max(
+          Math.abs(copy.y - (start.y - y)),
+          Math.abs(planets.y - Math.max(72, copy.y + copy.height)),
+          Math.abs(stack.y - (planets.y + planets.height))
+        );
+      }, { message: "Keep the introduction, planets and details aligned at " + size.width + "px, scroll " + y }).toBeLessThan(2);
+      if (y === size.height) await expect(details).toBeInViewport({ ratio: 0.99 });
+    }
+  }
+});
+
 test("the solar background scrolls continuously without layout rewrites or size jumps", async ({ page }, testInfo) => {
   await page.goto("/?skipIntro=1");
   await expect(page.locator('.arrival__space')).toBeVisible();

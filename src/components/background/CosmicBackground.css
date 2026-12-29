@@ -40,7 +40,7 @@ html .cosmos--home .cosmos-solar { left: 0; top: 0; width: 100%; height: 100%; o
 .cosmos-comets[data-animated="false"] .cosmos-comet { animation-play-state: paused; opacity: 0; }
 @media(max-width:700px) {
   .cosmos--home .cosmos-solar__label { font-size: 37px; stroke-width: 9px; }
-  .cosmos--home .cosmos-solar__core-caption { font-size: 25px; }
+  .cosmos--home .cosmos-solar__core-caption { display: none; }
   .cosmos--home .cosmos-solar__core-name { font-size: 34px; }
   .cosmos--home .cosmos__vignette { background: linear-gradient(180deg,color-mix(in srgb,var(--color-bg) 30%,transparent),transparent 70%); }
   .cosmos-comet { width: 110px; }

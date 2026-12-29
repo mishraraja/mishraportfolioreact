@@ -41,9 +41,13 @@
   html[data-motion=auto] .city-steps li[data-current] h3 {color:var(--color-accent-strong)}
 }
 @media(prefers-reduced-motion:no-preference) and (((min-width:761px) and (min-height:360px)) or (min-height:560px)) {
-  html[data-motion=auto] :is(.scroll-run,.intro-hold,.opening-hold,.end-hold,.proof-hold)::after {content:"";display:block;height:var(--distance,275svh)}
-  html[data-motion=auto] :is(.scroll-scene,.opening-hold>.arrival__stage,.intro-hold>.about-intro,.end-hold>.contact__inner,.proof-hold>.proof-scene) {position:sticky;top:84px}
-  .intro-hold,.opening-hold,.end-hold,.proof-hold {--distance:56svh}
+  html[data-motion=auto] :is(.scroll-run,.intro-hold,.end-hold,.proof-hold)::after {content:"";display:block;height:var(--distance,275svh)}
+  html[data-motion=auto] :is(.scroll-scene,.intro-hold>.about-intro,.end-hold>.contact__inner,.proof-hold>.proof-scene) {position:sticky;top:84px}
+  @media(min-width:701px) {
+    html[data-motion=auto] .opening-hold::after {content:"";display:block;height:56svh}
+    html[data-motion=auto] .opening-hold>.arrival__stage {position:sticky;top:84px}
+    @media(max-width:760px) {html[data-motion=auto] .opening-hold>.arrival__stage {top:64px}}
+  }
   .end-hold>.contact__inner,.intro-hold>.about-intro,.proof-scene {min-height:calc(100svh - 104px);align-content:center;justify-content:center}
   .intro-hold {--distance:240svh}
   .proof-hold,.end-hold {--distance:92svh}
@@ -56,7 +60,7 @@
 @media(max-width:760px) {
   .story-steps,.workflow .story-steps {font-size:.67rem;gap:.35rem .65rem;margin:.55rem 0}
   .scroll-scene {min-height:calc(100svh - 82px)}
-  html[data-motion=auto] :is(.scroll-scene,.opening-hold>.arrival__stage,.intro-hold>.about-intro,.end-hold>.contact__inner,.proof-hold>.proof-scene) {top:64px}
+  html[data-motion=auto] :is(.scroll-scene,.intro-hold>.about-intro,.end-hold>.contact__inner,.proof-hold>.proof-scene) {top:64px}
   .role.scroll-scene {display:flex;gap:.35rem}
   .role.scroll-scene .role__example {width:100%;gap:.2rem}
   .role.scroll-scene .role__drawing {width:min(56%,27svh)}
@@ -109,7 +113,9 @@ html[data-motion=paused] .scroll-scene {min-height:auto}
   .intro-hold .about-intro h2 {font-size:1.7rem}
   .intro-hold .about-intro .optional-exploration {margin:0}
   .intro-hold .about-notes h3 {padding-top:.55rem}
-  .orbit-run .orbit-passage:not([data-static]) {align-items:flex-end;padding-bottom:clamp(1rem,6svh,4.5rem)}
+  @media(min-width:701px) {
+    .orbit-run .orbit-passage:not([data-static]) {align-items:flex-end;padding-bottom:clamp(1rem,6svh,4.5rem)}
+  }
   .orbit-run .orbit-passage .arrival__stack {padding:1rem}
   .orbit-run .arrival__technology-info {min-height:0}
   .orbit-run .stack-example {font-size:.68rem}
